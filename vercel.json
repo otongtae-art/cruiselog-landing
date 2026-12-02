@@ -10,8 +10,13 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
         { "key": "Permissions-Policy", "value": "geolocation=(), camera=(), microphone=()" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" },
-        { "key": "X-Robots-Tag", "value": "index, follow, max-image-preview:large" }
+        { "key": "Strict-Transport-Security", "value": "max-age=31536000; includeSubDomains; preload" }
+      ]
+    },
+    {
+      "source": "/partners(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }
       ]
     },
     {
@@ -28,6 +33,12 @@
     },
     {
       "source": "/:path*\\.(jpg|jpeg|webp|ico)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }
+      ]
+    },
+    {
+      "source": "/:path*\\.(mp4|webm)",
       "headers": [
         { "key": "Cache-Control", "value": "public, max-age=2592000, immutable" }
       ]
@@ -50,6 +61,7 @@
   "redirects": [
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/index.html", "destination": "/", "permanent": true },
+    { "source": "/verified.html", "destination": "/verified", "permanent": true },
     { "source": "/about.html", "destination": "/about", "permanent": true },
     { "source": "/privacy.html", "destination": "/privacy", "permanent": true }
   ]

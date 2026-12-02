@@ -1,0 +1,6 @@
+output/
+.playwright-cli/
+_build/
+*.md
+.gitattributes
+.gitignore

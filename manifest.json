@@ -1,13 +1,13 @@
 {
   "name": "크루즈로그 (CruiseLog)",
   "short_name": "크루즈로그",
-  "description": "크루즈 입문자를 위한 친절한 가이드 채널 — 운영: Wishmaker Group · 오용택 (Yongtaek Oh / Austin Oh)",
+  "description": "국내·해외 크루즈 일정, 객실, 비용과 승선 준비를 한국어로 확인하세요",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#E8F4F8",
-  "theme_color": "#1A3557",
+  "background_color": "#F3F0E8",
+  "theme_color": "#0D3B4E",
   "lang": "ko-KR",
   "dir": "ltr",
   "categories": ["travel", "lifestyle", "news"],
@@ -27,17 +27,24 @@
   ],
   "shortcuts": [
     {
-      "name": "네이버 카페",
-      "short_name": "카페",
-      "description": "크루즈로그 공식 네이버 카페로 바로가기",
-      "url": "https://cafe.naver.com/cruiselog",
+      "name": "일정 찾기",
+      "short_name": "일정",
+      "description": "한국과 해외의 출항일, 선박과 기항지 보기",
+      "url": "/verified",
       "icons": [{"src": "/favicon.svg", "sizes": "any"}]
     },
     {
-      "name": "YouTube Shorts",
-      "short_name": "유튜브",
-      "description": "크루즈로그 YouTube 채널",
-      "url": "https://youtube.com/@cruiselog_kr",
+      "name": "처음 타는 크루즈",
+      "short_name": "첫 크루즈",
+      "description": "출발 방식부터 총비용까지 보는 첫 크루즈 선택 순서",
+      "url": "/#first-cruise",
+      "icons": [{"src": "/favicon.svg", "sizes": "any"}]
+    },
+    {
+      "name": "크루즈로그 소개",
+      "short_name": "소개",
+      "description": "CruiseLog 소개",
+      "url": "/about",
       "icons": [{"src": "/favicon.svg", "sizes": "any"}]
     }
   ]

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>크루즈 일정 — 크루즈로그</title>
+  <meta name="description" content="한국 출발과 해외 오션·탐험 크루즈의 출항일, 선박, 기항지를 한눈에 살펴보세요">
+  <meta name="theme-color" content="#0d3b4e">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cruiselog-landing.vercel.app/verified">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="CruiseLog 크루즈로그">
+  <meta property="og:title" content="크루즈 일정 — 크루즈로그">
+  <meta property="og:description" content="한국 출발과 해외 크루즈의 날짜, 선박, 기항지를 한눈에 살펴보세요">
+  <meta property="og:url" content="https://cruiselog-landing.vercel.app/verified">
+  <meta property="og:image" content="https://cruiselog-landing.vercel.app/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="/" aria-label="크루즈로그 홈">
+        <img src="/assets/visuals/logo-light.png" width="640" height="160" alt="CruiseLog 크루즈 정보 가이드">
+      </a>
+
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="/verified" aria-current="page">일정 찾기</a>
+        <a href="/#first-cruise">첫 크루즈</a>
+        <a href="/#boarding-guide">승선 준비</a>
+        <a href="/about">소개</a>
+      </nav>
+
+      <details class="mobile-nav">
+        <summary>메뉴</summary>
+        <nav class="mobile-nav-panel" aria-label="모바일 메뉴">
+          <a href="/verified" aria-current="page">일정 찾기</a>
+          <a href="/#first-cruise">첫 크루즈</a>
+          <a href="/#boarding-guide">승선 준비</a>
+          <a href="/about">소개</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero verified-hero" aria-labelledby="verified-title">
+      <div class="container page-hero-grid">
+        <div>
+          <p class="eyebrow">일정 안내</p>
+          <h1 class="display" id="verified-title">국내외 크루즈<br>출항 일정</h1>
+          <p class="page-hero-copy">
+            출발지, 날짜, 기항지를 한눈에 비교해 보세요
+          </p>
+          <div class="page-actions">
+            <a class="button button-primary" href="#korea-ocean">일정 보기</a>
+          </div>
+        </div>
+        <aside class="page-hero-aside" aria-label="일정 변경 안내">
+          <p>일정은 선사 사정과 날씨에 따라 달라질 수 있어요</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section-paper verified-records" aria-label="크루즈 일정">
+      <div class="container">
+        <div class="record-list">
+          <article class="record-card" id="korea-ocean">
+            <header class="record-card-head">
+              <div class="record-icon" aria-hidden="true">
+                <svg viewBox="0 0 96 96"><use href="/assets/pictograms.svg#port-route"></use></svg>
+              </div>
+              <div>
+                <div class="record-tags">
+                  <span class="record-tag">한국 출발</span>
+                  <span class="record-tag">오션</span>
+                </div>
+                <h3>Treasures of Japan and South Korea by Sea</h3>
+                <p class="record-lead">부산에서 승선해 일본 서부를 거쳐 오사카에서 하선하는 8박 일정입니다</p>
+              </div>
+            </header>
+
+            <dl class="record-meta">
+              <div><dt>선박</dt><dd>Le Soléal</dd></div>
+              <div><dt>일정</dt><dd>2027.05.01–05.09</dd></div>
+              <div><dt>승·하선</dt><dd>부산 → 오사카</dd></div>
+            </dl>
+
+            <div class="record-body">
+              <div>
+                <h4>날짜별 일정</h4>
+                <p class="record-scroll-hint">표를 좌우로 밀어 전체 내용을 확인하세요</p>
+                <div class="record-table-wrap" tabindex="0" aria-label="부산 출발 일정표, 좌우로 스크롤 가능">
+                  <table class="record-table">
+                    <thead><tr><th>날짜</th><th>지역</th><th>입·출항</th></tr></thead>
+                    <tbody>
+                      <tr><td>5/1–2</td><td>부산</td><td>5/1 승선 16:00–17:00 · 5/2 출항 17:00</td></tr>
+                      <tr><td>5/3</td><td>사카이미나토</td><td>정오 도착 · 이른 저녁 출항</td></tr>
+                      <tr><td>5/4</td><td>하기</td><td>이른 아침 도착 · 저녁 출항</td></tr>
+                      <tr><td>5/5</td><td>모지·간몬해협</td><td>—</td></tr>
+                      <tr><td>5/6–8</td><td>벳푸 → 미야지마·히로시마 → 타마노</td><td>—</td></tr>
+                      <tr><td>5/9</td><td>오사카</td><td>08:00 하선</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+                <nav class="record-links" aria-label="부산 출발 선사 링크">
+                  <a href="https://en.ponant.com/asia-treasures-of-japan-and-south-korea-by-sea-with-smithsonian-journeys-so010527-9" target="_blank" rel="noopener noreferrer">선사 일정 보기 ↗</a>
+                </nav>
+            </div>
+          </article>
+
+          <article class="record-card" id="hong-kong-ocean">
+            <header class="record-card-head">
+              <div class="record-icon" aria-hidden="true">
+                <svg viewBox="0 0 96 96"><use href="/assets/pictograms.svg#ship-overview"></use></svg>
+              </div>
+              <div>
+                <div class="record-tags">
+                  <span class="record-tag">해외 출발</span>
+                  <span class="record-tag">오션</span>
+                </div>
+                <h3>9 Night Best of Japan Holiday Cruise</h3>
+                <p class="record-lead">홍콩 왕복으로 규슈 4개 도시를 방문하는 Spectrum of the Seas 항차입니다</p>
+              </div>
+            </header>
+
+            <dl class="record-meta">
+              <div><dt>선박</dt><dd>Spectrum of the Seas</dd></div>
+              <div><dt>일정</dt><dd>2026.12.20–12.29</dd></div>
+              <div><dt>승·하선</dt><dd>홍콩 왕복</dd></div>
+            </dl>
+
+            <div class="record-body">
+              <div>
+                <h4>날짜별 일정</h4>
+                <p class="record-scroll-hint">표를 좌우로 밀어 전체 내용을 확인하세요</p>
+                <div class="record-table-wrap" tabindex="0" aria-label="홍콩 출발 일정표, 좌우로 스크롤 가능">
+                  <table class="record-table">
+                    <thead><tr><th>날짜</th><th>지역</th><th>입·출항</th></tr></thead>
+                    <tbody>
+                      <tr><td>12/20</td><td>홍콩</td><td>17:00 출항</td></tr>
+                      <tr><td>12/21–22</td><td>해상</td><td>—</td></tr>
+                      <tr><td>12/23</td><td>후쿠오카</td><td>07:00–18:45</td></tr>
+                      <tr><td>12/24</td><td>나가사키</td><td>07:00–19:00</td></tr>
+                      <tr><td>12/25</td><td>가고시마</td><td>07:00–19:00</td></tr>
+                      <tr><td>12/26</td><td>구마모토</td><td>07:00–19:00</td></tr>
+                      <tr><td>12/27–28</td><td>해상</td><td>—</td></tr>
+                      <tr><td>12/29</td><td>홍콩</td><td>06:30 귀항</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+                <nav class="record-links" aria-label="홍콩 출발 선사 링크">
+                  <a href="https://www.royalcaribbean.com/itinerary/9-night-best-of-japan-holiday-cruise-from-hong-kong-on-spectrum-SC09I922?currencyCode=USD&amp;sailDate=2026-12-20" target="_blank" rel="noopener noreferrer">선사 일정 보기 ↗</a>
+                </nav>
+            </div>
+          </article>
+
+          <article class="record-card" id="antarctica-expedition">
+            <header class="record-card-head">
+              <div class="record-icon" aria-hidden="true">
+                <svg viewBox="0 0 96 96"><use href="/assets/pictograms.svg#condition-check"></use></svg>
+              </div>
+              <div>
+                <div class="record-tags">
+                  <span class="record-tag">해외 출발</span>
+                  <span class="record-tag">탐험</span>
+                </div>
+                <h3>Emblematic Antarctica</h3>
+                <p class="record-lead">우수아이아 왕복으로 드레이크 해협과 남극반도를 항해하는 L’Austral 항차입니다</p>
+              </div>
+            </header>
+
+            <dl class="record-meta">
+              <div><dt>선박</dt><dd>L’Austral</dd></div>
+              <div><dt>일정</dt><dd>2026.12.28–2027.01.07</dd></div>
+              <div><dt>승·하선</dt><dd>우수아이아 왕복</dd></div>
+            </dl>
+
+            <div class="record-body">
+              <div>
+                <h4>날짜별 일정</h4>
+                <p class="record-scroll-hint">표를 좌우로 밀어 전체 내용을 확인하세요</p>
+                <div class="record-table-wrap" tabindex="0" aria-label="남극 탐험 일정표, 좌우로 스크롤 가능">
+                  <table class="record-table">
+                    <thead><tr><th>날짜</th><th>지역</th><th>주요 일정</th></tr></thead>
+                    <tbody>
+                      <tr><td>12/28</td><td>우수아이아</td><td>승선 16:00–17:00 · 출항 18:00</td></tr>
+                      <tr><td>12/29–30</td><td>드레이크 해협</td><td>항해</td></tr>
+                      <tr><td>12/31–1/4</td><td>남극반도</td><td>탐험 일정</td></tr>
+                      <tr><td>1/5–6</td><td>드레이크 해협</td><td>항해</td></tr>
+                      <tr><td>1/7</td><td>우수아이아</td><td>08:00 하선</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+                <nav class="record-links" aria-label="남극 탐험 선사 링크">
+                  <a href="https://en.ponant.com/antarctica-emblematic-antarctica-au281226-9" target="_blank" rel="noopener noreferrer">선사 일정 보기 ↗</a>
+                </nav>
+            </div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-minimal">
+      <a href="/" aria-label="크루즈로그 홈">
+        <img src="/assets/visuals/logo-light.png" width="640" height="160" alt="CruiseLog 크루즈 정보 가이드">
+      </a>
+      <nav aria-label="푸터 메뉴">
+        <a href="/verified">일정 찾기</a>
+        <a href="/#first-cruise">첫 크루즈</a>
+        <a href="/#questions">질문 보내기</a>
+        <a href="/about">소개</a>
+        <a href="/privacy">개인정보처리방침</a>
+      </nav>
+      <span>© 2026 CruiseLog</span>
+    </div>
+  </footer>
+</body>
+</html>

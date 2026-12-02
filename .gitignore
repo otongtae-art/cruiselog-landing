@@ -1,1 +1,7 @@
 .vercel
+.playwright-cli/
+output/
+_build/_out/
+_build/logs/
+__pycache__/
+*.pyc

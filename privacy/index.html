@@ -1,112 +1,146 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>개인정보처리방침 — 크루즈로그 (CruiseLog) | Wishmaker Group</title>
-  <meta name="description" content="크루즈로그(CruiseLog) 개인정보처리방침 — 위시메이커 그룹(Wishmaker Group) · 오용택 운영" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://cruiselog-landing.vercel.app/privacy/" />
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>개인정보처리방침 — 크루즈로그</title>
+  <meta name="description" content="CruiseLog 웹사이트와 이메일 문의에 적용되는 개인정보 처리 현황을 안내합니다.">
+  <meta name="theme-color" content="#0d3b4e">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://cruiselog-landing.vercel.app/privacy">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { navy:'#1A3557', coral:'#FF6B47', mist:'#E8F4F8' } } } };
-  </script>
-  <style>body { font-family: 'Noto Sans KR', sans-serif; }</style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
+<body>
+  <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
-<body class="bg-mist text-gray-800">
-  <header class="bg-white border-b border-mist">
-    <div class="max-w-3xl mx-auto px-6 py-4 flex items-center justify-between">
-      <a href="/" class="flex items-center gap-3">
-        <div class="w-9 h-9 bg-navy rounded-xl flex items-center justify-center text-coral text-xl">🚢</div>
-        <strong class="text-navy">크루즈로그</strong>
+  <header class="site-header">
+    <div class="container site-header-inner">
+      <a class="brand" href="/" aria-label="크루즈로그 홈">
+        <img src="/assets/visuals/logo-light.png" width="640" height="160" alt="CruiseLog 크루즈 정보 가이드">
       </a>
-      <nav class="text-sm flex gap-4">
-        <a href="/" class="hover:text-coral">홈</a>
-        <a href="/about/" class="hover:text-coral">소개</a>
+      <nav class="desktop-nav" aria-label="주요 메뉴">
+        <a href="/verified">일정 찾기</a>
+        <a href="/#first-cruise">첫 크루즈</a>
+        <a href="/#boarding-guide">승선 준비</a>
+        <a href="/about">소개</a>
       </nav>
+      <details class="mobile-nav">
+        <summary>메뉴</summary>
+        <nav class="mobile-nav-panel" aria-label="모바일 메뉴">
+          <a href="/verified">일정 찾기</a>
+          <a href="/#first-cruise">첫 크루즈</a>
+          <a href="/#boarding-guide">승선 준비</a>
+          <a href="/about">소개</a>
+        </nav>
+      </details>
     </div>
   </header>
 
-  <main class="max-w-3xl mx-auto px-6 py-12">
-    <nav aria-label="breadcrumb" class="text-sm text-gray-500 mb-6">
-      <a href="/" class="hover:text-coral">홈</a> › <span class="text-navy">개인정보처리방침</span>
-    </nav>
+  <main id="main">
+    <section class="page-hero" aria-labelledby="privacy-title">
+      <div class="narrow">
+        <p class="eyebrow">개인정보 안내</p>
+        <h1 class="display" id="privacy-title">개인정보처리방침</h1>
+        <p class="page-hero-copy">
+          현재 CruiseLog 사이트에는 회원가입, 댓글, 문의 폼, 광고 또는 방문자 분석 도구가 없습니다.
+          관련 기능을 추가할 때는 시행 전에 이 방침도 함께 업데이트합니다.
+        </p>
+        <div class="policy-meta">
+          <span>시행일 2026-07-30</span>
+          <span>문의 cruiselog.kr@gmail.com</span>
+        </div>
+      </div>
+    </section>
 
-    <h1 class="font-extrabold text-3xl text-navy mb-2">개인정보처리방침</h1>
-    <p class="text-sm text-gray-500 mb-10">최종 업데이트: 2026년 4월 25일</p>
+    <section class="section section-paper">
+      <article class="narrow prose">
+        <h2>1. 사이트에서 직접 수집하는 정보</h2>
+        <p>
+          현재 사이트에서는 회원가입, 문의 폼, 뉴스레터 신청 또는 결제 기능을 제공하지 않습니다.
+          CruiseLog가 사이트 자체에서 방문자의 이름, 이메일 주소, 전화번호를 입력받아 저장하지 않습니다.
+        </p>
 
-    <article class="prose prose-lg max-w-none space-y-6 leading-relaxed">
-      <p>
-        크루즈로그(이하 "사이트")는 위시메이커 그룹(Wishmaker Group, 운영자: 오용택)이 운영하는 크루즈 여행 정보 채널입니다.
-        본 개인정보처리방침은 사이트 이용 시 수집·처리되는 개인정보에 대한 사항을 안내합니다.
-      </p>
+        <h2>2. 이메일로 문의할 때</h2>
+        <p>
+          이메일로 직접 문의하면 보낸 주소와 이름·회사명, 메시지와 첨부파일을
+          답변과 협업 검토에 사용할 수 있습니다.
+          계약이나 법적 의무가 생기지 않은 일반 문의는 목적이 끝난 뒤 불필요하게 보관하지 않습니다.
+        </p>
+        <p>
+          삭제 또는 처리 관련 요청은
+          <a href="mailto:cruiselog.kr@gmail.com">cruiselog.kr@gmail.com</a>으로 보낼 수 있습니다.
+          계약·정산·분쟁과 관련된 기록은 관계 법령상 필요한 범위와 기간 동안 보관될 수 있습니다.
+        </p>
 
-      <h2 class="font-bold text-xl text-navy pt-4">1. 수집하는 정보</h2>
-      <p>본 사이트는 별도의 회원가입이 없으며, 다음 정보만 자동으로 수집됩니다:</p>
-      <ul class="list-disc pl-6 space-y-1">
-        <li>접속 IP 주소, 브라우저 종류, OS 정보 (방문 통계 분석 목적)</li>
-        <li>방문 시각 및 페이지 이동 경로 (사이트 개선 목적)</li>
-        <li>쿠키 (사용자 환경 기억 목적)</li>
-      </ul>
+        <h2>3. 호스팅과 외부 리소스</h2>
+        <p>
+          이 사이트는 Vercel에서 호스팅됩니다. 사이트 전송과 보안을 위해 호스팅 사업자가
+          IP 주소, 요청 시각, 브라우저·기기 정보와 같은 접속 로그를 처리할 수 있습니다.
+          해당 처리는 Vercel의 정책과 서비스 운영 범위에 따릅니다.
+        </p>
+        <p>
+          화면 표시를 위해 Google Fonts 서버에 연결할 수 있습니다.
+          이 과정에서 해당 제공자에게 IP 주소와 기본 요청 정보가 전달될 수 있습니다.
+          CruiseLog는 해당 외부 제공자가 자체적으로 처리하는 정보에 대한 접근권한을 갖지 않습니다.
+        </p>
 
-      <h2 class="font-bold text-xl text-navy pt-4">2. 정보 이용 목적</h2>
-      <ul class="list-disc pl-6 space-y-1">
-        <li>사이트 운영 및 통계 분석</li>
-        <li>콘텐츠 품질 개선</li>
-        <li>부정 이용 방지</li>
-      </ul>
+        <h2>4. 쿠키·분석·광고</h2>
+        <p>
+          CruiseLog는 현재 자체 쿠키, Google Analytics, Google AdSense 또는 맞춤형 광고 도구를 사용하지 않습니다.
+          분석, 광고, 뉴스레터 또는 문의 폼을 도입할 경우 수집 항목, 목적, 보유기간, 외부 제공자와
+          필요한 동의 절차를 먼저 이 방침에 반영합니다.
+        </p>
 
-      <h2 class="font-bold text-xl text-navy pt-4">3. 제3자 제공</h2>
-      <p>
-        사이트는 이용자 동의 없이 개인정보를 제3자에게 제공하지 않습니다. 단, 다음의 경우는 예외입니다:
-      </p>
-      <ul class="list-disc pl-6 space-y-1">
-        <li>법령에 따라 요구되는 경우</li>
-        <li>사이트 운영에 필요한 외부 서비스 (Vercel 호스팅, Google Analytics, Google AdSense 등)</li>
-      </ul>
+        <h2>5. 제휴 링크와 협찬 표시</h2>
+        <p>
+          향후 제휴 링크나 협찬 콘텐츠를 게시하는 경우, 경제적 이해관계를 해당 콘텐츠의 제목 또는
+          첫 부분처럼 쉽게 확인할 수 있는 위치에 표시합니다. 제휴 링크 클릭 후의 구매·결제 정보는
+          해당 판매자나 플랫폼이 처리하며 CruiseLog가 직접 수집하지 않는 것을 원칙으로 합니다.
+        </p>
 
-      <h2 class="font-bold text-xl text-navy pt-4">4. 쿠키 및 광고</h2>
-      <p>
-        사이트는 Google AdSense 등 광고 서비스를 이용할 수 있으며, 이 경우 광고 게재를 위해 제3자 쿠키가 사용될 수 있습니다.
-        이용자는 브라우저 설정을 통해 쿠키 사용을 거부할 수 있습니다.
-      </p>
+        <h2>6. 안전조치</h2>
+        <p>
+          이메일 계정의 접근권한을 제한하고, 협업 자료에는 업무상 필요한 범위에서만 접근합니다.
+          여권, 결제정보, 계정 비밀번호 같은 민감한 정보는 이메일이나 공개 페이지로 보내지 않는 것이 안전합니다
+        </p>
 
-      <h2 class="font-bold text-xl text-navy pt-4">5. 제휴 링크</h2>
-      <p>
-        본 사이트는 쿠팡 파트너스, 클룩 등 제휴 마케팅 프로그램에 참여할 수 있으며,
-        제휴 링크를 통한 구매 발생 시 사이트는 일정 수수료를 받습니다.
-        이용자에게 추가 비용은 발생하지 않습니다.
-      </p>
+        <h2>7. 처리 책임자와 문의</h2>
+        <ul>
+          <li>브랜드: CruiseLog · 크루즈로그</li>
+          <li>처리 책임자: 오용택</li>
+          <li>이메일: <a href="mailto:cruiselog.kr@gmail.com">cruiselog.kr@gmail.com</a></li>
+        </ul>
 
-      <h2 class="font-bold text-xl text-navy pt-4">6. 권리 행사</h2>
-      <p>
-        이용자는 언제든지 본인의 개인정보 열람·정정·삭제·처리정지를 요청할 수 있습니다.
-        문의: <a href="mailto:cruiselog.kr@gmail.com" class="text-coral hover:underline">cruiselog.kr@gmail.com</a>
-      </p>
-
-      <h2 class="font-bold text-xl text-navy pt-4">7. 운영자 정보</h2>
-      <ul class="list-disc pl-6 space-y-1">
-        <li>운영사: 위시메이커 그룹 (Wishmaker Group)</li>
-        <li>대표: 오용택 (Yongtaek Oh / Austin Oh)</li>
-        <li>이메일: cruiselog.kr@gmail.com</li>
-      </ul>
-
-      <h2 class="font-bold text-xl text-navy pt-4">8. 변경 이력</h2>
-      <p>본 방침은 법령 변경 또는 사이트 정책 변경 시 예고 없이 수정될 수 있으며, 변경 시 본 페이지에서 공지됩니다.</p>
-    </article>
+        <h2>8. 변경</h2>
+        <p>
+          서비스 기능이나 개인정보 처리 방식이 달라질 경우 시행 전에 이 페이지의 내용과 시행일을 갱신합니다.
+          중요한 변경은 사이트에서 알아보기 쉽게 안내합니다.
+        </p>
+      </article>
+    </section>
   </main>
 
-  <footer class="bg-gray-900 text-white/70 py-8 mt-16">
-    <div class="max-w-3xl mx-auto px-6 text-center text-sm">
-      © 2026 크루즈로그 · Wishmaker Group · 오용택 (Austin Oh)
+  <footer class="site-footer">
+    <div class="container footer-minimal">
+      <a href="/" aria-label="크루즈로그 홈">
+        <img src="/assets/visuals/logo-light.png" width="640" height="160" alt="CruiseLog 크루즈 정보 가이드">
+      </a>
+      <nav aria-label="푸터 메뉴">
+        <a href="/verified">일정 찾기</a>
+        <a href="/#first-cruise">첫 크루즈</a>
+        <a href="/#questions">질문 보내기</a>
+        <a href="/about">소개</a>
+        <a href="/privacy" aria-current="page">개인정보처리방침</a>
+      </nav>
+      <span>© 2026 CruiseLog</span>
     </div>
   </footer>
+  <script src="/assets/site.js"></script>
 </body>
 </html>
