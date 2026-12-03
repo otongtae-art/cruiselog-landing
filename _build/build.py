@@ -400,6 +400,10 @@ def prepare_records(records, config, today, log):
         seen_urls[url] = record["_file"]
         seen_ids[record[F.ID]] = record["_file"]
         record["_url"] = url
+        # 화면에 보이는 요약만 쉬운 말로 바꾼다. 데이터 파일은 그대로 둔다(fields.PLAIN_WORDS).
+        for old, new in F.PLAIN_WORDS.items():
+            if isinstance(record.get(F.SUMMARY), str):
+                record[F.SUMMARY] = record[F.SUMMARY].replace(old, new)
 
         status = record[F.STATUS]
         due = parse_date(record.get(F.RECHECK_DUE))
@@ -763,7 +767,7 @@ class Site:
     def period_text(self, record):
         if record.get(F.SAILINGS):
             dates = depart_dates(record)
-            return f"{fmt_date(dates[0])}–{fmt_date(dates[-1])} · {len(record[F.SAILINGS])}번 출발"
+            return f"{fmt_date(dates[0])}–{fmt_date(dates[-1])} · 일정 {len(record[F.SAILINGS])}개"
         nights = self.nights(record)
         return fmt_range(record[F.DEPART_DATE], record[F.RETURN_DATE]) + (f" · {nights}박" if nights else "")
 
@@ -817,7 +821,9 @@ class Site:
         route = record[F.TITLE] if sailings else self.route_text(record)
         top_bits = [f"<span>{fmt_date(record['_next'])}</span>"]
         if sailings:
-            top_bits.append(f"<span>{len(sailings)}번 출발</span>")
+            # "4번 출발"은 뜻이 바로 안 읽히고, 한 줄에 같은 일정 여러 날이 묶인 경우 실제 출발 수와도 다르다.
+            # 그래서 일정표 줄 수를 "일정 N개"로 적는다(2026-12-03 대장 세션 지적).
+            top_bits.append(f"<span>일정 {len(sailings)}개</span>")
         elif nights:
             top_bits.append(f"<span>{nights}박</span>")
         if record.get(F.KOREA_DEPARTURE):
