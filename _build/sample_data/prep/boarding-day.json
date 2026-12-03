@@ -1,0 +1,47 @@
+{
+  "_note": "견본: 생성기 틀 시험용. 숫자와 문장은 확인되지 않은 자리표시다. 공개 금지.",
+  "id": "P-0001",
+  "kind": "prep",
+  "slug": "boarding-day",
+  "title": "[견본] 승선 당일 터미널 순서",
+  "summary": "[견본] 순서 안내 틀 시험용",
+  "status": "확인됨",
+  "checked_at": "2026-12-01",
+  "steps": [
+    {
+      "title": "(자리표시) 1단계",
+      "detail": "(자리표시)",
+      "when": "출항 3시간 전"
+    },
+    {
+      "title": "(자리표시) 2단계"
+    }
+  ],
+  "easy_to_miss": "(자리표시) 놓치기 쉬운 것",
+  "official_links": [
+    {
+      "name": "외교부 해외안전여행",
+      "url": "https://0404.go.kr/"
+    }
+  ],
+  "rule_change_note": "규정은 바뀔 수 있습니다. 출발 전에 공식 안내를 다시 확인해 주세요",
+  "sources": [
+    {
+      "name": "자리표시 출처",
+      "url": "https://example.com/",
+      "checked_at": "2026-12-01",
+      "id": "s1",
+      "official_kind": "cruise_line"
+    }
+  ],
+  "schema_version": 1,
+  "scope_note": "견본 — 공개 금지",
+  "facts": [
+    {
+      "id": "f1",
+      "label": "견본 숫자",
+      "text": "(자리표시)",
+      "src": "s1"
+    }
+  ]
+}

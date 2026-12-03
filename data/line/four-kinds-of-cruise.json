@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "id": "lin-four-kinds",
+  "kind": "line",
+  "slug": "four-kinds-of-cruise",
+  "title": "크루즈 네 종류: 대형·강·극지 탐험·고급",
+  "summary": "종류마다 배 한 척씩, 선사 공식 페이지 숫자로 비교",
+  "status": "확인됨",
+  "checked_at": "2026-12-02",
+  "recheck_due": "2027-03-02",
+  "scope_note": "종류별 예시 배 1척, 각 선사 공식 페이지 기준",
+  "subject": "크루즈 종류 비교(대형·강·극지 탐험·고급)",
+  "sources": [
+    {
+      "id": "msc-we",
+      "name": "MSC Cruises 공식 보도자료 — MSC World Europa starts sailing",
+      "short": "MSC 공식 보도자료",
+      "url": "https://www.mscpressarea.com/en_US/press-releases/world-s-most-environmentally-advanced-cruise-ship-msc-world-europa-starts-sailin/",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Passenger Capacity – 6,762"
+    },
+    {
+      "id": "viking-hild",
+      "name": "Viking 공식(호주 사이트) — Viking Hild",
+      "short": "바이킹 공식",
+      "url": "https://www.vikingrivercruises.com.au/ships/longships/viking-hild.html",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Only 190 guests"
+    },
+    {
+      "id": "viking-incl",
+      "name": "Viking 공식(호주 사이트) — Viking Inclusive Value",
+      "short": "바이킹 공식",
+      "url": "https://www.vikingrivercruises.com.au/why-viking/viking-difference/viking-inclusive-value.html",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "One complimentary shore excursion in every port of call"
+    },
+    {
+      "id": "quark-um",
+      "name": "Quark Expeditions 공식 — Ultramarine",
+      "short": "쿼크 공식",
+      "url": "https://www.quarkexpeditions.com/expedition-ships/ultramarine",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "two twin-engine Airbus H145 helicopters"
+    },
+    {
+      "id": "quark-ships",
+      "name": "Quark Expeditions 공식 — Expedition Ships",
+      "short": "쿼크 공식",
+      "url": "https://www.quarkexpeditions.com/expedition-ships",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Our pioneering expeditions to the Arctic and Antarctic are adventures of a lifetime."
+    },
+    {
+      "id": "silver-nova",
+      "name": "Silversea 공식 — Silver Nova",
+      "short": "실버시 공식",
+      "url": "https://www.silversea.com/ships/silver-nova.html",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Guests capacity: 728"
+    },
+    {
+      "id": "silver-incl",
+      "name": "Silversea 공식 — All-Inclusive Fare",
+      "short": "실버시 공식",
+      "url": "https://www.silversea.com/best-luxury-cruise-deals/all-inclusive-fare.html",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "unlimited wines and spirits, onboard gratuities, and Wi-Fi"
+    }
+  ],
+  "facts": [
+    {
+      "id": "we-pax",
+      "label": "MSC 월드 유로파 승객",
+      "text": "6,762명",
+      "value": 6762,
+      "src": "msc-we"
+    },
+    {
+      "id": "we-gt",
+      "label": "MSC 월드 유로파 배 크기(총톤수)",
+      "text": "215,863톤",
+      "value": 215863,
+      "src": "msc-we"
+    },
+    {
+      "id": "we-dine",
+      "label": "MSC 월드 유로파 식당",
+      "text": "13곳",
+      "value": 13,
+      "src": "msc-we"
+    },
+    {
+      "id": "we-pool",
+      "label": "MSC 월드 유로파 수영장",
+      "text": "7개",
+      "value": 7,
+      "src": "msc-we"
+    },
+    {
+      "id": "vh-pax",
+      "label": "바이킹 힐드 승객",
+      "text": "190명",
+      "value": 190,
+      "src": "viking-hild"
+    },
+    {
+      "id": "vh-cabin",
+      "label": "바이킹 힐드 객실",
+      "text": "95실",
+      "value": 95,
+      "src": "viking-hild"
+    },
+    {
+      "id": "vh-crew",
+      "label": "바이킹 힐드 승무원",
+      "text": "53명",
+      "value": 53,
+      "src": "viking-hild"
+    },
+    {
+      "id": "vh-exc",
+      "label": "바이킹 항구 관광",
+      "text": "항구마다 1회 포함",
+      "src": "viking-incl"
+    },
+    {
+      "id": "um-pax",
+      "label": "쿼크 울트라마린 승객",
+      "text": "199명",
+      "value": 199,
+      "src": "quark-um"
+    },
+    {
+      "id": "um-zod",
+      "label": "울트라마린 조디악(고무보트)",
+      "text": "20척",
+      "value": 20,
+      "src": "quark-um"
+    },
+    {
+      "id": "um-heli",
+      "label": "울트라마린 헬기",
+      "text": "2대",
+      "value": 2,
+      "src": "quark-um"
+    },
+    {
+      "id": "um-crew",
+      "label": "울트라마린 스태프·승무원",
+      "text": "140명",
+      "value": 140,
+      "src": "quark-um"
+    },
+    {
+      "id": "sn-pax",
+      "label": "실버 노바 승객",
+      "text": "728명",
+      "value": 728,
+      "src": "silver-nova"
+    },
+    {
+      "id": "sn-crew",
+      "label": "실버 노바 승무원",
+      "text": "544명",
+      "value": 544,
+      "src": "silver-nova"
+    },
+    {
+      "id": "sn-gt",
+      "label": "실버 노바 배 크기(총톤수)",
+      "text": "54,700톤",
+      "value": 54700,
+      "src": "silver-nova"
+    },
+    {
+      "id": "sn-incl",
+      "label": "실버시 기본 요금에 포함",
+      "text": "술·팁·와이파이",
+      "src": "silver-incl"
+    }
+  ],
+  "compare_table": {
+    "columns": [
+      "종류",
+      "예시 배",
+      "승객"
+    ],
+    "widths": [
+      0.9,
+      1.6,
+      0.9
+    ],
+    "rows": [
+      [
+        "대형 크루즈",
+        "MSC 월드 유로파",
+        "6,762명"
+      ],
+      [
+        "강 크루즈",
+        "바이킹 힐드",
+        "190명"
+      ],
+      [
+        "극지 탐험",
+        "쿼크 울트라마린",
+        "199명"
+      ],
+      [
+        "고급 크루즈",
+        "실버시 실버 노바",
+        "728명"
+      ]
+    ]
+  },
+  "size_compare": [
+    {
+      "label": "대형 크루즈 · MSC 월드 유로파",
+      "value": 6762,
+      "text": "6,762명",
+      "me": true,
+      "src": "msc-we"
+    },
+    {
+      "label": "고급 크루즈 · 실버 노바",
+      "value": 728,
+      "text": "728명",
+      "src": "silver-nova"
+    },
+    {
+      "label": "극지 탐험 · 울트라마린",
+      "value": 199,
+      "text": "199명",
+      "src": "quark-um"
+    },
+    {
+      "label": "강 크루즈 · 바이킹 힐드",
+      "value": 190,
+      "text": "190명",
+      "src": "viking-hild"
+    }
+  ],
+  "fits": []
+}

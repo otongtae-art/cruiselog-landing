@@ -1,0 +1,47 @@
+{
+  "_설명": "사이트 전체 설정. 값을 바꾼 뒤 build.py를 다시 돌리면 모든 페이지에 반영된다.",
+
+  "site_url": "https://cruiselog-landing.vercel.app",
+  "site_name": "크루즈로그",
+  "site_tagline": "크루즈 궁금한 거, 대신 찾아봤어요.",
+  "contact_email": "cruiselog.kr@gmail.com",
+
+  "_카카오": "채널 주소가 비어 있으면 카카오 버튼을 어디에도 만들지 않는다.",
+  "kakao_channel_url": "",
+  "kakao_button_label": "카카오톡 채널 추가",
+  "kakao_note": "찾아본 크루즈 소식을 모아 두는 곳이에요",
+
+  "_검색": "구글 코드는 2026-04 커밋(c706f37)에 있던 값이다. 네이버는 등록 뒤 받은 코드를 넣는다.",
+  "google_site_verification": "bXo3vINK8_V4cuUQsGQSNxJsKZ9alpKqEIzGNmmxFGA",
+  "naver_site_verification": "",
+
+  "_측정": "도구가 정해질 때까지 비워 둔다. 채우는 배포에서 개인정보처리방침도 함께 고친다.",
+  "analytics_head_html": "",
+
+  "_채널": "실제 게시물이 생긴 채널만 주소를 넣는다. 비어 있으면 표시하지 않는다.",
+  "channels": {
+    "youtube": "",
+    "instagram": "",
+    "threads": ""
+  },
+
+  "_제휴": "false면 데이터에 추천 링크가 있어도 버튼을 만들지 않는다(2단계 전까지 false).",
+  "affiliate_enabled": false,
+
+  "_출처": "비어 있으면 검사하지 않는다. 채우면 이 도메인의 출처만 통과한다.",
+  "allowed_source_domains": [],
+
+  "home_video_count": 5,
+  "home_schedule_count": 3,
+  "home_guide_count": 6,
+
+  "_배포": "mode: practice(연습, 만들고 검사만) 또는 live(반영·커밋·푸시). paused: true면 아무것도 하지 않는다.",
+  "deploy": {
+    "mode": "practice",
+    "paused": false,
+    "max_consecutive_failures": 3,
+    "min_page_ratio": 0.7,
+    "min_records_to_apply": 3,
+    "smoke_wait_seconds": 90
+  }
+}

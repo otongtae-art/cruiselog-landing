@@ -1,0 +1,60 @@
+{
+  "_note": "견본: 생성기 틀 시험용. 숫자와 문장은 확인되지 않은 자리표시다. 공개 금지.",
+  "id": "L-0001",
+  "kind": "line",
+  "slug": "ocean-river-expedition-luxury",
+  "title": "[견본] 오션·리버·탐험·럭셔리 크루즈의 차이",
+  "summary": "[견본] 비교 틀 시험용",
+  "status": "확인됨",
+  "checked_at": "2026-12-01",
+  "subject": "크루즈 종류",
+  "scope_note": "(자리표시) 대표 선사 기준",
+  "compare_table": {
+    "columns": [
+      "종류",
+      "배 크기",
+      "항로"
+    ],
+    "rows": [
+      [
+        "오션",
+        "(자리표시)",
+        "(자리표시)"
+      ],
+      [
+        "리버",
+        "(자리표시)",
+        "(자리표시)"
+      ],
+      [
+        "탐험",
+        "(자리표시)",
+        ""
+      ]
+    ]
+  },
+  "fits": [
+    {
+      "who": "(자리표시) 처음 타는 분",
+      "pick": "(자리표시) 대형 오션"
+    }
+  ],
+  "sources": [
+    {
+      "name": "자리표시 출처",
+      "url": "https://example.com/",
+      "checked_at": "2026-12-01",
+      "id": "s1",
+      "official_kind": "cruise_line"
+    }
+  ],
+  "schema_version": 1,
+  "facts": [
+    {
+      "id": "f1",
+      "label": "견본 숫자",
+      "text": "(자리표시)",
+      "src": "s1"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "id": "sch-korea-ports-2027",
+  "kind": "schedule",
+  "slug": "korea-ports-2027",
+  "title": "한국 항구에서 타는 크루즈, 2027년 부산·인천 일정",
+  "summary": "부산 왕복 MSC 벨리시마 4박(1~2월 3회), 인천에서 타거나 내리는 2027년 크루즈 3건, 부산항 크루즈 입항 추세",
+  "status": "확인됨",
+  "checked_at": "2026-12-02",
+  "recheck_due": "2027-01-10",
+  "scope_note": "선사 공식 페이지·MSC 공식 파트너 안내에 올라온 2027년 일정 기준",
+  "korea_departure": true,
+  "sources": [
+    {
+      "id": "msc-kr",
+      "name": "MSC 크루즈 코리아 공식 — 아시아 크루즈 2026-2027",
+      "short": "MSC 공식",
+      "url": "https://www.msccruises.com/int/korea/cruise-deals/asia",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Leaving from: Incheon Disembarkation port: Keelung (Taipei)"
+    },
+    {
+      "id": "ick-busan",
+      "name": "MSC 공식 파트너 ICK — 2027년 1월~2월 부산 출도착 MSC 벨리시마 크루즈",
+      "short": "MSC 공식 파트너(ICK)",
+      "url": "https://cruisebooking.co.kr/bbs/board.php?bo_table=p1&wr_id=79",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line_kr_agent",
+      "quote": "Day 1. 부산 Day 2. 해상 Day 3. 상하이, 중국 Day 4. 강정(제주) Day 5. 부산",
+      "partner_basis": {
+        "url": "https://www.msccruises.com/int/korea/contact-us",
+        "partner": "ICK — International Cruise Korea",
+        "operator_evidence": "사이트 하단 \"COPYRIGHT ⓒICK, ALL RIGHTS RESERVED.\"",
+        "checked_at": "2026-12-02"
+      }
+    },
+    {
+      "id": "silversea",
+      "name": "Silversea 공식 — Incheon (Seoul) to Tokyo, SM270510014",
+      "short": "실버시 공식",
+      "url": "https://www.silversea.com/destinations/asia-cruise/incheon-seoul-to-tokyo-sm270510014.html",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Incheon (Seoul), South Korea"
+    },
+    {
+      "id": "bpa",
+      "name": "부산항만공사 보도자료(2026-01-16) — 2026년 크루즈 입항 전망",
+      "short": "부산항만공사",
+      "url": "https://www.busanpa.com/board/view.bpa?boardId=BBS_0000031&menuCd=DOM_000000105002001000&paging=ok&startPage=5&dataSid=34722",
+      "checked_at": "2026-12-02",
+      "official_kind": "port",
+      "quote": "2024년 114항차, 2025년 203항차에 이어 올해 420항차"
+    }
+  ],
+  "sailings": [
+    {
+      "line": "MSC",
+      "ship": "MSC 벨리시마",
+      "depart_date": "2027-01-26",
+      "nights": 4,
+      "embark_port": "부산",
+      "disembark_port": "부산",
+      "route": [
+        "부산",
+        "상하이",
+        "제주",
+        "부산"
+      ],
+      "note": "같은 일정 2027-02-13, 2027-02-22 출발도 있음. 제주는 강정항",
+      "src": "ick-busan"
+    },
+    {
+      "line": "Silversea",
+      "ship": "실버 뮤즈",
+      "depart_date": "2027-05-10",
+      "arrive_date": "2027-05-24",
+      "embark_port": "인천",
+      "disembark_port": "도쿄",
+      "route": [
+        "인천",
+        "톈진",
+        "제주",
+        "부산",
+        "나가사키",
+        "히로시마",
+        "고치",
+        "오사카",
+        "도쿄"
+      ],
+      "note": "아부라쓰 등 일부 항구는 지도에서 생략",
+      "src": "silversea"
+    },
+    {
+      "line": "MSC",
+      "ship": "MSC 벨리시마",
+      "depart_date": "2027-06-10",
+      "nights": 4,
+      "embark_port": "도쿄",
+      "disembark_port": "인천",
+      "route": [
+        "도쿄",
+        "가고시마",
+        "인천"
+      ],
+      "src": "msc-kr"
+    },
+    {
+      "line": "MSC",
+      "ship": "MSC 벨리시마",
+      "depart_date": "2027-06-20",
+      "nights": 3,
+      "embark_port": "인천",
+      "disembark_port": "지룽(타이베이)",
+      "route": [
+        "인천",
+        "지룽"
+      ],
+      "src": "msc-kr"
+    }
+  ],
+  "itinerary": [
+    {
+      "date": "2027-06-20",
+      "port": "인천",
+      "depart": "20:00",
+      "src": "msc-kr"
+    },
+    {
+      "date": "2027-06-21",
+      "port": "바다 위",
+      "src": "msc-kr"
+    },
+    {
+      "date": "2027-06-22",
+      "port": "바다 위",
+      "src": "msc-kr"
+    },
+    {
+      "date": "2027-06-23",
+      "port": "지룽(타이베이)",
+      "map_name": "지룽",
+      "arrive": "07:00",
+      "note": "내림",
+      "src": "msc-kr"
+    }
+  ],
+  "table": {
+    "columns": [
+      "출발일",
+      "배",
+      "타는 곳 → 내리는 곳"
+    ],
+    "widths": [
+      1.05,
+      1.15,
+      1.6
+    ],
+    "rows": [
+      [
+        "2027.01.26 외 2회",
+        "MSC 벨리시마",
+        "[부산] 왕복 4박"
+      ],
+      [
+        "2027.05.10",
+        "실버 뮤즈",
+        "[인천] → 도쿄"
+      ],
+      [
+        "2027.06.10",
+        "MSC 벨리시마",
+        "도쿄 → [인천]"
+      ],
+      [
+        "2027.06.20",
+        "MSC 벨리시마",
+        "[인천] → 지룽"
+      ]
+    ]
+  },
+  "fares": [],
+  "size_compare": [
+    {
+      "label": "2024년",
+      "value": 114,
+      "text": "114번",
+      "src": "bpa"
+    },
+    {
+      "label": "2025년",
+      "value": 203,
+      "text": "203번",
+      "src": "bpa"
+    },
+    {
+      "label": "2026년(예정)",
+      "value": 420,
+      "text": "420번",
+      "me": true,
+      "src": "bpa"
+    }
+  ],
+  "facts": [
+    {
+      "id": "bel-busan",
+      "label": "MSC 벨리시마 부산 왕복 4박",
+      "text": "2027년 1월 26일 · 2월 13일 · 2월 22일 출발 · 부산 → 바다 위 → 상하이 → 제주(강정) → 부산",
+      "src": "ick-busan"
+    },
+    {
+      "id": "bel-0620",
+      "label": "MSC 벨리시마 인천 출발",
+      "text": "2027년 6월 20일 20:00 · 3박 · 지룽(타이베이)에서 내림",
+      "src": "msc-kr"
+    },
+    {
+      "id": "bel-0610",
+      "label": "MSC 벨리시마 인천에서 내림",
+      "text": "2027년 6월 10일 도쿄 출발 · 4박 · 인천 07:00 도착",
+      "src": "msc-kr"
+    },
+    {
+      "id": "sm-0510",
+      "label": "실버 뮤즈 인천 출발",
+      "text": "2027년 5월 10일 인천 → 5월 24일 도쿄",
+      "src": "silversea"
+    },
+    {
+      "id": "bpa-420",
+      "label": "부산항에 들어오는 크루즈(잠깐 들르는 배 포함)",
+      "text": "2026년 420번 예정",
+      "value": 420,
+      "src": "bpa"
+    }
+  ]
+}

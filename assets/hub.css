@@ -1,0 +1,721 @@
+/* 생성기가 만드는 화면용 추가 스타일.
+   색·글꼴·버튼은 site.css의 것을 그대로 쓰고, 여기에는 새 구성 요소만 둔다. */
+
+[hidden] {
+  display: none !important;
+}
+
+/* ── 링크 모음 첫 화면 ─────────────────────────────────────────────── */
+.hub {
+  width: min(calc(100% - 40px), 640px);
+  margin-inline: auto;
+  padding-block: 44px 96px;
+}
+
+.hub-intro h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
+
+.hub-intro p {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.hub-block {
+  margin-top: 46px;
+}
+
+.hub-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--ocean);
+}
+
+.hub-block-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.hub-block-head a {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.hub-block-head a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* 줄 단위 링크 목록(영상, 가이드) */
+.link-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link-rows a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  min-height: 60px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.link-rows a:hover {
+  background: var(--paper);
+}
+
+.link-rows .row-tag {
+  min-width: 34px;
+  color: var(--accent-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.link-rows .row-title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.link-rows .row-sub {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.link-rows .row-arrow {
+  color: var(--muted);
+}
+
+/* ── 카카오 채널 버튼 ──────────────────────────────────────────────── */
+.kakao-cta {
+  margin-top: 26px;
+}
+
+.button-kakao {
+  width: 100%;
+  min-height: 58px;
+  background: #fee500;
+  color: #191919;
+  font-size: 16px;
+}
+
+.button-kakao:hover {
+  background: #f2d900;
+}
+
+.kakao-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.kakao-inline {
+  width: min(calc(100% - 48px), 780px);
+  margin: 0 auto;
+  padding-block: 34px;
+}
+
+.kakao-sticky {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .kakao-sticky {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: block;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(8px);
+  }
+
+  .kakao-sticky .button-kakao {
+    min-height: 48px;
+    font-size: 15px;
+  }
+
+  body.has-sticky .site-footer {
+    padding-bottom: 84px;
+  }
+}
+
+/* ── 일정 카드(첫 화면·목록) ───────────────────────────────────────── */
+.sched-cards {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sched-card a {
+  display: block;
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  text-decoration: none;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.sched-card a:hover {
+  border-color: var(--ocean);
+  transform: translateY(-2px);
+}
+
+.sched-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.dday {
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--ocean);
+  color: white;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dday.is-ended {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.sched-card-route {
+  margin: 12px 0 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.sched-card-ship {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.sched-card-fare {
+  margin: 12px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sched-card-fare small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sched-card-check {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.sched-card.is-ended a {
+  background: transparent;
+  opacity: 0.72;
+}
+
+/* ── 상태 표시와 확인일 ────────────────────────────────────────────── */
+.status-badge {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-ok {
+  background: color-mix(in srgb, var(--success) 14%, transparent);
+  color: var(--success);
+}
+
+.status-recheck {
+  background: color-mix(in srgb, var(--warning) 16%, transparent);
+  color: var(--warning);
+}
+
+.status-ended {
+  background: var(--line);
+  color: var(--muted);
+}
+
+.check-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-top: 22px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.ended-banner,
+.recheck-banner {
+  margin: 0 0 28px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--muted);
+  border-radius: 6px;
+  background: var(--canvas);
+  font-size: 14px;
+}
+
+.recheck-banner {
+  border-left-color: var(--warning);
+}
+
+/* ── 정보 페이지 본문 ──────────────────────────────────────────────── */
+.info-hero h1 {
+  font-size: 46px;
+}
+
+.info-hero .official-name {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-style: italic;
+}
+
+.info-body {
+  width: min(calc(100% - 48px), 860px);
+  margin-inline: auto;
+}
+
+.info-body > section + section {
+  margin-top: 54px;
+}
+
+.info-body h2 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.info-body p {
+  margin: 0 0 12px;
+}
+
+.info-body ul,
+.info-body ol {
+  margin: 0;
+  padding-left: 22px;
+}
+
+.info-body li + li {
+  margin-top: 8px;
+}
+
+.info-body .record-meta {
+  margin: 0;
+}
+
+.answer-short {
+  margin: 0;
+  padding: 24px 26px;
+  border-left: 4px solid var(--accent);
+  background: var(--paper);
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.scope-note {
+  display: inline-block;
+  margin: 18px 0 0;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.callout {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--warning);
+  border-radius: 6px;
+  background: var(--paper);
+}
+
+.callout strong {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--warning);
+  font-size: 13px;
+}
+
+.callout p {
+  margin: 0;
+}
+
+.two-lists {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.two-lists h3 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  counter-increment: step;
+}
+
+.steps li + li {
+  margin-top: 0;
+}
+
+.steps li::before {
+  color: var(--accent-dark);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  content: counter(step, decimal-leading-zero);
+}
+
+.steps h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.steps p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.steps .step-when {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.source-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.source-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.source-list li + li {
+  margin-top: 0;
+}
+
+.source-list span {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+/* ── 크기 비교 막대 ────────────────────────────────────────────────── */
+.size-bars {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.size-bars li {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.size-bars li + li {
+  margin-top: 0;
+}
+
+.size-track {
+  height: 12px;
+  border-radius: 999px;
+  background: var(--canvas);
+}
+
+.size-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--sea-glass);
+}
+
+.size-bars .is-me .size-fill {
+  background: var(--ocean);
+}
+
+.size-bars .is-me .size-label,
+.size-text {
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .size-bars li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .size-track {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* ── 예약(추천 링크) 버튼과 제휴 표시 ──────────────────────────────── */
+.book-box {
+  padding: 24px 26px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.book-box .button {
+  width: 100%;
+}
+
+.affiliate-note {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.affiliate-note strong {
+  color: var(--ink);
+}
+
+/* ── 영상별 짧은 주소 화면 ─────────────────────────────────────────── */
+.v-page .hub {
+  padding-top: 30px;
+}
+
+.v-number {
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.v-points {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v-points li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+
+.v-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.v-actions .button {
+  width: 100%;
+}
+
+.channel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.channel-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.channel-links a:hover {
+  border-color: var(--ink);
+}
+
+.list-empty {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+@media (max-width: 720px) {
+  .hub-intro h1 {
+    font-size: 28px;
+  }
+
+  .info-hero h1 {
+    font-size: 32px;
+  }
+
+  .answer-short {
+    font-size: 20px;
+  }
+
+  .two-lists {
+    grid-template-columns: 1fr;
+  }
+
+  .info-body {
+    width: min(calc(100% - 36px), 860px);
+  }
+}
+
+/* ── 한글 줄바꿈 (2026-12-03) ─────────────────────────────────────────
+   낱말 단위로만 줄을 바꾸고(keep-all은 site.css의 body), 제목은 줄 길이를 고르게,
+   문단은 마지막 줄에 한두 글자만 남지 않게 한다. 지원하지 않는 브라우저는 예전처럼 보인다. */
+h1, h2, h3, .display, .sched-card-route, .row-title, .hub-intro h1 {
+  text-wrap: balance;
+}
+p, li, dd, td, th, .page-hero-copy, .answer-short {
+  text-wrap: pretty;
+}
+/* 낱말 중간 끊김을 막는다. 아주 긴 주소·영문만 마지막 수단으로 끊는다. */
+.record-meta dd {
+  overflow-wrap: break-word;
+}
+.source-list a, .official-links a {
+  overflow-wrap: break-word;   /* 한 줄에 안 들어가는 긴 주소·영문 낱말만 끊는다 */
+}
+
+
+/* 표: 칸 수에 맞춰 폭을 잡는다. 2~3칸은 휴대폰 화면 안에, 4칸 이상은 좌우로 밀어 본다. */
+.record-table.cols-2,
+.record-table.cols-3 {
+  min-width: 0;
+}
+.record-table.cols-4 { min-width: 640px; }
+.record-table.cols-5 { min-width: 960px; }
+.record-table.cols-6 { min-width: 1060px; }
+.record-table th:not(:first-child),
+.record-table td:not(:first-child) {
+  min-width: 6.5em;
+}
+/* site.css는 첫 칸을 한 줄·90px로 묶는다. 첫 칸이 날짜가 아닌 표(항목 이름)는 풀어 준다. */
+.record-table th:first-child,
+.record-table td:first-child {
+  width: auto;
+  white-space: normal;
+  min-width: 7.5em;
+}
+.record-table td.cell-keep,
+.record-table td.cell-keep:first-child {
+  white-space: nowrap;
+}
+.record-table.cols-2 td:first-child,
+.record-table.cols-2 th:first-child {
+  width: 34%;
+}
+.record-table th {
+  white-space: nowrap;
+}
+
+/* ── 한글 글꼴·간격 (2026-12-03) ───────────────────────────────────────
+   작은 이름표는 영문 고정폭 글꼴(IBM Plex Mono)인데 한글 글자가 없어 시스템 글꼴로 바뀌고
+   글자 사이가 벌어졌다. 한글은 본문 글꼴로 받고, 한글이 들어가는 이름표는 자간을 줄인다. */
+:root {
+  --font-mono: "IBM Plex Mono", "Noto Sans KR", Consolas, monospace;
+}
+.eyebrow, .about-scope span, .record-meta dt, .record-table th,
+.error-code, .link-rows .row-tag, .source-list span, .steps .step-when {
+  letter-spacing: 0.01em;
+}
+
+/* 정보 페이지 본문 위아래 여백: 공통 .section(116px)은 소개용이라 너무 넓다. */
+.section.info-section {
+  padding-block: 48px 88px;
+}
+@media (max-width: 860px) {
+  .section.info-section {
+    padding-block: 32px 64px;
+  }
+}
+.record-table th:not(:first-child),
+.record-table td:not(:first-child) {
+  min-width: 8em;
+}

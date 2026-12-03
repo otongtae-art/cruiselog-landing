@@ -1,0 +1,68 @@
+{
+  "_note": "견본: 8월 수작업 /verified 페이지를 옮긴 것. 확인일은 브리핑 문서(2026-08-01) 기준의 추정값이라 실제 공개 전에 다시 확인해야 한다.",
+  "id": "S-0003",
+  "kind": "schedule",
+  "slug": "2026-12-ushuaia-antarctica-laustral",
+  "title": "우수아이아 왕복 남극 10박",
+  "official_name": "Emblematic Antarctica",
+  "summary": "우수아이아 왕복으로 드레이크 해협과 남극반도를 항해하는 L’Austral 항차입니다",
+  "status": "확인됨",
+  "checked_at": "2026-08-01",
+  "line": "PONANT",
+  "ship": "L’Austral",
+  "depart_date": "2026-12-28",
+  "return_date": "2027-01-07",
+  "embark_port": "우수아이아",
+  "disembark_port": "우수아이아",
+  "korea_departure": false,
+  "cruise_type": "탐험",
+  "itinerary": [
+    {
+      "date": "2026-12-28",
+      "port": "우수아이아",
+      "note": "승선 16:00–17:00 · 출항 18:00"
+    },
+    {
+      "date": "2026-12-29",
+      "date_end": "2026-12-30",
+      "port": "드레이크 해협",
+      "note": "항해"
+    },
+    {
+      "date": "2026-12-31",
+      "date_end": "2027-01-04",
+      "port": "남극반도",
+      "note": "탐험 일정"
+    },
+    {
+      "date": "2027-01-05",
+      "date_end": "2027-01-06",
+      "port": "드레이크 해협",
+      "note": "항해"
+    },
+    {
+      "date": "2027-01-07",
+      "port": "우수아이아",
+      "note": "08:00 하선"
+    }
+  ],
+  "sources": [
+    {
+      "name": "PONANT 공식 일정",
+      "url": "https://en.ponant.com/antarctica-emblematic-antarctica-au281226-9",
+      "checked_at": "2026-08-01",
+      "id": "s1",
+      "official_kind": "cruise_line"
+    }
+  ],
+  "schema_version": 1,
+  "scope_note": "견본 — 공개 금지",
+  "facts": [
+    {
+      "id": "f1",
+      "label": "출항일",
+      "text": "2026-12-28",
+      "src": "s1"
+    }
+  ]
+}

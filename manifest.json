@@ -1,51 +1,47 @@
 {
   "name": "크루즈로그 (CruiseLog)",
   "short_name": "크루즈로그",
-  "description": "국내·해외 크루즈 일정, 객실, 비용과 승선 준비를 한국어로 확인하세요",
+  "description": "크루즈 궁금한 거, 대신 찾아봤어요.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
   "background_color": "#F3F0E8",
   "theme_color": "#0D3B4E",
   "lang": "ko-KR",
   "dir": "ltr",
-  "categories": ["travel", "lifestyle", "news"],
+  "categories": [
+    "travel"
+  ],
   "icons": [
     {
       "src": "/favicon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
-    },
-    {
-      "src": "/og-image.png",
-      "sizes": "1200x630",
-      "type": "image/png",
-      "purpose": "any"
     }
   ],
   "shortcuts": [
     {
-      "name": "일정 찾기",
+      "name": "크루즈 일정",
       "short_name": "일정",
-      "description": "한국과 해외의 출항일, 선박과 기항지 보기",
-      "url": "/verified",
-      "icons": [{"src": "/favicon.svg", "sizes": "any"}]
-    },
-    {
-      "name": "처음 타는 크루즈",
-      "short_name": "첫 크루즈",
-      "description": "출발 방식부터 총비용까지 보는 첫 크루즈 선택 순서",
-      "url": "/#first-cruise",
-      "icons": [{"src": "/favicon.svg", "sizes": "any"}]
+      "url": "/schedule",
+      "icons": [
+        {
+          "src": "/favicon.svg",
+          "sizes": "any"
+        }
+      ]
     },
     {
       "name": "크루즈로그 소개",
       "short_name": "소개",
-      "description": "CruiseLog 소개",
       "url": "/about",
-      "icons": [{"src": "/favicon.svg", "sizes": "any"}]
+      "icons": [
+        {
+          "src": "/favicon.svg",
+          "sizes": "any"
+        }
+      ]
     }
   ]
 }

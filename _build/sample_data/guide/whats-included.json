@@ -1,0 +1,53 @@
+{
+  "_note": "견본: 생성기 틀 시험용. 숫자와 문장은 확인되지 않은 자리표시다. 공개 금지.",
+  "id": "G-0001",
+  "kind": "guide",
+  "slug": "whats-included",
+  "title": "[견본] 크루즈 요금에 들어 있는 것",
+  "question": "[견본] 크루즈 요금에는 무엇이 들어 있나",
+  "answer_short": "(자리표시) 답 한 줄",
+  "summary": "[견본] 질문 하나 틀 시험용",
+  "status": "재확인 필요",
+  "checked_at": "2026-06-01",
+  "scope_note": "(자리표시) MSC 기준",
+  "table": {
+    "columns": [
+      "항목",
+      "포함 여부"
+    ],
+    "rows": [
+      [
+        "객실",
+        "(자리표시)"
+      ],
+      [
+        "식사",
+        "(자리표시)"
+      ]
+    ]
+  },
+  "exceptions": [
+    "(자리표시) 예외 하나"
+  ],
+  "body": [
+    "(자리표시) 문단"
+  ],
+  "sources": [
+    {
+      "name": "자리표시 출처",
+      "url": "https://example.com/",
+      "checked_at": "2026-06-01",
+      "id": "s1",
+      "official_kind": "cruise_line"
+    }
+  ],
+  "schema_version": 1,
+  "facts": [
+    {
+      "id": "f1",
+      "label": "견본 숫자",
+      "text": "(자리표시)",
+      "src": "s1"
+    }
+  ]
+}

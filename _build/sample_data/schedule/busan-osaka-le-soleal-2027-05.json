@@ -1,0 +1,78 @@
+{
+  "_note": "견본: 8월 수작업 /verified 페이지를 옮긴 것. 확인일은 브리핑 문서(2026-08-01) 기준의 추정값이라 실제 공개 전에 다시 확인해야 한다.",
+  "id": "S-0001",
+  "kind": "schedule",
+  "slug": "2027-05-busan-osaka-le-soleal",
+  "title": "부산에서 오사카까지, 일본 서부 8박",
+  "official_name": "Treasures of Japan and South Korea by Sea",
+  "summary": "부산에서 승선해 일본 서부를 거쳐 오사카에서 하선하는 8박 일정입니다",
+  "status": "확인됨",
+  "checked_at": "2026-08-01",
+  "recheck_due": "",
+  "line": "PONANT",
+  "ship": "Le Soléal",
+  "depart_date": "2027-05-01",
+  "return_date": "2027-05-09",
+  "nights": 8,
+  "embark_port": "부산",
+  "disembark_port": "오사카",
+  "korea_departure": true,
+  "cruise_type": "오션",
+  "itinerary": [
+    {
+      "date": "2027-05-01",
+      "date_end": "2027-05-02",
+      "port": "부산",
+      "note": "5/1 승선 16:00–17:00 · 5/2 출항 17:00"
+    },
+    {
+      "date": "2027-05-03",
+      "port": "사카이미나토",
+      "note": "정오 도착 · 이른 저녁 출항"
+    },
+    {
+      "date": "2027-05-04",
+      "port": "하기",
+      "note": "이른 아침 도착 · 저녁 출항"
+    },
+    {
+      "date": "2027-05-05",
+      "port": "모지·간몬해협"
+    },
+    {
+      "date": "2027-05-06",
+      "date_end": "2027-05-08",
+      "port": "벳푸 → 미야지마·히로시마 → 타마노"
+    },
+    {
+      "date": "2027-05-09",
+      "port": "오사카",
+      "note": "08:00 하선"
+    }
+  ],
+  "fares": [],
+  "sources": [
+    {
+      "name": "PONANT 공식 일정",
+      "url": "https://en.ponant.com/asia-treasures-of-japan-and-south-korea-by-sea-with-smithsonian-journeys-so010527-9",
+      "checked_at": "2026-08-01",
+      "id": "s1",
+      "official_kind": "cruise_line"
+    }
+  ],
+  "videos": [],
+  "related": [
+    "G-0001"
+  ],
+  "affiliate": {},
+  "schema_version": 1,
+  "scope_note": "견본 — 공개 금지",
+  "facts": [
+    {
+      "id": "f1",
+      "label": "출항일",
+      "text": "2027-05-01",
+      "src": "s1"
+    }
+  ]
+}

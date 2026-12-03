@@ -1,0 +1,110 @@
+{
+  "_note": "견본: 8월 수작업 /verified 페이지를 옮긴 것. 확인일은 브리핑 문서(2026-08-01) 기준의 추정값이라 실제 공개 전에 다시 확인해야 한다.",
+  "id": "S-0002",
+  "kind": "schedule",
+  "slug": "2026-12-hong-kong-spectrum-of-the-seas",
+  "title": "홍콩 왕복 규슈 9박",
+  "official_name": "9 Night Best of Japan Holiday Cruise",
+  "summary": "홍콩 왕복으로 규슈 4개 도시를 방문하는 Spectrum of the Seas 항차입니다",
+  "status": "확인됨",
+  "checked_at": "2026-08-01",
+  "line": "Royal Caribbean",
+  "ship": "Spectrum of the Seas",
+  "depart_date": "2026-12-20",
+  "return_date": "2026-12-29",
+  "nights": 9,
+  "embark_port": "홍콩",
+  "disembark_port": "홍콩",
+  "korea_departure": false,
+  "cruise_type": "오션",
+  "itinerary": [
+    {
+      "date": "2026-12-20",
+      "port": "홍콩",
+      "depart": "17:00"
+    },
+    {
+      "date": "2026-12-21",
+      "date_end": "2026-12-22",
+      "port": "해상"
+    },
+    {
+      "date": "2026-12-23",
+      "port": "후쿠오카",
+      "arrive": "07:00",
+      "depart": "18:45"
+    },
+    {
+      "date": "2026-12-24",
+      "port": "나가사키",
+      "arrive": "07:00",
+      "depart": "19:00"
+    },
+    {
+      "date": "2026-12-25",
+      "port": "가고시마",
+      "arrive": "07:00",
+      "depart": "19:00"
+    },
+    {
+      "date": "2026-12-26",
+      "port": "구마모토",
+      "arrive": "07:00",
+      "depart": "19:00"
+    },
+    {
+      "date": "2026-12-27",
+      "date_end": "2026-12-28",
+      "port": "해상"
+    },
+    {
+      "date": "2026-12-29",
+      "port": "홍콩",
+      "note": "06:30 귀항"
+    }
+  ],
+  "fares": [
+    {
+      "amount": 1299,
+      "currency": "USD",
+      "per": "1인",
+      "occupancy": "2인 1실",
+      "cabin": "내측",
+      "tax_included": false,
+      "tip_included": false,
+      "checked_at": "2026-08-01",
+      "source": "s1",
+      "price_kind": "from",
+      "valid_for": "2026-12-20"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Royal Caribbean 공식 일정",
+      "url": "https://www.royalcaribbean.com/itinerary/9-night-best-of-japan-holiday-cruise-from-hong-kong-on-spectrum-SC09I922?currencyCode=USD&sailDate=2026-12-20",
+      "checked_at": "2026-08-01",
+      "id": "s1",
+      "official_kind": "cruise_line"
+    }
+  ],
+  "videos": [],
+  "related": [
+    "SH-0001"
+  ],
+  "affiliate": {
+    "partner": "(견본) 등록 여행사",
+    "url": "https://example.com/",
+    "disclosure": "이 링크로 예약하면 크루즈로그가 수수료를 받습니다. 요금은 같습니다"
+  },
+  "_fare_note": "견본 요금: 화면 시험용 가짜 숫자다. 실제 요금이 아니다.",
+  "schema_version": 1,
+  "scope_note": "견본 — 공개 금지",
+  "facts": [
+    {
+      "id": "f1",
+      "label": "출항일",
+      "text": "2026-12-20",
+      "src": "s1"
+    }
+  ]
+}

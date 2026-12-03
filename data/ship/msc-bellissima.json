@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "id": "shp-msc-bellissima",
+  "kind": "ship",
+  "slug": "msc-bellissima",
+  "title": "MSC 벨리시마, 숫자로 보는 배",
+  "summary": "총톤수 171,598톤, 길이 316m, 승객 5,654명. 2027년 인천에서 타고 내리는 일정이 있는 MSC 크루즈 배",
+  "status": "확인됨",
+  "checked_at": "2026-12-02",
+  "recheck_due": "2027-03-02",
+  "scope_note": "MSC 크루즈 공식 페이지 기준",
+  "line": "MSC",
+  "name_ko": "MSC 벨리시마",
+  "name_en": "MSC Bellissima",
+  "gross_tonnage": 171598,
+  "passengers": 5654,
+  "length_m": 316,
+  "crew": 1596,
+  "sources": [
+    {
+      "id": "msc-ship",
+      "name": "MSC Cruises 공식 — MSC Bellissima",
+      "short": "MSC 공식",
+      "url": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Gross tonnage: 171,598 tons"
+    },
+    {
+      "id": "msc-cabin",
+      "name": "MSC Cruises 공식 — MSC Bellissima Cabins & Suites",
+      "short": "MSC 공식",
+      "url": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima/cabins-suites",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Surface 15 sqm, deck 5-10"
+    },
+    {
+      "id": "msc-kr",
+      "name": "MSC 크루즈 코리아 공식 — 아시아 크루즈 2026-2027",
+      "short": "MSC 공식",
+      "url": "https://www.msccruises.com/int/korea/cruise-deals/asia",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Leaving from: Incheon Disembarkation port: Keelung (Taipei)"
+    }
+  ],
+  "facts": [
+    {
+      "id": "gt",
+      "label": "배 크기(총톤수)",
+      "text": "171,598톤",
+      "value": 171598,
+      "unit": "GT",
+      "src": "msc-ship"
+    },
+    {
+      "id": "len",
+      "label": "길이",
+      "text": "316m",
+      "value": 316,
+      "unit": "m",
+      "src": "msc-ship"
+    },
+    {
+      "id": "pax",
+      "label": "승객",
+      "text": "5,654명",
+      "value": 5654,
+      "src": "msc-ship"
+    },
+    {
+      "id": "cabins",
+      "label": "객실",
+      "text": "2,217실",
+      "value": 2217,
+      "src": "msc-ship"
+    },
+    {
+      "id": "crew",
+      "label": "승무원",
+      "text": "1,596명",
+      "value": 1596,
+      "src": "msc-ship"
+    },
+    {
+      "id": "dining",
+      "label": "식당",
+      "text": "9곳",
+      "value": 9,
+      "src": "msc-ship"
+    },
+    {
+      "id": "promenade",
+      "label": "실내 산책로(갤러리아 벨리시마)",
+      "text": "96m",
+      "value": 96,
+      "unit": "m",
+      "src": "msc-ship"
+    },
+    {
+      "id": "dome",
+      "label": "LED 천장 돔",
+      "text": "80m",
+      "value": 80,
+      "unit": "m",
+      "src": "msc-ship"
+    }
+  ],
+  "size_compare": [
+    {
+      "label": "배 길이",
+      "value": 316,
+      "text": "316m",
+      "me": true,
+      "src": "msc-ship"
+    },
+    {
+      "label": "실내 산책로",
+      "value": 96,
+      "text": "96m",
+      "src": "msc-ship"
+    },
+    {
+      "label": "LED 천장 돔",
+      "value": 80,
+      "text": "80m",
+      "src": "msc-ship"
+    }
+  ],
+  "cabin_table": {
+    "columns": [
+      "종류",
+      "객실 예",
+      "넓이"
+    ],
+    "widths": [
+      0.9,
+      1.6,
+      1.3
+    ],
+    "rows": [
+      [
+        "인사이드",
+        "Deluxe Interior",
+        "15㎡"
+      ],
+      [
+        "오션뷰",
+        "Deluxe Ocean View",
+        "16㎡"
+      ],
+      [
+        "발코니",
+        "Deluxe Balcony",
+        "17㎡ + 발코니 4㎡"
+      ],
+      [
+        "스위트",
+        "Premium Suite Aurea",
+        "25㎡ + 발코니 6㎡"
+      ],
+      [
+        "요트클럽",
+        "Royal Suite",
+        "[58㎡] + 발코니 39㎡"
+      ]
+    ]
+  },
+  "korea_calls": [
+    {
+      "text": "6/10 도쿄 출발 → 가고시마 → [인천에서 내림] (4박)",
+      "date": "2027-06-10",
+      "src": "msc-kr"
+    },
+    {
+      "text": "6/20 [인천 출발] → 지룽(타이베이)에서 내림 (3박)",
+      "date": "2027-06-20",
+      "src": "msc-kr"
+    },
+    {
+      "text": "1~3월·8~9월 상하이 왕복편이 제주 강정·부산에 들름",
+      "src": "msc-kr"
+    }
+  ],
+  "cabin_table_short": {
+    "columns": [
+      "종류",
+      "넓이"
+    ],
+    "widths": [
+      1,
+      1.7
+    ],
+    "rows": [
+      [
+        "인사이드",
+        "15㎡"
+      ],
+      [
+        "오션뷰",
+        "16㎡"
+      ],
+      [
+        "발코니",
+        "17㎡ + 발코니 4㎡"
+      ],
+      [
+        "스위트",
+        "25㎡ + 발코니 6㎡"
+      ],
+      [
+        "요트클럽",
+        "[58㎡] + 발코니 39㎡"
+      ]
+    ]
+  }
+}

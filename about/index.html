@@ -4,27 +4,33 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>소개 — 크루즈로그</title>
-  <meta name="description" content="CruiseLog가 전하는 국내외 크루즈 정보를 소개합니다">
+  <meta name="description" content="크루즈 궁금한 거, 대신 찾아봤어요. 크루즈로그가 어디서 어떻게 찾아 정리하는지 적었어요">
   <meta name="theme-color" content="#0d3b4e">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://cruiselog-landing.vercel.app/about">
-
+  <meta name="google-site-verification" content="bXo3vINK8_V4cuUQsGQSNxJsKZ9alpKqEIzGNmmxFGA">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:site_name" content="크루즈로그">
   <meta property="og:url" content="https://cruiselog-landing.vercel.app/about">
   <meta property="og:title" content="소개 — 크루즈로그">
-  <meta property="og:description" content="복잡한 크루즈 정보를 한국 여행자가 확인하기 쉽게 정리합니다.">
+  <meta property="og:description" content="크루즈 궁금한 거, 대신 찾아봤어요. 크루즈로그가 어디서 어떻게 찾아 정리하는지 적었어요">
   <meta property="og:image" content="https://cruiselog-landing.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet"></noscript>
-  <link rel="stylesheet" href="/assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;600;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&amp;family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;family=Noto+Serif+KR:wght@500;600;700&amp;display=swap" rel="stylesheet"></noscript>
+  <link rel="stylesheet" href="/assets/site.css?v=5cd2e1f6">
+  <link rel="stylesheet" href="/assets/hub.css?v=460eff5f">
+
 </head>
-<body>
+<body class="">
   <a class="skip-link" href="#main">본문으로 건너뛰기</a>
 
   <header class="site-header">
@@ -34,19 +40,21 @@
       </a>
 
       <nav class="desktop-nav" aria-label="주요 메뉴">
-        <a href="/verified">일정 찾기</a>
-        <a href="/#first-cruise">첫 크루즈</a>
-        <a href="/#boarding-guide">승선 준비</a>
+        <a href="/schedule">일정</a>
+        <a href="/ship">배</a>
+        <a href="/line">회사·종류</a>
+        <a href="/guide">가이드</a>
         <a href="/about" aria-current="page">소개</a>
       </nav>
 
       <details class="mobile-nav">
         <summary>메뉴</summary>
         <nav class="mobile-nav-panel" aria-label="모바일 메뉴">
-          <a href="/verified">일정 찾기</a>
-          <a href="/#first-cruise">첫 크루즈</a>
-          <a href="/#boarding-guide">승선 준비</a>
-          <a href="/about" aria-current="page">소개</a>
+        <a href="/schedule">일정</a>
+        <a href="/ship">배</a>
+        <a href="/line">회사·종류</a>
+        <a href="/guide">가이드</a>
+        <a href="/about" aria-current="page">소개</a>
         </nav>
       </details>
     </div>
@@ -56,20 +64,20 @@
     <section class="page-hero" aria-labelledby="about-title">
       <div class="container page-hero-grid">
         <div>
-          <p class="eyebrow">CruiseLog 소개</p>
-          <h1 class="display" id="about-title">복잡한 크루즈 정보<br>한눈에 보기 쉽게</h1>
+          <p class="eyebrow">크루즈로그 소개</p>
+          <h1 class="display" id="about-title">크루즈 궁금한 거,<br>대신 찾아봤어요</h1>
           <p class="page-hero-copy">
-            한국 출발부터 해외 오션·리버·탐험 크루즈까지 일정과 조건을 같은 기준으로 정리합니다
+            언제 어디서 떠나는지, 어떤 배인지, 돈은 얼마나 드는지 궁금한 걸 공식 자료에서 찾아 쉬운 말로 정리해요
           </p>
           <div class="page-actions">
-            <a class="button button-primary" href="/verified">크루즈 일정 보기</a>
+            <a class="button button-primary" href="/schedule">크루즈 일정 보기</a>
           </div>
         </div>
         <aside class="about-scope" aria-label="다루는 크루즈 범위">
           <svg class="pictogram pictogram-large" aria-hidden="true" viewBox="0 0 96 96">
             <use href="/assets/pictograms.svg#ship-overview"></use>
           </svg>
-          <strong>오션 · 리버 · 탐험</strong>
+          <strong>바다 · 강 · 탐험 크루즈</strong>
           <span>한국 출발 · 해외 출발</span>
         </aside>
       </div>
@@ -78,12 +86,13 @@
     <section class="section section-paper" aria-labelledby="reason-title">
       <div class="container media-kit-intro">
         <div>
-          <p class="eyebrow">크루즈를 고를 때</p>
-          <h2 class="display" id="reason-title">좋은 크루즈보다<br>나에게 맞는 크루즈</h2>
+          <p class="eyebrow">이렇게 찾아요</p>
+          <h2 class="display" id="reason-title">공식 자료에서<br>찾은 것만 적어요</h2>
         </div>
         <div class="media-kit-intro-copy">
           <p>
-            여행을 고르는 데 필요한 일정, 객실, 포함사항과 추가 비용을 먼저 정리합니다
+            크루즈 회사와 그 회사가 정한 한국 판매사, 항구, 정부 기관이 직접 올린 안내를 찾아 읽어요.
+            페이지마다 어디서 찾았는지와 언제 확인했는지를 같이 적어 두었으니, 예약 전에는 원래 페이지에서 한 번 더 확인해 주세요
           </p>
         </div>
       </div>
@@ -92,29 +101,29 @@
     <section class="section" aria-labelledby="promise-title">
       <div class="container principle-grid">
         <div class="principle-intro">
-          <p class="eyebrow">크루즈로그의 약속</p>
-          <h2 class="display section-title" id="promise-title">여행자에게 필요한<br>정보부터</h2>
+          <p class="eyebrow">크루즈로그가 지키는 것</p>
+          <h2 class="display section-title" id="promise-title">찾아본 그대로<br>쉽게 적어요</h2>
         </div>
         <div class="principle-list">
           <article class="principle">
             <span class="principle-index">01</span>
             <div>
-              <h3>복잡하지 않게</h3>
-              <p>일정, 비용과 승선 준비를 보기 쉽게 풀어냅니다</p>
+              <h3>쉬운 말로</h3>
+              <p>기항지는 '들르는 항구'로, 총톤수는 '배 크기'로 풀어서 써요</p>
             </div>
           </article>
           <article class="principle">
             <span class="principle-index">02</span>
             <div>
-              <h3>광고·제휴 표시</h3>
-              <p>경제적 관계가 있는 콘텐츠는 알아보기 쉽게 밝힙니다</p>
+              <h3>광고와 제휴는 밝혀요</h3>
+              <p>돈을 받았거나 제휴한 내용은 그 자리에 바로 표시해요</p>
             </div>
           </article>
           <article class="principle">
             <span class="principle-index">03</span>
             <div>
-              <h3>오류 수정과 권리 존중</h3>
-              <p>잘못된 정보는 바로잡고, 허가된 사진과 영상만 사용합니다</p>
+              <h3>틀리면 고쳐요</h3>
+              <p>잘못 적은 게 보이면 바로 고치고, 허락받은 사진과 영상만 써요</p>
             </div>
           </article>
         </div>
@@ -128,16 +137,18 @@
         <img src="/assets/visuals/logo-light.png" width="640" height="160" alt="CruiseLog 크루즈 정보 가이드">
       </a>
       <nav aria-label="푸터 메뉴">
-        <a href="/verified">일정 찾기</a>
-        <a href="/#first-cruise">첫 크루즈</a>
-        <a href="/#questions">질문 보내기</a>
-        <a href="/about">소개</a>
+        <a href="/schedule">일정</a>
+        <a href="/ship">배</a>
+        <a href="/line">회사·종류</a>
+        <a href="/guide">가이드</a>
+        <a href="/about" aria-current="page">소개</a>
         <a href="/privacy">개인정보처리방침</a>
       </nav>
       <span>© 2026 CruiseLog</span>
     </div>
   </footer>
 
-  <script src="/assets/site.js"></script>
+  <script src="/assets/site.js?v=0f11fc63"></script>
+  <script src="/assets/live.js?v=a003511e"></script>
 </body>
 </html>

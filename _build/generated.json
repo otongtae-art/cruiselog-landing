@@ -1,0 +1,21 @@
+{
+ "page_count": 12,
+ "files": [
+  "about/index.html",
+  "guide/cabin-types/index.html",
+  "guide/index.html",
+  "guide/whats-included/index.html",
+  "index.html",
+  "line/four-kinds-of-cruise/index.html",
+  "line/index.html",
+  "manifest.json",
+  "privacy/index.html",
+  "robots.txt",
+  "schedule/index.html",
+  "schedule/korea-ports-2027/index.html",
+  "ship/index.html",
+  "ship/msc-bellissima/index.html",
+  "sitemap.xml",
+  "vercel.json"
+ ]
+}

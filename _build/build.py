@@ -1,0 +1,1448 @@
+# -*- coding: utf-8 -*-
+"""크루즈로그 사이트 생성기.
+
+data/ 폴더의 정보 파일(JSON)을 읽어 사이트 전체를 새로 만든다.
+설치할 것 없이 파이썬 기본 기능만 쓴다.
+
+    python _build/build.py                 # data/ 만으로 _build/_out/site 에 만든다
+    python _build/build.py --samples       # 견본 데이터(_build/sample_data)도 함께 넣어 만든다
+    python _build/build.py --today 2027-01-05   # 오늘 날짜를 바꿔서 종료 처리를 시험한다
+    python _build/build.py --apply         # 만든 결과를 실제 폴더에 반영한다(설정이 live일 때만)
+
+순서: ① 정보 파일 검사 → ② 임시 폴더에 전체 생성 → ③ 결과 검사 → (④ 반영)
+끝날 때 돌려주는 값: 0 = 정상, 2 = 결과 검사 실패(반영하면 안 됨)
+"""
+import argparse
+import html
+import json
+import re
+import shutil
+import sys
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+from xml.etree import ElementTree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fields as F  # noqa: E402
+
+BUILD_DIR = Path(__file__).resolve().parent
+ROOT = BUILD_DIR.parent
+DATA_DIR = ROOT / "data"
+SAMPLE_DIR = BUILD_DIR / "sample_data"
+OUT_DIR = BUILD_DIR / "_out" / "site"
+LOG_DIR = BUILD_DIR / "logs"
+MANIFEST_PATH = BUILD_DIR / "generated.json"
+KST = timezone(timedelta(hours=9))
+
+# 손으로 관리하는 것: 그대로 복사한다(파트너 페이지의 검색 차단 표시 포함).
+STATIC_DIRS = ["assets", "partners", "m"]
+STATIC_FILES = ["404.html", "favicon.svg", "logo.svg", "logo-light.svg", "og-image.png"]
+# 생성기로 바꾸면서 없어지는 옛 파일(반영할 때 지운다).
+LEGACY_REMOVE = ["verified/index.html"]
+
+_GLUE = re.compile(r"([)\]])(?=[가-힣])")
+
+
+def e(text, quote=True):
+    """글자를 HTML에 안전하게 넣는다. "(타이베이)에서"처럼 닫는 괄호 바로 뒤 한글에서
+    줄이 끊기지 않게 보이지 않는 이음 글자(U+2060)를 넣는다."""
+    return _GLUE.sub("\\1\u2060", html.escape(str(text), quote))
+
+for _stream in (sys.stdout, sys.stderr):
+    try:
+        _stream.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
+
+# ════════════════════════════════════════════════════════════════════════
+# 기록
+# ════════════════════════════════════════════════════════════════════════
+class Log:
+    def __init__(self):
+        self.lines = []
+        self.skipped = []    # 건너뛴 정보 파일
+        self.warnings = []
+        self.errors = []     # 결과 검사 실패
+
+    def say(self, text):
+        self.lines.append(text)
+        print(text)
+
+    def warn(self, text):
+        self.warnings.append(text)
+        self.say("  주의: " + text)
+
+    def skip(self, name, reasons):
+        self.skipped.append({"file": name, "reasons": reasons})
+        self.say(f"  건너뜀: {name}")
+        for reason in reasons:
+            self.say(f"     - {reason}")
+
+    def fail(self, text):
+        self.errors.append(text)
+        self.say("  실패: " + text)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# 날짜와 글자 도우미
+# ════════════════════════════════════════════════════════════════════════
+def parse_date(value):
+    try:
+        return date.fromisoformat(str(value)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def fmt_date(value):
+    d = parse_date(value)
+    return d.strftime("%Y.%m.%d") if d else "미확인"
+
+
+def fmt_range(start, end):
+    a, b = parse_date(start), parse_date(end)
+    if not a:
+        return "미확인"
+    if not b:
+        return a.strftime("%Y.%m.%d")
+    if a.year == b.year:
+        return f"{a.strftime('%Y.%m.%d')}–{b.strftime('%m.%d')}"
+    return f"{a.strftime('%Y.%m.%d')}–{b.strftime('%Y.%m.%d')}"
+
+
+def fmt_day(start, end=None):
+    """일정표의 날짜 칸: 5/1, 5/1–2, 12/31–1/4"""
+    a, b = parse_date(start), parse_date(end)
+    if not a:
+        return e(str(start or "—"))
+    if not b or b == a:
+        return f"{a.month}/{a.day}"
+    if a.month == b.month:
+        return f"{a.month}/{a.day}–{b.day}"
+    return f"{a.month}/{a.day}–{b.month}/{b.day}"
+
+
+def dday_text(depart, today):
+    d = parse_date(depart)
+    if not d:
+        return ""
+    left = (d - today).days
+    if left < 0:
+        return F.STATUS_SHOW[F.STATUS_ENDED]
+    return "D-DAY" if left == 0 else f"D-{left}"
+
+
+def yes_no(value, yes="포함", no="별도"):
+    if value is True:
+        return yes
+    if value is False:
+        return no
+    return "미확인"
+
+
+def money(amount, currency):
+    try:
+        number = f"{float(amount):,.0f}"
+    except (TypeError, ValueError):
+        return "미확인"
+    if currency == "KRW":
+        return f"{number}원"
+    if currency == "USD":
+        return f"US${number}"
+    return f"{number} {currency or ''}".strip()
+
+
+def text_of(item):
+    """목록 항목은 글자이거나 {text, src}다."""
+    if isinstance(item, dict):
+        return str(item.get(F.ITEM_TEXT) or "")
+    return "" if item is None else str(item)
+
+
+def mark(text):
+    """화면 글자를 안전하게 바꾸고, 강조 표시 [인천]을 굵은 글씨로 바꾼다."""
+    return re.sub(r"\[([^\[\]]+)\]", r"<strong>\1</strong>", e(str(text)))
+
+
+def depart_dates(record):
+    """일정의 출항일 목록(오름차순). sailings가 있으면 그 날짜들, 없으면 depart_date 하나."""
+    dates = [parse_date(x.get(F.DEPART_DATE)) for x in record.get(F.SAILINGS) or [] if isinstance(x, dict)]
+    if not dates:
+        dates = [parse_date(record.get(F.DEPART_DATE))]
+    return sorted(d for d in dates if d)
+
+
+def next_depart(record, today):
+    dates = depart_dates(record)
+    upcoming = [d for d in dates if d >= today]
+    return upcoming[0] if upcoming else (dates[-1] if dates else None)
+
+
+_ASSET_VERSIONS = {}
+
+
+def asset_version(relative):
+    if relative not in _ASSET_VERSIONS:
+        import hashlib
+        _ASSET_VERSIONS[relative] = hashlib.sha1((ROOT / relative).read_bytes()).hexdigest()[:8]
+    return _ASSET_VERSIONS[relative]
+
+
+def lines(items, indent=10):
+    pad = " " * indent
+    return "\n".join(pad + item for item in items if item)
+
+
+# ════════════════════════════════════════════════════════════════════════
+# ① 정보 파일 읽기와 검사
+# ════════════════════════════════════════════════════════════════════════
+def load_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_records(folders, log):
+    records = []
+    for folder in folders:
+        for kind in F.KINDS:
+            for path in sorted((folder / kind).glob("*.json")):
+                name = f"{folder.name}/{kind}/{path.name}"
+                try:
+                    record = load_json(path)
+                except (ValueError, OSError) as error:
+                    log.skip(name, [f"파일을 읽을 수 없음: {error}"])
+                    continue
+                if not isinstance(record, dict):
+                    log.skip(name, ["내용이 정보 한 건의 형식이 아님"])
+                    continue
+                record["_file"] = name
+                record.setdefault(F.KIND, kind)
+                records.append(record)
+    return records
+
+
+def all_strings(value, top=True):
+    if isinstance(value, str):
+        yield value
+    elif isinstance(value, dict):
+        for key, inner in value.items():
+            if str(key).startswith("_") or (top and key in F.SITE_IGNORED):
+                continue   # 영상·카드·게시 글은 사이트에 나오지 않으므로 여기서는 보지 않는다.
+            yield from all_strings(inner, False)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from all_strings(inner, False)
+
+
+def is_web_url(value):
+    parsed = urlparse(str(value or ""))
+    return parsed.scheme == "https" and bool(parsed.netloc)
+
+
+def empty(value):
+    return value is None or value == "" or value == [] or value == {}
+
+
+def check_record(record, config):
+    """정보 한 건을 검사해 문제 목록을 돌려준다. 비어 있으면 통과."""
+    problems = []
+    kind = record.get(F.KIND)
+    if kind not in F.KINDS:
+        return [f"종류({F.KIND})가 다섯 가지 중 하나가 아님: {kind}"]
+    if not empty(record.get(F.SCHEMA_VERSION)) and record.get(F.SCHEMA_VERSION) not in F.SUPPORTED_SCHEMA:
+        return [f"생성기가 모르는 형식 판 번호({F.SCHEMA_VERSION}={record.get(F.SCHEMA_VERSION)}). 생성기를 먼저 고쳐야 함"]
+
+    has_sailings = kind == F.KIND_SCHEDULE and not empty(record.get(F.SAILINGS))
+    required = F.REQUIRED_COMMON + ([F.SAILINGS] if has_sailings else F.REQUIRED_BY_KIND[kind])
+    for key in required:
+        value = record.get(key)
+        if value is None or value == "" or value == {} or (value == [] and key != F.FACTS):
+            problems.append(f"필수 칸이 비어 있음: {key}")
+
+    slug = str(record.get(F.SLUG) or "")
+    if slug and not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug):
+        problems.append(f"주소 이름({F.SLUG})은 영문 소문자·숫자·붙임표만 가능: {slug}")
+
+    if record.get(F.STATUS) not in F.STATUSES and not empty(record.get(F.STATUS)):
+        problems.append(f"상태({F.STATUS})가 정해진 값이 아님: {record.get(F.STATUS)}")
+
+    # 출처와 확인일
+    if not empty(record.get(F.CHECKED_AT)) and not parse_date(record.get(F.CHECKED_AT)):
+        problems.append(f"확인일({F.CHECKED_AT}) 날짜 형식이 아님(예: 2026-12-01)")
+    allowed = [d.lower() for d in config.get("allowed_source_domains", [])]
+    sources = record.get(F.SOURCES) or []
+    if not isinstance(sources, list):
+        sources = []
+        problems.append("출처 칸이 목록 형식이 아님")
+    source_ids = set()
+    for index, source in enumerate(sources, 1):
+        if not isinstance(source, dict):
+            problems.append(f"출처 {index}: 형식이 맞지 않음")
+            continue
+        sid = source.get(F.SRC_ID)
+        if empty(sid):
+            problems.append(f"출처 {index}: id가 없음")
+        elif sid in source_ids:
+            problems.append(f"출처 {index}: id가 겹침({sid})")
+        source_ids.add(sid)
+        if empty(source.get(F.SRC_NAME)):
+            problems.append(f"출처 {index}: 이름이 없음")
+        if not is_web_url(source.get(F.SRC_URL)):
+            problems.append(f"출처 {index}: 주소가 https로 시작하는 웹 주소가 아님")
+        elif allowed:
+            host = urlparse(source[F.SRC_URL]).netloc.lower()
+            if not any(host == d or host.endswith("." + d) for d in allowed):
+                problems.append(f"출처 {index}: 허용 목록에 없는 도메인({host})")
+        if not parse_date(source.get(F.SRC_CHECKED)):
+            problems.append(f"출처 {index}: 확인일이 없거나 날짜 형식이 아님")
+        if source.get(F.SRC_OFFICIAL_KIND) not in F.OFFICIAL_KINDS:
+            problems.append(f"출처 {index}: 공식 출처 구분({F.SRC_OFFICIAL_KIND})이 정해진 값이 아님(선사·한국 판매사·항만·정부): "
+                            f"{source.get(F.SRC_OFFICIAL_KIND)}")
+
+    # 목록 항목마다 붙은 출처 id가 실제로 있는지
+    def check_src(items, label):
+        for index, item in enumerate(items or [], 1):
+            if isinstance(item, dict) and not empty(item.get(F.ITEM_SRC)) and item.get(F.ITEM_SRC) not in source_ids:
+                problems.append(f"{label} {index}번째: 없는 출처 id를 가리킴({item.get(F.ITEM_SRC)})")
+
+    for key in (F.FACTS, F.ITINERARY, F.INCLUDED, F.NOT_INCLUDED, F.STEPS, F.KOREA_CALLS, F.SIZE_COMPARE, F.SAILINGS):
+        check_src(record.get(key), key)
+    for index, fact in enumerate(record.get(F.FACTS) or [], 1):
+        if not isinstance(fact, dict) or any(empty(fact.get(k)) for k in (F.FACT_LABEL, F.FACT_TEXT, F.ITEM_SRC)):
+            problems.append(f"facts {index}번째: label·text·src 중 빠진 것이 있음")
+
+    # 금지 문구(사이트에 나오는 칸만)
+    text = " ".join(all_strings(record))
+    for phrase in F.BANNED_PHRASES:
+        if phrase in text:
+            problems.append(f"금지 문구가 들어 있음: “{phrase}”")
+
+    # 제휴 표시
+    affiliate = record.get(F.AFFILIATE) or {}
+    if affiliate.get(F.AFF_URL):
+        if not is_web_url(affiliate.get(F.AFF_URL)):
+            problems.append("추천 링크 주소가 https 웹 주소가 아님")
+        if empty(affiliate.get(F.AFF_DISCLOSURE)):
+            problems.append("추천 링크가 있는데 제휴 표시 문구가 없음")
+        if empty(affiliate.get(F.AFF_PARTNER)):
+            problems.append("추천 링크가 있는데 여행사 이름이 없음")
+
+    if kind == F.KIND_SCHEDULE:
+        if has_sailings:
+            for index, sailing in enumerate(record[F.SAILINGS], 1):
+                missing = [k for k in F.REQUIRED_SAILING if empty((sailing or {}).get(k))]
+                if missing:
+                    problems.append(f"묶음 일정 {index}번째: 빠진 칸 {', '.join(missing)}")
+                elif not parse_date(sailing[F.DEPART_DATE]):
+                    problems.append(f"묶음 일정 {index}번째: 출항일 날짜 형식이 아님")
+        else:
+            depart, back = parse_date(record.get(F.DEPART_DATE)), parse_date(record.get(F.RETURN_DATE))
+            if not empty(record.get(F.DEPART_DATE)) and not depart:
+                problems.append("출항일 날짜 형식이 아님")
+            if not empty(record.get(F.RETURN_DATE)) and not back:
+                problems.append("귀항일 날짜 형식이 아님")
+            if depart and back and back < depart:
+                problems.append("귀항일이 출항일보다 앞섬")
+        for index, row in enumerate(record.get(F.ITINERARY) or [], 1):
+            if not isinstance(row, dict) or empty(row.get(F.IT_PORT)) or empty(row.get(F.IT_DATE)):
+                problems.append(f"일정표 {index}번째 줄: 날짜 또는 지역이 없음")
+        # 가격이 있으면 조건이 함께 있어야 한다(DATA_FORMAT.md 8장).
+        for index, fare in enumerate(record.get(F.FARES) or [], 1):
+            if not isinstance(fare, dict):
+                problems.append(f"요금 {index}: 형식이 맞지 않음")
+                continue
+            if empty(fare.get(F.FARE_AMOUNT)):
+                continue  # 금액이 없으면 화면에 "미확인"으로 보여 준다.
+            for key in F.REQUIRED_FARE:
+                if fare.get(key) is None or fare.get(key) == "":
+                    problems.append(f"요금 {index}: 금액은 있는데 조건이 빠짐({key})")
+            if not empty(fare.get(F.FARE_SOURCE)) and fare.get(F.FARE_SOURCE) not in source_ids:
+                problems.append(f"요금 {index}: 없는 출처 id를 가리킴({fare.get(F.FARE_SOURCE)})")
+
+    for key, table in named_tables(record):
+        columns, rows = table.get(F.TABLE_COLUMNS) or [], table.get(F.TABLE_ROWS) or []
+        if not columns or any(len(row) != len(columns) for row in rows):
+            problems.append(f"표({key})의 칸 수가 제목 줄과 맞지 않음")
+
+    if kind == F.KIND_PREP:
+        for index, step in enumerate(record.get(F.STEPS) or [], 1):
+            if not isinstance(step, dict) or empty(step.get(F.STEP_TITLE)):
+                problems.append(f"단계 {index}: 제목이 없음")
+        for index, link in enumerate(record.get(F.OFFICIAL_LINKS) or [], 1):
+            if not is_web_url((link or {}).get(F.LINK_URL)):
+                problems.append(f"공식 링크 {index}: https 웹 주소가 아님")
+
+    return problems
+
+
+def named_tables(record):
+    """표 칸들: table, compare_table, cabin_table 처럼 이름이 table로 끝나는 칸."""
+    found = []
+    for key, value in record.items():
+        if (key == F.TABLE or key.endswith("_table")) and isinstance(value, dict) and F.TABLE_COLUMNS in value:
+            found.append((key, value))
+    return found
+
+
+def prepare_records(records, config, today, log):
+    """검사를 통과한 것만 남기고, 화면에 쓸 값(주소·상태)을 붙인다."""
+    good, seen_urls, seen_ids = [], {}, {}
+    for record in records:
+        problems = check_record(record, config)
+        url = f"/{record.get(F.KIND)}/{record.get(F.SLUG)}"
+        if not problems and url in seen_urls:
+            problems.append(f"주소가 다른 파일과 겹침: {url} ({seen_urls[url]})")
+        if not problems and record[F.ID] in seen_ids:
+            problems.append(f"고유 번호가 다른 파일과 겹침: {record[F.ID]} ({seen_ids[record[F.ID]]})")
+        if problems:
+            log.skip(record["_file"], problems)
+            continue
+        seen_urls[url] = record["_file"]
+        seen_ids[record[F.ID]] = record["_file"]
+        record["_url"] = url
+
+        status = record[F.STATUS]
+        due = parse_date(record.get(F.RECHECK_DUE))
+        if status == F.STATUS_OK and due and due < today:
+            status = F.STATUS_RECHECK
+            log.warn(f"{record['_file']}: 재확인 예정일({due})이 지나 '재확인 필요'로 표시")
+        if record[F.KIND] == F.KIND_SCHEDULE:
+            dates = depart_dates(record)
+            if dates and dates[-1] < today:   # 묶음이면 마지막 출항일까지 지나야 종료
+                status = F.STATUS_ENDED
+            record["_next"] = next_depart(record, today)
+        record["_status"] = status
+        record["_ended"] = status == F.STATUS_ENDED
+        good.append(record)
+    return good
+
+
+def load_videos(folders, by_id, log):
+    videos, seen = [], set()
+    for folder in folders:
+        path = folder / "videos.json"
+        if not path.exists():
+            continue
+        name = f"{folder.name}/videos.json"
+        try:
+            items = load_json(path)
+        except (ValueError, OSError) as error:
+            log.skip(name, [f"파일을 읽을 수 없음: {error}"])
+            continue
+        for item in items if isinstance(items, list) else []:
+            number = item.get(F.V_NO)
+            label = f"{name} #{number}"
+            problems = []
+            if not isinstance(number, int) or number < 1:
+                problems.append("영상 번호가 1 이상의 정수가 아님")
+            elif number in seen:
+                problems.append("영상 번호가 겹침")
+            if empty(item.get(F.V_TITLE)):
+                problems.append("영상 제목이 없음")
+            if item.get(F.V_INFO_ID) not in by_id:
+                problems.append(f"연결된 정보가 없거나 검사에서 떨어짐: {item.get(F.V_INFO_ID)}")
+            text = " ".join(all_strings(item))
+            problems += [f"금지 문구가 들어 있음: “{p}”" for p in F.BANNED_PHRASES if p in text]
+            for key in (F.V_YOUTUBE, F.V_INSTAGRAM, F.V_THREADS):
+                if item.get(key) and not is_web_url(item[key]):
+                    problems.append(f"{key}: https 웹 주소가 아님")
+            if problems:
+                log.skip(label, problems)
+                continue
+            seen.add(number)
+            item["_info"] = by_id[item[F.V_INFO_ID]]
+            item["_url"] = f"/v/{number}"
+            videos.append(item)
+    videos.sort(key=lambda v: v[F.V_NO], reverse=True)
+    return videos
+
+
+# ════════════════════════════════════════════════════════════════════════
+# ② 화면 조각
+# ════════════════════════════════════════════════════════════════════════
+class Site:
+    def __init__(self, config, records, videos, today, log):
+        self.config = config
+        self.records = records
+        self.videos = videos
+        self.today = today
+        self.log = log
+        self.base = (BUILD_DIR / "templates" / "base.html").read_text(encoding="utf-8")
+        self.site_url = config["site_url"].rstrip("/")
+        self.by_id = {r[F.ID]: r for r in records}
+        self.by_kind = {k: [r for r in records if r[F.KIND] == k] for k in F.KINDS}
+        self.kakao = (config.get("kakao_channel_url") or "").strip()
+        if self.kakao and not is_web_url(self.kakao):
+            log.warn("카카오 채널 주소가 https 웹 주소가 아니어서 버튼을 만들지 않음")
+            self.kakao = ""
+        self.pages = {}       # 상대 경로 → 내용
+        self.sitemap = []     # (주소, 마지막 수정일)
+
+    # ── 공통 ──────────────────────────────────────────────────────────
+    def nav(self):
+        links = [(f"/{k}", F.KIND_LABEL[k]) for k in F.KINDS if self.by_kind[k]]
+        return links + [("/about", "소개")]
+
+    def kakao_button(self, place, note=True):
+        if not self.kakao:
+            return ""
+        note_html = f'\n          <p class="kakao-note">{e(self.config.get("kakao_note", ""))}</p>' if note else ""
+        return (
+            f'<a class="button button-kakao" href="{e(self.kakao)}" target="_blank" rel="noopener" '
+            f'data-track="kakao_click" data-place="{place}">{e(self.config.get("kakao_button_label", "카카오톡 채널 추가"))}</a>'
+            + note_html
+        )
+
+    def kakao_inline(self, place):
+        if not self.kakao:
+            return ""
+        return f'    <div class="kakao-inline">\n          {self.kakao_button(place)}\n    </div>'
+
+    def page(self, path, main, title, description, *, robots="index, follow, max-image-preview:large",
+             canonical=None, body_class="", body_attrs="", head_extra="", in_sitemap=True, lastmod=None):
+        """공통 틀에 본문을 끼워 한 페이지를 만든다. path 예: 'schedule/abc' 또는 ''(첫 화면)."""
+        url_path = "/" + path if path else "/"
+        canonical_url = self.site_url + (canonical or url_path)
+        verification = []
+        if self.config.get("google_site_verification"):
+            verification.append(f'  <meta name="google-site-verification" content="{e(self.config["google_site_verification"])}">')
+        if self.config.get("naver_site_verification"):
+            verification.append(f'  <meta name="naver-site-verification" content="{e(self.config["naver_site_verification"])}">')
+        head = [head_extra] if head_extra else []
+        if self.config.get("analytics_head_html"):
+            head.append("  " + self.config["analytics_head_html"])
+        nav = self.nav()
+        footer = nav[:-1] + ([("/v", "영상")] if self.videos else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
+        current = url_path.rstrip("/") or "/"
+
+        def link(href, label, indent):
+            mark = ' aria-current="page"' if current == href or current.startswith(href + "/") else ""
+            return f'{" " * indent}<a href="{href}"{mark}>{e(label)}</a>'
+
+        sticky = ""
+        if self.kakao:
+            sticky = f'  <div class="kakao-sticky">{self.kakao_button("sticky", note=False)}</div>'
+            body_class = (body_class + " has-sticky").strip()
+        full_title = title if path == "" else f"{title} — {self.config['site_name']}"
+        values = {
+            "page_title": e(full_title),
+            "og_title": e(full_title),
+            "description": e(description),
+            "robots": robots,
+            "canonical": e(canonical_url),
+            "verification": "\n".join(verification),
+            "site_name": e(self.config["site_name"]),
+            "site_url": self.site_url,
+            "head_extra": "\n".join(head),
+            "body_class": body_class,
+            "body_attrs": body_attrs,
+            "nav_links": "\n".join(link(h, l, 8) for h, l in nav),
+            "footer_links": "\n".join(link(h, l, 8) for h, l in footer),
+            "main": main,
+            "sticky_cta": sticky,
+            "year": str(self.today.year),
+        }
+        out = self.base
+        for key, value in values.items():
+            out = out.replace("{{" + key + "}}", value)
+        # 바뀐 스타일·스크립트를 방문자 브라우저가 바로 받도록 파일 내용으로 만든 꼬리표를 붙인다.
+        for asset in ("assets/site.css", "assets/hub.css", "assets/site.js", "assets/live.js"):
+            out = out.replace(f'"/{asset}"', f'"/{asset}?v={asset_version(asset)}"')
+        out = re.sub(r"\n{3,}", "\n\n", out)
+        self.pages[(path + "/index.html") if path else "index.html"] = out
+        if in_sitemap and robots.startswith("index"):
+            self.sitemap.append((url_path, lastmod or self.today.isoformat()))
+
+    def status_badge(self, record):
+        status = record["_status"]
+        css = {F.STATUS_OK: "status-ok", F.STATUS_RECHECK: "status-recheck", F.STATUS_ENDED: "status-ended"}[status]
+        return f'<span class="status-badge {css}" data-status>{e(F.STATUS_SHOW[status])}</span>'
+
+    def check_line(self, record, extra=""):
+        label = "마지막 확인" if record["_status"] != F.STATUS_OK else "확인일"
+        return (
+            '<div class="check-line">'
+            f'{self.status_badge(record)}<span>{label} {fmt_date(record[F.CHECKED_AT])}</span>{extra}'
+            "</div>"
+        )
+
+    def source_by_id(self, record, sid):
+        for source in record[F.SOURCES]:
+            if source.get(F.SRC_ID) == sid:
+                return source
+        return record[F.SOURCES][0]
+
+    def source_label(self, source):
+        return source.get(F.SRC_SHORT) or source[F.SRC_NAME]
+
+    def sources_section(self, record):
+        rows = []
+        for s in record[F.SOURCES]:
+            kind = F.OFFICIAL_KINDS.get(s.get(F.SRC_OFFICIAL_KIND), "")
+            rows.append(
+                f'<li><a href="{e(s[F.SRC_URL])}" target="_blank" rel="noopener noreferrer">{e(s[F.SRC_NAME])} ↗</a>'
+                f'<span>{e(kind)} · 확인일 {fmt_date(s[F.SRC_CHECKED])}</span></li>')
+        notes = sorted({F.OFFICIAL_KIND_NOTES[s.get(F.SRC_OFFICIAL_KIND)] for s in record[F.SOURCES]
+                        if s.get(F.SRC_OFFICIAL_KIND) in F.OFFICIAL_KIND_NOTES})
+        rows += [f"<li><span>{e(n)}</span></li>" for n in notes]
+        return self.section("출처와 확인일", '<ul class="source-list">\n' + lines(rows, 12) + "\n          </ul>"
+                            '\n          <p class="list-empty">일정과 요금은 크루즈 회사 사정에 따라 바뀔 수 있어요. 예약 전에 공식 페이지에서 한 번 더 확인해 주세요</p>')
+
+    def facts_section(self, record):
+        """영상과 카드에 나온 숫자·날짜를 출처와 함께 보여 준다(영상이 말한 내용의 근거)."""
+        facts = [f for f in record.get(F.FACTS) or [] if isinstance(f, dict)]
+        if not facts:
+            return ""
+        rows = []
+        for fact in facts:
+            source = self.source_by_id(record, fact.get(F.ITEM_SRC))
+            rows.append([fact[F.FACT_LABEL], fact[F.FACT_TEXT], self.source_label(source)])
+        return self.section("영상에 나온 숫자와 날짜", self.table(["항목", "내용", "출처"], rows, "영상에 나온 숫자와 날짜"))
+
+    def size_section(self, record, title="크기 비교"):
+        bars = [b for b in record.get(F.SIZE_COMPARE) or [] if isinstance(b, dict)]
+        values = [b.get(F.SIZE_VALUE) for b in bars if isinstance(b.get(F.SIZE_VALUE), (int, float))]
+        if not bars or not values:
+            return ""
+        top = max(values) or 1
+        rows = []
+        for bar in bars:
+            value = bar.get(F.SIZE_VALUE)
+            width = max(2, round(100 * value / top)) if isinstance(value, (int, float)) else 0
+            rows.append(
+                f'<li class="{"is-me" if bar.get(F.SIZE_ME) else ""}"><span class="size-label">{mark(bar.get(F.SIZE_LABEL, ""))}</span>'
+                f'<span class="size-track"><span class="size-fill" style="width:{width}%"></span></span>'
+                f'<span class="size-text">{mark(bar.get(F.SIZE_TEXT) or value)}</span></li>')
+        sources = sorted({self.source_label(self.source_by_id(record, b.get(F.ITEM_SRC))) for b in bars})
+        note = f'\n          <p class="list-empty">출처 {e(", ".join(sources))}</p>'
+        return self.section(title, '<ul class="size-bars">\n' + lines(rows, 12) + "\n          </ul>" + note)
+
+    def tables_section(self, record, skip=()):
+        titles = {F.TABLE: "한눈에 보기", F.COMPARE_TABLE: "한눈에 비교", F.CABIN_TABLE: "객실 종류와 넓이"}
+        parts = []
+        for key, table in named_tables(record):
+            if key in skip:
+                continue
+            label = titles.get(key, "표")
+            parts.append(self.section(label, self.table(table[F.TABLE_COLUMNS], table[F.TABLE_ROWS], record[F.TITLE] + " " + label)))
+        return "\n".join(p for p in parts if p)
+
+    def included_section(self, record):
+        if not (record.get(F.INCLUDED) or record.get(F.NOT_INCLUDED)):
+            return ""
+        return self.section("포함과 별도", (
+            '<div class="two-lists">\n'
+            f'            <div><h3>요금에 포함</h3>{self.bullet_list(record.get(F.INCLUDED)) or "<p class=list-empty>미확인</p>"}</div>\n'
+            f'            <div><h3>따로 내는 것</h3>{self.bullet_list(record.get(F.NOT_INCLUDED)) or "<p class=list-empty>미확인</p>"}</div>\n'
+            "          </div>"))
+
+    def related_section(self, record):
+        rows, seen = [], set()
+        for other_id in record.get(F.RELATED) or []:
+            other = self.by_id.get(other_id)
+            if not other or other_id in seen:
+                continue
+            seen.add(other_id)
+            rows.append(self.link_row(other["_url"], F.KIND_LABEL[other[F.KIND]], other[F.TITLE]))
+        if record[F.KIND] == F.KIND_SHIP:   # 배 소개 → 그 배가 나오는 일정으로 보낸다(13-7)
+            names = {record.get(F.NAME_EN), record.get(F.NAME_KO)} - {None, ""}
+            for other in self.by_kind[F.KIND_SCHEDULE]:
+                ships = {other.get(F.SHIP)} | {s.get(F.SHIP) for s in other.get(F.SAILINGS) or []}
+                if names & ships and not other["_ended"] and other[F.ID] not in seen:
+                    seen.add(other[F.ID])
+                    rows.append(self.link_row(other["_url"], "일정", other[F.TITLE], self.period_text(other)))
+        if not rows:
+            return ""
+        return self.section("함께 보기", '<ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>")
+
+    def videos_section(self, record):
+        mine = [v for v in self.videos if v["_info"] is record]
+        if not mine:
+            return ""
+        rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", v[F.V_TITLE]) for v in mine]
+        return self.section("이 내용을 다룬 영상", '<ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>")
+
+    @staticmethod
+    def link_row(href, tag, title, sub=""):
+        sub_html = f'<span class="row-sub">{e(sub)}</span>' if sub else ""
+        return (f'<li><a href="{e(href)}"><span class="row-tag">{e(tag)}</span>'
+                f'<span class="row-title">{e(title)}{sub_html}</span><span class="row-arrow" aria-hidden="true">→</span></a></li>')
+
+    @staticmethod
+    def section(title, inner):
+        if not inner:
+            return ""
+        return f"        <section>\n          <h2>{e(title)}</h2>\n          {inner}\n        </section>"
+
+    @staticmethod
+    def bullet_list(items, tag="ul"):
+        items = [i for i in items or [] if text_of(i)]
+        if not items:
+            return ""
+        return f"<{tag}>\n" + lines([f"<li>{mark(text_of(i))}</li>" for i in items], 12) + f"\n          </{tag}>"
+
+    @staticmethod
+    def table(columns, rows, label):
+        head = "".join(f"<th>{mark(c)}</th>" for c in columns)
+        # 출처·날짜 칸은 짧아서 한 줄로 둔다(줄이 바뀌면 "바이킹 / 공식"처럼 한 낱말만 내려간다)
+        keep = {i: ' class="cell-keep"' for i, c in enumerate(columns) if c in ("출처", "날짜", "확인일")}
+        body = ["<tr>" + "".join(
+            f"<td{keep.get(i, '')}>{mark(c) if not empty(c) else '미확인'}</td>"
+            for i, c in enumerate(row)) + "</tr>" for row in rows]
+        # 3칸까지는 휴대폰 화면 안에 들어가므로 "좌우로 밀어" 안내를 달지 않는다.
+        wide = len(columns) >= 4
+        hint = '<p class="record-scroll-hint">표를 좌우로 밀어 전체 내용을 확인하세요</p>\n          ' if wide else ""
+        return (
+            f'{hint}<div class="record-table-wrap" tabindex="0" aria-label="{e(label)}{", 좌우로 스크롤 가능" if wide else ""}">\n'
+            f'            <table class="record-table cols-{min(len(columns), 6)}">\n'
+            f"              <thead><tr>{head}</tr></thead>\n"
+            "              <tbody>\n" + lines(body, 16) + "\n              </tbody>\n"
+            "            </table>\n          </div>"
+        )
+
+    def hero(self, record, eyebrow, title, copy, tags=(), under_title="", check_extra=""):
+        tag_html = ""
+        if tags:
+            tag_html = '<div class="record-tags">' + "".join(f'<span class="record-tag">{e(t)}</span>' for t in tags if t) + "</div>\n          "
+        scope = f'\n          <p class="scope-note">{e(record[F.SCOPE_NOTE])}</p>' if record.get(F.SCOPE_NOTE) else ""
+        return (
+            '    <section class="page-hero info-hero">\n'
+            '      <div class="narrow">\n'
+            f'          <p class="eyebrow">{e(eyebrow)}</p>\n'
+            f"          {tag_html}<h1 class=\"display\">{e(title)}</h1>{under_title}\n"
+            f'          <p class="page-hero-copy">{e(copy)}</p>{scope}\n'
+            f"          {self.check_line(record, check_extra)}\n"
+            "      </div>\n"
+            "    </section>"
+        )
+
+    def recheck_banner(self, record):
+        if record["_status"] != F.STATUS_RECHECK:
+            return ""
+        return ('        <p class="recheck-banner">이 내용은 다시 확인하는 중이에요. '
+                "공식 페이지의 최신 안내를 먼저 봐 주세요</p>")
+
+    def info_page(self, record, hero, sections, body_attrs=""):
+        body = "\n".join(s for s in sections if s)
+        main = (
+            f"{hero}\n{self.kakao_inline('top')}\n"
+            '    <section class="section section-paper info-section">\n'
+            '      <div class="info-body">\n'
+            f"{body}\n"
+            "      </div>\n"
+            "    </section>\n"
+            f"{self.kakao_inline('bottom')}"
+        )
+        self.page(record["_url"].lstrip("/"), main, record[F.TITLE], record[F.SUMMARY],
+                  lastmod=str(record.get(F.UPDATED_AT) or record[F.CHECKED_AT])[:10], body_attrs=body_attrs)
+
+    # ── ① 일정 ────────────────────────────────────────────────────────
+    @staticmethod
+    def route_text(record):
+        if record.get(F.SAILINGS):
+            return f"일정 {len(record[F.SAILINGS])}개"
+        a, b = record[F.EMBARK_PORT], record[F.DISEMBARK_PORT]
+        return f"{a} 왕복" if a == b else f"{a} → {b}"
+
+    @staticmethod
+    def ship_with_line(item):
+        """배 이름에 선사 이름이 이미 들어 있으면("MSC 벨리시마") 선사를 다시 붙이지 않는다."""
+        ship, line = str(item.get(F.SHIP) or ""), str(item.get(F.LINE) or "")
+        return ship if not line or line.lower() in ship.lower() else f"{ship} · {line}"
+
+    @staticmethod
+    def ship_text(record):
+        if record.get(F.SAILINGS):
+            ships = []
+            for s in record[F.SAILINGS]:
+                if s.get(F.SHIP) not in ships:
+                    ships.append(s.get(F.SHIP))
+            return " · ".join(ships)
+        return Site.ship_with_line(record)
+
+    def period_text(self, record):
+        if record.get(F.SAILINGS):
+            dates = depart_dates(record)
+            return f"{fmt_date(dates[0])}–{fmt_date(dates[-1])} · {len(record[F.SAILINGS])}번 출발"
+        nights = self.nights(record)
+        return fmt_range(record[F.DEPART_DATE], record[F.RETURN_DATE]) + (f" · {nights}박" if nights else "")
+
+    @staticmethod
+    def depart_attr(record):
+        return ",".join(d.isoformat() for d in depart_dates(record))
+
+    @staticmethod
+    def nights(record):
+        if record.get(F.NIGHTS):
+            return record[F.NIGHTS]
+        a, b = parse_date(record.get(F.DEPART_DATE)), parse_date(record.get(F.RETURN_DATE))
+        return (b - a).days if a and b else None
+
+    @staticmethod
+    def priced_fares(record):
+        return [f for f in record.get(F.FARES) or [] if not empty(f.get(F.FARE_AMOUNT))]
+
+    def fare_conditions(self, fare, record=None):
+        parts = []
+        if fare.get(F.FARE_OCCUPANCY):
+            parts.append(f"{fare[F.FARE_OCCUPANCY]} 기준")
+        parts.append(f"세금·항구 이용료 {yes_no(fare.get(F.FARE_TAX))}")
+        parts.append(f"팁 {yes_no(fare.get(F.FARE_TIP))}")
+        if fare.get(F.FARE_VALID_FOR):
+            parts.append(f"{fare[F.FARE_VALID_FOR]} 출발 기준")
+        parts.append(f"확인일 {fmt_date(fare.get(F.FARE_CHECKED))}")
+        return " · ".join(parts)
+
+    @staticmethod
+    def fare_amount(fare):
+        text = money(fare.get(F.FARE_AMOUNT), fare.get(F.FARE_CURRENCY))
+        return text + ("부터" if fare.get(F.FARE_PRICE_KIND) == "from" else "")
+
+    def schedule_card(self, record):
+        ended = record["_ended"]
+        nights = self.nights(record)
+        priced = self.priced_fares(record)
+        if priced:
+            fare = min(priced, key=lambda f: float(f[F.FARE_AMOUNT]))
+            fare_html = (f'<p class="sched-card-fare">{e(fare[F.FARE_CABIN])} {e(fare[F.FARE_PER])} '
+                         f'{self.fare_amount(fare)}'
+                         f"<small>{e(self.fare_conditions(fare))}</small></p>")
+        else:
+            fare_html = '<p class="sched-card-fare">요금 미확인<small>공식 페이지에서 확인해 주세요</small></p>'
+        if ended:
+            fare_html = ""
+        label = "마지막 확인" if record["_status"] != F.STATUS_OK else "확인일"
+        source = self.source_label(record[F.SOURCES][0])
+        sailings = record.get(F.SAILINGS)
+        route = record[F.TITLE] if sailings else self.route_text(record)
+        top_bits = [f"<span>{fmt_date(record['_next'])}</span>"]
+        if sailings:
+            top_bits.append(f"<span>{len(sailings)}번 출발</span>")
+        elif nights:
+            top_bits.append(f"<span>{nights}박</span>")
+        if record.get(F.KOREA_DEPARTURE):
+            top_bits.append("<span>한국 출발</span>")
+        return (
+            f'<li class="sched-card{" is-ended" if ended else ""}" data-depart="{self.depart_attr(record)}">'
+            f'<a href="{record["_url"]}">'
+            '<div class="sched-card-top">'
+            f'<span class="dday{" is-ended" if ended else ""}" data-dday>{dday_text(record["_next"].isoformat(), self.today)}</span>'
+            + "".join(top_bits) + "</div>"
+            f'<p class="sched-card-route">{e(route)}</p>'
+            f'<p class="sched-card-ship">{e(self.ship_text(record))}</p>'
+            f'<div data-hide-when-ended>{fare_html}</div>'
+            f'<p class="sched-card-check">{label} {fmt_date(record[F.CHECKED_AT])} · 출처 {e(source)}</p>'
+            "</a></li>"
+        )
+
+    def itinerary_table(self, record):
+        third = "주요 일정" if record.get(F.CRUISE_TYPE) == "탐험" else "도착·떠나는 시각"
+        rows = []
+        for row in record[F.ITINERARY]:
+            arrive, depart, note = row.get(F.IT_ARRIVE), row.get(F.IT_DEPART), row.get(F.IT_NOTE)
+            if arrive and depart:
+                what = f"{arrive}–{depart}"
+            elif depart:
+                what = f"{depart} 떠남"
+            elif arrive:
+                what = f"{arrive} 도착"
+            else:
+                what = ""
+            if note:
+                what = f"{what} · {note}" if what else note
+            rows.append(f"<tr><td class=\"cell-keep\">{fmt_day(row[F.IT_DATE], row.get(F.IT_DATE_END))}</td><td>{e(row[F.IT_PORT])}</td><td>{e(what or '—')}</td></tr>")
+        return (
+            f'<div class="record-table-wrap" tabindex="0" aria-label="{e(record[F.TITLE])} 일정표">\n'
+            '            <table class="record-table cols-3">\n'
+            f"              <thead><tr><th>날짜</th><th>들르는 곳</th><th>{third}</th></tr></thead>\n"
+            "              <tbody>\n" + lines(rows, 16) + "\n              </tbody>\n"
+            "            </table>\n          </div>"
+        )
+
+    def sailings_table(self, record):
+        rows = []
+        for s in record[F.SAILINGS]:
+            end = s.get(F.RETURN_DATE) or s.get(F.SAIL_ARRIVE)
+            when = fmt_range(s[F.DEPART_DATE], end) if end else fmt_date(s[F.DEPART_DATE])
+            nights = s.get(F.NIGHTS) or ((parse_date(end) - parse_date(s[F.DEPART_DATE])).days if parse_date(end) else None)
+            route = " → ".join(s.get(F.SAIL_ROUTE) or [s[F.EMBARK_PORT], s[F.DISEMBARK_PORT]])
+            note = f" ({s[F.SAIL_NOTE]})" if s.get(F.SAIL_NOTE) else ""
+            source = self.source_label(self.source_by_id(record, s.get(F.ITEM_SRC)))
+            rows.append([when + (f" · {nights}박" if nights else ""), self.ship_with_line(s),
+                         f"{s[F.EMBARK_PORT]} → {s[F.DISEMBARK_PORT]}", route + note, source])
+        return self.table(["날짜", "배", "타는 곳 → 내리는 곳", "들르는 곳", "출처"], rows, record[F.TITLE] + " 일정 목록")
+
+    def fares_block(self, record):
+        fares = record.get(F.FARES) or []
+        if not fares:
+            return '<p class="list-empty">요금 미확인 — 공식 페이지에서 확인해 주세요</p>'
+        rows = []
+        for fare in fares:
+            amount = self.fare_amount(fare) if not empty(fare.get(F.FARE_AMOUNT)) else "미확인"
+            basis = " · ".join(str(x) for x in (fare.get(F.FARE_PER), fare.get(F.FARE_OCCUPANCY)) if x) or None
+            source = self.source_label(self.source_by_id(record, fare.get(F.FARE_SOURCE)))
+            rows.append([fare.get(F.FARE_CABIN), amount, basis, yes_no(fare.get(F.FARE_TAX)),
+                         yes_no(fare.get(F.FARE_TIP)), fare.get(F.FARE_VALID_FOR), fmt_date(fare.get(F.FARE_CHECKED)), source])
+        return self.table(["객실", "요금", "기준", "세금·항구 이용료", "팁", "떠나는 날", "확인일", "출처"], rows, "요금과 조건")
+
+    def book_box(self, record):
+        affiliate = record.get(F.AFFILIATE) or {}
+        if not self.config.get("affiliate_enabled") or not affiliate.get(F.AFF_URL) or record["_ended"]:
+            return ""
+        return (
+            '        <section data-hide-when-ended>\n'
+            '          <div class="book-box">\n'
+            f'            <a class="button button-primary" href="{e(affiliate[F.AFF_URL])}" target="_blank" '
+            f'rel="sponsored noopener" data-track="affiliate_click" data-place="{e(record[F.SLUG])}">'
+            f'예약은 등록 여행사에서: {e(affiliate[F.AFF_PARTNER])} ↗</a>\n'
+            f'            <p class="affiliate-note"><strong>제휴 링크</strong> · {e(affiliate[F.AFF_DISCLOSURE])}</p>\n'
+            "          </div>\n"
+            "        </section>"
+        )
+
+    def render_schedule(self, record):
+        ended = record["_ended"]
+        sailings = record.get(F.SAILINGS)
+        tags = ["한국 출발" if record.get(F.KOREA_DEPARTURE) else "해외 출발", record.get(F.CRUISE_TYPE)]
+        official = f'\n          <p class="official-name">{e(record[F.OFFICIAL_NAME])}</p>' if record.get(F.OFFICIAL_NAME) else ""
+        dday = f'<span class="dday{" is-ended" if ended else ""}" data-dday>{dday_text(record["_next"].isoformat(), self.today)}</span>'
+        hero = self.hero(record, "일정", record[F.TITLE], record[F.SUMMARY], tags, official, dday)
+        if sailings:
+            meta = self.section("일정 목록", self.sailings_table(record))
+        else:
+            meta = (
+                '        <dl class="record-meta">\n'
+                f"          <div><dt>배</dt><dd>{e(record[F.SHIP])}</dd></div>\n"
+                f"          <div><dt>일정</dt><dd>{self.period_text(record)}</dd></div>\n"
+                f"          <div><dt>타는 곳 → 내리는 곳</dt><dd>{e(self.route_text(record))}</dd></div>\n"
+                "        </dl>"
+            )
+        ended_banner = (f'        <p class="ended-banner" data-show-when-ended{"" if ended else " hidden"}>'
+                        "떠나는 날이 지난 일정이에요. 기록으로 남겨 뒀어요</p>")
+        days = ""
+        if record.get(F.ITINERARY):
+            first = parse_date(record[F.ITINERARY][0].get(F.IT_DATE))
+            title = f"날짜별 일정 ({fmt_date(first)}에 떠나는 배)" if sailings and first else "날짜별 일정"
+            days = self.section(title, self.itinerary_table(record))
+        fares = ""
+        if not ended and (record.get(F.FARES) or not sailings):
+            fares = f'        <section data-hide-when-ended>\n          <h2>요금과 조건</h2>\n          {self.fares_block(record)}\n        </section>'
+        self.info_page(record, hero, [
+            ended_banner, self.recheck_banner(record), meta, days,
+            fares, self.included_section(record), self.book_box(record),
+            # 묶음 일정의 table은 위 "일정 목록"과 같은 내용이라 다시 싣지 않는다.
+            self.tables_section(record, skip=(F.TABLE,) if sailings else ()),
+            self.size_section(record, "숫자로 보기"), self.facts_section(record),
+            self.videos_section(record), self.related_section(record), self.sources_section(record),
+        ], body_attrs=f' data-depart="{self.depart_attr(record)}"')
+
+    # ── ② 배 ──────────────────────────────────────────────────────────
+    def render_ship(self, record):
+        name_en = f'\n          <p class="official-name">{e(record[F.NAME_EN])}</p>' if record.get(F.NAME_EN) else ""
+        hero = self.hero(record, "배 안내", record[F.TITLE], record[F.SUMMARY], [record[F.LINE]], name_en)
+
+        def num(value, unit):
+            return f"{value:,}{unit}" if isinstance(value, (int, float)) else value
+
+        spec = [
+            ("크루즈 회사", record.get(F.LINE)), ("만든 해", record.get(F.BUILT_YEAR)), ("고친 해", record.get(F.REFIT_YEAR)),
+            ("배 크기(총톤수)", num(record.get(F.GROSS_TONNAGE), "톤")), ("길이", num(record.get(F.LENGTH_M), "m")),
+            ("탈 수 있는 손님", num(record.get(F.PASSENGERS), "명")), ("일하는 사람", num(record.get(F.CREW), "명")),
+            ("층수", record.get(F.DECKS)),
+        ]
+        spec = [[k, v] for k, v in spec if not empty(v)]
+        calls = record.get(F.KOREA_CALLS) or []
+        calls_html = ""
+        if calls:
+            rows = [[fmt_date(c.get(F.CALL_DATE)) if c.get(F.CALL_DATE) else "—", text_of(c)] if isinstance(c, dict)
+                    else ["—", c] for c in calls]
+            calls_html = self.section("한국과 관련된 일정", self.table(["날짜", "내용"], rows, "한국 관련 일정"))
+        self.info_page(record, hero, [
+            self.recheck_banner(record),
+            self.section("기본 정보", self.table(["항목", "내용"], spec, "기본 정보")) if spec else "",
+            self.size_section(record), self.tables_section(record),
+            self.section("객실 종류", self.bullet_list(record.get(F.CABIN_TYPES))),
+            self.section("눈에 띄는 점", self.bullet_list(record.get(F.HIGHLIGHTS))),
+            calls_html, self.facts_section(record), self.videos_section(record), self.related_section(record),
+            self.sources_section(record),
+        ])
+
+    # ── ③ 선사·종류 ───────────────────────────────────────────────────
+    def render_line(self, record):
+        hero = self.hero(record, "회사·종류", record[F.TITLE], record[F.SUMMARY], [record[F.SUBJECT]])
+        ships = [self.by_id[i] for i in record.get(F.SHIPS) or [] if i in self.by_id]
+        ship_rows = [self.link_row(s["_url"], "배", s[F.TITLE]) for s in ships]
+        fits = record.get(F.FITS) or []
+        fits_html = ""
+        if fits and all(isinstance(f, dict) for f in fits):
+            fits_html = self.table(["이런 분께", "맞는 쪽"], [[f.get(F.FIT_WHO), f.get(F.FIT_PICK)] for f in fits], "이런 분께 맞습니다")
+        elif fits:
+            fits_html = self.bullet_list([f"{f.get(F.FIT_WHO)} → {f.get(F.FIT_PICK)}" if isinstance(f, dict) else f for f in fits])
+        self.info_page(record, hero, [
+            self.recheck_banner(record),
+            self.tables_section(record),
+            self.section("이런 분께 맞습니다", fits_html),
+            self.size_section(record),
+            self.section("이 회사의 배", '<ul class="link-rows">\n' + lines(ship_rows, 12) + "\n          </ul>" if ship_rows else ""),
+            self.facts_section(record), self.videos_section(record), self.related_section(record), self.sources_section(record),
+        ])
+
+    # ── ④ 기초 설명 ───────────────────────────────────────────────────
+    def render_guide(self, record):
+        hero = self.hero(record, "가이드", record[F.QUESTION], record[F.SUMMARY])
+        table = record.get(F.TABLE)
+        body = "\n          ".join(f"<p>{mark(text_of(p))}</p>" for p in record.get(F.BODY) or [])
+        self.info_page(record, hero, [
+            self.recheck_banner(record),
+            f'        <section>\n          <p class="answer-short">{mark(record[F.ANSWER_SHORT])}</p>\n        </section>',
+            self.section("근거", self.table(table[F.TABLE_COLUMNS], table[F.TABLE_ROWS], record[F.QUESTION]) if table else ""),
+            self.included_section(record),
+            self.tables_section(record, skip=(F.TABLE,)), self.size_section(record),
+            self.section("예외", self.bullet_list(record.get(F.EXCEPTIONS))),
+            self.section("조금 더", body),
+            self.facts_section(record), self.videos_section(record), self.related_section(record), self.sources_section(record),
+        ])
+
+    # ── ⑤ 준비·절차 ───────────────────────────────────────────────────
+    def render_prep(self, record):
+        hero = self.hero(record, "준비", record[F.TITLE], record[F.SUMMARY])
+        steps = []
+        for step in record[F.STEPS]:
+            when = f'<span class="step-when">{e(step[F.STEP_WHEN])}</span>' if step.get(F.STEP_WHEN) else ""
+            detail = f"<p>{mark(step[F.STEP_DETAIL])}</p>" if step.get(F.STEP_DETAIL) else ""
+            steps.append(f"<li><div><h3>{mark(step[F.STEP_TITLE])}</h3>{detail}{when}</div></li>")
+        miss = ""
+        if record.get(F.EASY_TO_MISS):
+            miss = f'        <section>\n          <div class="callout"><strong>놓치기 쉬운 것</strong><p>{mark(text_of(record[F.EASY_TO_MISS]))}</p></div>\n        </section>'
+        links = [f'<a href="{e(l[F.LINK_URL])}" target="_blank" rel="noopener noreferrer">{e(l[F.LINK_NAME])} ↗</a>'
+                 for l in record.get(F.OFFICIAL_LINKS) or []]
+        note = f'<p class="list-empty">{e(record[F.RULE_CHANGE_NOTE])}</p>' if record.get(F.RULE_CHANGE_NOTE) else ""
+        self.info_page(record, hero, [
+            self.recheck_banner(record),
+            self.section("순서", '<ol class="steps">\n' + lines(steps, 12) + "\n          </ol>"),
+            miss,
+            self.section("공식 안내", ('<nav class="official-links" aria-label="공식 안내">' + "".join(links) + "</nav>" if links else "") + note),
+            self.tables_section(record), self.facts_section(record),
+            self.videos_section(record), self.related_section(record), self.sources_section(record),
+        ])
+
+    # ── 목록 ──────────────────────────────────────────────────────────
+    def sorted_schedules(self):
+        items = self.by_kind[F.KIND_SCHEDULE]
+        upcoming = sorted([r for r in items if not r["_ended"]], key=lambda r: r["_next"])
+        past = sorted([r for r in items if r["_ended"]], key=lambda r: r["_next"], reverse=True)
+        return upcoming, past
+
+    def list_hero(self, kind):
+        return (
+            '    <section class="page-hero">\n'
+            '      <div class="narrow">\n'
+            f'          <p class="eyebrow">{e(F.KIND_LABEL[kind])}</p>\n'
+            f'          <h1 class="display">{e(F.KIND_LIST_TITLE[kind])}</h1>\n'
+            f'          <p class="page-hero-copy">{e(F.KIND_LIST_COPY[kind])}</p>\n'
+            "      </div>\n"
+            "    </section>"
+        )
+
+    def render_lists(self):
+        for kind in F.KINDS:
+            items = self.by_kind[kind]
+            if not items:
+                continue   # 정보가 없는 종류는 목록도 메뉴도 만들지 않는다.
+            if kind == F.KIND_SCHEDULE:
+                upcoming, past = self.sorted_schedules()
+                parts = []
+                if upcoming:
+                    parts.append(self.section("다가오는 일정", '<ul class="sched-cards">\n' + lines([self.schedule_card(r) for r in upcoming], 12) + "\n          </ul>"))
+                else:
+                    parts.append(self.section("다가오는 일정", '<p class="list-empty">지금 확인된 다가오는 일정이 없어요</p>'))
+                if past:
+                    parts.append(self.section("지난 일정", '<ul class="sched-cards">\n' + lines([self.schedule_card(r) for r in past], 12) + "\n          </ul>"))
+                body = "\n".join(parts)
+            else:
+                rows = [self.link_row(r["_url"], F.KIND_LABEL[kind], r.get(F.QUESTION) or r[F.TITLE],
+                                      f"{F.STATUS_SHOW[r['_status']]} · 확인일 {fmt_date(r[F.CHECKED_AT])}")
+                        for r in sorted(items, key=lambda r: r[F.TITLE])]
+                body = '        <section>\n          <ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>\n        </section>"
+            main = (f"{self.list_hero(kind)}\n{self.kakao_inline('top')}\n"
+                    '    <section class="section section-paper info-section">\n      <div class="info-body">\n'
+                    f"{body}\n      </div>\n    </section>")
+            self.page(kind, main, F.KIND_LIST_TITLE[kind], F.KIND_LIST_COPY[kind])
+
+    # ── 링크 모음 첫 화면 ─────────────────────────────────────────────
+    def hub_block(self, title, inner, more_href="", more_label=""):
+        more = f'<a href="{more_href}">{e(more_label)} →</a>' if more_href else ""
+        return (
+            '      <section class="hub-block">\n'
+            f'        <div class="hub-block-head"><h2>{e(title)}</h2>{more}</div>\n'
+            f"        {inner}\n"
+            "      </section>"
+        )
+
+    def render_home(self):
+        cfg = self.config
+        blocks = []
+        kakao = f'\n        <div class="kakao-cta">\n          {self.kakao_button("home_top")}\n        </div>' if self.kakao else ""
+        blocks.append(
+            '      <section class="hub-intro">\n'
+            # 쉼표 뒤에서 줄을 바꾼다: "크루즈 궁금한 거, / 대신 찾아봤어요."
+            f'        <h1>{e(cfg["site_tagline"]).replace(", ", ",<br>", 1)}</h1>\n'
+            "        <p>언제 떠나는지, 어떤 배인지, 돈은 얼마나 드는지 공식 자료에서 찾아 확인한 날짜와 같이 정리했어요</p>"
+            f"{kakao}\n"
+            "      </section>"
+        )
+        if self.videos:
+            rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", v[F.V_TITLE], F.KIND_LABEL[v["_info"][F.KIND]])
+                    for v in self.videos[: cfg.get("home_video_count", 5)]]
+            blocks.append(self.hub_block("방금 본 영상", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", "/v", "영상 전체 보기"))
+        upcoming, _ = self.sorted_schedules()
+        if upcoming:
+            # 한국 출발을 먼저, 그 안에서는 떠나는 날이 가까운 순서
+            ordered = sorted(upcoming, key=lambda r: (not r.get(F.KOREA_DEPARTURE), r["_next"]))
+            cards = [self.schedule_card(r) for r in ordered[: cfg.get("home_schedule_count", 3)]]
+            title = "한국 출발 일정" if all(r.get(F.KOREA_DEPARTURE) for r in ordered[: len(cards)]) else "다가오는 일정"
+            blocks.append(self.hub_block(title, '<ul class="sched-cards">\n' + lines(cards, 10) + "\n        </ul>", "/schedule", "일정 전체 보기"))
+        guides = self.by_kind[F.KIND_GUIDE] + self.by_kind[F.KIND_PREP] + self.by_kind[F.KIND_LINE] + self.by_kind[F.KIND_SHIP]
+        if guides:
+            rows = [self.link_row(r["_url"], F.KIND_LABEL[r[F.KIND]], r.get(F.QUESTION) or r[F.TITLE])
+                    for r in guides[: cfg.get("home_guide_count", 6)]]
+            more = "/guide" if self.by_kind[F.KIND_GUIDE] else ""
+            blocks.append(self.hub_block("처음이라면", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", more, "가이드 전체 보기" if more else ""))
+        names = {"youtube": "유튜브", "instagram": "인스타그램", "threads": "스레드"}
+        channels = [(names[k], v) for k, v in (cfg.get("channels") or {}).items() if k in names and is_web_url(v)]
+        if channels:
+            inner = '<div class="channel-links">' + "".join(
+                f'<a href="{e(u)}" target="_blank" rel="noopener" data-track="channel_click" data-place="{e(n)}">{e(n)} ↗</a>' for n, u in channels) + "</div>"
+            blocks.append(self.hub_block("채널", inner))
+        json_ld = json.dumps({
+            "@context": "https://schema.org", "@type": "WebSite", "url": self.site_url + "/",
+            "name": cfg["site_name"], "alternateName": "CruiseLog", "inLanguage": "ko-KR",
+            "description": cfg["site_tagline"],
+            "publisher": {"@type": "Organization", "name": "CruiseLog",
+                          "logo": {"@type": "ImageObject", "url": self.site_url + "/assets/visuals/logo-dark.png"}},
+        }, ensure_ascii=False, indent=2)
+        main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
+        self.page("", main, f"{cfg['site_name']} — {cfg['site_tagline']}",
+                  "한국에서 떠나는 크루즈의 일정과 배, 드는 돈, 준비할 것을 공식 자료에서 찾아 확인한 날짜와 같이 정리했어요",
+                  body_class="hub-page", head_extra=f'  <script type="application/ld+json">\n{json_ld}\n  </script>')
+
+    # ── 영상별 짧은 주소 ──────────────────────────────────────────────
+    def render_videos(self):
+        if not self.videos:
+            return
+        for video in self.videos:
+            info = video["_info"]
+            points = video.get(F.V_KEY_POINTS) or [info[F.SUMMARY]]
+            source = info[F.SOURCES][0]
+            kakao = f'\n        <div class="kakao-cta">\n          {self.kakao_button("v_top")}\n        </div>' if self.kakao else ""
+            main = (
+                '    <div class="hub">\n'
+                '      <section class="hub-intro">\n'
+                f'        <p class="v-number">영상 #{video[F.V_NO]}</p>\n'
+                f"        <h1>{e(video[F.V_TITLE])}</h1>"
+                f"{kakao}\n"
+                '        <ul class="v-points">\n' + lines([f"<li>{e(p)}</li>" for p in points[:3]], 10) + "\n        </ul>\n"
+                f"        {self.check_line(info)}\n"
+                f'        <p class="kakao-note" style="text-align:left">출처 <a href="{e(source[F.SRC_URL])}" target="_blank" rel="noopener noreferrer">{e(source[F.SRC_NAME])} ↗</a></p>\n'
+                '        <div class="v-actions">\n'
+                f'          <a class="button button-dark" href="{info["_url"]}" data-track="v_detail_click">{e(F.KIND_LABEL[info[F.KIND]])} 페이지에서 자세히 보기 →</a>\n'
+                "        </div>\n"
+                "      </section>\n"
+                "    </div>"
+            )
+            # 같은 화면을 플랫폼별 주소로도 만든다: /v/12, /v/12/y, /v/12/i, /v/12/t
+            for suffix in ["", *F.PLATFORM_SUFFIX]:
+                path = f"v/{video[F.V_NO]}" + (f"/{suffix}" if suffix else "")
+                self.page(path, main, video[F.V_TITLE], info[F.SUMMARY], robots="noindex, follow",
+                          canonical=info["_url"], body_class="v-page",
+                          body_attrs=f' data-from="{suffix}"' if suffix else "", in_sitemap=False)
+        rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", v[F.V_TITLE], F.KIND_LABEL[v["_info"][F.KIND]]) for v in self.videos]
+        main = (
+            '    <section class="page-hero">\n      <div class="narrow">\n'
+            '          <p class="eyebrow">영상</p>\n          <h1 class="display">영상별 자료</h1>\n'
+            '          <p class="page-hero-copy">영상에서 말한 내용을 어디서 찾았는지 영상 번호로 볼 수 있어요</p>\n'
+            "      </div>\n    </section>\n"
+            '    <section class="section section-paper info-section">\n      <div class="info-body">\n        <section>\n'
+            '          <ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>\n        </section>\n      </div>\n    </section>"
+        )
+        self.page("v", main, "영상별 자료", "영상에서 말한 내용의 출처와 확인일", robots="noindex, follow", in_sitemap=False)
+
+    # ── 손으로 쓴 본문을 공통 틀에 끼우는 페이지 ──────────────────────
+    def render_static_pages(self):
+        pages = [
+            ("about", "소개", "크루즈 궁금한 거, 대신 찾아봤어요. 크루즈로그가 어디서 어떻게 찾아 정리하는지 적었어요"),
+            ("privacy", "개인정보처리방침", "CruiseLog 웹사이트와 이메일 문의에 적용되는 개인정보 처리 현황을 안내합니다."),
+        ]
+        for name, title, description in pages:
+            main = (BUILD_DIR / "pages" / f"{name}.main.html").read_text(encoding="utf-8").rstrip("\n")
+            if not self.by_kind[F.KIND_SCHEDULE]:
+                main = main.replace('href="/schedule"', 'href="/"')
+            self.page(name, main, title, description)
+
+    # ── 그 밖의 파일 ──────────────────────────────────────────────────
+    def render_sitemap(self):
+        rows = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+        for path, lastmod in sorted(self.sitemap, key=lambda item: (item[0].count("/"), item[0])):
+            loc = self.site_url + (path if path != "/" else "/")
+            rows.append(f"  <url><loc>{e(loc)}</loc><lastmod>{lastmod}</lastmod></url>")
+        rows.append("</urlset>")
+        self.pages["sitemap.xml"] = "\n".join(rows) + "\n"
+        self.pages["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {self.site_url}/sitemap.xml\n"
+
+    def render_manifest(self):
+        shortcuts = []
+        if self.by_kind[F.KIND_SCHEDULE]:
+            shortcuts.append({"name": "크루즈 일정", "short_name": "일정", "url": "/schedule", "icons": [{"src": "/favicon.svg", "sizes": "any"}]})
+        shortcuts.append({"name": "크루즈로그 소개", "short_name": "소개", "url": "/about", "icons": [{"src": "/favicon.svg", "sizes": "any"}]})
+        manifest = {
+            "name": "크루즈로그 (CruiseLog)", "short_name": "크루즈로그", "description": self.config["site_tagline"],
+            "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#F3F0E8",
+            "theme_color": "#0D3B4E", "lang": "ko-KR", "dir": "ltr", "categories": ["travel"],
+            "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],
+            "shortcuts": shortcuts,
+        }
+        self.pages["manifest.json"] = json.dumps(manifest, ensure_ascii=False, indent=2) + "\n"
+
+    def render_vercel_json(self):
+        """손으로 쓴 vercel.json에 꼭 필요한 줄이 있는지만 확인해 덧붙인다. 영상이 늘어도 이 파일은 그대로다."""
+        config = load_json(ROOT / "vercel.json")
+        redirects = [r for r in config.get("redirects", []) if r.get("source") not in ("/verified", "/verified.html")]
+        redirects += [
+            {"source": "/verified", "destination": "/schedule", "permanent": True},
+            {"source": "/verified.html", "destination": "/schedule", "permanent": True},
+        ]
+        config["redirects"] = redirects
+        headers = config.setdefault("headers", [])
+        for source in ("/v(.*)", "/m/(.*)"):
+            if not any(h.get("source") == source for h in headers):
+                headers.insert(2, {"source": source, "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]})
+        self.pages["vercel.json"] = json.dumps(config, ensure_ascii=False, indent=2) + "\n"
+
+    def render_all(self):
+        renderers = {
+            F.KIND_SCHEDULE: self.render_schedule, F.KIND_SHIP: self.render_ship, F.KIND_LINE: self.render_line,
+            F.KIND_GUIDE: self.render_guide, F.KIND_PREP: self.render_prep,
+        }
+        for record in self.records:
+            renderers[record[F.KIND]](record)
+        self.render_lists()
+        self.render_videos()
+        self.render_static_pages()
+        self.render_home()
+        self.render_sitemap()
+        self.render_manifest()
+        self.render_vercel_json()
+
+
+# ════════════════════════════════════════════════════════════════════════
+# ② 임시 폴더에 쓰기
+# ════════════════════════════════════════════════════════════════════════
+def copy_if_changed(source, target):
+    if target.exists() and target.stat().st_size == source.stat().st_size and target.stat().st_mtime >= source.stat().st_mtime:
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(source, target)
+
+
+def write_out(site, out_dir):
+    # 지난번에 만든 페이지는 지우고 새로 쓴다(영상·사진 같은 큰 파일은 그대로 둔다).
+    if out_dir.exists():
+        for path in sorted(out_dir.rglob("*"), reverse=True):
+            relative = path.relative_to(out_dir)
+            if relative.parts and relative.parts[0] in STATIC_DIRS:
+                continue
+            if path.is_file():
+                path.unlink()
+            elif not any(path.iterdir()):
+                path.rmdir()
+    for name in STATIC_DIRS:
+        for source in (ROOT / name).rglob("*"):
+            if source.is_file():
+                copy_if_changed(source, out_dir / source.relative_to(ROOT))
+    for name in STATIC_FILES:
+        if (ROOT / name).exists():
+            copy_if_changed(ROOT / name, out_dir / name)
+    for relative, content in site.pages.items():
+        target = out_dir / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content, encoding="utf-8", newline="\n")
+
+
+# ════════════════════════════════════════════════════════════════════════
+# ③ 결과 검사
+# ════════════════════════════════════════════════════════════════════════
+def resolve(out_dir, path):
+    path = path.split("#")[0].split("?")[0]
+    if path in ("", "/"):
+        return (out_dir / "index.html").exists()
+    clean = path.strip("/")
+    return any((out_dir / candidate).is_file() for candidate in (clean, clean + ".html", clean + "/index.html"))
+
+
+def check_site(site, out_dir, config, log):
+    # 1) 꼭 있어야 하는 파일
+    for required in ["index.html", "about/index.html", "privacy/index.html", "partners/index.html",
+                     "partners/en/index.html", "404.html", "sitemap.xml", "robots.txt", "vercel.json",
+                     "assets/site.css", "assets/hub.css", "assets/live.js"]:
+        if not (out_dir / required).is_file():
+            log.fail(f"꼭 있어야 하는 파일이 없음: {required}")
+
+    # 2) 설정 파일과 사이트맵 문법
+    redirects = set()
+    try:
+        vercel = load_json(out_dir / "vercel.json")
+        redirects = {r["source"] for r in vercel.get("redirects", [])}
+        partner_header = [h for h in vercel.get("headers", []) if h.get("source", "").startswith("/partners")]
+        if not any("noindex" in x.get("value", "") for h in partner_header for x in h.get("headers", [])):
+            log.fail("vercel.json에 파트너 페이지 검색 차단 설정이 없음")
+    except (ValueError, OSError, KeyError) as error:
+        log.fail(f"vercel.json 문법 오류: {error}")
+    try:
+        tree = ElementTree.parse(out_dir / "sitemap.xml")
+        locs = [el.text for el in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
+        for loc in locs:
+            path = urlparse(loc).path
+            if path.startswith(("/partners", "/v/", "/m/")) or path == "/v":
+                log.fail(f"사이트맵에 넣으면 안 되는 주소가 있음: {path}")
+            if not resolve(out_dir, path):
+                log.fail(f"사이트맵의 주소가 실제로 없음: {path}")
+    except (ElementTree.ParseError, OSError) as error:
+        log.fail(f"sitemap.xml 문법 오류: {error}")
+
+    # 3) 파트너 페이지의 검색 차단 표시
+    for name in ("partners/index.html", "partners/en/index.html"):
+        path = out_dir / name
+        if path.is_file() and not re.search(r'<meta name="robots" content="[^"]*noindex', path.read_text(encoding="utf-8")):
+            log.fail(f"파트너 페이지의 검색 차단 표시가 사라짐: {name}")
+
+    # 4) 사이트 안 링크가 전부 열리는지, 페이지 기본 구성이 있는지
+    html_files = [p for p in out_dir.rglob("*.html") if "m" != p.relative_to(out_dir).parts[0]]
+    for path in html_files:
+        text = path.read_text(encoding="utf-8")
+        name = str(path.relative_to(out_dir)).replace("\\", "/")
+        if "{{" in text:
+            log.fail(f"틀의 빈자리가 채워지지 않음: {name}")
+        for target in set(re.findall(r'(?:href|src)="(/[^"]*)"', text)):
+            clean = target.split("#")[0].split("?")[0]
+            if not resolve(out_dir, target) and clean.rstrip("/") not in redirects:
+                log.fail(f"열리지 않는 링크: {name} → {target}")
+        for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', text, re.S):
+            try:
+                json.loads(block)
+            except ValueError:
+                log.fail(f"구조화 데이터 문법 오류: {name}")
+    for relative in site.pages:
+        if not relative.endswith(".html"):
+            continue
+        text = site.pages[relative]
+        if "<title>" not in text or 'rel="canonical"' not in text:
+            log.fail(f"제목이나 대표 주소가 없음: {relative}")
+        if "kakao_click" in text and not site.kakao:
+            log.fail(f"카카오 주소가 없는데 버튼이 만들어짐: {relative}")
+        if 'rel="sponsored' in text and "affiliate-note" not in text:
+            log.fail(f"추천 링크 버튼에 제휴 표시가 없음: {relative}")
+
+    # 5) 정보 페이지마다 출처와 확인일이 화면에 있는지
+    for record in site.records:
+        text = site.pages.get(record["_url"].lstrip("/") + "/index.html", "")
+        if "출처와 확인일" not in text or fmt_date(record[F.CHECKED_AT]) not in text:
+            log.fail(f"출처·확인일 표시가 빠진 페이지: {record['_url']}")
+
+    # 6) 페이지 수가 갑자기 줄지 않았는지
+    count = sum(1 for p in site.pages if p.endswith(".html"))
+    if MANIFEST_PATH.exists():
+        previous = load_json(MANIFEST_PATH).get("page_count", 0)
+        ratio = config.get("deploy", {}).get("min_page_ratio", 0.7)
+        if previous and count < previous * ratio:
+            log.fail(f"페이지 수가 크게 줄었음: 지난번 {previous}장 → 이번 {count}장")
+    return count
+
+
+# ════════════════════════════════════════════════════════════════════════
+# ④ 실제 폴더에 반영
+# ════════════════════════════════════════════════════════════════════════
+def apply_to_root(site, out_dir, count, log):
+    previous = load_json(MANIFEST_PATH).get("files", []) if MANIFEST_PATH.exists() else []
+    current = sorted(site.pages)
+    for relative in current:
+        target = ROOT / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(out_dir / relative, target)
+    for relative in sorted(set(previous + LEGACY_REMOVE) - set(current)):
+        target = ROOT / relative
+        if target.is_file():
+            target.unlink()
+            parent = target.parent
+            while parent != ROOT and not any(parent.iterdir()):
+                parent.rmdir()
+                parent = parent.parent
+    MANIFEST_PATH.write_text(json.dumps({"page_count": count, "files": current}, ensure_ascii=False, indent=1) + "\n",
+                             encoding="utf-8", newline="\n")
+    log.say(f"실제 폴더에 반영: {len(current)}개 파일")
+
+
+# ════════════════════════════════════════════════════════════════════════
+def main():
+    parser = argparse.ArgumentParser(description="크루즈로그 사이트 생성기")
+    parser.add_argument("--samples", action="store_true", help="견본 데이터도 함께 넣는다(미리보기용)")
+    parser.add_argument("--today", help="오늘 날짜를 바꿔서 시험한다(예: 2027-01-05)")
+    parser.add_argument("--from", dest="extra", action="append", default=[],
+                        help="정보 파일 폴더를 더한다(시험용, 반영하지 않음). 폴더 안에 schedule/ ship/ … 이 있어야 한다")
+    parser.add_argument("--out", help="결과를 만들 폴더(기본: _build/_out/site)")
+    parser.add_argument("--apply", action="store_true", help="검사를 통과하면 실제 폴더에 반영한다")
+    args = parser.parse_args()
+
+    log = Log()
+    config = load_json(BUILD_DIR / "config.json")
+    today = parse_date(args.today) or datetime.now(KST).date()
+    out_dir = Path(args.out).resolve() if args.out else OUT_DIR
+    folders = [DATA_DIR] + ([SAMPLE_DIR] if args.samples else []) + [Path(x).resolve() for x in args.extra]
+
+    log.say(f"[{datetime.now(KST):%Y-%m-%d %H:%M}] 사이트 생성 시작 · 기준일 {today}" + (" · 견본 포함" if args.samples else ""))
+    log.say("① 정보 파일 검사")
+    records = prepare_records(load_records(folders, log), config, today, log)
+    videos = load_videos(folders, {r[F.ID]: r for r in records}, log)
+    log.say(f"  통과 {len(records)}건, 영상 {len(videos)}건, 건너뜀 {len(log.skipped)}건")
+
+    log.say("② 전체 생성")
+    site = Site(config, records, videos, today, log)
+    site.render_all()
+    write_out(site, out_dir)
+
+    log.say("③ 결과 검사")
+    count = check_site(site, out_dir, config, log)
+    ended = [r["_url"] for r in records if r["_ended"]]
+    log.say(f"  페이지 {count}장 · 종료된 일정 {len(ended)}건 · 실패 {len(log.errors)}건")
+
+    ok = not log.errors
+    applied = False
+    if args.apply:
+        if args.samples or args.extra:
+            log.say("④ 반영하지 않음: 견본·시험 데이터가 섞여 있다")
+        elif not ok:
+            log.say("④ 반영하지 않음: 결과 검사 실패")
+        elif len(records) < config.get("deploy", {}).get("min_records_to_apply", 3):
+            log.say(f"④ 반영하지 않음: 공개할 정보가 {len(records)}건뿐이다(최소 {config['deploy'].get('min_records_to_apply', 3)}건). 지금 사이트를 빈 화면으로 덮지 않는다")
+        elif config.get("deploy", {}).get("mode") != "live":
+            log.say("④ 반영하지 않음: 연습 모드(config.json의 deploy.mode가 live가 아님)")
+        else:
+            apply_to_root(site, out_dir, count, log)
+            applied = True
+
+    report = {
+        "at": datetime.now(KST).isoformat(timespec="seconds"), "today": today.isoformat(), "ok": ok,
+        "applied": applied, "page_count": count, "records": len(records), "videos": len(videos),
+        "ended": ended, "skipped": log.skipped, "warnings": log.warnings, "errors": log.errors,
+        "kakao_button": bool(site.kakao), "out": str(out_dir),
+    }
+    out_dir.parent.mkdir(parents=True, exist_ok=True)
+    (out_dir.parent / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    LOG_DIR.mkdir(exist_ok=True)
+    with (LOG_DIR / "build.log").open("a", encoding="utf-8") as handle:
+        handle.write("\n".join(log.lines) + "\n\n")
+    log.say("끝: " + ("정상" if ok else "검사 실패 — 반영하면 안 됨"))
+    return 0 if ok else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

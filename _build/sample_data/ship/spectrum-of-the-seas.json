@@ -1,0 +1,44 @@
+{
+  "_note": "견본: 생성기 틀 시험용. 숫자와 문장은 확인되지 않은 자리표시다. 공개 금지.",
+  "id": "SH-0001",
+  "kind": "ship",
+  "slug": "spectrum-of-the-seas",
+  "title": "[견본] 스펙트럼 오브 더 시즈는 어떤 배인가",
+  "summary": "[견본] 배 안내 틀 시험용 요약",
+  "status": "확인됨",
+  "checked_at": "2026-12-01",
+  "line": "Royal Caribbean",
+  "name_ko": "스펙트럼 오브 더 시즈",
+  "name_en": "Spectrum of the Seas",
+  "built_year": "0000",
+  "gross_tonnage": "(자리표시)",
+  "passengers": "(자리표시)",
+  "cabin_types": [
+    "내측",
+    "오션뷰",
+    "발코니",
+    "스위트"
+  ],
+  "highlights": [
+    "(자리표시) 눈에 띄는 점 하나"
+  ],
+  "sources": [
+    {
+      "name": "선사 공식 선박 소개(자리표시)",
+      "url": "https://www.royalcaribbean.com/",
+      "checked_at": "2026-12-01",
+      "id": "s1",
+      "official_kind": "cruise_line"
+    }
+  ],
+  "schema_version": 1,
+  "scope_note": "견본 — 공개 금지",
+  "facts": [
+    {
+      "id": "f1",
+      "label": "견본 숫자",
+      "text": "(자리표시)",
+      "src": "s1"
+    }
+  ]
+}

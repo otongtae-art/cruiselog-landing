@@ -1,0 +1,18 @@
+{
+  "_note": "검사 시험용: 일부러 틀리게 만든 파일. 건너뛰어져야 한다.",
+  "id": "G-9999",
+  "kind": "guide",
+  "slug": "Bad Slug",
+  "title": "최저가 크루즈",
+  "summary": "x",
+  "status": "확인됨",
+  "checked_at": "2026-12-01",
+  "question": "q",
+  "answer_short": "a",
+  "sources": [
+    {
+      "name": "x",
+      "url": "http://insecure.example.com/"
+    }
+  ]
+}

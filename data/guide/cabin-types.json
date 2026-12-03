@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "id": "gde-cabin-types",
+  "kind": "guide",
+  "slug": "cabin-types",
+  "title": "크루즈 객실 네 종류: 인사이드·오션뷰·발코니·스위트",
+  "summary": "창과 발코니로 나뉘는 객실 네 종류, MSC 벨리시마 객실 넓이 예",
+  "status": "확인됨",
+  "checked_at": "2026-12-02",
+  "recheck_due": "2027-03-02",
+  "scope_note": "MSC 공식 안내 기준(흔들림은 로얄캐리비안 안내)",
+  "sources": [
+    {
+      "id": "msc-faq",
+      "name": "MSC Cruises 공식 FAQ — Cabins",
+      "short": "MSC 공식 FAQ",
+      "url": "https://www.msccruises.com/int/faq/cabins",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "External cabins feature a porthole or a balcony, while internal ones do not."
+    },
+    {
+      "id": "msc-cabin",
+      "name": "MSC Cruises 공식 — MSC Bellissima Cabins & Suites",
+      "short": "MSC 공식",
+      "url": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima/cabins-suites",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Surface 10 sqm, deck 5-14 (single use)"
+    },
+    {
+      "id": "rc-rooms",
+      "name": "Royal Caribbean 공식 — What Are the Best Rooms on a Cruise Ship",
+      "short": "로얄캐리비안 공식",
+      "url": "https://www.royalcaribbean.com/guides/what-are-the-best-rooms-on-a-cruise-ship",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "They have the least movement."
+    }
+  ],
+  "question": "크루즈 객실은 어떻게 나뉘나요?",
+  "answer_short": "창이 없으면 인사이드, 창이 있으면 오션뷰, 발코니가 있으면 발코니·스위트",
+  "table": {
+    "columns": [
+      "종류",
+      "바깥 쪽",
+      "벨리시마 넓이 예"
+    ],
+    "widths": [
+      0.9,
+      1.15,
+      1.45
+    ],
+    "rows": [
+      [
+        "인사이드",
+        "창 없음",
+        "15㎡"
+      ],
+      [
+        "오션뷰",
+        "창 있음",
+        "16㎡"
+      ],
+      [
+        "발코니",
+        "[발코니]",
+        "17㎡ + 발코니 4㎡"
+      ],
+      [
+        "스위트",
+        "[발코니]",
+        "25㎡ + 발코니 6㎡"
+      ]
+    ]
+  },
+  "size_compare": [
+    {
+      "label": "1인용 스튜디오 인사이드",
+      "value": 10,
+      "text": "10㎡",
+      "src": "msc-cabin"
+    },
+    {
+      "label": "디럭스 인사이드",
+      "value": 15,
+      "text": "15㎡",
+      "src": "msc-cabin"
+    },
+    {
+      "label": "디럭스 오션뷰",
+      "value": 16,
+      "text": "16㎡",
+      "src": "msc-cabin"
+    },
+    {
+      "label": "디럭스 발코니(발코니 빼고)",
+      "value": 17,
+      "text": "17㎡",
+      "src": "msc-cabin"
+    },
+    {
+      "label": "프리미엄 스위트 아우레아",
+      "value": 25,
+      "text": "25㎡",
+      "src": "msc-cabin"
+    },
+    {
+      "label": "요트클럽 로열 스위트",
+      "value": 58,
+      "text": "58㎡",
+      "me": true,
+      "src": "msc-cabin"
+    }
+  ],
+  "facts": [
+    {
+      "id": "def",
+      "label": "MSC 객실 구분",
+      "text": "바깥 객실은 창이나 발코니가 있고, 안쪽 객실은 없음",
+      "src": "msc-faq"
+    },
+    {
+      "id": "min",
+      "label": "벨리시마 가장 작은 객실(1인용)",
+      "text": "10㎡",
+      "value": 10,
+      "src": "msc-cabin"
+    },
+    {
+      "id": "max",
+      "label": "벨리시마 요트클럽 로열 스위트",
+      "text": "58㎡",
+      "value": 58,
+      "src": "msc-cabin"
+    },
+    {
+      "id": "mid",
+      "label": "흔들림이 가장 적은 곳",
+      "text": "배 가운데 객실",
+      "src": "rc-rooms"
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "같은 종류의 방이어도 넓이·배치·가구는 다를 수 있음",
+      "src": "msc-cabin"
+    },
+    {
+      "text": "MSC는 같은 객실도 [서비스 묶음]에 따라 값이 다름",
+      "src": "msc-faq"
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "id": "gde-whats-included",
+  "kind": "guide",
+  "slug": "whats-included",
+  "title": "크루즈 요금에 들어 있는 것, 따로 내는 것",
+  "summary": "로얄캐리비안 공식 안내 기준 포함·별도 항목과 MSC 아시아 일정의 선상 봉사료",
+  "status": "확인됨",
+  "checked_at": "2026-12-02",
+  "recheck_due": "2027-03-02",
+  "scope_note": "로얄캐리비안·MSC 공식 안내 기준",
+  "sources": [
+    {
+      "id": "rc-incl",
+      "name": "Royal Caribbean 공식 — What Is Included on a Cruise?",
+      "short": "로얄캐리비안 공식",
+      "url": "https://www.royalcaribbean.com/guides/what-is-included-on-a-cruise",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Guided shore excursions in every port are booked separately"
+    },
+    {
+      "id": "msc-hsc",
+      "name": "MSC Cruises 공식 — Hotel Service Charge",
+      "short": "MSC 공식",
+      "url": "https://www.msccruises.com/int/manage-booking/before-you-go/hotel-service-charge",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Hotel Service Charge is mandatory as an integrated part of the total price"
+    },
+    {
+      "id": "msc-faq",
+      "name": "MSC Cruises 공식 FAQ — Cabins / On board information",
+      "short": "MSC 공식 FAQ",
+      "url": "https://www.msccruises.com/int/faq/cabins",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "Wi-Fi is available on board all of our ships (at a fee)."
+    },
+    {
+      "id": "msc-onboard",
+      "name": "MSC Cruises 공식 FAQ — On board information",
+      "short": "MSC 공식 FAQ",
+      "url": "https://www.msccruises.com/int/faq/on-board-information",
+      "checked_at": "2026-12-02",
+      "official_kind": "cruise_line",
+      "quote": "15% gratuity"
+    }
+  ],
+  "question": "크루즈 요금에 뭐가 들어 있나요?",
+  "answer_short": "객실·기본 식사·공연은 포함, 술·와이파이·항구 관광은 별도",
+  "included": [
+    {
+      "text": "객실",
+      "src": "rc-incl"
+    },
+    {
+      "text": "무료 식당(정찬·뷔페)",
+      "src": "rc-incl"
+    },
+    {
+      "text": "물·커피·차·주스",
+      "src": "rc-incl"
+    },
+    {
+      "text": "극장 공연",
+      "src": "rc-incl"
+    },
+    {
+      "text": "수영장·피트니스",
+      "src": "rc-incl"
+    },
+    {
+      "text": "어린이·청소년 프로그램",
+      "src": "rc-incl"
+    }
+  ],
+  "not_included": [
+    {
+      "text": "술·탄산음료",
+      "src": "rc-incl"
+    },
+    {
+      "text": "유료 식당",
+      "src": "rc-incl"
+    },
+    {
+      "text": "항구 관광",
+      "src": "rc-incl"
+    },
+    {
+      "text": "와이파이",
+      "src": "rc-incl"
+    },
+    {
+      "text": "스파",
+      "src": "rc-incl"
+    },
+    {
+      "text": "룸서비스 요금",
+      "src": "rc-incl"
+    }
+  ],
+  "facts": [
+    {
+      "id": "hsc-asia",
+      "label": "MSC 한·중·일 일정 팁(2세 이상)",
+      "text": "1인 1박 US$18",
+      "value": 18,
+      "unit": "USD",
+      "src": "msc-hsc"
+    },
+    {
+      "id": "hsc-yc",
+      "label": "MSC 요트클럽 아시아 일정",
+      "text": "1인 1박 US$21",
+      "value": 21,
+      "unit": "USD",
+      "src": "msc-hsc"
+    },
+    {
+      "id": "hsc-baby",
+      "label": "2세 미만",
+      "text": "봉사료 없음",
+      "src": "msc-hsc"
+    },
+    {
+      "id": "bar-tip",
+      "label": "MSC 한·중·일 일정, 바에서 음료 살 때",
+      "text": "15%",
+      "value": 15,
+      "unit": "%",
+      "src": "msc-onboard"
+    }
+  ],
+  "exceptions": [
+    {
+      "text": "MSC 와이파이는 유료",
+      "src": "msc-faq"
+    },
+    {
+      "text": "MSC 세탁 서비스는 유료",
+      "src": "msc-faq"
+    },
+    {
+      "text": "바에서 음료 사면 추가 [15%]",
+      "src": "msc-onboard"
+    }
+  ],
+  "body": [
+    "로얄캐리비안 공식 안내는 객실, 무료 식당, 기본 음료, 극장 공연, 수영장과 피트니스, 어린이·청소년 프로그램을 요금에 포함된 것으로 적고 있다.",
+    "술·탄산음료, 유료 식당, 항구 관광, 와이파이, 스파는 따로 낸다.",
+    "MSC는 중국·일본·한국 일정의 팁(봉사료)를 1인 1박 US$18(요트클럽 US$21)로 정하고, 요금 총액의 일부로 받는다. 2세 미만은 받지 않는다."
+  ]
+}
