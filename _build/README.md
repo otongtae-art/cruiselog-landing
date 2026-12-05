@@ -31,3 +31,15 @@ powershell -NoProfile -ExecutionPolicy Bypass -File _build\deploy.ps1 -Practice
 ```powershell
 python _build/build.py --from <폴더> --out _build/_out/site-real   # 폴더 안에 schedule/ ship/ line/ guide/ prep/
 ```
+
+## 정리본(/v/번호)
+- `data/videos.json`의 한 줄 = 정리본 한 장. 칸: `no`(번호), `info_id`(연결할 정보 id), `title`(정리본 제목, `[ ]`는 강조), `dm_kind`(모양).
+  지금 1~5번은 **임시 번호**(`"provisional": true`)다. 장부 번호가 정해지면 `no`만 바꾼다.
+- `dm_kind`: itinerary 일정표 · checklist 체크리스트 · cost 비용 정리 · compare 비교표 · guide 이용 안내 · faq 자주 묻는 질문.
+  비우면 정보 종류로 정한다(일정 → 일정표, 준비 → 이용 안내, 포함·별도가 있으면 비용 정리, 표가 있으면 비교표, 그 밖은 자주 묻는 질문).
+- 한 번호로 `/v/N`(검색에 보임), `/v/N/i`·`/v/N/t`·`/v/N/y`(같은 화면, 검색 차단, 방문 수를 따로 세기 위한 주소)를 만든다.
+  없는 번호는 `vercel.json`의 rewrites로 정리본 목록 `/v`가 열린다.
+- 정리본 한 장 이미지(PNG 1080×1350, 길면 1080×1920)는 크롬을 화면 없이 띄워 만든다. 크롬은 `CHROME` 환경 변수 →
+  `google-chrome`/`chromium` → 윈도우 기본 위치 순서로 찾고, 없으면 이미지 없이 만든다(저장 버튼이 빠지고 미리보기는 기본 이미지).
+  이름에 내용 꼬리표가 붙어(`sheet-xxxxxxxxxx.png`) 내용이 같으면 다시 찍지 않는다. 찍어 둔 것은 `_build/_cache/`(커밋 안 함).
+- 클라우드에서 돌리는 초안: `cloud/site-build.yml.draft`(아직 켜지 않음).

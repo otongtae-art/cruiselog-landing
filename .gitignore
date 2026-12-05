@@ -5,3 +5,4 @@ _build/_out/
 _build/logs/
 __pycache__/
 *.pyc
+_build/_cache/

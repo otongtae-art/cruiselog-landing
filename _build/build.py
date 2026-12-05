@@ -13,11 +13,16 @@ data/ 폴더의 정보 파일(JSON)을 읽어 사이트 전체를 새로 만든�
 끝날 때 돌려주는 값: 0 = 정상, 2 = 결과 검사 실패(반영하면 안 됨)
 """
 import argparse
+import base64
+import hashlib
 import html
 import json
+import os
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
@@ -158,6 +163,11 @@ def text_of(item):
     if isinstance(item, dict):
         return str(item.get(F.ITEM_TEXT) or "")
     return "" if item is None else str(item)
+
+
+def glue_dots(markup):
+    """좁은 칸에서 "물·커피·차" 같은 묶음이 가운뎃점 앞뒤에서 끊기지 않게 이음 글자를 넣는다."""
+    return markup.replace("·", "\u2060·\u2060")
 
 
 def mark(text):
@@ -446,7 +456,9 @@ def load_videos(folders, by_id, log):
             if item.get(F.V_INFO_ID) not in by_id:
                 problems.append(f"연결된 정보가 없거나 검사에서 떨어짐: {item.get(F.V_INFO_ID)}")
             text = " ".join(all_strings(item))
-            problems += [f"금지 문구가 들어 있음: “{p}”" for p in F.BANNED_PHRASES if p in text]
+            problems += [f"금지 문구가 들어 있음: “{p}”" for p in F.BANNED_PHRASES + F.PROMISE_PHRASES if p in text]
+            if item.get(F.V_DM_KIND) and item[F.V_DM_KIND] not in F.DM_KINDS:
+                problems.append(f"정리본 모양 값이 목록에 없음: {item[F.V_DM_KIND]} (쓸 수 있는 값: {', '.join(F.DM_KINDS)})")
             for key in (F.V_YOUTUBE, F.V_INSTAGRAM, F.V_THREADS):
                 if item.get(key) and not is_web_url(item[key]):
                     problems.append(f"{key}: https 웹 주소가 아님")
@@ -480,6 +492,7 @@ class Site:
             log.warn("카카오 채널 주소가 https 웹 주소가 아니어서 버튼을 만들지 않음")
             self.kakao = ""
         self.pages = {}       # 상대 경로 → 내용
+        self.binary = {}      # 상대 경로 → 만들어 둔 파일(정리본 이미지)
         self.sitemap = []     # (주소, 마지막 수정일)
 
     # ── 공통 ──────────────────────────────────────────────────────────
@@ -516,7 +529,7 @@ class Site:
         if self.config.get("analytics_head_html"):
             head.append("  " + self.config["analytics_head_html"])
         nav = self.nav()
-        footer = nav[:-1] + ([("/v", "영상")] if self.videos else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
+        footer = nav[:-1] + ([("/v", "정리본")] if self.videos else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
         current = url_path.rstrip("/") or "/"
 
         def link(href, label, indent):
@@ -550,7 +563,7 @@ class Site:
         for key, value in values.items():
             out = out.replace("{{" + key + "}}", value)
         # 바뀐 스타일·스크립트를 방문자 브라우저가 바로 받도록 파일 내용으로 만든 꼬리표를 붙인다.
-        for asset in ("assets/site.css", "assets/hub.css", "assets/site.js", "assets/live.js"):
+        for asset in ("assets/site.css", "assets/hub.css", "assets/site.js", "assets/live.js", "assets/sheet.js"):
             out = out.replace(f'"/{asset}"', f'"/{asset}?v={asset_version(asset)}"')
         out = re.sub(r"\n{3,}", "\n\n", out)
         self.pages[(path + "/index.html") if path else "index.html"] = out
@@ -663,8 +676,9 @@ class Site:
         mine = [v for v in self.videos if v["_info"] is record]
         if not mine:
             return ""
-        rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", v[F.V_TITLE]) for v in mine]
-        return self.section("이 내용을 다룬 영상", '<ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>")
+        rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
+                              F.DM_KINDS[self.sheet_kind(v)]) for v in mine]
+        return self.section("이 내용의 정리본", '<ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>")
 
     @staticmethod
     def link_row(href, tag, title, sub=""):
@@ -1098,9 +1112,10 @@ class Site:
             "      </section>"
         )
         if self.videos:
-            rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", v[F.V_TITLE], F.KIND_LABEL[v["_info"][F.KIND]])
+            rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
+                                  F.DM_KINDS[self.sheet_kind(v)])
                     for v in self.videos[: cfg.get("home_video_count", 5)]]
-            blocks.append(self.hub_block("방금 본 영상", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", "/v", "영상 전체 보기"))
+            blocks.append(self.hub_block("영상 정리본", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", "/v", "정리본 전체 보기"))
         upcoming, _ = self.sorted_schedules()
         if upcoming:
             # 한국 출발을 먼저, 그 안에서는 떠나는 날이 가까운 순서
@@ -1133,45 +1148,330 @@ class Site:
                   body_class="hub-page", head_extra=f'  <script type="application/ld+json">\n{json_ld}\n  </script>')
 
     # ── 영상별 짧은 주소 ──────────────────────────────────────────────
-    def render_videos(self):
+    # ── 정리본(/v/번호) ────────────────────────────────────────────────
+    # DM 링크가 가리키는 한 장짜리 자료. 휴대폰 첫 화면 안에 제목·핵심 표·확인일이 들어가야 한다
+    # (정리본_페이지_요구사항.md). 공통 틀(머리말·카카오 띠)을 쓰지 않고 따로 가볍게 만든다.
+    @staticmethod
+    def sheet_kind(video):
+        kind = video.get(F.V_DM_KIND)
+        if kind in F.DM_KINDS:
+            return kind
+        info = video["_info"]
+        if info[F.KIND] == F.KIND_SCHEDULE:
+            return "itinerary"
+        if info[F.KIND] == F.KIND_PREP:
+            return "guide"
+        if info.get(F.INCLUDED) or info.get(F.NOT_INCLUDED):
+            return "cost"
+        if any(info.get(k) for k in F.SHEET_TABLE_KEYS) or info[F.KIND] == F.KIND_SHIP:
+            return "compare"
+        return "faq"
+
+    @staticmethod
+    def sheet_title(video):
+        return video.get(F.V_SHEET_TITLE) or video[F.V_TITLE]
+
+    @staticmethod
+    def sh_pairs(pairs, css="sh-pairs"):
+        pairs = [(a, b) for a, b in pairs if not empty(a) and not empty(b)]
+        if not pairs:
+            return ""
+        rows = "".join(f"<div><dt>{mark(a)}</dt><dd>{mark(b)}</dd></div>" for a, b in pairs)
+        return f'<dl class="{css}">{rows}</dl>'
+
+    def sh_table(self, info):
+        for key in F.SHEET_TABLE_KEYS:
+            table = info.get(key)
+            if isinstance(table, dict) and table.get(F.TABLE_COLUMNS) and table.get(F.TABLE_ROWS):
+                return table
+        return None
+
+    def sh_itinerary(self, info):
+        items = []
+        table = info.get(F.TABLE)
+        if isinstance(table, dict) and table.get(F.TABLE_ROWS):
+            for row in table[F.TABLE_ROWS]:
+                cells = [c for c in row if not empty(c)]
+                if cells:
+                    items.append((cells[0], cells[1] if len(cells) > 1 else "", " · ".join(map(str, cells[2:]))))
+        elif info.get(F.SAILINGS):
+            for s in info[F.SAILINGS]:
+                route = s.get(F.SAIL_ROUTE)
+                route = " → ".join(route) if isinstance(route, list) else (
+                    route or f"{s.get(F.EMBARK_PORT, '')} → {s.get(F.DISEMBARK_PORT, '')}")
+                items.append((fmt_date(s.get(F.DEPART_DATE)), s.get(F.SHIP, ""), route))
+        elif info.get(F.ITINERARY):
+            for row in info[F.ITINERARY]:
+                arrive, depart = row.get(F.IT_ARRIVE), row.get(F.IT_DEPART)
+                when = f"{arrive}–{depart}" if arrive and depart else (f"{depart} 떠남" if depart else (f"{arrive} 도착" if arrive else ""))
+                note = row.get(F.IT_NOTE)
+                items.append((fmt_day(row[F.IT_DATE], row.get(F.IT_DATE_END)), row[F.IT_PORT],
+                               " · ".join(x for x in (when, note) if x)))
+        if not items:
+            return ""
+        rows = "".join(
+            f'<li><span class="sh-date">{mark(a)}</span><span class="sh-main">{mark(b)}'
+            + (f'<small>{mark(c)}</small>' if c else "") + "</span></li>" for a, b, c in items)
+        return f'<ol class="sh-list">{rows}</ol>'
+
+    def sh_compare(self, info):
+        parts = []
+        if info[F.KIND] == F.KIND_SHIP:
+            nums = [("배 크기", f"{info[F.GROSS_TONNAGE]:,}톤" if isinstance(info.get(F.GROSS_TONNAGE), int) else ""),
+                    ("길이", f"{info[F.LENGTH_M]:,}m" if isinstance(info.get(F.LENGTH_M), (int, float)) else ""),
+                    ("손님", f"{info[F.PASSENGERS]:,}명" if isinstance(info.get(F.PASSENGERS), int) else ""),
+                    ("일하는 사람", f"{info[F.CREW]:,}명" if isinstance(info.get(F.CREW), int) else "")]
+            nums = [(a, b) for a, b in nums if b]
+            if nums:
+                parts.append('<ul class="sh-nums">' + "".join(
+                    f"<li><span>{e(a)}</span><strong>{e(b)}</strong></li>" for a, b in nums) + "</ul>")
+        table = self.sh_table(info)
+        if table:
+            columns, rows = table[F.TABLE_COLUMNS], table[F.TABLE_ROWS]
+            if info[F.KIND] == F.KIND_SHIP:
+                parts.append(f'<h2 class="sh-h">{mark(columns[0])}별 {mark(columns[-1])}</h2>')
+            if len(columns) <= 2:
+                parts.append(self.sh_pairs([(r[0], r[1] if len(r) > 1 else "") for r in rows]))
+            else:
+                cards = []
+                for row in rows:
+                    dl = "".join(f"<div><dt>{mark(c)}</dt><dd>{mark(v)}</dd></div>"
+                                 for c, v in zip(columns[1:], row[1:]) if not empty(v))
+                    cards.append(f'<li><p class="sh-card-h">{mark(row[0])}</p><dl>{dl}</dl></li>')
+                grid = " is-grid" if len(rows) <= 4 and len(columns) <= 3 else ""
+                parts.append(f'<ul class="sh-cards{grid}">' + "".join(cards) + "</ul>")
+        elif not parts:
+            facts = [f for f in info.get(F.FACTS) or [] if isinstance(f, dict)]
+            parts.append(self.sh_pairs([(f.get(F.FACT_LABEL), f.get(F.FACT_TEXT)) for f in facts[:6]]))
+        return "".join(p for p in parts if p)
+
+    def sh_cost(self, info):
+        parts = []
+        yes = [text_of(i) for i in info.get(F.INCLUDED) or [] if text_of(i)]
+        no = [text_of(i) for i in info.get(F.NOT_INCLUDED) or [] if text_of(i)]
+        if yes or no:
+            def group(title, items, css):
+                if not items:
+                    return ""
+                return (f'<section class="sh-group {css}"><h2 class="sh-h">{e(title)}</h2><ul>'
+                        + "".join(f"<li>{glue_dots(mark(i))}</li>" for i in items) + "</ul></section>")
+            parts.append('<div class="sh-two">' + group("요금에 포함", yes, "is-yes") + group("따로 내는 것", no, "is-no") + "</div>")
+        priced = self.priced_fares(info)
+        if priced:
+            parts.append(self.sh_pairs([(f"{f.get(F.FARE_CABIN, '')} {f.get(F.FARE_PER, '')}".strip(), self.fare_amount(f))
+                                        for f in priced], "sh-pairs sh-money"))
+            parts.append(f'<p class="sh-cond"><b>가격 조건</b> {e(self.fare_conditions(priced[0]))}</p>')
+        money_facts = [f for f in info.get(F.FACTS) or [] if isinstance(f, dict)
+                       and (f.get(F.FACT_UNIT) in ("USD", "KRW", "EUR", "JPY") or re.search(r"(US\$|€|¥|\d원)", str(f.get(F.FACT_TEXT, ""))))]
+        if money_facts:
+            parts.append('<h2 class="sh-h">따로 내는 돈</h2>' + self.sh_pairs(
+                [(f[F.FACT_LABEL], f[F.FACT_TEXT]) for f in money_facts], "sh-pairs sh-money"))
+        return "".join(parts)
+
+    def sh_checklist(self, info, number):
+        steps = [s for s in info.get(F.STEPS) or [] if isinstance(s, dict) and s.get(F.STEP_TITLE)]
+        if not steps:
+            return ""
+        must = [s for s in steps if s.get(F.STEP_NEED) != "nice"]
+        nice = [s for s in steps if s.get(F.STEP_NEED) == "nice"]
+        out = []
+        for title, items, key in (("꼭 챙길 것", must, "m"), ("있으면 좋은 것", nice, "n")):
+            if not items:
+                continue
+            rows = "".join(
+                f'<li><label><input type="checkbox" data-check="{key}{i}">'
+                f'<span>{mark(s[F.STEP_TITLE])}' + (f"<small>{mark(s[F.STEP_DETAIL])}</small>" if s.get(F.STEP_DETAIL) else "")
+                + "</span></label></li>" for i, s in enumerate(items))
+            heading = f'<h2 class="sh-h">{title}</h2>' if nice else ""
+            out.append(f'{heading}<ul class="sh-checklist" data-checklist="{number}">{rows}</ul>')
+        return "".join(out)
+
+    def sh_guide(self, info):
+        steps = [s for s in info.get(F.STEPS) or [] if isinstance(s, dict) and s.get(F.STEP_TITLE)]
+        if steps:
+            rows = "".join(
+                f"<li><b>{mark(s[F.STEP_TITLE])}</b>"
+                + (f'<span class="sh-when">{e(s[F.STEP_WHEN])}</span>' if s.get(F.STEP_WHEN) else "")
+                + (f"<span>{mark(s[F.STEP_DETAIL])}</span>" if s.get(F.STEP_DETAIL) else "") + "</li>" for s in steps)
+            return f'<ol class="sh-steps">{rows}</ol>'
+        body = [b for b in info.get(F.BODY) or [] if text_of(b)]
+        if body:
+            return '<ol class="sh-steps">' + "".join(f"<li><span>{mark(text_of(b))}</span></li>" for b in body) + "</ol>"
+        return ""
+
+    def sh_faq(self, info):
+        items = [(q.get(F.FAQ_Q), q.get(F.FAQ_A)) for q in info.get(F.FAQ) or [] if isinstance(q, dict)]
+        if not items and info.get(F.QUESTION) and info.get(F.ANSWER_SHORT):
+            items = [(info[F.QUESTION], info[F.ANSWER_SHORT])]
+        items = [(q, a) for q, a in items if q and a]
+        if not items:
+            return ""
+        return '<dl class="sh-faq">' + "".join(f"<div><dt>{mark(q)}</dt><dd>{mark(a)}</dd></div>" for q, a in items) + "</dl>"
+
+    def sheet_body(self, video, kind):
+        info, number = video["_info"], video[F.V_NO]
+        makers = {"itinerary": self.sh_itinerary, "compare": self.sh_compare, "cost": self.sh_cost,
+                  "guide": self.sh_guide, "faq": self.sh_faq, "checklist": lambda i: self.sh_checklist(i, number)}
+        body = makers[kind](info)
+        if not body:
+            # 고른 모양에 맞는 자료가 없으면 비교표 → 자주 묻는 질문 → 요약 순서로 채운다.
+            self.log.warn(f"정리본 #{number}: {F.DM_KINDS[kind]} 모양에 쓸 자료가 없어 다른 모양으로 채움")
+            body = self.sh_compare(info) or self.sh_faq(info) or f"<p>{mark(info[F.SUMMARY])}</p>"
+        return body
+
+    def sheet_basis(self, info):
+        scope = (info.get(F.SCOPE_NOTE) or "공식 안내 기준").rstrip(". ")
+        return f"{scope}, {fmt_date(info[F.CHECKED_AT])} 확인"
+
+    def sheet_article(self, video, kind, mark_src):
+        info = video["_info"]
+        host = urlparse(self.site_url).netloc
+        recheck = ""
+        if info["_status"] != F.STATUS_OK:
+            recheck = f'<p class="sheet-status">{e(F.STATUS_SHOW[info["_status"]])} · 공식 페이지를 먼저 봐 주세요</p>'
+        return (
+            '<article class="sheet" id="sheet">'
+            '<header class="sheet-top">'
+            f'<a class="sheet-brand" href="/"><img src="{mark_src}" width="22" height="22" alt="">크루즈로그</a>'
+            f'<p class="sheet-tag">{e(self.config["site_tagline"])}</p>'
+            "</header>"
+            f'<p class="sheet-kind">{e(F.DM_KINDS[kind])}</p>'
+            f'<h1 class="sheet-title">{mark(self.sheet_title(video))}</h1>'
+            f'{recheck}<div class="sheet-body">{self.sheet_body(video, kind)}</div>'
+            '<footer class="sheet-foot">'
+            f'<p class="sheet-basis">{e(self.sheet_basis(info))}</p>'
+            f'<p class="sheet-addr">{e(host)}/v/{video[F.V_NO]}</p>'
+            "</footer></article>"
+        )
+
+    def sheet_extras(self, video):
+        """정리본 아래: 출처 → 관련 정리본 → 카카오 채널 → 제휴(있을 때만)."""
+        info = video["_info"]
+        parts = []
+        rows = []
+        for s in info[F.SOURCES]:
+            kind = F.OFFICIAL_KINDS.get(s.get(F.SRC_OFFICIAL_KIND), "")
+            rows.append(f'<li><a href="{e(s[F.SRC_URL])}" target="_blank" rel="noopener noreferrer">{e(s[F.SRC_NAME])} ↗</a>'
+                        f'<span>{e(kind)} · 확인일 {fmt_date(s[F.SRC_CHECKED])}</span></li>')
+        parts.append('<section class="sheet-more"><h2>출처</h2><ul class="sh-sources">' + "".join(rows) + "</ul>"
+                     '<p class="sh-note">일정과 요금은 크루즈 회사 사정에 따라 바뀔 수 있어요. 예약 전에 공식 페이지에서 한 번 더 확인해 주세요</p></section>')
+        # 관련 정리본 2~3개: 같은 정보·이어진 정보를 먼저, 모자라면 최근 번호로 채운다.
+        related_ids = {info[F.ID], *(info.get(F.RELATED) or [])}
+        others = [v for v in self.videos if v is not video]
+        picked = [v for v in others if v["_info"][F.ID] in related_ids]
+        picked += [v for v in others if v not in picked]
+        picked = picked[:3]
+        if picked:
+            rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
+                                  F.DM_KINDS[self.sheet_kind(v)]) for v in picked]
+            parts.append('<section class="sheet-more"><h2>다른 정리본</h2><ul class="link-rows">' + "".join(rows)
+                         + '</ul><p class="sh-note"><a href="/v">정리본 전체 보기 →</a></p></section>')
+        if self.kakao:
+            parts.append(f'<section class="sheet-more sheet-kakao">{self.kakao_button("sheet")}</section>')
+        affiliate = info.get(F.AFFILIATE) or {}
+        if affiliate.get(F.AFF_URL):
+            parts.append(
+                '<section class="sheet-more sheet-aff">'
+                f'<p class="affiliate-note">{e(F.AD_LINE)}</p>'
+                f'<a class="sh-btn" href="{e(affiliate[F.AFF_URL])}" target="_blank" rel="sponsored noopener" '
+                f'data-track="affiliate_click">{e(affiliate[F.AFF_PARTNER])}에서 예약 알아보기 ↗</a>'
+                f'<p class="sh-note">{e(affiliate[F.AFF_DISCLOSURE])}</p></section>')
+        return "".join(parts)
+
+    def sheet_doc(self, *, title, description, robots, canonical, og_image, body_attrs, main, extra_head=""):
+        css = f"/assets/sheet.css?v={asset_version('assets/sheet.css')}"
+        js = f"/assets/sheet.js?v={asset_version('assets/sheet.js')}"
+        image, width, height = og_image
+        head = [extra_head] if extra_head else []
+        if self.config.get("analytics_head_html"):
+            head.append(self.config["analytics_head_html"])
+        return (
+            '<!DOCTYPE html>\n<html lang="ko">\n<head>\n'
+            '  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n'
+            f"  <title>{e(title)}</title>\n"
+            f'  <meta name="description" content="{e(description)}">\n'
+            '  <meta name="theme-color" content="#0d3b4e">\n'
+            f'  <meta name="robots" content="{robots}">\n'
+            f'  <link rel="canonical" href="{e(self.site_url + canonical)}">\n'
+            '  <meta property="og:type" content="article">\n  <meta property="og:locale" content="ko_KR">\n'
+            f'  <meta property="og:site_name" content="{e(self.config["site_name"])}">\n'
+            f'  <meta property="og:url" content="{e(self.site_url + canonical)}">\n'
+            f'  <meta property="og:title" content="{e(title)}">\n'
+            f'  <meta property="og:description" content="{e(description)}">\n'
+            f'  <meta property="og:image" content="{e(self.site_url + image)}">\n'
+            f'  <meta property="og:image:width" content="{width}">\n  <meta property="og:image:height" content="{height}">\n'
+            '  <meta name="twitter:card" content="summary_large_image">\n'
+            '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
+            f'  <link rel="stylesheet" href="{css}">\n'
+            + "".join(f"  {h}\n" for h in head) +
+            "</head>\n"
+            f'<body class="sheet-page"{body_attrs}>\n'
+            f'<main id="main">\n{main}\n</main>\n'
+            f'<script src="{js}" defer></script>\n'
+            "</body>\n</html>\n"
+        )
+
+    def render_sheets(self):
         if not self.videos:
             return
+        mark_svg = (ROOT / "favicon.svg").read_bytes()
+        mark_data = "data:image/svg+xml;base64," + base64.b64encode(mark_svg).decode()
+        css_text = (ROOT / "assets" / "sheet.css").read_text(encoding="utf-8")
+        chrome = find_chrome()
+        if not chrome:
+            self.log.warn("크롬을 찾지 못해 정리본 이미지(PNG)를 만들지 않음. 저장 버튼과 미리보기 이미지는 기본 이미지로 대신함")
         for video in self.videos:
-            info = video["_info"]
-            points = video.get(F.V_KEY_POINTS) or [info[F.SUMMARY]]
-            source = info[F.SOURCES][0]
-            kakao = f'\n        <div class="kakao-cta">\n          {self.kakao_button("v_top")}\n        </div>' if self.kakao else ""
-            main = (
-                '    <div class="hub">\n'
-                '      <section class="hub-intro">\n'
-                f'        <p class="v-number">영상 #{video[F.V_NO]}</p>\n'
-                f"        <h1>{e(video[F.V_TITLE])}</h1>"
-                f"{kakao}\n"
-                '        <ul class="v-points">\n' + lines([f"<li>{e(p)}</li>" for p in points[:3]], 10) + "\n        </ul>\n"
-                f"        {self.check_line(info)}\n"
-                f'        <p class="kakao-note" style="text-align:left">출처 <a href="{e(source[F.SRC_URL])}" target="_blank" rel="noopener noreferrer">{e(source[F.SRC_NAME])} ↗</a></p>\n'
-                '        <div class="v-actions">\n'
-                f'          <a class="button button-dark" href="{info["_url"]}" data-track="v_detail_click">{e(F.KIND_LABEL[info[F.KIND]])} 페이지에서 자세히 보기 →</a>\n'
-                "        </div>\n"
-                "      </section>\n"
-                "    </div>"
-            )
-            # 같은 화면을 플랫폼별 주소로도 만든다: /v/12, /v/12/y, /v/12/i, /v/12/t
+            info, number = video["_info"], video[F.V_NO]
+            kind = self.sheet_kind(video)
+            title = self.sheet_title(video).replace("[", "").replace("]", "")
+            # ① 정리본 한 장 이미지(1080×1350, 길면 1080×1920)
+            image = None
+            if chrome:
+                image = make_sheet_png(chrome, self.sheet_article(video, kind, mark_data), css_text, number, self.log)
+            if image:
+                png_rel = f"v/{number}/{image.name.split('__', 1)[1]}"
+                self.binary[png_rel] = image
+                og = (f"/{png_rel}", 1080, png_size(image)[1])
+                save = (f'<a class="sh-btn sh-save" href="/{png_rel}" download="cruiselog-{number}.png" data-save>'
+                        "이미지로 저장</a>")
+                save_box = ('<div class="save-box" id="save-box" hidden role="dialog" aria-modal="true" aria-label="정리본 이미지 저장">'
+                            '<div class="save-box-inner"><p>이미지를 길게 눌러 저장해 주세요</p>'
+                            f'<img alt="{e(title)} 정리본 이미지" width="1080" height="{og[2]}">'
+                            '<button type="button" class="sh-btn" data-save-close>닫기</button></div></div>')
+            else:
+                og = ("/og-image.png", 1200, 630)
+                save, save_box = "", ""
+            # ② 페이지
+            ad_top = f'<p class="affiliate-note sheet-ad">{e(F.AD_LINE)}</p>' if (info.get(F.AFFILIATE) or {}).get(F.AFF_URL) else ""
+            actions = (f'<div class="sheet-actions">{save}'
+                       f'<a class="sh-btn sh-ghost" href="{info["_url"]}" data-track="v_detail_click">자세히 보기 →</a></div>')
+            main = ad_top + self.sheet_article(video, kind, "/favicon.svg") + actions + self.sheet_extras(video) + save_box + (
+                '<footer class="sheet-site"><a href="/">크루즈로그</a><a href="/v">정리본 목록</a><a href="/privacy">개인정보처리방침</a></footer>')
+            description = f"{F.DM_KINDS[kind]} · {self.sheet_basis(info)}"
+            canonical = f"/v/{number}"
             for suffix in ["", *F.PLATFORM_SUFFIX]:
-                path = f"v/{video[F.V_NO]}" + (f"/{suffix}" if suffix else "")
-                self.page(path, main, video[F.V_TITLE], info[F.SUMMARY], robots="noindex, follow",
-                          canonical=info["_url"], body_class="v-page",
-                          body_attrs=f' data-from="{suffix}"' if suffix else "", in_sitemap=False)
-        rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", v[F.V_TITLE], F.KIND_LABEL[v["_info"][F.KIND]]) for v in self.videos]
+                path = f"v/{number}" + (f"/{suffix}" if suffix else "")
+                robots = "index, follow, max-image-preview:large" if not suffix else "noindex, follow"
+                attrs = f' data-no="{number}"' + (f' data-from="{suffix}"' if suffix else "")
+                self.pages[path + "/index.html"] = self.sheet_doc(
+                    title=f"{title} — 크루즈로그 정리본", description=description, robots=robots, canonical=canonical,
+                    og_image=og, body_attrs=attrs, main=main)
+            self.sitemap.append((canonical, str(info.get(F.UPDATED_AT) or info[F.CHECKED_AT])[:10]))
+
+        # ③ 정리본 목록 /v (없는 번호도 여기로 온다: vercel.json rewrites)
+        rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
+                              F.DM_KINDS[self.sheet_kind(v)]) for v in self.videos]
         main = (
             '    <section class="page-hero">\n      <div class="narrow">\n'
-            '          <p class="eyebrow">영상</p>\n          <h1 class="display">영상별 자료</h1>\n'
-            '          <p class="page-hero-copy">영상에서 말한 내용을 어디서 찾았는지 영상 번호로 볼 수 있어요</p>\n'
+            '          <p class="eyebrow">정리본</p>\n          <h1 class="display">정리본 목록</h1>\n'
+            '          <p class="page-hero-copy">영상에서 말한 내용을 한 장으로 정리했어요. 번호를 눌러 보세요</p>\n'
+            '          <p class="recheck-banner" id="v-missing" hidden>찾는 번호의 정리본이 아직 없어요. 아래 목록에서 골라 주세요</p>\n'
             "      </div>\n    </section>\n"
             '    <section class="section section-paper info-section">\n      <div class="info-body">\n        <section>\n'
-            '          <ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>\n        </section>\n      </div>\n    </section>"
+            '          <ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>\n        </section>\n      </div>\n    </section>\n"
+            "    <script>if(location.pathname.replace(/\\/+$/,'')!=='/v'){document.getElementById('v-missing').hidden=false}</script>"
         )
-        self.page("v", main, "영상별 자료", "영상에서 말한 내용의 출처와 확인일", robots="noindex, follow", in_sitemap=False)
+        self.page("v", main, "정리본 목록", "영상에서 말한 크루즈 내용을 한 장으로 정리한 자료 목록이에요")
 
     # ── 손으로 쓴 본문을 공통 틀에 끼우는 페이지 ──────────────────────
     def render_static_pages(self):
@@ -1218,10 +1518,16 @@ class Site:
             {"source": "/verified.html", "destination": "/schedule", "permanent": True},
         ]
         config["redirects"] = redirects
-        headers = config.setdefault("headers", [])
-        for source in ("/v(.*)", "/m/(.*)"):
+        # 정리본(/v)은 검색에 보이게 한다(정리본_페이지_요구사항.md). 예전의 검색 차단 줄은 지운다.
+        headers = [h for h in config.get("headers", []) if h.get("source") != "/v(.*)"]
+        config["headers"] = headers
+        for source in ("/m/(.*)",):
             if not any(h.get("source") == source for h in headers):
                 headers.insert(2, {"source": source, "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]})
+        # 없는 정리본 번호는 404 대신 정리본 목록을 보여 준다(있는 파일이 먼저 열린다).
+        rewrites = [r for r in config.get("rewrites", []) if not str(r.get("source", "")).startswith("/v/")]
+        rewrites += [{"source": "/v/:no/:from", "destination": "/v"}, {"source": "/v/:no", "destination": "/v"}]
+        config["rewrites"] = rewrites
         self.pages["vercel.json"] = json.dumps(config, ensure_ascii=False, indent=2) + "\n"
 
     def render_all(self):
@@ -1232,12 +1538,104 @@ class Site:
         for record in self.records:
             renderers[record[F.KIND]](record)
         self.render_lists()
-        self.render_videos()
+        self.render_sheets()
         self.render_static_pages()
         self.render_home()
         self.render_sitemap()
         self.render_manifest()
         self.render_vercel_json()
+
+
+# ════════════════════════════════════════════════════════════════════════
+# 정리본 이미지(PNG): 크롬 화면 없이 띄워 찍는다. 크롬이 없으면 건너뛴다.
+# 윈도우·맥·리눅스(GitHub Actions 러너) 어디서나 같은 방식으로 찾는다.
+# ════════════════════════════════════════════════════════════════════════
+SHEET_CACHE = BUILD_DIR / "_cache" / "sheets"
+SHEET_W = 540                      # CSS 픽셀. 2배로 찍어 1080 폭이 된다
+SHEET_H = (675, 960)               # → 1080×1350, 1080×1920
+SHEET_CAPTURE_VERSION = "2"        # 찍는 방법을 바꾸면 올린다(이미지 이름이 바뀌어 새로 찍힌다)
+
+
+def find_chrome():
+    candidates = [os.environ.get("CHROME")]
+    candidates += [shutil.which(n) for n in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome")]
+    candidates += [r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+                   r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+                   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"]
+    for candidate in candidates:
+        if candidate and Path(candidate).is_file():
+            return candidate
+    return None
+
+
+def png_size(path):
+    head = Path(path).read_bytes()[:24]
+    if head[:8] != b"\x89PNG\r\n\x1a\n":
+        return (0, 0)
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def run_chrome(chrome, args, workdir):
+    command = [chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run",
+               "--no-default-browser-check", "--disable-extensions", f"--user-data-dir={workdir / 'profile'}"]
+    if sys.platform.startswith("linux"):
+        command.append("--no-sandbox")
+    return subprocess.run(command + args, capture_output=True, timeout=90, encoding="utf-8", errors="replace")
+
+
+def sheet_capture_html(article, css_text, height, inner_zoom=1.0):
+    # 줄일 때는 줄인 뒤에도 폭·높이가 꽉 차도록 원래 크기를 그만큼 키운다.
+    fit = f".sheet{{zoom:{inner_zoom:.4f};width:{SHEET_W / inner_zoom:.2f}px!important}}" if inner_zoom < 1 else ""
+    min_h = f"{height / inner_zoom:.2f}px" if height else "0"
+    return (
+        '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">'
+        f"<style>{css_text}</style>"
+        f"<style>html,body{{margin:0;padding:0;background:#fff;width:{SHEET_W}px;overflow:hidden}}"
+        f".sheet{{width:{SHEET_W}px;min-height:{min_h};margin:0;border:0;border-radius:0;box-shadow:none}}{fit}</style>"
+        f'</head><body class="sheet-page is-capture">{article}'
+        "<script>document.title='H'+Math.ceil(document.getElementById('sheet').getBoundingClientRect().height)</script>"
+        "</body></html>"
+    )
+
+
+def make_sheet_png(chrome, article, css_text, number, log):
+    """정리본 한 장을 PNG로 만든다. 내용이 같으면 지난번 파일을 그대로 쓴다(이름에 내용 꼬리표)."""
+    digest = hashlib.sha1((SHEET_CAPTURE_VERSION + article + css_text).encode("utf-8")).hexdigest()[:10]
+    name = f"sheet-{digest}.png"
+    cached = SHEET_CACHE / f"{number}__{name}"
+    if cached.is_file():
+        return cached
+    SHEET_CACHE.mkdir(parents=True, exist_ok=True)
+    published = ROOT / "v" / str(number) / name       # 이미 반영된 같은 내용의 이미지
+    if published.is_file():
+        shutil.copyfile(published, cached)
+        return cached
+    with tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        page = work / "sheet.html"
+        # 1) 높이 재기
+        page.write_text(sheet_capture_html(article, css_text, 0), encoding="utf-8")
+        result = run_chrome(chrome, ["--window-size=540,2000", "--virtual-time-budget=3000", "--dump-dom", page.as_uri()], work)
+        found = re.search(r"<title>H(\d+)</title>", result.stdout or "")
+        if not found:
+            log.warn(f"정리본 #{number}: 이미지 높이를 재지 못해 이미지를 만들지 않음 ({(result.stderr or '').strip()[:120]})")
+            return None
+        natural = int(found.group(1))
+        # 1350에 조금 넘치면(85%까지) 살짝 줄여 1350에 넣고, 그보다 길면 1920으로 찍는다.
+        height = SHEET_H[0] if natural <= SHEET_H[0] / 0.85 else SHEET_H[1]
+        zoom = min(1.0, height / natural)
+        if natural > SHEET_H[1] / 0.85:
+            log.warn(f"정리본 #{number}: 내용이 길어(높이 {natural}) 이미지 안에서 {zoom:.0%}로 줄임")
+        # 2) 찍기(2배 해상도)
+        page.write_text(sheet_capture_html(article, css_text, height, zoom), encoding="utf-8")
+        shot = work / "shot.png"
+        run_chrome(chrome, [f"--window-size={SHEET_W},{height}", "--force-device-scale-factor=2",
+                            "--virtual-time-budget=3000", f"--screenshot={shot}", page.as_uri()], work)
+        if not shot.is_file() or png_size(shot) != (SHEET_W * 2, height * 2):
+            log.warn(f"정리본 #{number}: 이미지 크기가 맞지 않아 쓰지 않음 {png_size(shot) if shot.is_file() else '(파일 없음)'}")
+            return None
+        shutil.copyfile(shot, cached)
+    return cached
 
 
 # ════════════════════════════════════════════════════════════════════════
@@ -1272,6 +1670,10 @@ def write_out(site, out_dir):
         target = out_dir / relative
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8", newline="\n")
+    for relative, source in site.binary.items():
+        target = out_dir / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
 
 
 # ════════════════════════════════════════════════════════════════════════
@@ -1308,7 +1710,7 @@ def check_site(site, out_dir, config, log):
         locs = [el.text for el in tree.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
         for loc in locs:
             path = urlparse(loc).path
-            if path.startswith(("/partners", "/v/", "/m/")) or path == "/v":
+            if path.startswith(("/partners", "/m/")) or re.match(r"^/v/[^/]+/", path):
                 log.fail(f"사이트맵에 넣으면 안 되는 주소가 있음: {path}")
             if not resolve(out_dir, path):
                 log.fail(f"사이트맵의 주소가 실제로 없음: {path}")
@@ -1348,6 +1750,19 @@ def check_site(site, out_dir, config, log):
         if 'rel="sponsored' in text and "affiliate-note" not in text:
             log.fail(f"추천 링크 버튼에 제휴 표시가 없음: {relative}")
 
+    # 5-1) 정리본: 첫 화면 한 장(제목·확인일), 검색 표시, 제휴 표시
+    for video in site.videos:
+        number = video[F.V_NO]
+        for suffix in ["", *F.PLATFORM_SUFFIX]:
+            relative = f"v/{number}" + (f"/{suffix}" if suffix else "") + "/index.html"
+            text = site.pages.get(relative, "")
+            if 'class="sheet-title"' not in text or "확인</p>" not in text:
+                log.fail(f"정리본에 제목이나 확인일이 없음: {relative}")
+            if suffix and "noindex" not in text:
+                log.fail(f"정리본의 플랫폼 주소가 검색에 보이게 되어 있음: {relative}")
+            if (video["_info"].get(F.AFFILIATE) or {}).get(F.AFF_URL) and text.count(F.AD_LINE) < 2:
+                log.fail(f"제휴 링크가 있는 정리본에 [광고] 문장이 맨 위·링크 앞 두 곳에 없음: {relative}")
+
     # 5) 정보 페이지마다 출처와 확인일이 화면에 있는지
     for record in site.records:
         text = site.pages.get(record["_url"].lstrip("/") + "/index.html", "")
@@ -1369,7 +1784,7 @@ def check_site(site, out_dir, config, log):
 # ════════════════════════════════════════════════════════════════════════
 def apply_to_root(site, out_dir, count, log):
     previous = load_json(MANIFEST_PATH).get("files", []) if MANIFEST_PATH.exists() else []
-    current = sorted(site.pages)
+    current = sorted(set(site.pages) | set(site.binary))
     for relative in current:
         target = ROOT / relative
         target.parent.mkdir(parents=True, exist_ok=True)

@@ -47,15 +47,6 @@
       ]
     },
     {
-      "source": "/v(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex"
-        }
-      ]
-    },
-    {
       "source": "/:path*\\.png",
       "headers": [
         {
@@ -148,6 +139,16 @@
       "source": "/verified.html",
       "destination": "/schedule",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/v/:no/:from",
+      "destination": "/v"
+    },
+    {
+      "source": "/v/:no",
+      "destination": "/v"
     }
   ]
 }

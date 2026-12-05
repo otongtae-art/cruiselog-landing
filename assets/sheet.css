@@ -1,0 +1,420 @@
+/* 정리본(/v/번호) — DM 링크로 여는 한 장짜리 자료.
+   휴대폰 첫 화면 안에 제목·핵심 표·확인일이 들어가야 하고, 캡처만으로 쓸모 있어야 한다.
+   글꼴을 내려받지 않고 기기 글꼴을 쓴다(인앱 브라우저에서 2초 안에 뜨게).
+   크기는 rem으로 적는다: 이미지로 찍을 때(.is-capture)는 기준 크기만 키운다. */
+:root {
+  --ink: #102733;
+  --muted: #4d5c62;
+  --line: #d9dfdc;
+  --ocean: #0d3b4e;
+  --accent-dark: #a63820;
+  --yes: #1f6b4f;
+  --bg: #eef3f1;
+  --card: #ffffff;
+  --soft: #f4f7f5;
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+  font-size: 1rem;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+a { color: inherit; }
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 12px 12px 40px;
+}
+
+h1, h2, .sheet-title { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
+/* ── 한 장 ───────────────────────────────────────────────────────── */
+.sheet {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 1.125rem 0.875rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.sheet-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 10px;
+  padding-bottom: 0.625rem;
+  border-bottom: 2px solid var(--ocean);
+}
+
+.sheet-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ocean);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sheet-brand img { width: 1.375rem; height: 1.375rem; }
+
+.sheet-tag {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sheet-kind {
+  align-self: flex-start;
+  margin: 0.875rem 0 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ocean);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.sheet-title {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+}
+
+.sheet-title strong { color: var(--accent-dark); }
+
+.sheet-status {
+  margin: 0.25rem 0 0;
+  color: #8a4a10;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.sheet-body { flex: 1; margin-top: 0.625rem; }
+
+.sheet-body strong { font-weight: 800; }
+
+.sh-h {
+  margin: 0.875rem 0 0.375rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.sheet-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-top: 0.875rem;
+  padding-top: 0.625rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sheet-foot p { margin: 0; }
+.sheet-basis { font-weight: 600; }
+.sheet-addr { font-variant-numeric: tabular-nums; }
+
+/* 일정표: 날짜 · 배 · 구간을 세로 목록으로 */
+.sh-list { margin: 0; padding: 0; list-style: none; }
+
+.sh-list li {
+  display: grid;
+  grid-template-columns: 7.25rem minmax(0, 1fr);
+  gap: 10px;
+  padding: 0.625rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sh-list li:last-child { border-bottom: 0; }
+
+.sh-date {
+  font-size: 1.125rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.sh-main { font-size: 1.0625rem; font-weight: 700; line-height: 1.4; }
+
+.sh-main small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* 이름 – 값 두 칸 */
+.sh-pairs { margin: 0; }
+
+.sh-pairs > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 14px;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.sh-pairs > div:last-child { border-bottom: 0; }
+.sh-pairs dt { font-size: 1rem; font-weight: 600; }
+
+.sh-pairs dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 비교표: 세로 카드(4개까지는 두 줄 두 칸) */
+.sh-cards { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sh-cards.is-grid { grid-template-columns: 1fr 1fr; }
+
+.sh-cards li {
+  padding: 0.625rem 0.75rem;
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.sh-card-h { margin: 0 0 0.25rem; font-size: 1.0625rem; font-weight: 800; line-height: 1.35; }
+.sh-cards dl { margin: 0; }
+.sh-cards dl div + div { margin-top: 0.25rem; }
+.sh-cards dt { color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+.sh-cards dd { margin: 0; font-size: 1.125rem; font-weight: 700; line-height: 1.35; font-variant-numeric: tabular-nums; }
+
+/* 배 숫자 */
+.sh-nums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sh-nums li { padding: 0.5rem 0.75rem; border-radius: 10px; background: var(--soft); }
+.sh-nums span { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+.sh-nums strong { font-size: 1.25rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+/* 비용: 포함 / 따로 */
+.sh-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sh-group { padding: 0.625rem 0.75rem; border-radius: 10px; background: var(--soft); }
+.sh-group .sh-h { margin-top: 0; color: var(--ink); font-size: 0.9375rem; }
+.sh-group ul { margin: 0; padding: 0; list-style: none; }
+.sh-group li { position: relative; padding-left: 1.25rem; font-size: 1rem; line-height: 1.45; }
+.sh-group li + li { margin-top: 0.25rem; }
+.sh-group li::before { position: absolute; left: 0; font-weight: 800; }
+.sh-group.is-yes li::before { content: "✓"; color: var(--yes); }
+.sh-group.is-no li::before { content: "＋"; color: var(--accent-dark); }
+.sh-cond { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.875rem; }
+
+
+/* 체크리스트 */
+.sh-checklist { margin: 0; padding: 0; list-style: none; }
+.sh-checklist li + li { border-top: 1px solid var(--line); }
+
+.sh-checklist label {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 0.625rem 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sh-checklist input { flex: none; width: 1.375rem; height: 1.375rem; margin: 0.125rem 0 0; accent-color: var(--ocean); }
+.sh-checklist small { display: block; color: var(--muted); font-size: 1rem; font-weight: 500; }
+.sh-checklist input:checked + span { color: var(--muted); text-decoration: line-through; }
+
+/* 이용 안내: 번호 단계 */
+.sh-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+
+.sh-steps li {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 2.5rem;
+  counter-increment: step;
+}
+
+.sh-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0.5rem;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--ocean);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.sh-steps b { display: block; font-size: 1.0625rem; }
+.sh-steps span { display: block; font-size: 1rem; }
+.sh-steps .sh-when { color: var(--accent-dark); font-size: 0.875rem; font-weight: 700; }
+
+/* 자주 묻는 질문 */
+.sh-faq { margin: 0; }
+.sh-faq div + div { margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--line); }
+.sh-faq dt { font-size: 1.0625rem; font-weight: 800; }
+.sh-faq dd { margin: 0.25rem 0 0; font-size: 1rem; }
+
+/* ── 한 장 아래 ──────────────────────────────────────────────────── */
+.sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.sheet-actions .sh-btn:only-child { grid-column: 1 / -1; }
+
+.sh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--ocean);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sh-ghost { border: 1px solid var(--ocean); background: var(--card); color: var(--ocean); }
+
+.sheet-more {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.sheet-more h2 { margin: 0 0 8px; font-size: 1.0625rem; }
+.sh-sources { margin: 0; padding: 0; list-style: none; }
+.sh-sources li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.sh-sources a { font-weight: 700; overflow-wrap: anywhere; }
+.sh-sources span { display: block; color: var(--muted); font-size: 0.875rem; }
+.sh-note { margin: 10px 0 0; color: var(--muted); font-size: 0.875rem; }
+.sh-note a { color: var(--ocean); font-weight: 700; }
+
+.link-rows { margin: 0; padding: 0; list-style: none; }
+
+.link-rows a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  min-height: 56px;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.link-rows .row-tag { color: var(--accent-dark); font-size: 0.875rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.link-rows .row-title { font-size: 1rem; font-weight: 700; line-height: 1.45; }
+.link-rows .row-sub { display: block; color: var(--muted); font-size: 0.875rem; font-weight: 500; }
+.link-rows .row-arrow { color: var(--muted); }
+
+.sheet-kakao { padding: 12px; }
+
+.button-kakao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  border-radius: 10px;
+  background: #fee500;
+  color: #191919;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.kakao-note { margin: 8px 0 0; color: var(--muted); font-size: 0.875rem; text-align: center; }
+
+.affiliate-note {
+  margin: 0 0 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff4e5;
+  color: #6b3a07;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.sheet-ad { margin-bottom: 10px; }
+.sheet-aff .sh-btn { width: 100%; }
+
+.sheet-site {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 18px;
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* 길게 눌러 저장(인스타·카카오 등 앱 안 브라우저) */
+.save-box {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 26, 34, 0.86);
+}
+
+.save-box[hidden] { display: none; }
+
+.save-box-inner {
+  display: grid;
+  gap: 12px;
+  width: min(100%, 420px);
+  max-height: 100%;
+  overflow: auto;
+  text-align: center;
+}
+
+.save-box p { margin: 0; color: #fff; font-size: 1.0625rem; font-weight: 700; }
+.save-box img { width: 100%; height: auto; border-radius: 8px; background: #fff; -webkit-touch-callout: default; }
+.save-box .sh-btn { background: #fff; color: var(--ocean); }
+
+:focus-visible { outline: 3px solid #1f78a8; outline-offset: 2px; }
+
+/* ── 이미지로 찍을 때 ────────────────────────────────────────────── */
+html:has(.is-capture) { font-size: 20px; }
+.is-capture .sheet { padding: 1.25rem 1.375rem 1rem; }
+.is-capture .sheet-brand { pointer-events: none; }
+
+/* 짧은 이름·값 칸은 줄을 고르게 나눠 마지막 줄에 한두 글자만 남지 않게 한다 */
+.sh-pairs dt, .sh-pairs dd, .sh-cards dd, .sh-main, .sh-faq dt { text-wrap: balance; }
+.sh-pairs.sh-money dd { text-wrap: nowrap; white-space: nowrap; }

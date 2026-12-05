@@ -1,0 +1,58 @@
+# 초안 — 아직 켜지 않음. 켜려면 대장(대표 확인 뒤)이 이 파일을 .github/workflows/site-build.yml 로 옮긴다.
+#
+# 하는 일: GitHub 서버(우분투)에서 사이트 생성기를 돌려 만든 페이지·정리본 이미지를 이 저장소에 커밋한다.
+#          push 되면 Vercel이 자동으로 배포한다. 이 PC는 켜 둘 필요가 없다.
+# 언제 도는가: data/ 가 바뀌어 push 될 때(제작 저장소가 정보 파일·videos.json을 넣어 줄 때),
+#             매일 아침 한 번(지난 일정 "끝났어요" 처리), 손으로 누를 때.
+# 필요한 것: 비밀값 없음(같은 저장소에 커밋만 한다). 크롬은 러너에 이미 있고, 한글 글꼴만 설치한다.
+
+name: site-build
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "_build/**", "assets/**"]
+  schedule:
+    - cron: "10 21 * * *"        # 매일 06:10 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 한글 글꼴(정리본 이미지용)
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-cjk
+
+      - name: 생성·검사·반영
+        env:
+          PYTHONIOENCODING: utf-8
+          CHROME: /usr/bin/google-chrome
+          TZ: Asia/Seoul
+        run: |
+          # config.json의 deploy.mode는 저장소에서 practice로 두고, 이 작업 안에서만 live로 바꿔 반영한다.
+          sed -i 's/"mode": "practice"/"mode": "live"/' _build/config.json
+          python _build/build.py --apply
+          git checkout -- _build/config.json
+
+      - name: 바뀐 것만 커밋
+        run: |
+          git config user.name "cruiselog-site-bot"
+          git config user.email "cruiselog-site-bot@users.noreply.github.com"
+          git add -A -- . ':!_build/config.json'
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git commit -m "사이트 자동 생성 $(date +%Y-%m-%d)"
+          git push
