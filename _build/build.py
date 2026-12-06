@@ -602,8 +602,8 @@ class Site:
         notes = sorted({F.OFFICIAL_KIND_NOTES[s.get(F.SRC_OFFICIAL_KIND)] for s in record[F.SOURCES]
                         if s.get(F.SRC_OFFICIAL_KIND) in F.OFFICIAL_KIND_NOTES})
         rows += [f"<li><span>{e(n)}</span></li>" for n in notes]
-        return self.section("출처와 확인일", '<ul class="source-list">\n' + lines(rows, 12) + "\n          </ul>"
-                            '\n          <p class="list-empty">일정과 요금은 크루즈 회사 사정에 따라 바뀔 수 있어요. 예약 전에 공식 페이지에서 한 번 더 확인해 주세요</p>')
+        # "바뀔 수 있어요 / 한 번 더 확인" 같은 떠넘기는 문장은 넣지 않는다(콘텐츠_기준.md 4장).
+        return self.section("출처와 확인일", '<ul class="source-list">\n' + lines(rows, 12) + "\n          </ul>")
 
     def facts_section(self, record):
         """영상과 카드에 나온 숫자·날짜를 출처와 함께 보여 준다(영상이 말한 내용의 근거)."""
@@ -709,7 +709,7 @@ class Site:
             for i, c in enumerate(row)) + "</tr>" for row in rows]
         # 3칸까지는 휴대폰 화면 안에 들어가므로 "좌우로 밀어" 안내를 달지 않는다.
         wide = len(columns) >= 4
-        hint = '<p class="record-scroll-hint">표를 좌우로 밀어 전체 내용을 확인하세요</p>\n          ' if wide else ""
+        hint = '<p class="record-scroll-hint">표를 옆으로 밀면 나머지 칸이 보여요</p>\n          ' if wide else ""
         return (
             f'{hint}<div class="record-table-wrap" tabindex="0" aria-label="{e(label)}{", 좌우로 스크롤 가능" if wide else ""}">\n'
             f'            <table class="record-table cols-{min(len(columns), 6)}">\n'
@@ -816,6 +816,29 @@ class Site:
         text = money(fare.get(F.FARE_AMOUNT), fare.get(F.FARE_CURRENCY))
         return text + ("부터" if fare.get(F.FARE_PRICE_KIND) == "from" else "")
 
+    @staticmethod
+    def sailing_nights(s):
+        end = parse_date(s.get(F.RETURN_DATE) or s.get(F.SAIL_ARRIVE))
+        start = parse_date(s.get(F.DEPART_DATE))
+        return s.get(F.NIGHTS) or ((end - start).days if end and start else None)
+
+    def card_trip_facts(self, record):
+        """요금이 없는 일정 카드에 넣는 사실 한 줄: 박 수와 타는 항구."""
+        if record.get(F.SAILINGS):
+            nights = sorted({n for n in (self.sailing_nights(s) for s in record[F.SAILINGS]) if n})
+            ports = []
+            for s in record[F.SAILINGS]:
+                if s.get(F.EMBARK_PORT) and s[F.EMBARK_PORT] not in ports:
+                    ports.append(s[F.EMBARK_PORT])
+            bits = []
+            if nights:
+                bits.append(f"{nights[0]}박" if len(nights) == 1 else f"{nights[0]}~{nights[-1]}박")
+            if ports:
+                bits.append("·".join(ports) + "에서 출발")
+            return f'<p class="sched-card-fare">{e(" · ".join(bits))}</p>' if bits else ""
+        # 한 항차 카드는 위 칸에 박 수, 경로 줄에 항구가 이미 있다.
+        return ""
+
     def schedule_card(self, record):
         ended = record["_ended"]
         nights = self.nights(record)
@@ -826,7 +849,8 @@ class Site:
                          f'{self.fare_amount(fare)}'
                          f"<small>{e(self.fare_conditions(fare))}</small></p>")
         else:
-            fare_html = '<p class="sched-card-fare">요금 미확인<small>공식 페이지에서 확인해 주세요</small></p>'
+            # 확인된 금액이 없으면 요금 줄을 빼고 박 수와 항구를 보여 준다(콘텐츠_기준.md: 없는 정보는 장면을 뺀다).
+            fare_html = self.card_trip_facts(record)
         if ended:
             fare_html = ""
         label = "마지막 확인" if record["_status"] != F.STATUS_OK else "확인일"
@@ -893,12 +917,13 @@ class Site:
         return self.table(["날짜", "배", "타는 곳 → 내리는 곳", "들르는 곳", "출처"], rows, record[F.TITLE] + " 일정 목록")
 
     def fares_block(self, record):
-        fares = record.get(F.FARES) or []
+        # 금액이 확인된 요금만 싣는다. 없으면 이 블록 자체를 내지 않는다(콘텐츠_기준.md).
+        fares = self.priced_fares(record)
         if not fares:
-            return '<p class="list-empty">요금 미확인 — 공식 페이지에서 확인해 주세요</p>'
+            return ""
         rows = []
         for fare in fares:
-            amount = self.fare_amount(fare) if not empty(fare.get(F.FARE_AMOUNT)) else "미확인"
+            amount = self.fare_amount(fare)
             basis = " · ".join(str(x) for x in (fare.get(F.FARE_PER), fare.get(F.FARE_OCCUPANCY)) if x) or None
             source = self.source_label(self.source_by_id(record, fare.get(F.FARE_SOURCE)))
             rows.append([fare.get(F.FARE_CABIN), amount, basis, yes_no(fare.get(F.FARE_TAX)),
@@ -945,7 +970,7 @@ class Site:
             title = f"날짜별 일정 ({fmt_date(first)}에 떠나는 배)" if sailings and first else "날짜별 일정"
             days = self.section(title, self.itinerary_table(record))
         fares = ""
-        if not ended and (record.get(F.FARES) or not sailings):
+        if not ended and self.priced_fares(record):
             fares = f'        <section data-hide-when-ended>\n          <h2>요금과 조건</h2>\n          {self.fares_block(record)}\n        </section>'
         self.info_page(record, hero, [
             ended_banner, self.recheck_banner(record), meta, days,
@@ -1353,8 +1378,7 @@ class Site:
             kind = F.OFFICIAL_KINDS.get(s.get(F.SRC_OFFICIAL_KIND), "")
             rows.append(f'<li><a href="{e(s[F.SRC_URL])}" target="_blank" rel="noopener noreferrer">{e(s[F.SRC_NAME])} ↗</a>'
                         f'<span>{e(kind)} · 확인일 {fmt_date(s[F.SRC_CHECKED])}</span></li>')
-        parts.append('<section class="sheet-more"><h2>출처</h2><ul class="sh-sources">' + "".join(rows) + "</ul>"
-                     '<p class="sh-note">일정과 요금은 크루즈 회사 사정에 따라 바뀔 수 있어요. 예약 전에 공식 페이지에서 한 번 더 확인해 주세요</p></section>')
+        parts.append('<section class="sheet-more"><h2>출처</h2><ul class="sh-sources">' + "".join(rows) + "</ul></section>")
         # 관련 정리본 2~3개: 같은 정보·이어진 정보를 먼저, 모자라면 최근 번호로 채운다.
         related_ids = {info[F.ID], *(info.get(F.RELATED) or [])}
         others = [v for v in self.videos if v is not video]

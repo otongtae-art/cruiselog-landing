@@ -83,7 +83,7 @@ OFFICIAL_KINDS = {
 }
 # 이 구분의 출처가 붙은 페이지에는 아래 안내를 함께 싣는다.
 OFFICIAL_KIND_NOTES = {
-    "cruise_line_kr_agent": "크루즈 회사가 정한 한국 판매사의 안내예요. 요금과 예약 조건은 판매사 기준일 수 있어요",
+    "cruise_line_kr_agent": "크루즈 회사가 정한 한국 판매사의 안내예요",
 }
 ITEM_SRC = "src"          # 목록 항목마다 붙는 출처 id
 ITEM_TEXT = "text"        # 목록 항목이 {text, src} 형태일 때
