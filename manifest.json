@@ -1,6 +1,6 @@
 {
-  "name": "크루즈로그 (CruiseLog)",
-  "short_name": "크루즈로그",
+  "name": "크루즈알리미 (cruise-allimi)",
+  "short_name": "크루즈알리미",
   "description": "크루즈 궁금한 거, 대신 찾아봤어요.",
   "start_url": "/",
   "scope": "/",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "name": "크루즈로그 소개",
+      "name": "크루즈알리미 소개",
       "short_name": "소개",
       "url": "/about",
       "icons": [

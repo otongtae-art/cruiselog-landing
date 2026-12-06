@@ -34,7 +34,7 @@
   var no = document.body.getAttribute("data-no");
   var boxes = document.querySelectorAll("[data-check]");
   if (no && boxes.length) {
-    var key = "cruiselog:sheet:" + no;
+    var key = "cruise-allimi:sheet:" + no;
     var saved = {};
     try { saved = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (error) { saved = {}; }
     Array.prototype.forEach.call(boxes, function (input) {

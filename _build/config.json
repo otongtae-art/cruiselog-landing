@@ -2,7 +2,7 @@
   "_설명": "사이트 전체 설정. 값을 바꾼 뒤 build.py를 다시 돌리면 모든 페이지에 반영된다.",
 
   "site_url": "https://cruiselog-landing.vercel.app",
-  "site_name": "크루즈로그",
+  "site_name": "크루즈알리미",
   "site_tagline": "크루즈 궁금한 거, 대신 찾아봤어요.",
   "contact_email": "cruiselog.kr@gmail.com",
 

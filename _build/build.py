@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""크루즈로그 사이트 생성기.
+"""크루즈알리미 사이트 생성기.
 
 data/ 폴더의 정보 파일(JSON)을 읽어 사이트 전체를 새로 만든다.
 설치할 것 없이 파이썬 기본 기능만 쓴다.
@@ -42,7 +42,7 @@ KST = timezone(timedelta(hours=9))
 
 # 손으로 관리하는 것: 그대로 복사한다(파트너 페이지의 검색 차단 표시 포함).
 STATIC_DIRS = ["assets", "partners", "m"]
-STATIC_FILES = ["404.html", "favicon.svg", "logo.svg", "logo-light.svg", "og-image.png"]
+STATIC_FILES = ["404.html", "favicon.svg", "logo.svg", "logo-light.svg", "og-allimi.png"]
 # 생성기로 바꾸면서 없어지는 옛 파일(반영할 때 지운다).
 LEGACY_REMOVE = ["verified/index.html"]
 
@@ -1137,10 +1137,10 @@ class Site:
             blocks.append(self.hub_block("채널", inner))
         json_ld = json.dumps({
             "@context": "https://schema.org", "@type": "WebSite", "url": self.site_url + "/",
-            "name": cfg["site_name"], "alternateName": "CruiseLog", "inLanguage": "ko-KR",
+            "name": cfg["site_name"], "alternateName": "cruise-allimi", "inLanguage": "ko-KR",
             "description": cfg["site_tagline"],
-            "publisher": {"@type": "Organization", "name": "CruiseLog",
-                          "logo": {"@type": "ImageObject", "url": self.site_url + "/assets/visuals/logo-dark.png"}},
+            "publisher": {"@type": "Organization", "name": cfg["site_name"],
+                          "logo": {"@type": "ImageObject", "url": self.site_url + "/assets/visuals/logo-dark-allimi.png"}},
         }, ensure_ascii=False, indent=2)
         main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
         self.page("", main, f"{cfg['site_name']} — {cfg['site_tagline']}",
@@ -1332,7 +1332,7 @@ class Site:
         return (
             '<article class="sheet" id="sheet">'
             '<header class="sheet-top">'
-            f'<a class="sheet-brand" href="/"><img src="{mark_src}" width="22" height="22" alt="">크루즈로그</a>'
+            f'<a class="sheet-brand" href="/"><img src="{mark_src}" width="22" height="22" alt="">크루즈알리미</a>'
             f'<p class="sheet-tag">{e(self.config["site_tagline"])}</p>'
             "</header>"
             f'<p class="sheet-kind">{e(F.DM_KINDS[kind])}</p>'
@@ -1432,21 +1432,21 @@ class Site:
                 png_rel = f"v/{number}/{image.name.split('__', 1)[1]}"
                 self.binary[png_rel] = image
                 og = (f"/{png_rel}", 1080, png_size(image)[1])
-                save = (f'<a class="sh-btn sh-save" href="/{png_rel}" download="cruiselog-{number}.png" data-save>'
+                save = (f'<a class="sh-btn sh-save" href="/{png_rel}" download="cruise-allimi-{number}.png" data-save>'
                         "이미지로 저장</a>")
                 save_box = ('<div class="save-box" id="save-box" hidden role="dialog" aria-modal="true" aria-label="정리본 이미지 저장">'
                             '<div class="save-box-inner"><p>이미지를 길게 눌러 저장해 주세요</p>'
                             f'<img alt="{e(title)} 정리본 이미지" width="1080" height="{og[2]}">'
                             '<button type="button" class="sh-btn" data-save-close>닫기</button></div></div>')
             else:
-                og = ("/og-image.png", 1200, 630)
+                og = ("/og-allimi.png", 1200, 630)
                 save, save_box = "", ""
             # ② 페이지
             ad_top = f'<p class="affiliate-note sheet-ad">{e(F.AD_LINE)}</p>' if (info.get(F.AFFILIATE) or {}).get(F.AFF_URL) else ""
             actions = (f'<div class="sheet-actions">{save}'
                        f'<a class="sh-btn sh-ghost" href="{info["_url"]}" data-track="v_detail_click">자세히 보기 →</a></div>')
             main = ad_top + self.sheet_article(video, kind, "/favicon.svg") + actions + self.sheet_extras(video) + save_box + (
-                '<footer class="sheet-site"><a href="/">크루즈로그</a><a href="/v">정리본 목록</a><a href="/privacy">개인정보처리방침</a></footer>')
+                '<footer class="sheet-site"><a href="/">크루즈알리미</a><a href="/v">정리본 목록</a><a href="/privacy">개인정보처리방침</a></footer>')
             description = f"{F.DM_KINDS[kind]} · {self.sheet_basis(info)}"
             canonical = f"/v/{number}"
             for suffix in ["", *F.PLATFORM_SUFFIX]:
@@ -1454,7 +1454,7 @@ class Site:
                 robots = "index, follow, max-image-preview:large" if not suffix else "noindex, follow"
                 attrs = f' data-no="{number}"' + (f' data-from="{suffix}"' if suffix else "")
                 self.pages[path + "/index.html"] = self.sheet_doc(
-                    title=f"{title} — 크루즈로그 정리본", description=description, robots=robots, canonical=canonical,
+                    title=f"{title} — 크루즈알리미 정리본", description=description, robots=robots, canonical=canonical,
                     og_image=og, body_attrs=attrs, main=main)
             self.sitemap.append((canonical, str(info.get(F.UPDATED_AT) or info[F.CHECKED_AT])[:10]))
 
@@ -1476,8 +1476,8 @@ class Site:
     # ── 손으로 쓴 본문을 공통 틀에 끼우는 페이지 ──────────────────────
     def render_static_pages(self):
         pages = [
-            ("about", "소개", "크루즈 궁금한 거, 대신 찾아봤어요. 크루즈로그가 어디서 어떻게 찾아 정리하는지 적었어요"),
-            ("privacy", "개인정보처리방침", "CruiseLog 웹사이트와 이메일 문의에 적용되는 개인정보 처리 현황을 안내합니다."),
+            ("about", "소개", "크루즈 궁금한 거, 대신 찾아봤어요. 크루즈알리미가 어디서 어떻게 찾아 정리하는지 적었어요"),
+            ("privacy", "개인정보처리방침", "크루즈알리미 웹사이트와 이메일 문의에 적용되는 개인정보 처리 현황을 안내합니다."),
         ]
         for name, title, description in pages:
             main = (BUILD_DIR / "pages" / f"{name}.main.html").read_text(encoding="utf-8").rstrip("\n")
@@ -1499,9 +1499,9 @@ class Site:
         shortcuts = []
         if self.by_kind[F.KIND_SCHEDULE]:
             shortcuts.append({"name": "크루즈 일정", "short_name": "일정", "url": "/schedule", "icons": [{"src": "/favicon.svg", "sizes": "any"}]})
-        shortcuts.append({"name": "크루즈로그 소개", "short_name": "소개", "url": "/about", "icons": [{"src": "/favicon.svg", "sizes": "any"}]})
+        shortcuts.append({"name": "크루즈알리미 소개", "short_name": "소개", "url": "/about", "icons": [{"src": "/favicon.svg", "sizes": "any"}]})
         manifest = {
-            "name": "크루즈로그 (CruiseLog)", "short_name": "크루즈로그", "description": self.config["site_tagline"],
+            "name": "크루즈알리미 (cruise-allimi)", "short_name": "크루즈알리미", "description": self.config["site_tagline"],
             "start_url": "/", "scope": "/", "display": "standalone", "background_color": "#F3F0E8",
             "theme_color": "#0D3B4E", "lang": "ko-KR", "dir": "ltr", "categories": ["travel"],
             "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}],
@@ -1553,7 +1553,7 @@ class Site:
 SHEET_CACHE = BUILD_DIR / "_cache" / "sheets"
 SHEET_W = 540                      # CSS 픽셀. 2배로 찍어 1080 폭이 된다
 SHEET_H = (675, 960)               # → 1080×1350, 1080×1920
-SHEET_CAPTURE_VERSION = "2"        # 찍는 방법을 바꾸면 올린다(이미지 이름이 바뀌어 새로 찍힌다)
+SHEET_CAPTURE_VERSION = "3"        # 찍는 방법을 바꾸면 올린다(이미지 이름이 바뀌어 새로 찍힌다)
 
 
 def find_chrome():
@@ -1621,10 +1621,10 @@ def make_sheet_png(chrome, article, css_text, number, log):
             log.warn(f"정리본 #{number}: 이미지 높이를 재지 못해 이미지를 만들지 않음 ({(result.stderr or '').strip()[:120]})")
             return None
         natural = int(found.group(1))
-        # 1350에 조금 넘치면(85%까지) 살짝 줄여 1350에 넣고, 그보다 길면 1920으로 찍는다.
-        height = SHEET_H[0] if natural <= SHEET_H[0] / 0.85 else SHEET_H[1]
+        # 1350에 조금 넘치면(78%까지) 살짝 줄여 1350에 넣고, 그보다 길면 1920으로 찍는다.
+        height = SHEET_H[0] if natural <= SHEET_H[0] / 0.78 else SHEET_H[1]
         zoom = min(1.0, height / natural)
-        if natural > SHEET_H[1] / 0.85:
+        if natural > SHEET_H[1] / 0.78:
             log.warn(f"정리본 #{number}: 내용이 길어(높이 {natural}) 이미지 안에서 {zoom:.0%}로 줄임")
         # 2) 찍기(2배 해상도)
         page.write_text(sheet_capture_html(article, css_text, height, zoom), encoding="utf-8")
@@ -1804,7 +1804,7 @@ def apply_to_root(site, out_dir, count, log):
 
 # ════════════════════════════════════════════════════════════════════════
 def main():
-    parser = argparse.ArgumentParser(description="크루즈로그 사이트 생성기")
+    parser = argparse.ArgumentParser(description="크루즈알리미 사이트 생성기")
     parser.add_argument("--samples", action="store_true", help="견본 데이터도 함께 넣는다(미리보기용)")
     parser.add_argument("--today", help="오늘 날짜를 바꿔서 시험한다(예: 2027-01-05)")
     parser.add_argument("--from", dest="extra", action="append", default=[],

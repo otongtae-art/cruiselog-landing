@@ -50,8 +50,8 @@ jobs:
 
       - name: 바뀐 것만 커밋
         run: |
-          git config user.name "cruiselog-site-bot"
-          git config user.email "cruiselog-site-bot@users.noreply.github.com"
+          git config user.name "cruise-allimi-site-bot"
+          git config user.email "cruise-allimi-site-bot@users.noreply.github.com"
           git add -A -- . ':!_build/config.json'
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git commit -m "사이트 자동 생성 $(date +%Y-%m-%d)"

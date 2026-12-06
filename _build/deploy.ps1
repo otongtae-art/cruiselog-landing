@@ -1,4 +1,4 @@
-﻿# 크루즈로그 사이트 무인 배포 스크립트
+﻿# 크루즈알리미 사이트 무인 배포 스크립트
 #
 # 작업 스케줄러가 부르는 것: powershell -NoProfile -ExecutionPolicy Bypass -File _build\deploy.ps1
 # 순서: 정지 확인 → 생성·검사(build.py) → 반영 → 커밋 → push(=Vercel 자동 배포) → 배포 뒤 확인 → 이상하면 되돌림
