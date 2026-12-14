@@ -1,7 +1,8 @@
 {
- "page_count": 33,
+ "page_count": 36,
  "files": [
   "about/index.html",
+  "data-deletion/index.html",
   "guide/cabin-types/index.html",
   "guide/index.html",
   "guide/whats-included/index.html",
@@ -41,7 +42,9 @@
   "v/5/sheet-a18cc11d20.png",
   "v/5/t/index.html",
   "v/5/y/index.html",
+  "v/auto-month-top3-2027-06-09/index.html",
   "v/index.html",
+  "v/pick-diamond-princess-japan-9n/index.html",
   "vercel.json"
  ]
 }

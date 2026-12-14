@@ -1,0 +1,49 @@
+# 사이트 자동 생성·배포(2026-12-14, 대장 지시 "전부 자동화").
+# 하는 일: 제작 저장소(otongtae-art/cruise-allimi-video, 공개)의 게시 장부를 3분마다 읽어
+#          새로 게시된 편의 정리본 페이지 /v/<slug> 를 만들고 이 저장소에 push 한다 → Vercel 이 자동 배포.
+#          시작할 때와 사람이 새 커밋을 push 했을 때는 사이트 전체를 다시 만든다(D-day·지난 일정).
+# 왜 반복인가: GitHub 예약(cron)은 몇십 분씩 밀리거나 건너뛴다(제작 저장소에서 겪음). 그래서 한 번 깨면
+#          5시간 30분 동안 감시하고, 끝날 때 자기 자신을 다시 부른다. 아래 예약은 사슬이 끊겼을 때 다시 잇는 백업.
+# 필요한 것: 비밀값 없음. 공개 저장소라 Actions 시간 무료.
+name: site-build
+
+on:
+  schedule:
+    - cron: "11 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: site-build
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 한글 글꼴(정리본 이미지용)
+        run: sudo apt-get update -q && sudo apt-get install -y -q fonts-noto-cjk
+
+      - name: 감시·생성·반영
+        env:
+          CHROME: /usr/bin/google-chrome
+          TZ: Asia/Seoul
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          bash _build/cloud/watch.sh
+
+      - name: 사슬 잇기(다음 감시 시작)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site-build.yml --ref main || echo "::warning::다음 감시를 못 부름(예약이 다시 이음)"

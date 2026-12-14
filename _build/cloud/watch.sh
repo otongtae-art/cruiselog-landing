@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+# 게시된 편의 정리본 페이지를 만드는 감시 반복(.github/workflows/site-build.yml 이 부른다).
+# 1) 시작할 때 사이트 전체를 한 번 다시 만든다(D-day·지난 일정 처리).
+# 2) 그다음 3분마다 제작 저장소의 게시 장부(cruise-queue/ledger/posts.json)를 읽어
+#    새로 게시된 편이 있으면 /v/<slug> 를 만들어 커밋·push 한다 → Vercel 이 자동 배포.
+# 비밀값 없음. 사람 정보 없음(장부에는 게시물 id 만 있다).
+set -uo pipefail
+cd "$(git rev-parse --show-toplevel)"
+export PYTHONIOENCODING=utf-8
+LIMIT_SEC="${WATCH_SECONDS:-19800}"     # 5시간 30분 뒤 끝내고 워크플로가 자기 자신을 다시 부른다
+START=$(date +%s)
+
+build_and_push() {
+  local why="$1"
+  sed -i 's/"mode": "practice"/"mode": "live"/' _build/config.json
+  python _build/build.py --apply
+  local rc=$?
+  git checkout -- _build/config.json
+  if [ $rc -ne 0 ]; then echo "::warning::사이트 검사 실패 — 반영하지 않음"; git checkout -- . ; git clean -fdq -- v data/episodes; return 1; fi
+  git add -A -- . ':!_build/config.json'
+  if git diff --cached --quiet; then echo "[watch] 바뀐 것 없음"; return 0; fi
+  git commit -q -m "정리본 자동 생성: $why [$(TZ=Asia/Seoul date +%Y-%m-%d\ %H:%M)]"
+  for i in 1 2 3; do
+    if git push -q; then echo "[watch] push 함: $why"; return 0; fi
+    git pull -q --rebase || { git rebase --abort; return 1; }
+  done
+  echo "::warning::push 실패"; return 1
+}
+
+git pull -q --rebase || true
+python _build/sync_episodes.py || echo "::warning::장부를 못 읽음(다음 차례에 다시)"
+build_and_push "전체 다시 만들기"
+
+LAST=$(git rev-parse HEAD)
+while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
+  sleep 180
+  git pull -q --rebase || { echo "::warning::pull 실패"; continue; }
+  if [ "$(git rev-parse HEAD)" != "$LAST" ]; then
+    # 사람이 코드·정보 파일을 push 했으면 전체를 다시 만든다
+    build_and_push "새 커밋 반영"; LAST=$(git rev-parse HEAD)
+  fi
+  if ! python _build/sync_episodes.py; then echo "::warning::장부를 못 읽음"; continue; fi
+  if [ -n "$(git status --porcelain -- data/episodes)" ]; then
+    build_and_push "$(git status --porcelain -- data/episodes | awk '{print $2}' | xargs -n1 basename | sed 's/\.json$//' | paste -sd, -)"
+    LAST=$(git rev-parse HEAD)
+  fi
+done
+echo "[watch] 시간이 다 돼서 끝냄"

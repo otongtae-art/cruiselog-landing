@@ -30,6 +30,7 @@ from xml.etree import ElementTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fields as F  # noqa: E402
+import episodes as EP  # noqa: E402
 
 BUILD_DIR = Path(__file__).resolve().parent
 ROOT = BUILD_DIR.parent
@@ -477,8 +478,9 @@ def load_videos(folders, by_id, log):
 # ② 화면 조각
 # ════════════════════════════════════════════════════════════════════════
 class Site:
-    def __init__(self, config, records, videos, today, log):
+    def __init__(self, config, records, videos, today, log, episodes=()):
         self.config = config
+        self.episodes = list(episodes)   # 게시된 편의 정리본 /v/<slug> (episodes.py)
         self.records = records
         self.videos = videos
         self.today = today
@@ -531,7 +533,7 @@ class Site:
         if self.config.get("analytics_head_html"):
             head.append("  " + self.config["analytics_head_html"])
         nav = self.nav()
-        footer = nav[:-1] + ([("/v", "정리본")] if self.videos else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
+        footer = nav[:-1] + ([("/v", "정리본")] if self.videos or self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
         current = url_path.rstrip("/") or "/"
 
         def link(href, label, indent):
@@ -1438,7 +1440,7 @@ class Site:
         )
 
     def render_sheets(self):
-        if not self.videos:
+        if not self.videos and not self.episodes:
             return
         mark_svg = (ROOT / "favicon.svg").read_bytes()
         mark_data = "data:image/svg+xml;base64," + base64.b64encode(mark_svg).decode()
@@ -1485,8 +1487,10 @@ class Site:
             self.sitemap.append((canonical, str(info.get(F.UPDATED_AT) or info[F.CHECKED_AT])[:10]))
 
         # ③ 정리본 목록 /v (없는 번호도 여기로 온다: vercel.json rewrites)
-        rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
-                              F.DM_KINDS[self.sheet_kind(v)]) for v in self.videos]
+        rows = [self.link_row(x["_url"], EP.plain((x.get("allimi") or {}).get("kind") or "정리본"), EP.plain(x["title"]),
+                              f"확인일 {fmt_date(x['checked_at'])}") for x in self.episodes]
+        rows += [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
+                               F.DM_KINDS[self.sheet_kind(v)]) for v in self.videos]
         main = (
             '    <section class="page-hero">\n      <div class="narrow">\n'
             '          <p class="eyebrow">정리본</p>\n          <h1 class="display">정리본 목록</h1>\n'
@@ -1565,6 +1569,7 @@ class Site:
         for record in self.records:
             renderers[record[F.KIND]](record)
         self.render_lists()
+        EP.render_episodes(self)
         self.render_sheets()
         self.render_static_pages()
         self.render_home()
@@ -1790,6 +1795,9 @@ def check_site(site, out_dir, config, log):
             if (video["_info"].get(F.AFFILIATE) or {}).get(F.AFF_URL) and text.count(F.AD_LINE) < 2:
                 log.fail(f"제휴 링크가 있는 정리본에 [광고] 문장이 맨 위·링크 앞 두 곳에 없음: {relative}")
 
+    # 5-2) 게시된 편의 정리본(/v/<slug>)
+    EP.check_episodes(site, log)
+
     # 5) 정보 페이지마다 출처와 확인일이 화면에 있는지
     for record in site.records:
         text = site.pages.get(record["_url"].lstrip("/") + "/index.html", "")
@@ -1850,10 +1858,11 @@ def main():
     log.say("① 정보 파일 검사")
     records = prepare_records(load_records(folders, log), config, today, log)
     videos = load_videos(folders, {r[F.ID]: r for r in records}, log)
+    episodes = EP.load_episodes(DATA_DIR / "episodes", log)
     log.say(f"  통과 {len(records)}건, 영상 {len(videos)}건, 건너뜀 {len(log.skipped)}건")
 
     log.say("② 전체 생성")
-    site = Site(config, records, videos, today, log)
+    site = Site(config, records, videos, today, log, episodes)
     site.render_all()
     write_out(site, out_dir)
 
@@ -1881,7 +1890,7 @@ def main():
         "at": datetime.now(KST).isoformat(timespec="seconds"), "today": today.isoformat(), "ok": ok,
         "applied": applied, "page_count": count, "records": len(records), "videos": len(videos),
         "ended": ended, "skipped": log.skipped, "warnings": log.warnings, "errors": log.errors,
-        "kakao_button": bool(site.kakao), "out": str(out_dir),
+        "kakao_button": bool(site.kakao), "out": str(out_dir), "episodes": [x["_url"] for x in site.episodes],
     }
     out_dir.parent.mkdir(parents=True, exist_ok=True)
     (out_dir.parent / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

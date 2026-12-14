@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://cruiselog-landing.vercel.app/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://cruiselog-landing.vercel.app/about</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://cruiselog-landing.vercel.app/guide</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://cruiselog-landing.vercel.app/line</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://cruiselog-landing.vercel.app/privacy</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/about</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://cruiselog-landing.vercel.app/data-deletion</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://cruiselog-landing.vercel.app/schedule</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://cruiselog-landing.vercel.app/ship</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://cruiselog-landing.vercel.app/v</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/guide</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/line</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/privacy</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/schedule</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/ship</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/v</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://cruiselog-landing.vercel.app/guide/cabin-types</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://cruiselog-landing.vercel.app/guide/whats-included</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://cruiselog-landing.vercel.app/line/four-kinds-of-cruise</loc><lastmod>2026-12-02</lastmod></url>
@@ -19,4 +19,6 @@
   <url><loc>https://cruiselog-landing.vercel.app/v/3</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://cruiselog-landing.vercel.app/v/4</loc><lastmod>2026-12-02</lastmod></url>
   <url><loc>https://cruiselog-landing.vercel.app/v/5</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/v/auto-month-top3-2027-06-09</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cruiselog-landing.vercel.app/v/pick-diamond-princess-japan-9n</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

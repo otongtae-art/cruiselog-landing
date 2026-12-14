@@ -1,0 +1,274 @@
+{
+ "id": "pck-diamond-princess-japan-2027-07",
+ "kind": "schedule",
+ "format": "price-drop",
+ "slug": "pick-diamond-princess-japan-9n",
+ "title": "요코하마에서 도는 일본·부산 9박, 다이아몬드 프린세스",
+ "summary": "2027년 7월 2일 요코하마 출발 9박, 하코다테·니가타·부산·나가사키·가고시마, 2인 1실 1인 US$1,249부터(세금 포함·팁 별도)",
+ "status": "확인됨",
+ "checked_at": "2026-12-07",
+ "scope_note": "프린세스 크루즈 공식 홈페이지(princess.com) 기준",
+ "sources": [
+  {
+   "id": "princess-m718",
+   "name": "Princess Cruises 공식 — 9-Day Circle Japan (Diamond Princess, M718)",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/itinerary-details?voyageCode=M718",
+   "checked_at": "2026-12-09",
+   "official_kind": "cruise_line",
+   "quote": "Interior from $1,249 … Prices are an average per person, inclusive of taxes and fees, listed in USD",
+   "note": "1 room / 2 guests 로 조회. 나라 설정이 없어 기본(미국) 판매 화면으로 보임. Fri, Jul 2, 2027 - Sun, Jul 11, 2027 · 5 ports · 3 sea days · Guests: 2706 · Refurbished date: February 01, 2019 · 2026-12-09 다시 확인: 인테리어 US$1,374(12.07) → US$1,249, 화면에 'Up to US$400 Instant Savings + Free 3rd & 4th Guests' 표시. 가격 기록 data/price-history/princess-m718-2027-07-02.jsonl"
+  },
+  {
+   "id": "princess-crew",
+   "name": "Princess Cruises 공식 — Crew Appreciation and Service Charge Policy",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/html/global/disclaimers/crew-appreciation/",
+   "checked_at": "2026-12-07",
+   "official_kind": "cruise_line",
+   "quote": "All other stateroom types $18.00 USD per person per day"
+  },
+  {
+   "id": "molit-gmp-hnd",
+   "name": "대한민국 정책브리핑(국토교통부) — 김포-하네다 운항 코로나 이전 회복…주 56회→84회",
+   "short": "국토교통부",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148909166",
+   "checked_at": "2026-12-07",
+   "official_kind": "government",
+   "quote": "국토교통부는 김포-하네다 운항 횟수를 기존 주 56회에서 주 84회까지 증편한다고 7일 밝혔다."
+  },
+  {
+   "id": "exim-usd",
+   "name": "한국수출입은행 — 환율정보(매매기준율)",
+   "short": "한국수출입은행",
+   "url": "https://www.koreaexim.go.kr/wg/HPHKWG057M01",
+   "checked_at": "2026-12-07",
+   "official_kind": "government",
+   "quote": "USD 미국 달러 1,304.12 1,330.47 1,317.3"
+  }
+ ],
+ "line": "프린세스 크루즈",
+ "ship": "다이아몬드 프린세스",
+ "depart_date": "2027-07-02",
+ "nights": 9,
+ "embark_port": "요코하마",
+ "disembark_port": "요코하마",
+ "sailings": [
+  {
+   "line": "프린세스 크루즈",
+   "ship": "다이아몬드 프린세스",
+   "depart_date": "2027-07-02",
+   "arrive_date": "2027-07-11",
+   "nights": 9,
+   "embark_port": "요코하마",
+   "disembark_port": "요코하마",
+   "route": [
+    "요코하마",
+    "하코다테",
+    "니가타",
+    "부산",
+    "나가사키",
+    "가고시마",
+    "요코하마"
+   ],
+   "src": "princess-m718"
+  }
+ ],
+ "itinerary": [
+  {
+   "date": "2027-07-02",
+   "port": "요코하마",
+   "depart": "15:00",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-03",
+   "port": "바다 위",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-04",
+   "port": "하코다테",
+   "arrive": "07:00",
+   "depart": "17:00",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-05",
+   "port": "니가타",
+   "arrive": "09:00",
+   "depart": "18:00",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-06",
+   "port": "바다 위",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-07",
+   "port": "부산",
+   "arrive": "07:00",
+   "depart": "16:00",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-08",
+   "port": "나가사키",
+   "arrive": "07:00",
+   "depart": "16:00",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-09",
+   "port": "가고시마",
+   "arrive": "07:00",
+   "depart": "16:00",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-10",
+   "port": "바다 위",
+   "src": "princess-m718"
+  },
+  {
+   "date": "2027-07-11",
+   "port": "요코하마",
+   "arrive": "06:30",
+   "src": "princess-m718"
+  }
+ ],
+ "fares": [
+  {
+   "amount": 1249,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": true,
+   "tip_included": false,
+   "price_kind": "from",
+   "checked_at": "2026-12-09",
+   "source": "princess-m718",
+   "basis": "Prices are an average per person, inclusive of taxes and fees, listed in USD (1 room / 2 guests)",
+   "krw_approx": {
+    "amount": 1650000,
+    "rate": 1317.3,
+    "rate_date": "2026-12-07",
+    "src": "exim-usd"
+   },
+   "promo": "Up to US$400 Instant Savings + Free 3rd & 4th Guests"
+  }
+ ],
+ "facts": [
+  {
+   "id": "dp-guests",
+   "label": "다이아몬드 프린세스 승객",
+   "text": "2,706명",
+   "value": 2706,
+   "src": "princess-m718"
+  },
+  {
+   "id": "dp-refurb",
+   "label": "새로 단장",
+   "text": "2019년",
+   "value": 2019,
+   "src": "princess-m718"
+  },
+  {
+   "id": "dp-ports",
+   "label": "들르는 항구",
+   "text": "5곳 · 바다 위 3일",
+   "value": 5,
+   "src": "princess-m718"
+  },
+  {
+   "id": "dp-fare",
+   "label": "인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$1,249부터 · 세금 포함",
+   "value": 1249,
+   "src": "princess-m718"
+  },
+  {
+   "id": "dp-per-night",
+   "label": "1박에",
+   "text": "약 US$139",
+   "value": 139,
+   "src": "princess-m718"
+  },
+  {
+   "id": "dp-krw",
+   "label": "원화로(1달러 1,317.3원, 2026.12.07 매매기준율)",
+   "text": "총 약 165만 원",
+   "value": 165,
+   "src": "exim-usd"
+  },
+  {
+   "id": "dp-tip",
+   "label": "팁(크루 감사료)",
+   "text": "1인 1일 US$18 따로",
+   "value": 18,
+   "src": "princess-crew"
+  },
+  {
+   "id": "gmp-hnd",
+   "label": "한국에서 가는 길",
+   "text": "김포 → 하네다 직항",
+   "src": "molit-gmp-hnd"
+  },
+  {
+   "id": "dp-drop",
+   "label": "12월 7일보다(인테리어 2인 1실 1인)",
+   "text": "US$125 내림(US$1,374 → 1,249)",
+   "value": 125,
+   "src": "princess-m718"
+  }
+ ],
+ "allimi": {
+  "kind": "가격 알림",
+  "rows": [
+   {
+    "k": "배",
+    "v": "다이아몬드 프린세스",
+    "v3": "다이아몬드 프린세스"
+   },
+   {
+    "k": "언제",
+    "v": "2027.7.2 ~ 7.11",
+    "v3": "2027.7.2~7.11"
+   },
+   {
+    "k": "어디서",
+    "v": "요코하마(도쿄)",
+    "s": "김포 → 하네다 직항",
+    "v3": "요코하마 출발"
+   },
+   {
+    "k": "며칠",
+    "v": "[9박] · 항구 5곳",
+    "s": "일본 4곳 · 부산 1곳",
+    "v3": "[9박] · 항구 5곳"
+   },
+   {
+    "k": "얼마부터",
+    "v": "1인 [US$1,249]부터",
+    "s": "2인 1실 · 세금 포함 · 팁 별도",
+    "v3": "1인 [US$1,249]부터"
+   },
+   {
+    "k": "이런 분께",
+    "v": "직항 타고 가서 9박에 항구 5곳",
+    "who": true,
+    "v3": [
+     "직항 타고 가서",
+     "9박에 항구 5곳"
+    ]
+   }
+  ]
+ },
+ "_from": {
+  "data_file": "data/pick-diamond-princess-japan-2027-07.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/pick-diamond-princess-japan-9n",
+  "posted_at": "2026-12-10T14:28:01Z"
+ }
+}
