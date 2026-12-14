@@ -1502,6 +1502,7 @@ class Site:
         pages = [
             ("about", "소개", "크루즈 궁금한 거, 대신 찾아봤어요. 크루즈알리미가 어디서 어떻게 찾아 정리하는지 적었어요"),
             ("privacy", "개인정보처리방침", "크루즈알리미 웹사이트와 이메일 문의에 적용되는 개인정보 처리 현황을 안내합니다."),
+            ("data-deletion", "데이터 삭제 안내", "크루즈알리미 인스타그램 댓글·DM 과정에서 처리된 정보를 지우는 방법을 안내합니다."),
         ]
         for name, title, description in pages:
             main = (BUILD_DIR / "pages" / f"{name}.main.html").read_text(encoding="utf-8").rstrip("\n")
