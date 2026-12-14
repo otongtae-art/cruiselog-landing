@@ -525,6 +525,8 @@ class Site:
             verification.append(f'  <meta name="google-site-verification" content="{e(self.config["google_site_verification"])}">')
         if self.config.get("naver_site_verification"):
             verification.append(f'  <meta name="naver-site-verification" content="{e(self.config["naver_site_verification"])}">')
+        if self.config.get("bing_site_verification"):
+            verification.append(f'  <meta name="msvalidate.01" content="{e(self.config["bing_site_verification"])}">')
         head = [head_extra] if head_extra else []
         if self.config.get("analytics_head_html"):
             head.append("  " + self.config["analytics_head_html"])
