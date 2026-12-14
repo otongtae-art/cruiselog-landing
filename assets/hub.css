@@ -719,3 +719,100 @@ p, li, dd, td, th, .page-hero-copy, .answer-short {
 .record-table td:not(:first-child) {
   min-width: 8em;
 }
+
+/* 크루즈 일정 정리(게시된 편 /v/<slug>, 주제 목록 /topic/<주제>) — 휴대폰 먼저 */
+.ep-chips {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0 0 4px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+.ep-chips a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.ep-chips a[aria-current="page"] {
+  border-color: var(--ocean);
+  background: var(--ocean);
+  color: #fff;
+}
+.ep-filter {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+}
+.ep-filter label {
+  display: grid;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ep-filter select {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+.ep-count {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.ep-card[hidden] { display: none; }
+.ep-rank {
+  display: inline-flex;
+  min-width: 46px;
+  justify-content: center;
+  margin-right: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.8em;
+  vertical-align: 0.1em;
+}
+.ep-sailing { scroll-margin-top: 80px; }
+.ep-book-btn { width: 100%; justify-content: center; text-align: center; }
+.ep-check {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ep-check label {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 2px 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  cursor: pointer;
+}
+.ep-check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ocean); grid-row: span 3; }
+.ep-check strong { font-size: 15px; }
+.ep-check .ep-val { font-size: 19px; font-weight: 700; }
+.ep-check small { color: var(--muted); font-size: 12px; }
+.ep-check input:checked ~ * { color: var(--muted); text-decoration: line-through; }
+@media (min-width: 760px) {
+  .ep-book-btn { width: auto; }
+  .info-body .sched-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

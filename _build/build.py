@@ -500,7 +500,9 @@ class Site:
     # ── 공통 ──────────────────────────────────────────────────────────
     def nav(self):
         links = [(f"/{k}", F.KIND_LABEL[k]) for k in F.KINDS if self.by_kind[k]]
-        return links + [("/about", "소개")]
+        # 인스타 DM·바이오 링크로 들어온 사람이 먼저 찾는 곳(게시된 편 모음)을 맨 앞에 둔다
+        first = [("/v", "일정 정리")] if self.episodes else []
+        return first + links + [("/about", "소개")]
 
     def kakao_button(self, place, note=True):
         if not self.kakao:
@@ -533,7 +535,7 @@ class Site:
         if self.config.get("analytics_head_html"):
             head.append("  " + self.config["analytics_head_html"])
         nav = self.nav()
-        footer = nav[:-1] + ([("/v", "정리본")] if self.videos or self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
+        footer = nav[:-1] + ([("/v", "일정 정리")] if self.videos and not self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
         current = url_path.rstrip("/") or "/"
 
         def link(href, label, indent):
@@ -682,7 +684,7 @@ class Site:
             return ""
         rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                               F.DM_KINDS[self.sheet_kind(v)]) for v in mine]
-        return self.section("이 내용의 정리본", '<ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>")
+        return self.section("이 내용을 다룬 영상 자료", '<ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>")
 
     @staticmethod
     def link_row(href, tag, title, sub=""):
@@ -1140,11 +1142,13 @@ class Site:
             f"{kakao}\n"
             "      </section>"
         )
+        # 게시된 편: 새로 올린 크루즈 + 주제 묶음(episodes.py)
+        blocks += EP.home_blocks(self, self.hub_block)
         if self.videos:
             rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                                   F.DM_KINDS[self.sheet_kind(v)])
                     for v in self.videos[: cfg.get("home_video_count", 5)]]
-            blocks.append(self.hub_block("영상 정리본", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", "/v", "정리본 전체 보기"))
+            blocks.append(self.hub_block("영상 자료 한 장 요약", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", "/v", "전체 보기"))
         upcoming, _ = self.sorted_schedules()
         if upcoming:
             # 한국 출발을 먼저, 그 안에서는 떠나는 날이 가까운 순서
@@ -1392,8 +1396,8 @@ class Site:
         if picked:
             rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                                   F.DM_KINDS[self.sheet_kind(v)]) for v in picked]
-            parts.append('<section class="sheet-more"><h2>다른 정리본</h2><ul class="link-rows">' + "".join(rows)
-                         + '</ul><p class="sh-note"><a href="/v">정리본 전체 보기 →</a></p></section>')
+            parts.append('<section class="sheet-more"><h2>다른 자료</h2><ul class="link-rows">' + "".join(rows)
+                         + '</ul><p class="sh-note"><a href="/v">크루즈 일정 정리 전체 보기 →</a></p></section>')
         if self.kakao:
             parts.append(f'<section class="sheet-more sheet-kakao">{self.kakao_button("sheet")}</section>')
         affiliate = info.get(F.AFFILIATE) or {}
@@ -1462,9 +1466,9 @@ class Site:
                 og = (f"/{png_rel}", 1080, png_size(image)[1])
                 save = (f'<a class="sh-btn sh-save" href="/{png_rel}" download="cruise-allimi-{number}.png" data-save>'
                         "이미지로 저장</a>")
-                save_box = ('<div class="save-box" id="save-box" hidden role="dialog" aria-modal="true" aria-label="정리본 이미지 저장">'
+                save_box = ('<div class="save-box" id="save-box" hidden role="dialog" aria-modal="true" aria-label="요약 이미지 저장">'
                             '<div class="save-box-inner"><p>이미지를 길게 눌러 저장해 주세요</p>'
-                            f'<img alt="{e(title)} 정리본 이미지" width="1080" height="{og[2]}">'
+                            f'<img alt="{e(title)} 요약 이미지" width="1080" height="{og[2]}">'
                             '<button type="button" class="sh-btn" data-save-close>닫기</button></div></div>')
             else:
                 og = ("/og-allimi.png", 1200, 630)
@@ -1474,7 +1478,7 @@ class Site:
             actions = (f'<div class="sheet-actions">{save}'
                        f'<a class="sh-btn sh-ghost" href="{info["_url"]}" data-track="v_detail_click">자세히 보기 →</a></div>')
             main = ad_top + self.sheet_article(video, kind, "/favicon.svg") + actions + self.sheet_extras(video) + save_box + (
-                '<footer class="sheet-site"><a href="/">크루즈알리미</a><a href="/v">정리본 목록</a><a href="/privacy">개인정보처리방침</a></footer>')
+                '<footer class="sheet-site"><a href="/">크루즈알리미</a><a href="/v">크루즈 일정 정리</a><a href="/privacy">개인정보처리방침</a></footer>')
             description = f"{F.DM_KINDS[kind]} · {self.sheet_basis(info)}"
             canonical = f"/v/{number}"
             for suffix in ["", *F.PLATFORM_SUFFIX]:
@@ -1482,26 +1486,15 @@ class Site:
                 robots = "index, follow, max-image-preview:large" if not suffix else "noindex, follow"
                 attrs = f' data-no="{number}"' + (f' data-from="{suffix}"' if suffix else "")
                 self.pages[path + "/index.html"] = self.sheet_doc(
-                    title=f"{title} — 크루즈알리미 정리본", description=description, robots=robots, canonical=canonical,
+                    title=f"{title} — 크루즈알리미", description=description, robots=robots, canonical=canonical,
                     og_image=og, body_attrs=attrs, main=main)
             self.sitemap.append((canonical, str(info.get(F.UPDATED_AT) or info[F.CHECKED_AT])[:10]))
 
-        # ③ 정리본 목록 /v (없는 번호도 여기로 온다: vercel.json rewrites)
-        rows = [self.link_row(x["_url"], EP.plain((x.get("allimi") or {}).get("kind") or "정리본"), EP.plain(x["title"]),
-                              f"확인일 {fmt_date(x['checked_at'])}") for x in self.episodes]
-        rows += [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
-                               F.DM_KINDS[self.sheet_kind(v)]) for v in self.videos]
-        main = (
-            '    <section class="page-hero">\n      <div class="narrow">\n'
-            '          <p class="eyebrow">정리본</p>\n          <h1 class="display">정리본 목록</h1>\n'
-            '          <p class="page-hero-copy">영상에서 말한 내용을 한 장으로 정리했어요. 번호를 눌러 보세요</p>\n'
-            '          <p class="recheck-banner" id="v-missing" hidden>찾는 번호의 정리본이 아직 없어요. 아래 목록에서 골라 주세요</p>\n'
-            "      </div>\n    </section>\n"
-            '    <section class="section section-paper info-section">\n      <div class="info-body">\n        <section>\n'
-            '          <ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>\n        </section>\n      </div>\n    </section>\n"
-            "    <script>if(location.pathname.replace(/\\/+$/,'')!=='/v'){document.getElementById('v-missing').hidden=false}</script>"
-        )
-        self.page("v", main, "정리본 목록", "영상에서 말한 크루즈 내용을 한 장으로 정리한 자료 목록이에요")
+        # ③ 크루즈 일정 정리 /v (없는 주소도 여기로 온다: vercel.json rewrites). 게시된 편 + 예전 영상 자료
+        old_rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
+                                  F.DM_KINDS[self.sheet_kind(v)]) for v in self.videos]
+        main = EP.list_main(self, old_rows)
+        self.page("v", main, "크루즈 일정 정리", "릴스에서 말한 크루즈의 배·날짜·항구·요금을 출처, 확인일과 함께 모았어요")
 
     # ── 손으로 쓴 본문을 공통 틀에 끼우는 페이지 ──────────────────────
     def render_static_pages(self):

@@ -333,6 +333,10 @@
    "2026.12.13 확인"
   ]
  },
+ "_auto": {
+  "region": "지중해",
+  "line": "카니발 크루즈"
+ },
  "_from": {
   "data_file": "data/auto-month-top3-2027-06-09.json",
   "page_url": "https://cruise-allimi.vercel.app/v/auto-month-top3-2027-06-09",

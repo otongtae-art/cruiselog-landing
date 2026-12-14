@@ -1,5 +1,5 @@
 {
- "page_count": 36,
+ "page_count": 38,
  "files": [
   "about/index.html",
   "data-deletion/index.html",
@@ -17,6 +17,8 @@
   "ship/index.html",
   "ship/msc-bellissima/index.html",
   "sitemap.xml",
+  "topic/deal/index.html",
+  "topic/month/index.html",
   "v/1/i/index.html",
   "v/1/index.html",
   "v/1/sheet-52d89090a4.png",
