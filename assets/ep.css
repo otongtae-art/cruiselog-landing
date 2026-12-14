@@ -1,0 +1,299 @@
+/* 편 페이지(/v/<slug>) — 인스타 DM으로 휴대폰에서 처음 여는 사람 기준(2026-12-14).
+   한 줄로: 첫 화면에 요약 카드, 표 대신 카드, 본문 16px 이상, 버튼 54px, 출처는 맨 아래 작게. */
+.ep {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 18px 16px 48px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ep h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.35;
+}
+
+/* ① 요약 카드 */
+.ep-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 0 8px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.ep-crumb a {
+  color: var(--ocean);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ep-crumb span::before { content: "· "; }
+.ep-title {
+  margin: 0 0 14px;
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+.ep-key {
+  padding: 18px 18px 14px;
+  border-radius: 16px;
+  background: var(--ocean);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(8, 43, 57, 0.18);
+}
+.ep-key dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 14px;
+  margin: 0;
+}
+.ep-key dt {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.78);
+}
+.ep-key dd {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.ep-key .ep-price {
+  grid-column: 1 / -1;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+.ep-key .ep-price dd {
+  color: #ffd400;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.ep-key small {
+  display: block;
+  margin-top: 2px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.ep-key-note {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.92);
+}
+.ep-key-check {
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.72);
+}
+.ep-key-rank, .ep-key-list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ep-key-rank a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 12px;
+  align-items: center;
+  min-height: 54px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  text-decoration: none;
+}
+.ep-k-main { display: grid; }
+.ep-k-main b { font-size: 18px; }
+.ep-k-main span { font-size: 15px; color: rgba(255, 255, 255, 0.85); }
+.ep-k-price {
+  grid-column: 2;
+  color: #ffd400;
+  font-size: 20px;
+  font-weight: 800;
+}
+.ep-key-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+.ep-key-list li:last-child { border-bottom: 0; }
+.ep-key-list span { font-size: 16px; color: rgba(255, 255, 255, 0.85); }
+.ep-key-list b { color: #ffd400; font-size: 18px; text-align: right; }
+.ep-no {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+.ep-key-rank .ep-no { grid-row: span 2; }
+
+/* 공통 덩어리 */
+.ep-sec { margin-top: 30px; }
+.ep-note { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+
+/* ② 날짜별 일정(표 대신 세로 목록) */
+.ep-days {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.ep-days li {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 0 12px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.ep-days li:last-child { border-bottom: 0; }
+.ep-days .d { grid-row: span 2; color: var(--ocean); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ep-days .p { font-size: 17px; font-weight: 700; }
+.ep-days .t { font-size: 15px; color: var(--muted); }
+.ep-days li.sea .p { color: var(--muted); font-weight: 500; }
+.ep-days-plain li { grid-template-columns: 1fr; }
+
+/* ③ 예약 문의 버튼 */
+.ep-btn {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 17px;
+  font-weight: 800;
+  text-align: center;
+  text-decoration: none;
+}
+.ep-btn small { display: block; font-size: 13px; font-weight: 500; opacity: 0.9; }
+.ep-btn { flex-direction: column; }
+.ep-btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.ep-btn.ghost { background: transparent; color: var(--ocean); border-color: var(--ocean); }
+.ep-btn.ghost:hover { background: var(--foam); }
+.ep-nav { display: grid; gap: 10px; }
+
+/* 여러 일정 카드(TOP3·비교) */
+.ep-card2 {
+  margin-top: 14px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  scroll-margin-top: 80px;
+}
+.ep-card2 h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0 0 10px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 800;
+}
+.ep-card2 h3 span:not(.ep-no) { font-size: 14px; font-weight: 500; color: var(--muted); }
+.ep-card2 dl { margin: 0; }
+.ep-card2 dl div { padding: 8px 0; border-top: 1px solid var(--line); }
+.ep-card2 dt { font-size: 14px; color: var(--muted); }
+.ep-card2 dd { margin: 0; font-size: 16px; font-weight: 600; }
+.ep-card-price { margin: 10px 0 12px; padding: 12px; border-radius: 12px; background: var(--foam); }
+.ep-card-price b { display: block; font-size: 22px; color: var(--accent-dark); }
+.ep-card-price small { display: block; font-size: 14px; color: var(--ink); }
+
+/* 꿀팁 체크리스트 */
+.ep-check { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.ep-check label {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  gap: 2px 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  cursor: pointer;
+}
+.ep-check input { grid-row: span 3; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--ocean); }
+.ep-check strong { font-size: 16px; }
+.ep-check .ep-val { font-size: 20px; font-weight: 800; color: var(--accent-dark); }
+.ep-check small { font-size: 14px; color: var(--muted); }
+.ep-check input:checked ~ * { color: var(--muted); text-decoration: line-through; }
+
+/* ④ 숫자로 더 보기(접기) */
+.ep-more summary {
+  display: flex;
+  min-height: 54px;
+  align-items: center;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ep-more[open] summary { margin-bottom: 10px; }
+.ep-facts { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ep-facts li { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.ep-facts span { display: block; font-size: 14px; color: var(--muted); }
+.ep-facts b { font-size: 17px; }
+
+/* ⑤ 다른 편 카드는 hub.css .sched-cards 를 쓴다 */
+.ep .sched-cards { gap: 12px; }
+.ep .link-rows { margin: 0; }
+
+/* ⑥ 출처(맨 아래, 작게) */
+.ep-src {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.ep-src h2 { font-size: 14px; color: var(--muted); }
+.ep-src ul { margin: 0; padding-left: 18px; }
+.ep-src li { margin: 4px 0; }
+.ep-src a { color: var(--muted); }
+
+@media (min-width: 760px) {
+  .ep { padding: 32px 24px 64px; }
+  .ep-title { font-size: 30px; }
+  .ep-key { padding: 24px; }
+  .ep-key dl { grid-template-columns: repeat(4, 1fr); }
+  .ep-nav { grid-template-columns: 1fr 1fr; }
+  .ep .sched-cards { grid-template-columns: 1fr 1fr; }
+}
+
+/* 목록(/v, /topic/<주제>): 머리말을 줄여 첫 화면에 카드가 보이게 */
+.ep-list .page-hero { padding: 22px 0 6px; border-bottom: 0; }
+.ep-list .page-hero .display { font-size: 28px; margin: 4px 0 6px; }
+.ep-list .page-hero-copy { font-size: 16px; margin: 0; }
+.ep-list .info-section { padding-top: 12px; }
+.ep-list .info-body { padding-left: 0; padding-right: 0; }

@@ -1494,7 +1494,8 @@ class Site:
         old_rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                                   F.DM_KINDS[self.sheet_kind(v)]) for v in self.videos]
         main = EP.list_main(self, old_rows)
-        self.page("v", main, "크루즈 일정 정리", "릴스에서 말한 크루즈의 배·날짜·항구·요금을 출처, 확인일과 함께 모았어요")
+        self.page("v", main, "크루즈 일정 정리", "릴스에서 말한 크루즈의 배·날짜·항구·요금을 출처, 확인일과 함께 모았어요",
+                  body_class="ep-list", head_extra=EP.css_link())
 
     # ── 손으로 쓴 본문을 공통 틀에 끼우는 페이지 ──────────────────────
     def render_static_pages(self):
