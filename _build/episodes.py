@@ -458,12 +458,13 @@ class Page:
         stops = self.stops(s)
         a, b = s.get("embark_port") or "", s.get("disembark_port") or ""
         route = [("출발", a)] + [("들름", p) for p in stops[:2]]
-        if len(stops) > 2:
-            route[-1] = ("들름", f"{stops[1]} 외 {len(stops) - 1}곳")
         if b and b != a:
             route.append(("도착", b))
-        legs = '<span class="ar" aria-hidden="true">→</span>'.join(
-            f'<div><small>{k}</small><b>{wrap(v)}</b></div>' for k, v in route if v)
+        more = f'<span class="ps-more">+{len(stops) - 2}곳</span>' if len(stops) > 2 else ""
+        # 화살표는 다음 칸 안에 넣어 줄이 바뀌어도 줄 끝에 화살표만 남지 않게 한다
+        legs = "".join(
+            f'<div><small>{k}</small><b>{"" if i == 0 else "<span class=ar aria-hidden=true>→</span>"}{wrap(v)}</b></div>'
+            for i, (k, v) in enumerate(x for x in route if x[1])) + more
         back = f"{b} 도착" if b else ""
         row = [("출발일", self.day1(s)), ("박", f"{s['nights']}박" if s.get("nights") else ""),
                ("돌아오는 곳" if a == b else "내리는 곳", back)]

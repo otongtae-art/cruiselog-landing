@@ -248,3 +248,10 @@
 .info-body .ep-cards, .info-body .ep-chips, .ep .ep-cards { padding-left: 0; }
 .ep-cards > li { margin: 0; }
 .ep-cards > li::before { content: none; }
+/* 경로: 화살표는 칸 안, 더 들르는 곳은 작은 꼬리표 */
+.ps-route { gap: 6px 8px; }
+.ps-route .ar { padding: 0 6px 0 0; font-size: 0.7em; vertical-align: 0.12em; }
+.ps-route small { padding-left: 0; }
+.ps-route div + div small { padding-left: 22px; }
+.ps-more { align-self: flex-end; margin-bottom: 4px; padding: 2px 8px; border-radius: 6px; background: var(--ep-line); font-size: 13px; font-weight: 700; }
+@media (max-width: 400px) { .ps-route b { font-size: 23px; } }
