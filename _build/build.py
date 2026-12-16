@@ -477,10 +477,36 @@ def load_videos(folders, by_id, log):
 # ════════════════════════════════════════════════════════════════════════
 # ② 화면 조각
 # ════════════════════════════════════════════════════════════════════════
+PHOTOS_URL = "https://raw.githubusercontent.com/otongtae-art/cruise-allimi-video/main/kit/photos.mjs"
+PHOTOS_CACHE = DATA_DIR / "photos.json"
+
+
+def load_photos(log):
+    """제작 저장소 kit/photos.mjs 의 PHOTOS 목록을 읽는다. 받지 못하면 지난번에 받아 둔 data/photos.json 을 쓴다."""
+    import urllib.request
+    photos = None
+    try:
+        with urllib.request.urlopen(PHOTOS_URL, timeout=15) as r:
+            src = r.read().decode("utf-8")
+        body = src.split("export const PHOTOS = [", 1)[1].split("\n];", 1)[0]
+        photos = [json.loads(line.strip().rstrip(",")) for line in body.splitlines() if line.strip().startswith("{")]
+        if not photos:
+            raise ValueError("사진 0장")
+        new = json.dumps(photos, ensure_ascii=False, indent=1) + "\n"
+        if not PHOTOS_CACHE.exists() or PHOTOS_CACHE.read_text(encoding="utf-8") != new:
+            PHOTOS_CACHE.write_text(new, encoding="utf-8", newline="\n")
+    except Exception as exc:  # 네트워크가 없거나 형식이 바뀌면 받아 둔 목록으로
+        if PHOTOS_CACHE.exists():
+            photos = json.loads(PHOTOS_CACHE.read_text(encoding="utf-8"))
+        print(f"  사진 목록을 새로 받지 못해 받아 둔 목록을 씀({exc.__class__.__name__})")
+    return photos or []
+
+
 class Site:
     def __init__(self, config, records, videos, today, log, episodes=()):
         self.config = config
         self.episodes = list(episodes)   # 게시된 편의 정리본 /v/<slug> (episodes.py)
+        self.photos = load_photos(log)    # 사진 정보(/credits)
         self.records = records
         self.videos = videos
         self.today = today
@@ -536,11 +562,14 @@ class Site:
             head.append("  " + self.config["analytics_head_html"])
         nav = self.nav()
         footer = nav[:-1] + ([("/v", "일정 정리")] if self.videos and not self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
+        if self.photos:
+            footer.append(("/credits", "사진 정보"))
         current = url_path.rstrip("/") or "/"
 
         def link(href, label, indent):
             mark = ' aria-current="page"' if current == href or current.startswith(href + "/") else ""
-            return f'{" " * indent}<a href="{href}"{mark}>{e(label)}</a>'
+            small = ' class="footer-small"' if href == "/credits" else ""
+            return f'{" " * indent}<a href="{href}"{mark}{small}>{e(label)}</a>'
 
         sticky = ""
         if self.kakao:
@@ -1508,6 +1537,36 @@ class Site:
                 main = main.replace('href="/schedule"', 'href="/"')
             self.page(name, main, title, description)
 
+    # ── 사진 정보(/credits) ───────────────────────────────────────────
+    # 2026-12-17 대표: 영상·표지·사이트 화면에는 사진 출처를 적지 않는다. CC BY·BY-SA 조건(작가·라이선스·원본)은
+    # 이 한 페이지에만 모아 밝히고, 맨 아래 푸터의 작은 '사진 정보' 링크로만 잇는다. 목록은 제작 저장소 kit/photos.mjs.
+    def render_credits(self):
+        if not self.photos:
+            return
+        groups = {}
+        for ph in self.photos:
+            groups.setdefault(ph.get("ship") or "그 밖의 사진", []).append(ph)
+        blocks = []
+        for ship, items in groups.items():
+            rows = []
+            for ph in items:
+                lic = "퍼블릭 도메인" if ph.get("license") == "Public domain" else ph.get("license", "")
+                lic_html = f'<a href="{e(ph["license_url"])}" rel="license noopener" target="_blank">{e(lic)}</a>' if ph.get("license_url") else e(lic)
+                cut = "" if ph.get("license") in ("CC0", "Public domain") else " · 잘라서 씀"
+                rows.append(
+                    f'<li><span class="cr-file">{e(ph.get("file", ""))}</span>'
+                    f'<span>사진 {e(ph.get("author", ""))} · {lic_html}{cut}</span>'
+                    f'<a href="{e(ph.get("page", ""))}" rel="noopener" target="_blank">{e(ph.get("title") or "원본")}</a></li>')
+            blocks.append(f'<section class="cr-group"><h2>{e(ship)}</h2><ul>' + "".join(rows) + "</ul></section>")
+        main = (
+            '    <section class="page-hero"><div class="container">'
+            '<h1 class="display">사진 정보</h1>'
+            '<p class="page-hero-copy">영상과 페이지에 쓴 배 사진의 작가와 이용 조건이에요. 모두 위키미디어 공용의 공개 사진이에요</p>'
+            '</div></section>\n'
+            '    <section class="section"><div class="container credits">' + "".join(blocks) + "</div></section>")
+        self.page("credits", main, "사진 정보", "크루즈알리미 영상과 페이지에 쓴 사진의 작가와 이용 조건",
+                  robots="noindex, follow", in_sitemap=False)
+
     # ── 그 밖의 파일 ──────────────────────────────────────────────────
     def render_sitemap(self):
         rows = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -1564,6 +1623,7 @@ class Site:
         EP.render_episodes(self)
         self.render_sheets()
         self.render_static_pages()
+        self.render_credits()
         self.render_home()
         self.render_sitemap()
         self.render_manifest()

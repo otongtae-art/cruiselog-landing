@@ -2155,3 +2155,11 @@ button {
 
 /* 2026-12-16 영상과 같은 Pretendard 굵기 대비 */
 .display { font-weight: 800; letter-spacing: -0.025em; }
+
+/* 사진 정보(/credits): 맨 아래 작은 링크, 목록 */
+.site-footer a.footer-small { font-size: 12px; opacity: 0.7; }
+.credits { display: grid; gap: 28px; max-width: 760px; }
+.cr-group h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+.cr-group ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.cr-group li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid rgba(13, 34, 41, 0.12); font-size: 14px; word-break: break-all; }
+.cr-file { color: #5f6f73; font-size: 12px; }
