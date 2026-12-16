@@ -1,5 +1,5 @@
 {
- "page_count": 39,
+ "page_count": 41,
  "files": [
   "about/index.html",
   "data-deletion/index.html",
@@ -19,6 +19,7 @@
   "sitemap.xml",
   "topic/deal/index.html",
   "topic/month/index.html",
+  "topic/tip/index.html",
   "v/1/i/index.html",
   "v/1/index.html",
   "v/1/sheet-52d89090a4.png",
@@ -48,6 +49,7 @@
   "v/auto-month-top3-2027-06-09/index.html",
   "v/index.html",
   "v/pick-diamond-princess-japan-9n/index.html",
+  "v/tip-compare-lines-2026-12-16/index.html",
   "vercel.json"
  ]
 }

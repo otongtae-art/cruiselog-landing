@@ -1,0 +1,175 @@
+{
+ "id": "tip-compare-lines-2026-12-16",
+ "kind": "tip",
+ "format": "tip-compare",
+ "slug": "tip-compare-lines-2026-12-16",
+ "title": "7박이면 팁만",
+ "summary": "카니발 팁 1인 하루 US$17(일반 방 팁(권장) 1인 1일 17달러), 프린세스 팁 1인 하루 US$18(인테리어·오션뷰·발코니 등 그 밖의 방 팁 1인 1일 18달러)",
+ "status": "확인됨",
+ "checked_at": "2026-12-14",
+ "scope_note": "카니발 공식·프린세스 공식 기준(확인 2026.12.14)",
+ "sources": [
+  {
+   "id": "tip-carnival-gratuity-1",
+   "name": "카니발 — 팁",
+   "short": "카니발 공식",
+   "url": "https://www.carnival.com/help/gratuities",
+   "checked_at": "2026-12-14",
+   "official_kind": "cruise_line",
+   "quote": "Standard Staterooms: $17.00 USD per day"
+  },
+  {
+   "id": "tip-princess-gratuity-3",
+   "name": "프린세스 — 팁",
+   "short": "프린세스 공식",
+   "url": "https://www.princess.com/html/global/disclaimers/crew-appreciation/",
+   "checked_at": "2026-12-14",
+   "official_kind": "cruise_line",
+   "quote": "All other stateroom types $18.00 USD per person per day"
+  },
+  {
+   "id": "fx-ecb",
+   "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
+   "short": "유럽중앙은행 기준환율",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked_at": "2026-12-15",
+   "official_kind": "government",
+   "quote": "1달러 1,341.55원(2026-12-15, EUR 기준 교차)"
+  }
+ ],
+ "fares": [],
+ "facts": [
+  {
+   "id": "f-carnival-gratuity",
+   "label": "카니발 팁(일반 방 팁(권장) 1인 1일 17달러)",
+   "text": "1인 하루 US$17",
+   "value": 17,
+   "src": "tip-carnival-gratuity-1"
+  },
+  {
+   "id": "f-princess-gratuity",
+   "label": "프린세스 팁(인테리어·오션뷰·발코니 등 그 밖의 방 팁 1인 1일 18달러)",
+   "text": "1인 하루 US$18",
+   "value": 18,
+   "src": "tip-princess-gratuity-3"
+  },
+  {
+   "id": "f-krw1-0",
+   "label": "프린세스 팁 7박 1인(1달러 1,341.55원, 2026-12-15)",
+   "text": "US$126 · 약 17만 원",
+   "value": 17,
+   "src": "tip-princess-gratuity-3"
+  },
+  {
+   "id": "f-krw2-0",
+   "label": "프린세스 팁 7박 둘이면",
+   "text": "US$252 · 약 34만 원",
+   "value": 34,
+   "src": "tip-princess-gratuity-3"
+  },
+  {
+   "id": "f-tot-carnival",
+   "label": "카니발 팁 7박(1인)",
+   "text": "US$119",
+   "value": 119,
+   "src": "tip-carnival-gratuity-1"
+  },
+  {
+   "id": "f-tot-princess",
+   "label": "프린세스 팁 7박(1인)",
+   "text": "US$126",
+   "value": 126,
+   "src": "tip-princess-gratuity-3"
+  },
+  {
+   "id": "f-gap2",
+   "label": "둘이 가면 7박 팁 차이",
+   "text": "US$14",
+   "value": 14,
+   "src": "tip-princess-gratuity-3"
+  }
+ ],
+ "allimi": {
+  "kind": "꿀팁 알림",
+  "columns": [
+   "항목",
+   "금액",
+   "기준",
+   "출처일"
+  ],
+  "rows": [
+   {
+    "k": "카니발",
+    "v": "팁 US$17",
+    "s": [
+     "1인 1박 · 일반 방 팁(권장) 1인 1일 17달러",
+     "2026.12.14 카니발 공식"
+    ],
+    "v3": [
+     "팁 [US$17]"
+    ]
+   },
+   {
+    "k": "프린세스",
+    "v": "팁 US$18",
+    "s": [
+     "1인 1박 · 인테리어·오션뷰·발코니 등 그 밖의 방 팁 1인 1일 18달러",
+     "2026.12.14 프린세스 공식"
+    ],
+    "v3": [
+     "팁 [US$18]"
+    ]
+   }
+  ],
+  "foot": [
+   "카니발 공식·프린세스 공식",
+   "2026.12.14 확인"
+  ]
+ },
+ "tip_items": [
+  {
+   "id": "gratuity",
+   "topic": "cost",
+   "line": "carnival",
+   "line_ko": "카니발",
+   "label": "팁",
+   "amount": 17,
+   "value": 17,
+   "unit": "USD/인/일",
+   "currency": "USD",
+   "per": "person_night",
+   "basis": "일반 방 팁(권장) 1인 1일 17달러",
+   "src": "tip-carnival-gratuity-1",
+   "checked_at": "2026-12-14"
+  },
+  {
+   "id": "gratuity",
+   "topic": "cost",
+   "line": "princess",
+   "line_ko": "프린세스",
+   "label": "팁",
+   "amount": 18,
+   "value": 18,
+   "unit": "USD/인/일",
+   "currency": "USD",
+   "per": "person_night",
+   "basis": "인테리어·오션뷰·발코니 등 그 밖의 방 팁 1인 1일 18달러",
+   "src": "tip-princess-gratuity-3",
+   "checked_at": "2026-12-14"
+  }
+ ],
+ "krw_basis": {
+  "rate": 1341.55,
+  "rate_date": "2026-12-15",
+  "src": "fx-ecb"
+ },
+ "_auto": {
+  "region": "꿀팁",
+  "line": "여러 선사"
+ },
+ "_from": {
+  "data_file": "data/tip-compare-lines-2026-12-16.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/tip-compare-lines-2026-12-16",
+  "posted_at": "2026-12-16T10:56:14.132Z"
+ }
+}
