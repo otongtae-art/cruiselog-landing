@@ -95,8 +95,15 @@ def e(text):
     return html.escape(str(text), quote=True)
 
 
+# 방 종류는 영상과 같은 쉬운 말로(2026-12-17 대장: interior 를 '인테리어'로 옮기지 않는다. 인사이드=안쪽 방)
+ROOM_WORDS = [("인테리어(창 없는 방)", "창 없는 방"), ("인테리어", "안쪽 방")]
+
+
 def plain(text):
-    return str(text).replace("[", "").replace("]", "")
+    text = str(text).replace("[", "").replace("]", "")
+    for a, b in ROOM_WORDS:
+        text = text.replace(a, b)
+    return text
 
 
 def wrap(text):
@@ -379,7 +386,8 @@ def cabin_ko(c):
         return c
     if "최저가" in c or "등급 미표기" in c:
         return "가장 싼 방 기준"
-    return c
+    c = plain(c)
+    return c if c.endswith("기준") or c.endswith(")") else c + " 기준" if c == "창 없는 방" else c
 
 
 def cond_html(text):
