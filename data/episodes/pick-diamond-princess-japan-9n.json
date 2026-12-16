@@ -157,7 +157,9 @@
     "rate_date": "2026-12-15",
     "src": "fx-ecb"
    },
-   "promo": "Up to US$400 Instant Savings + Free 3rd & 4th Guests"
+   "promo": "최대 US$400 즉시 할인 · 3·4번째 손님 무료",
+   "promo_en": "Up to US$400 Instant Savings + Free 3rd & 4th Guests",
+   "promo_checked_at": "2026-12-09"
   }
  ],
  "facts": [
@@ -269,6 +271,7 @@
  "_auto": {},
  "_from": {
   "data_file": "data/pick-diamond-princess-japan-2027-07.json",
-  "page_url": "https://cruise-allimi.vercel.app/v/pick-diamond-princess-japan-9n"
+  "page_url": "https://cruise-allimi.vercel.app/v/pick-diamond-princess-japan-9n",
+  "posted_at": "2026-12-10T14:28:01Z"
  }
 }
