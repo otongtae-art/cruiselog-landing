@@ -255,3 +255,6 @@
 .ps-route div + div small { padding-left: 22px; }
 .ps-more { align-self: flex-end; margin-bottom: 4px; padding: 2px 8px; border-radius: 6px; background: var(--ep-line); font-size: 13px; font-weight: 700; }
 @media (max-width: 400px) { .ps-route b { font-size: 23px; } }
+/* 조건 묶음은 줄 안 끊김, 환율은 작게 한 줄 */
+.nw { white-space: nowrap; }
+.ps-rate { display: block; margin-top: 2px; color: var(--ep-mute); font-size: 12px; font-weight: 500; white-space: nowrap; }

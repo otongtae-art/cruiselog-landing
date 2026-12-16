@@ -290,7 +290,7 @@ def card(data):
     fare = cheapest(data)
     if fare:
         low = (f'<p class="ec-price"><small>{e(fare.get("per") or "1인")}</small><span>{money_short(fare)}</span>'
-               f'<em>{e(fare_cond(fare, False))}</em></p>')
+               f'<em>{cond_html(fare_cond(fare, False))}</em></p>')
     else:
         rows = (data.get("allimi") or {}).get("rows") or []
         r = rows[0] if rows else None
@@ -369,15 +369,30 @@ def fare_cond(f, cabin=True):
         money = "세금·팁 포함" if tax else "세금·팁 별도"
     else:
         money = ("세금 포함" if tax else "세금 별도") + " · " + ("팁 포함" if tip else "팁 별도")
-    bits = [f.get("occupancy") and f"{f['occupancy']} 기준", cabin and f.get("cabin"), money]
+    bits = [f.get("occupancy") and f"{f['occupancy']} 기준", cabin and cabin_ko(f.get("cabin")), money]
     return " · ".join(plain(b) for b in bits if b)
+
+
+def cabin_ko(c):
+    """'최저가 선실(등급 미표기)'처럼 과장으로 읽히는 객실 표기를 쉬운 말로."""
+    if not c:
+        return c
+    if "최저가" in c or "등급 미표기" in c:
+        return "가장 싼 방 기준"
+    return c
+
+
+def cond_html(text):
+    """조건 묶음(' · ' 단위)마다 줄이 안 끊기게 감싼다: '세금·' / '팁 별도'로 갈라지지 않게."""
+    return " · ".join(f'<span class="nw">{e(x)}</span>' for x in text.split(" · "))
 
 
 def won_text(f):
     krw = (f or {}).get("krw_approx") or {}
     if not (krw.get("amount") and krw.get("rate")):
         return ""
-    return f"{won(krw['amount'])} · 1달러 {rate(krw['rate'])}원({kdate(krw.get('rate_date'))} 환율)"
+    return (f'{e(won(krw["amount"]))}<small class="ps-rate">1달러 {e(rate(krw["rate"]))}원 · '
+            f'{e(kdate(krw.get("rate_date")))} 환율</small>')
 
 
 def no_basis(text):
@@ -474,8 +489,8 @@ class Page:
             wt = won_text(f)
             stub = (f'<div class="ps-stub"><p class="ps-lb">{e(f.get("per") or "1인")} 요금</p>'
                     f'<p class="ps-price">{money_short(f)}</p>'
-                    + (f'<p class="ps-won">{e(wt)}</p>' if wt else "")
-                    + f'<p class="ps-cond">{e(fare_cond(f))}</p>'
+                    + (f'<p class="ps-won">{wt}</p>' if wt else "")
+                    + f'<p class="ps-cond">{cond_html(fare_cond(f))}</p>'
                     + (f'<p class="ps-promo">혜택 · {e(f["promo"])}</p>' if f.get("promo") else "") + "</div>")
         return ('<article class="ps" aria-label="탑승권 요약">'
                 f'<p class="ps-head"><span>SHIP</span><b>{e(s.get("ship", ""))}</b><em>BOARDING PASS</em></p>'
@@ -493,7 +508,7 @@ class Page:
                 f'<span>{e(self.day1(s))} · {e(s.get("embark_port", ""))} 출발 · {e(s.get("nights", ""))}박</span></span>'
                 + (f'<span class="ps-lp">{money_short(f)}</span>' if f else "") + "</a></li>")
         f0 = self.fare_for(sails[0], len(sails))
-        cond = f'<div class="ps-cut" aria-hidden="true"></div><p class="ps-cond">1인 요금 · {e(fare_cond(f0, False))}</p>' if f0 else ""
+        cond = f'<div class="ps-cut" aria-hidden="true"></div><p class="ps-cond">1인 요금 · {cond_html(fare_cond(f0, False))}</p>' if f0 else ""
         head = "TOP3" if rank else f"일정 {len(sails)}개"
         return (f'<article class="ps" aria-label="탑승권 요약"><p class="ps-head"><span>{head}</span>'
                 f'<b>{e(self.data["_topic"]["name"])}</b><em>BOARDING PASS</em></p>'
@@ -565,8 +580,8 @@ class Page:
         if f:
             wt = won_text(f)
             price = (f'<div class="sc-price"><p class="ps-price">{money_short(f)}</p>'
-                     f'<p class="ps-cond">{e(f.get("per") or "1인")} · {e(fare_cond(f))}</p>'
-                     + (f'<p class="ps-won">{e(wt)}</p>' if wt else "") + "</div>")
+                     f'<p class="ps-cond">{e(f.get("per") or "1인")} · {cond_html(fare_cond(f))}</p>'
+                     + (f'<p class="ps-won">{wt}</p>' if wt else "") + "</div>")
         return (f'<article class="sc" id="s{i}"><h3>{rank}<span>{e(s.get("ship", ""))}</span></h3>'
                 f'<dl>{dl}</dl>{price}{self.book_btn(s, ghost=True)}</article>')
 
