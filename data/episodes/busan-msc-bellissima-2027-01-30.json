@@ -1,0 +1,217 @@
+{
+ "id": "hnd-busan-msc-bellissima-2027-01-30",
+ "kind": "schedule",
+ "format": "ref-korea-deal",
+ "slug": "busan-msc-bellissima-2027-01-30",
+ "title": "부산 출발 5박, MSC 벨리시마",
+ "summary": "MSC 벨리시마 2027.1.30 부산 출발 5박 1인 US$539부터(세금 별도)",
+ "status": "확인됨",
+ "checked_at": "2026-12-16",
+ "scope_note": "MSC 공식 파트너(ICK) 기준",
+ "sources": [
+  {
+   "id": "ick-1000",
+   "name": "MSC 공식 파트너 ICK — MSC 벨리시마 2027-01-30",
+   "short": "MSC 공식 파트너(ICK)",
+   "url": "https://cruisebooking.co.kr/bbs/board.php?bo_table=p1&wr_id=79",
+   "checked_at": "2026-12-16",
+   "official_kind": "cruise_line_kr_agent",
+   "partner_basis": {
+    "url": "https://www.msccruises.com/int/korea/contact-us",
+    "partner": "ICK — International Cruise Korea",
+    "operator_evidence": "사이트 하단 \"COPYRIGHT ⓒICK, ALL RIGHTS RESERVED.\"",
+    "checked_at": "2026-12-02"
+   },
+   "quote": "상기 요금은 2인 1실 기준 1인 최저 비용이며, 세금, 선상팁(1일 $18), 개인 경비는 별도입니다."
+  },
+  {
+   "id": "fx-ecb",
+   "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
+   "short": "유럽중앙은행 기준환율",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked_at": "2026-12-15",
+   "official_kind": "government",
+   "quote": "1달러 1,341.55원(2026-12-15, EUR 기준 교차)"
+  },
+  {
+   "id": "msc-ship",
+   "name": "MSC Cruises 공식 — MSC Bellissima",
+   "short": "MSC 공식",
+   "url": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "Gross tonnage: 171,598 tons"
+  },
+  {
+   "id": "ship-msc-ship",
+   "name": "MSC Cruises 공식 — MSC Bellissima",
+   "short": "MSC 공식",
+   "url": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "Gross tonnage: 171,598 tons"
+  }
+ ],
+ "line": "MSC",
+ "ship": "MSC 벨리시마",
+ "depart_date": "2027-01-30",
+ "nights": 5,
+ "embark_port": "부산",
+ "disembark_port": "부산",
+ "sailings": [
+  {
+   "line": "MSC",
+   "ship": "MSC 벨리시마",
+   "depart_date": "2027-01-30",
+   "nights": 5,
+   "embark_port": "부산",
+   "disembark_port": "부산",
+   "route": [
+    "부산",
+    "후쿠오카",
+    "상하이",
+    "제주",
+    "부산"
+   ],
+   "src": "ick-1000"
+  }
+ ],
+ "fares": [
+  {
+   "amount": 539,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "최저가 선실(등급 미표기)",
+   "tax_included": false,
+   "checked_at": "2026-12-16",
+   "source": "ick-1000",
+   "tip_included": false,
+   "price_kind": "from",
+   "valid_for": "2027-01-30",
+   "basis": "상기 요금은 2인 1실 기준 1인 최저 비용이며, 세금, 선상팁(1일 $18), 개인 경비는 별도입니다.",
+   "not_included": [
+    "세금",
+    "선상팁(1일 $18)",
+    "개인 경비"
+   ],
+   "krw_approx": {
+    "amount": 720000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
+    "src": "fx-ecb"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "id": "f-sn-size",
+   "label": "MSC 벨리시마 배 크기·길이",
+   "text": "171,598톤 · 316m",
+   "value": 171598,
+   "src": "msc-ship"
+  },
+  {
+   "id": "f-who",
+   "label": "누구에게(효도 여행)",
+   "text": "비행기 없이 부산에서 바로",
+   "src": "ick-1000"
+  },
+  {
+   "id": "f-ship",
+   "label": "배",
+   "text": "MSC 벨리시마",
+   "src": "ick-1000"
+  },
+  {
+   "id": "f-date",
+   "label": "출발",
+   "text": "2027.1.30 부산",
+   "src": "ick-1000"
+  },
+  {
+   "id": "f-fare",
+   "label": "방 등급 미표기 2인 1실 1인",
+   "text": "US$539부터 · 세금 별도 · 5박",
+   "value": 539,
+   "src": "ick-1000"
+  },
+  {
+   "id": "f-tip",
+   "label": "선상팁",
+   "text": "1인 1일 US$18 따로",
+   "value": 18,
+   "src": "ick-1000"
+  },
+  {
+   "id": "f-krw",
+   "label": "원화로(1달러 1,341.55원, 2026-12-15)",
+   "text": "MSC 벨리시마 총 약 72만 원",
+   "value": 72,
+   "src": "fx-ecb"
+  },
+  {
+   "id": "f-ports",
+   "label": "들르는 항구",
+   "text": "3곳(후쿠오카, 상하이, 제주)",
+   "value": 3,
+   "src": "ick-1000"
+  },
+  {
+   "id": "f-guests",
+   "label": "MSC 벨리시마 승객",
+   "text": "5,654명",
+   "value": 5654,
+   "src": "ship-msc-ship"
+  }
+ ],
+ "allimi": {
+  "kind": "추천 알림",
+  "rows": [
+   {
+    "k": "배",
+    "v": "MSC 벨리시마",
+    "v3": "MSC 벨리시마"
+   },
+   {
+    "k": "언제",
+    "v": "2027.1.30 출발",
+    "v3": "2027.1.30 출발"
+   },
+   {
+    "k": "어디서",
+    "v": "부산 출발",
+    "v3": "부산 출발"
+   },
+   {
+    "k": "며칠",
+    "v": "[5박] · 항구 3곳",
+    "v3": "[5박] · 항구 3곳"
+   },
+   {
+    "k": "얼마부터",
+    "v": "1인 [US$539]부터",
+    "s": "2인 1실 · 세금 별도",
+    "v3": "1인 [US$539]부터"
+   },
+   {
+    "k": "이런 분께",
+    "v": "비행기 없이 부산에서 타고 싶은 분",
+    "who": true,
+    "v3": [
+     "비행기 없이 부산에서",
+     "타고 싶은 분"
+    ]
+   }
+  ],
+  "foot": [
+   "MSC 공식 파트너(ICK)",
+   "2026.12.16 확인"
+  ]
+ },
+ "_auto": {},
+ "_from": {
+  "data_file": "data/hand-busan-msc-bellissima-2027-01-30.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/busan-msc-bellissima-2027-01-30"
+ }
+}

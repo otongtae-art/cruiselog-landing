@@ -599,6 +599,9 @@ class Site:
         return source.get(F.SRC_SHORT) or source[F.SRC_NAME]
 
     def sources_section(self, record):
+        # 2026-12-16 대표 "홈페이지에 출처 적지 말라, 우리 사이트는 자체적인 것": 출처 칸을 화면에 내지 않는다.
+        # 출처 데이터는 레코드에 그대로 남겨 검사(허용 도메인·확인일)에 쓴다.
+        return ""
         rows = []
         for s in record[F.SOURCES]:
             kind = F.OFFICIAL_KINDS.get(s.get(F.SRC_OFFICIAL_KIND), "")
@@ -618,9 +621,8 @@ class Site:
             return ""
         rows = []
         for fact in facts:
-            source = self.source_by_id(record, fact.get(F.ITEM_SRC))
-            rows.append([fact[F.FACT_LABEL], fact[F.FACT_TEXT], self.source_label(source)])
-        return self.section("영상에 나온 숫자와 날짜", self.table(["항목", "내용", "출처"], rows, "영상에 나온 숫자와 날짜"))
+            rows.append([fact[F.FACT_LABEL], fact[F.FACT_TEXT]])
+        return self.section("숫자로 보기", self.table(["항목", "내용"], rows, "숫자로 보기"))
 
     def size_section(self, record, title="크기 비교"):
         bars = [b for b in record.get(F.SIZE_COMPARE) or [] if isinstance(b, dict)]
@@ -636,9 +638,7 @@ class Site:
                 f'<li class="{"is-me" if bar.get(F.SIZE_ME) else ""}"><span class="size-label">{mark(bar.get(F.SIZE_LABEL, ""))}</span>'
                 f'<span class="size-track"><span class="size-fill" style="width:{width}%"></span></span>'
                 f'<span class="size-text">{mark(bar.get(F.SIZE_TEXT) or value)}</span></li>')
-        sources = sorted({self.source_label(self.source_by_id(record, b.get(F.ITEM_SRC))) for b in bars})
-        note = f'\n          <p class="list-empty">출처 {e(", ".join(sources))}</p>'
-        return self.section(title, '<ul class="size-bars">\n' + lines(rows, 12) + "\n          </ul>" + note)
+        return self.section(title, '<ul class="size-bars">\n' + lines(rows, 12) + "\n          </ul>")
 
     def tables_section(self, record, skip=()):
         titles = {F.TABLE: "한눈에 보기", F.COMPARE_TABLE: "한눈에 비교", F.CABIN_TABLE: "객실 종류와 넓이"}
@@ -728,7 +728,7 @@ class Site:
         tag_html = ""
         if tags:
             tag_html = '<div class="record-tags">' + "".join(f'<span class="record-tag">{e(t)}</span>' for t in tags if t) + "</div>\n          "
-        scope = f'\n          <p class="scope-note">{e(record[F.SCOPE_NOTE])}</p>' if record.get(F.SCOPE_NOTE) else ""
+        scope = ""   # '~공식 홈페이지 기준' 같은 근거 표기는 화면에 내지 않는다(2026-12-16)
         return (
             '    <section class="page-hero info-hero">\n'
             '      <div class="narrow">\n'
@@ -881,7 +881,7 @@ class Site:
             f'<p class="sched-card-route">{e(route)}</p>'
             f'<p class="sched-card-ship">{e(self.ship_text(record))}</p>'
             f'<div data-hide-when-ended>{fare_html}</div>'
-            f'<p class="sched-card-check">{label} {fmt_date(record[F.CHECKED_AT])} · 출처 {e(source)}</p>'
+            f'<p class="sched-card-check">{label} {fmt_date(record[F.CHECKED_AT])}</p>'
             "</a></li>"
         )
 
@@ -917,10 +917,9 @@ class Site:
             nights = s.get(F.NIGHTS) or ((parse_date(end) - parse_date(s[F.DEPART_DATE])).days if parse_date(end) else None)
             route = " → ".join(s.get(F.SAIL_ROUTE) or [s[F.EMBARK_PORT], s[F.DISEMBARK_PORT]])
             note = f" ({s[F.SAIL_NOTE]})" if s.get(F.SAIL_NOTE) else ""
-            source = self.source_label(self.source_by_id(record, s.get(F.ITEM_SRC)))
             rows.append([when + (f" · {nights}박" if nights else ""), self.ship_with_line(s),
-                         f"{s[F.EMBARK_PORT]} → {s[F.DISEMBARK_PORT]}", route + note, source])
-        return self.table(["날짜", "배", "타는 곳 → 내리는 곳", "들르는 곳", "출처"], rows, record[F.TITLE] + " 일정 목록")
+                         f"{s[F.EMBARK_PORT]} → {s[F.DISEMBARK_PORT]}", route + note])
+        return self.table(["날짜", "배", "타는 곳 → 내리는 곳", "들르는 곳"], rows, record[F.TITLE] + " 일정 목록")
 
     def fares_block(self, record):
         # 금액이 확인된 요금만 싣는다. 없으면 이 블록 자체를 내지 않는다(콘텐츠_기준.md).
@@ -931,10 +930,9 @@ class Site:
         for fare in fares:
             amount = self.fare_amount(fare)
             basis = " · ".join(str(x) for x in (fare.get(F.FARE_PER), fare.get(F.FARE_OCCUPANCY)) if x) or None
-            source = self.source_label(self.source_by_id(record, fare.get(F.FARE_SOURCE)))
             rows.append([fare.get(F.FARE_CABIN), amount, basis, yes_no(fare.get(F.FARE_TAX)),
-                         yes_no(fare.get(F.FARE_TIP)), fare.get(F.FARE_VALID_FOR), fmt_date(fare.get(F.FARE_CHECKED)), source])
-        return self.table(["객실", "요금", "기준", "세금·항구 이용료", "팁", "떠나는 날", "확인일", "출처"], rows, "요금과 조건")
+                         yes_no(fare.get(F.FARE_TIP)), fare.get(F.FARE_VALID_FOR), fmt_date(fare.get(F.FARE_CHECKED))])
+        return self.table(["객실", "요금", "기준", "세금·항구 이용료", "팁", "떠나는 날", "확인일"], rows, "요금과 조건")
 
     def book_box(self, record):
         affiliate = record.get(F.AFFILIATE) or {}
@@ -1138,7 +1136,7 @@ class Site:
             '      <section class="hub-intro">\n'
             # 쉼표 뒤에서 줄을 바꾼다: "크루즈 궁금한 거, / 대신 찾아봤어요."
             f'        <h1>{e(cfg["site_tagline"]).replace(", ", ",<br>", 1)}</h1>\n'
-            "        <p>언제 떠나는지, 어떤 배인지, 돈은 얼마나 드는지 공식 자료에서 찾아 확인한 날짜와 같이 정리했어요</p>"
+            "        <p>언제 떠나는지, 어떤 배인지, 돈은 얼마나 드는지 찾아서 확인한 날짜와 같이 정리했어요</p>"
             f"{kakao}\n"
             "      </section>"
         )
@@ -1177,8 +1175,8 @@ class Site:
         }, ensure_ascii=False, indent=2)
         main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
         self.page("", main, f"{cfg['site_name']} — {cfg['site_tagline']}",
-                  "한국에서 떠나는 크루즈의 일정과 배, 드는 돈, 준비할 것을 공식 자료에서 찾아 확인한 날짜와 같이 정리했어요",
-                  body_class="hub-page", head_extra=f'  <script type="application/ld+json">\n{json_ld}\n  </script>')
+                  "한국에서 떠나는 크루즈의 일정과 배, 드는 돈, 준비할 것을 확인한 날짜와 같이 정리했어요",
+                  body_class="hub-page", head_extra=EP.css_link() + f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>')
 
     # ── 영상별 짧은 주소 ──────────────────────────────────────────────
     # ── 정리본(/v/번호) ────────────────────────────────────────────────
@@ -1353,8 +1351,8 @@ class Site:
         return body
 
     def sheet_basis(self, info):
-        scope = (info.get(F.SCOPE_NOTE) or "공식 안내 기준").rstrip(". ")
-        return f"{scope}, {fmt_date(info[F.CHECKED_AT])} 확인"
+        x = parse_date(info[F.CHECKED_AT])
+        return f"{x.month}월 {x.day}일 확인" if x else ""
 
     def sheet_article(self, video, kind, mark_src):
         info = video["_info"]
@@ -1386,7 +1384,7 @@ class Site:
             kind = F.OFFICIAL_KINDS.get(s.get(F.SRC_OFFICIAL_KIND), "")
             rows.append(f'<li><a href="{e(s[F.SRC_URL])}" target="_blank" rel="noopener noreferrer">{e(s[F.SRC_NAME])} ↗</a>'
                         f'<span>{e(kind)} · 확인일 {fmt_date(s[F.SRC_CHECKED])}</span></li>')
-        parts.append('<section class="sheet-more"><h2>출처</h2><ul class="sh-sources">' + "".join(rows) + "</ul></section>")
+        # 출처 칸은 화면에 내지 않는다(2026-12-16 대표 지시)
         # 관련 정리본 2~3개: 같은 정보·이어진 정보를 먼저, 모자라면 최근 번호로 채운다.
         related_ids = {info[F.ID], *(info.get(F.RELATED) or [])}
         others = [v for v in self.videos if v is not video]
@@ -1494,7 +1492,7 @@ class Site:
         old_rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                                   F.DM_KINDS[self.sheet_kind(v)]) for v in self.videos]
         main = EP.list_main(self, old_rows)
-        self.page("v", main, "크루즈 일정 정리", "릴스에서 말한 크루즈의 배·날짜·항구·요금을 출처, 확인일과 함께 모았어요",
+        self.page("v", main, "크루즈 일정 정리", "릴스에서 말한 크루즈의 배·날짜·항구·요금을 한곳에 모았어요",
                   body_class="ep-list", head_extra=EP.css_link())
 
     # ── 손으로 쓴 본문을 공통 틀에 끼우는 페이지 ──────────────────────
@@ -1795,8 +1793,8 @@ def check_site(site, out_dir, config, log):
     # 5) 정보 페이지마다 출처와 확인일이 화면에 있는지
     for record in site.records:
         text = site.pages.get(record["_url"].lstrip("/") + "/index.html", "")
-        if "출처와 확인일" not in text or fmt_date(record[F.CHECKED_AT]) not in text:
-            log.fail(f"출처·확인일 표시가 빠진 페이지: {record['_url']}")
+        if fmt_date(record[F.CHECKED_AT]) not in text:
+            log.fail(f"확인일 표시가 빠진 페이지: {record['_url']}")
 
     # 6) 페이지 수가 갑자기 줄지 않았는지
     count = sum(1 for p in site.pages if p.endswith(".html"))

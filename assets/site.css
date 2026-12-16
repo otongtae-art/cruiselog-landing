@@ -17,8 +17,8 @@
   --success: #267657;
   --warning: #9b5a17;
   --danger: #a8392d;
-  --font-display: "Newsreader", "Noto Serif KR", Georgia, serif;
-  --font-body: "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+  --font-display: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif;
+  --font-body: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, monospace;
   --max-width: 1180px;
   --radius: 10px;
@@ -2152,3 +2152,6 @@ button {
     text-decoration: none;
   }
 }
+
+/* 2026-12-16 영상과 같은 Pretendard 굵기 대비 */
+.display { font-weight: 800; letter-spacing: -0.025em; }
