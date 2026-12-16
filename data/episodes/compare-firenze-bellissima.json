@@ -1,0 +1,91 @@
+{
+ "id": "cmp-firenze-bellissima",
+ "kind": "guide",
+ "format": "ship-compare",
+ "slug": "compare-firenze-bellissima",
+ "title": "카니발 피렌체 vs MSC 벨리시마, 숫자로 비교",
+ "summary": "길이는 피렌체 323m가 7m 더 길고, 승객은 벨리시마 5,654명이 1,500명쯤 더 많아요",
+ "status": "확인됨",
+ "checked_at": "2026-12-14",
+ "scope_note": "카니발·MSC 공식 배 소개 페이지 기준",
+ "sources": [
+  {
+   "id": "carnival-ship-carnival-firenze",
+   "name": "카니발 크루즈 공식 — Carnival Firenze",
+   "short": "카니발 공식",
+   "url": "https://www.carnival.com/Cruise-Ships/carnival-firenze",
+   "checked_at": "2026-12-14",
+   "official_kind": "cruise_line",
+   "quote": "135,156 Gross Tonnage 4,126 Guest Capacity 1,061 Length In Feet",
+   "sha256": "6abed67e4ac28ab02698093ea48d1a6fca7dbf671b9ff985bd8428438031226e"
+  },
+  {
+   "id": "msc-ship",
+   "name": "MSC Cruises 공식 — MSC Bellissima",
+   "short": "MSC 공식",
+   "url": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "Gross tonnage: 171,598 tons"
+  }
+ ],
+ "facts": [
+  {
+   "id": "fz-len",
+   "label": "카니발 피렌체 길이",
+   "text": "323m",
+   "value": 323,
+   "src": "carnival-ship-carnival-firenze",
+   "note": "공식 표기 1,061피트를 미터로 바꿈"
+  },
+  {
+   "id": "bl-len",
+   "label": "MSC 벨리시마 길이",
+   "text": "316m",
+   "value": 316,
+   "src": "msc-ship"
+  },
+  {
+   "id": "fz-pax",
+   "label": "카니발 피렌체 승객",
+   "text": "4,126명",
+   "value": 4126,
+   "src": "carnival-ship-carnival-firenze"
+  },
+  {
+   "id": "bl-pax",
+   "label": "MSC 벨리시마 승객",
+   "text": "5,654명",
+   "value": 5654,
+   "src": "msc-ship"
+  },
+  {
+   "id": "fz-gt",
+   "label": "카니발 피렌체 크기",
+   "text": "135,156톤",
+   "value": 135156,
+   "src": "carnival-ship-carnival-firenze"
+  },
+  {
+   "id": "bl-gt",
+   "label": "MSC 벨리시마 크기",
+   "text": "171,598톤",
+   "value": 171598,
+   "src": "msc-ship"
+  },
+  {
+   "id": "fz-gt-short",
+   "label": "카니발 피렌체 크기(줄여서)",
+   "text": "약 13.5만 톤(13만 5천 톤)",
+   "value": 13.5,
+   "src": "carnival-ship-carnival-firenze"
+  }
+ ],
+ "question": "카니발 피렌체와 MSC 벨리시마, 어느 배가 더 큰가요?",
+ "answer_short": "길이는 피렌체(323m), 타는 사람 수는 벨리시마(5,654명)",
+ "_auto": {},
+ "_from": {
+  "data_file": "data/compare-firenze-bellissima.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/compare-firenze-bellissima"
+ }
+}

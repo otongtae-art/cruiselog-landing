@@ -543,9 +543,65 @@ class Page:
         return (f'<article class="ps" aria-label="요약"><p class="ps-head"><span>{e(data["_topic"]["tag"])}</span>'
                 f'<b>{e(kicker)}</b><em>CRUISE ALLIMI</em></p>{top}<ul class="ps-kv">{rows}</ul></article>')
 
+    METRICS = (("길이", "길이"), ("크기", "톤수"), ("승객", "승객"))
+
+    def ship_pair(self):
+        """비교 편: facts 의 'A 길이 / A 승객 / A 크기'와 '길이(두 배 같음)'로 두 배를 나란히 놓을 표를 만든다."""
+        per, shared = {}, {}
+        for f in self.data.get("facts") or []:
+            label, text = plain(f.get("label", "")), plain(f.get("text", ""))
+            for key, name in self.METRICS:
+                m = re.match(rf"^(.+?) {key}$", label)
+                if m and "줄" not in label:
+                    per.setdefault(m.group(1), {})[name] = text
+                elif re.match(rf"^(배 )?{key}\(두 배 같음\)$", label):
+                    shared[name] = text
+        title = plain(self.data.get("title", ""))
+        ships = sorted(per, key=lambda s: (title.find(s) if s in title else 999))
+        if len(ships) != 2:
+            return None
+        rows = []
+        for _, name in self.METRICS:
+            vals = [per[s].get(name) or shared.get(name) for s in ships]
+            if all(vals):
+                rows.append((name, vals, name in shared and not any(per[s].get(name) for s in ships)))
+        return (ships, rows) if len(rows) >= 2 else None
+
+    def pass_compare(self, pair):
+        ships, rows = pair
+        sails = {s.get("ship"): s for s in self.sails}
+        head = "".join(f'<th scope="col">{wrap(s)}</th>' for s in ships)
+        body = []
+        for name, vals, same in rows:
+            if same:
+                body.append(f'<tr><th scope="row">{name}</th><td colspan="2" class="pc-same">{e(vals[0])}<small>두 배 같음</small></td></tr>')
+            else:
+                body.append(f'<tr><th scope="row">{name}</th>' + "".join(f"<td>{e(v)}</td>" for v in vals) + "</tr>")
+        if all(s in sails for s in ships):
+            body.append('<tr><th scope="row">출발</th>' + "".join(
+                f'<td class="pc-sm">{e(self.day1(sails[s]))}<br>{e(sails[s].get("embark_port", ""))} · {e(sails[s].get("nights", ""))}박</td>'
+                for s in ships) + "</tr>")
+            fares = [self.fare_for(sails[s], len(self.sails)) for s in ships]
+            if all(fares):
+                body.append('<tr class="pc-price"><th scope="row">1인</th>' + "".join(f"<td>{money_short(f)}</td>" for f in fares) + "</tr>")
+        cond = ""
+        f0 = self.fare_for(sails[ships[0]], len(self.sails)) if ships[0] in sails else None
+        if f0:
+            cond = f'<p class="ps-cond">1인 요금 · {cond_html(fare_cond(f0, False))}</p>'
+        ans = ""
+        if self.data.get("answer_short"):
+            ans = f'<p class="ps-answer">{wrap(self.data["answer_short"])}</p>'
+        return ('<article class="ps" aria-label="두 배 비교"><p class="ps-head"><span>VS</span>'
+                f'<b>{e(self.data["_topic"]["name"])}</b><em>BOARDING PASS</em></p>'
+                f'<table class="pc"><thead><tr><td></td>{head}</tr></thead><tbody>{"".join(body)}</tbody></table>'
+                + ('<div class="ps-cut" aria-hidden="true"></div>' + ans + cond if (ans or cond) else "") + "</article>")
+
     def top(self):
         data = self.data
-        if self.template in ("rank", "multi"):
+        pair = self.ship_pair() if (data.get("format") or "").endswith("compare") else None
+        if pair:
+            card = self.pass_compare(pair)
+        elif self.template in ("rank", "multi"):
             card = self.pass_list()
         elif self.template == "single" and self.sails:
             card = self.pass_single(self.sails[0])

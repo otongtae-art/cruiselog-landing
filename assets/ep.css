@@ -258,3 +258,18 @@
 /* 조건 묶음은 줄 안 끊김, 환율은 작게 한 줄 */
 .nw { white-space: nowrap; }
 .ps-rate { display: block; margin-top: 2px; color: var(--ep-mute); font-size: 12px; font-weight: 500; white-space: nowrap; }
+
+/* 두 배 비교 탑승권 */
+.pc { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.pc th, .pc td { padding: 10px 4px; border-top: 1px solid var(--ep-line); text-align: left; vertical-align: top; }
+.pc thead th, .pc thead td { border-top: 0; padding-top: 0; font-size: 15px; font-weight: 800; line-height: 1.3; }
+.pc tbody th { width: 56px; color: var(--ep-mute); font-size: 12px; font-weight: 600; }
+.pc td { font-size: 18px; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.pc td.pc-sm { font-size: 14px; font-weight: 700; line-height: 1.45; }
+.pc .pc-same small { margin-left: 8px; color: var(--ep-mute); font-size: 12px; font-weight: 600; }
+.pc-price td { color: var(--ep-red); font-size: 24px; }
+.pc-price td i { font-style: normal; font-size: 0.6em; }
+@media (min-width: 760px) { .pc td { font-size: 22px; } .pc tbody th { width: 80px; font-size: 13px; } }
+.pc td { white-space: nowrap; }
+.pc td.pc-sm { white-space: normal; }
+@media (max-width: 400px) { .pc td { font-size: 16px; } .pc-price td { font-size: 21px; } }

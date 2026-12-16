@@ -1,0 +1,266 @@
+{
+ "id": "cmp-princess-twins",
+ "kind": "schedule",
+ "format": "compare",
+ "slug": "compare-princess-twins",
+ "title": "일본에서 타는 쌍둥이 배, 사파이어 프린세스와 다이아몬드 프린세스",
+ "summary": "두 배 모두 115,875톤·길이 290m, 승객은 다이아몬드 2,706명·사파이어 2,670명. 7월 2일 다이아몬드 요코하마 9박 1인 US$1,149부터, 6월 27일 사파이어 도쿄 10박 1인 US$1,379부터(세금 포함)",
+ "status": "확인됨",
+ "checked_at": "2026-12-16",
+ "scope_note": "프린세스 크루즈 공식 기준",
+ "sources": [
+  {
+   "id": "princess-7",
+   "name": "Princess Cruises 공식 — 다이아몬드 프린세스 2027-07-02",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/itinerary-details?voyageCode=M718",
+   "checked_at": "2026-12-16",
+   "official_kind": "cruise_line",
+   "quote": "Interior from 1,149 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
+  },
+  {
+   "id": "princess-9",
+   "name": "Princess Cruises 공식 — 사파이어 프린세스 2027-06-27",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/itinerary-details?voyageCode=H717",
+   "checked_at": "2026-12-16",
+   "official_kind": "cruise_line",
+   "quote": "Interior from 1,379 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
+  },
+  {
+   "id": "fx-ecb",
+   "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
+   "short": "유럽중앙은행 기준환율",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked_at": "2026-12-15",
+   "official_kind": "government",
+   "quote": "1달러 1,341.55원(2026-12-15, EUR 기준 교차)"
+  },
+  {
+   "id": "princess-ship-sapphire-princess",
+   "name": "프린세스 크루즈 공식 — Sapphire Princess",
+   "short": "프린세스 공식",
+   "url": "https://www.princess.com/ships-and-experience/ships/sa-sapphire-princess",
+   "checked_at": "2026-12-14",
+   "official_kind": "cruise_line",
+   "quote": "Tonnage: 115,875 / Guests 2,670 / Length: 952 feet",
+   "sha256": "cf79290cbe0cb914522408f762f2f51ab944993c3016fdccfcc0732e443c3791"
+  },
+  {
+   "id": "princess-ship-diamond-princess",
+   "name": "프린세스 크루즈 공식 — Diamond Princess",
+   "short": "프린세스 공식",
+   "url": "https://www.princess.com/ships-and-experience/ships/di-diamond-princess",
+   "checked_at": "2026-12-14",
+   "official_kind": "cruise_line",
+   "quote": "Tonnage: 115,875 / Guests 2,706 / Length: 952 feet",
+   "sha256": "d0f19e85b25280383a534ec1368b48901bfbd33a435883947cf6147307c8ed21"
+  }
+ ],
+ "line": "프린세스 크루즈",
+ "ship": "다이아몬드 프린세스",
+ "depart_date": "2027-07-02",
+ "nights": 9,
+ "embark_port": "요코하마",
+ "disembark_port": "요코하마",
+ "sailings": [
+  {
+   "line": "프린세스 크루즈",
+   "ship": "다이아몬드 프린세스",
+   "depart_date": "2027-07-02",
+   "nights": 9,
+   "embark_port": "요코하마",
+   "disembark_port": "요코하마",
+   "route": [
+    "요코하마",
+    "하코다테",
+    "니가타",
+    "부산",
+    "나가사키",
+    "가고시마",
+    "요코하마"
+   ],
+   "src": "princess-7"
+  },
+  {
+   "line": "프린세스 크루즈",
+   "ship": "사파이어 프린세스",
+   "depart_date": "2027-06-27",
+   "nights": 10,
+   "embark_port": "도쿄",
+   "disembark_port": "도쿄",
+   "route": [
+    "도쿄",
+    "하코다테",
+    "사카타",
+    "가나자와",
+    "부산",
+    "나가사키",
+    "가고시마",
+    "도쿄"
+   ],
+   "src": "princess-9"
+  }
+ ],
+ "fares": [
+  {
+   "amount": 1149,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": true,
+   "tip_included": false,
+   "checked_at": "2026-12-16",
+   "source": "princess-7",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-07-02",
+   "basis": "Interior from 1,149 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
+   "quote": "Interior $1,149",
+   "krw_approx": {
+    "amount": 1500000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
+    "src": "fx-ecb"
+   }
+  },
+  {
+   "amount": 1379,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": true,
+   "tip_included": false,
+   "checked_at": "2026-12-16",
+   "source": "princess-9",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-06-27",
+   "basis": "Interior from 1,379 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
+   "quote": "Interior $1,379",
+   "krw_approx": {
+    "amount": 1800000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
+    "src": "fx-ecb"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "id": "gt",
+   "label": "배 크기(두 배 같음)",
+   "text": "115,875톤",
+   "value": 115875,
+   "src": [
+    "princess-ship-sapphire-princess",
+    "princess-ship-diamond-princess"
+   ]
+  },
+  {
+   "id": "gt-say",
+   "label": "배 크기(말로, 115,875톤 줄임)",
+   "text": "약 11만 5천 톤",
+   "value": 115000,
+   "src": [
+    "princess-ship-sapphire-princess",
+    "princess-ship-diamond-princess"
+   ]
+  },
+  {
+   "id": "len",
+   "label": "길이(두 배 같음)",
+   "text": "290m",
+   "value": 290,
+   "src": [
+    "princess-ship-sapphire-princess",
+    "princess-ship-diamond-princess"
+   ]
+  },
+  {
+   "id": "pax-sa",
+   "label": "사파이어 프린세스 승객",
+   "text": "2,670명",
+   "value": 2670,
+   "src": "princess-ship-sapphire-princess"
+  },
+  {
+   "id": "pax-di",
+   "label": "다이아몬드 프린세스 승객",
+   "text": "2,706명",
+   "value": 2706,
+   "src": "princess-ship-diamond-princess"
+  },
+  {
+   "id": "pax-diff",
+   "label": "승객 차이",
+   "text": "다이아몬드가 36명 더",
+   "value": 36,
+   "src": [
+    "princess-ship-sapphire-princess",
+    "princess-ship-diamond-princess"
+   ]
+  },
+  {
+   "id": "fare-di",
+   "label": "다이아몬드 프린세스 2027.7.2 요코하마 9박 인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$1,149부터 · 세금 포함",
+   "value": 1149,
+   "src": "princess-7"
+  },
+  {
+   "id": "fare-sa",
+   "label": "사파이어 프린세스 2027.6.27 도쿄 10박 인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$1,379부터 · 세금 포함",
+   "value": 1379,
+   "src": "princess-9"
+  }
+ ],
+ "allimi": {
+  "kind": "비교 알림",
+  "rows": [
+   {
+    "k": "배",
+    "v": "사파이어 · 다이아몬드",
+    "v3": "사파이어 · 다이아몬드"
+   },
+   {
+    "k": "크기",
+    "v": "두 배 모두 [290m]",
+    "s": "115,875톤 · 승객 36명 차이",
+    "v3": "두 배 모두 [290m]"
+   },
+   {
+    "k": "7월",
+    "v": "다이아몬드 [US$1,149]",
+    "s": "요코하마 출발 9박",
+    "v3": "다이아몬드 [US$1,149]"
+   },
+   {
+    "k": "6월",
+    "v": "사파이어 [US$1,379]",
+    "s": "도쿄 출발 10박",
+    "v3": "사파이어 [US$1,379]"
+   },
+   {
+    "k": "이런 분께",
+    "v": "날짜와 항구로 고르고 싶은 분",
+    "who": true,
+    "v3": [
+     "날짜와 항구로",
+     "고르고 싶은 분"
+    ]
+   }
+  ],
+  "foot": [
+   "12.16 확인"
+  ]
+ },
+ "_auto": {},
+ "_from": {
+  "data_file": "data/compare-princess-twins.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/compare-princess-twins"
+ }
+}

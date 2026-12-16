@@ -1,0 +1,225 @@
+{
+ "id": "pck-sapphire-princess-tokyo-2027-06",
+ "kind": "schedule",
+ "format": "price-drop",
+ "slug": "pick-sapphire-princess-tokyo-10n",
+ "title": "도쿄에서 도는 일본·부산 10박, 사파이어 프린세스",
+ "summary": "2027년 6월 27일 도쿄 출발 10박, 하코다테·사카타·가나자와·부산·나가사키·가고시마, 2인 1실 1인 US$1,379부터(세금 포함·팁 별도)",
+ "status": "확인됨",
+ "checked_at": "2026-12-16",
+ "scope_note": "프린세스 크루즈 공식 홈페이지(princess.com) 기준",
+ "sources": [
+  {
+   "id": "princess-9",
+   "name": "Princess Cruises 공식 — 사파이어 프린세스 2027-06-27",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/itinerary-details?voyageCode=H717",
+   "checked_at": "2026-12-16",
+   "official_kind": "cruise_line",
+   "quote": "Interior from 1,379 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
+  },
+  {
+   "id": "princess-crew",
+   "name": "Princess Cruises 공식 — Crew Appreciation and Service Charge Policy",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/html/global/disclaimers/crew-appreciation/",
+   "checked_at": "2026-12-07",
+   "official_kind": "cruise_line",
+   "quote": "All other stateroom types $18.00 USD per person per day"
+  },
+  {
+   "id": "molit-gmp-hnd",
+   "name": "대한민국 정책브리핑(국토교통부) — 김포-하네다 운항 코로나 이전 회복…주 56회→84회",
+   "short": "국토교통부",
+   "url": "https://www.korea.kr/news/policyNewsView.do?newsId=148909166",
+   "checked_at": "2026-12-07",
+   "official_kind": "government",
+   "quote": "국토교통부는 김포-하네다 운항 횟수를 기존 주 56회에서 주 84회까지 증편한다고 7일 밝혔다."
+  },
+  {
+   "id": "fx-ecb",
+   "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
+   "short": "유럽중앙은행 기준환율",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked_at": "2026-12-15",
+   "official_kind": "government",
+   "quote": "1달러 1,341.55원(2026-12-15, EUR 기준 교차)"
+  },
+  {
+   "id": "princess-ship-sapphire-princess",
+   "name": "프린세스 크루즈 공식 — Sapphire Princess",
+   "short": "프린세스 공식",
+   "url": "https://www.princess.com/ships-and-experience/ships/sa-sapphire-princess",
+   "checked_at": "2026-12-14",
+   "official_kind": "cruise_line",
+   "quote": "Tonnage: 115,875 / Guests 2,670 / Length: 952 feet",
+   "sha256": "cf79290cbe0cb914522408f762f2f51ab944993c3016fdccfcc0732e443c3791"
+  }
+ ],
+ "line": "프린세스 크루즈",
+ "ship": "사파이어 프린세스",
+ "depart_date": "2027-06-27",
+ "nights": 10,
+ "embark_port": "도쿄",
+ "disembark_port": "도쿄",
+ "sailings": [
+  {
+   "line": "프린세스 크루즈",
+   "ship": "사파이어 프린세스",
+   "depart_date": "2027-06-27",
+   "arrive_date": "2027-07-07",
+   "nights": 10,
+   "embark_port": "도쿄",
+   "disembark_port": "도쿄",
+   "route": [
+    "도쿄",
+    "하코다테",
+    "사카타",
+    "가나자와",
+    "부산",
+    "나가사키",
+    "가고시마",
+    "도쿄"
+   ],
+   "src": "princess-9"
+  }
+ ],
+ "fares": [
+  {
+   "amount": 1379,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": true,
+   "tip_included": false,
+   "checked_at": "2026-12-16",
+   "source": "princess-9",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-06-27",
+   "basis": "Interior from 1,379 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
+   "quote": "Interior $1,379",
+   "krw_approx": {
+    "amount": 1850000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
+    "src": "fx-ecb"
+   },
+   "promo": "최대 US$400 즉시 할인 · 3·4번째 손님 무료",
+   "promo_en": "Up to US$400 Instant Savings + Free 3rd & 4th Guests",
+   "promo_checked_at": "2026-12-09"
+  }
+ ],
+ "facts": [
+  {
+   "id": "sp-guests",
+   "label": "사파이어 프린세스 승객",
+   "text": "2,670명",
+   "value": 2670,
+   "src": "princess-ship-sapphire-princess"
+  },
+  {
+   "id": "sp-gt",
+   "label": "배 크기",
+   "text": "115,875톤",
+   "value": 115875,
+   "src": "princess-ship-sapphire-princess"
+  },
+  {
+   "id": "sp-ports",
+   "label": "들르는 항구",
+   "text": "6곳(일본 5곳 · 부산)",
+   "value": 6,
+   "src": "princess-9"
+  },
+  {
+   "id": "sp-fare",
+   "label": "인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$1,379부터 · 세금 포함",
+   "value": 1379,
+   "src": "princess-9"
+  },
+  {
+   "id": "sp-per-night",
+   "label": "1박에",
+   "text": "약 US$138",
+   "value": 138,
+   "src": "princess-9"
+  },
+  {
+   "id": "sp-krw",
+   "label": "원화로(1달러 1,341.55원, 2026.12.15 기준)",
+   "text": "총 약 185만 원 · 1박 약 18만 5천 원",
+   "value": 185,
+   "src": "fx-ecb"
+  },
+  {
+   "id": "sp-tip",
+   "label": "팁(크루 감사료)",
+   "text": "1인 1일 US$18 따로",
+   "value": 18,
+   "src": "princess-crew"
+  },
+  {
+   "id": "gmp-hnd",
+   "label": "한국에서 가는 길",
+   "text": "김포 → 하네다 직항",
+   "src": "molit-gmp-hnd"
+  },
+  {
+   "id": "sp-drop",
+   "label": "12월 9일보다(인테리어 2인 1실 1인)",
+   "text": "US$140 내림(US$1,519 → 1,379)",
+   "value": 140,
+   "src": "princess-9"
+  }
+ ],
+ "allimi": {
+  "kind": "가격 알림",
+  "rows": [
+   {
+    "k": "배",
+    "v": "사파이어 프린세스",
+    "v3": "사파이어 프린세스"
+   },
+   {
+    "k": "언제",
+    "v": "2027.6.27 ~ 7.7",
+    "v3": "2027.6.27~7.7"
+   },
+   {
+    "k": "어디서",
+    "v": "도쿄",
+    "s": "김포 → 하네다 직항",
+    "v3": "도쿄 출발"
+   },
+   {
+    "k": "며칠",
+    "v": "[10박] · 항구 6곳",
+    "s": "일본 5곳 · 부산 1곳",
+    "v3": "[10박] · 항구 6곳"
+   },
+   {
+    "k": "얼마부터",
+    "v": "1인 [US$1,379]부터",
+    "s": "2인 1실 · 세금 포함 · 팁 별도",
+    "v3": "1인 [US$1,379]부터"
+   },
+   {
+    "k": "이런 분께",
+    "v": "여름휴가 열흘로 일본 한 바퀴",
+    "who": true,
+    "v3": [
+     "여름휴가 열흘로",
+     "일본 한 바퀴"
+    ]
+   }
+  ]
+ },
+ "_auto": {},
+ "_from": {
+  "data_file": "data/pick-sapphire-princess-tokyo-2027-06.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/pick-sapphire-princess-tokyo-10n"
+ }
+}
