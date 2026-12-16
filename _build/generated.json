@@ -1,7 +1,8 @@
 {
- "page_count": 53,
+ "page_count": 54,
  "files": [
   "about/index.html",
+  "credits/index.html",
   "data-deletion/index.html",
   "guide/cabin-types/index.html",
   "guide/index.html",
