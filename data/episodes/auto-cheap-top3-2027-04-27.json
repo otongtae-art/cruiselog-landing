@@ -1,0 +1,327 @@
+{
+ "id": "pck-cheap-top3-2027-04-27",
+ "kind": "schedule",
+ "format": "cheap-top3",
+ "slug": "auto-cheap-top3-2027-04-27",
+ "title": "2027년 알래스카 크루즈 싼 순 TOP3, 카니발 레전드, 카니발 스피릿, 카니발 루미노사",
+ "summary": "카니발 레전드 2027.4.27 시애틀 출발 7박 1인 US$564부터(세금 별도) / 카니발 스피릿 2027.4.29 시애틀 출발 7박 1인 US$564부터(세금 별도) / 카니발 루미노사 2027.5.3 샌프란시스코 출발 10박 1인 US$958부터(세금 별도)",
+ "status": "확인됨",
+ "checked_at": "2026-12-15",
+ "scope_note": "카니발 크루즈 기준",
+ "sources": [
+  {
+   "id": "carnival-13",
+   "name": "카니발 크루즈 — 카니발 레전드 2027-04-27",
+   "short": "카니발 크루즈",
+   "url": "https://www.carnival.com/itinerary/7-day-alaska-inside-passage-and-glacier-cruise/seattle/legend/7-days/ga7?itinportcode=SEA&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04272027&numGuests=2",
+   "checked_at": "2026-12-15",
+   "official_kind": "cruise_line",
+   "quote": "interior from $564 · average per person, 2 person room · taxes, fees, port expenses additional"
+  },
+  {
+   "id": "carnival-14",
+   "name": "카니발 크루즈 — 카니발 스피릿 2027-04-29",
+   "short": "카니발 크루즈",
+   "url": "https://www.carnival.com/itinerary/7-day-alaska-inside-passage-and-glacier-cruise/seattle/spirit/7-days/ga7?itinportcode=SEA&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04292027&numGuests=2",
+   "checked_at": "2026-12-15",
+   "official_kind": "cruise_line",
+   "quote": "interior from $564 · average per person, 2 person room · taxes, fees, port expenses additional"
+  },
+  {
+   "id": "carnival-15",
+   "name": "카니발 크루즈 — 카니발 루미노사 2027-05-03",
+   "short": "카니발 크루즈",
+   "url": "https://www.carnival.com/itinerary/10-day-alaska-inside-passage-and-glacier-cruise/san-francisco/luminosa/10-days/gae?itinportcode=SFO&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=05032027&numGuests=2",
+   "checked_at": "2026-12-15",
+   "official_kind": "cruise_line",
+   "quote": "interior from $958 · average per person, 2 person room · taxes, fees, port expenses additional"
+  },
+  {
+   "id": "fx-ecb",
+   "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
+   "short": "유럽중앙은행 기준환율",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked_at": "2026-12-15",
+   "official_kind": "government",
+   "quote": "1달러 1,341.55원(2026-12-15, EUR 기준 교차)"
+  }
+ ],
+ "line": "카니발 크루즈",
+ "ship": "카니발 레전드",
+ "depart_date": "2027-04-27",
+ "nights": 7,
+ "embark_port": "시애틀",
+ "disembark_port": "시애틀",
+ "sailings": [
+  {
+   "line": "카니발 크루즈",
+   "ship": "카니발 레전드",
+   "depart_date": "2027-04-27",
+   "nights": 7,
+   "embark_port": "시애틀",
+   "disembark_port": "시애틀",
+   "route": [
+    "시애틀",
+    "스캐그웨이",
+    "주노",
+    "케치칸",
+    "빅토리아",
+    "시애틀"
+   ],
+   "src": "carnival-13"
+  },
+  {
+   "line": "카니발 크루즈",
+   "ship": "카니발 스피릿",
+   "depart_date": "2027-04-29",
+   "nights": 7,
+   "embark_port": "시애틀",
+   "disembark_port": "시애틀",
+   "route": [
+    "시애틀",
+    "스캐그웨이",
+    "주노",
+    "케치칸",
+    "빅토리아",
+    "시애틀"
+   ],
+   "src": "carnival-14"
+  },
+  {
+   "line": "카니발 크루즈",
+   "ship": "카니발 루미노사",
+   "depart_date": "2027-05-03",
+   "nights": 10,
+   "embark_port": "샌프란시스코",
+   "disembark_port": "샌프란시스코",
+   "route": [
+    "샌프란시스코",
+    "주노",
+    "스캐그웨이",
+    "케치칸",
+    "프린스루퍼트",
+    "샌프란시스코"
+   ],
+   "src": "carnival-15"
+  }
+ ],
+ "fares": [
+  {
+   "amount": 564,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": false,
+   "tip_included": false,
+   "checked_at": "2026-12-15",
+   "source": "carnival-13",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-04-27",
+   "basis": "interior from $564 · average per person, 2 person room · taxes, fees, port expenses additional",
+   "krw_approx": {
+    "amount": 760000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
+    "src": "fx-ecb"
+   }
+  },
+  {
+   "amount": 564,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": false,
+   "tip_included": false,
+   "checked_at": "2026-12-15",
+   "source": "carnival-14",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-04-29",
+   "basis": "interior from $564 · average per person, 2 person room · taxes, fees, port expenses additional",
+   "krw_approx": {
+    "amount": 760000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
+    "src": "fx-ecb"
+   }
+  },
+  {
+   "amount": 958,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": false,
+   "tip_included": false,
+   "checked_at": "2026-12-15",
+   "source": "carnival-15",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-05-03",
+   "basis": "interior from $958 · average per person, 2 person room · taxes, fees, port expenses additional",
+   "krw_approx": {
+    "amount": 1290000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
+    "src": "fx-ecb"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "id": "f-gap",
+   "label": "1박 값 차이(카니발 레전드 · 카니발 루미노사, 1인 요금 ÷ 박수 × 1달러 1341.55원)",
+   "text": "1박 약 2만 원 차이",
+   "value": 20000,
+   "src": "carnival-13"
+  },
+  {
+   "id": "f-pd-15",
+   "label": "카니발 루미노사 2027-05-03 1박 값(1인 요금 ÷ 10박 × 1달러 1341.55원)",
+   "text": "1박 약 13만 원",
+   "value": 130000,
+   "src": "carnival-15"
+  },
+  {
+   "id": "f-pd-14",
+   "label": "카니발 스피릿 2027-04-29 1박 값(1인 요금 ÷ 7박 × 1달러 1341.55원)",
+   "text": "1박 약 11만 원",
+   "value": 110000,
+   "src": "carnival-14"
+  },
+  {
+   "id": "f-pd-13",
+   "label": "카니발 레전드 2027-04-27 1박 값(1인 요금 ÷ 7박 × 1달러 1341.55원)",
+   "text": "1박 약 11만 원",
+   "value": 110000,
+   "src": "carnival-13"
+  },
+  {
+   "id": "f-ship-13",
+   "label": "배",
+   "text": "카니발 레전드",
+   "src": "carnival-13"
+  },
+  {
+   "id": "f-date-13",
+   "label": "출발",
+   "text": "2027.4.27 시애틀",
+   "src": "carnival-13"
+  },
+  {
+   "id": "f-fare-13",
+   "label": "인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$564부터 · 세금 별도 · 7박",
+   "value": 564,
+   "src": "carnival-13"
+  },
+  {
+   "id": "f-ship-14",
+   "label": "배",
+   "text": "카니발 스피릿",
+   "src": "carnival-14"
+  },
+  {
+   "id": "f-date-14",
+   "label": "출발",
+   "text": "2027.4.29 시애틀",
+   "src": "carnival-14"
+  },
+  {
+   "id": "f-fare-14",
+   "label": "인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$564부터 · 세금 별도 · 7박",
+   "value": 564,
+   "src": "carnival-14"
+  },
+  {
+   "id": "f-ship-15",
+   "label": "배",
+   "text": "카니발 루미노사",
+   "src": "carnival-15"
+  },
+  {
+   "id": "f-date-15",
+   "label": "출발",
+   "text": "2027.5.3 샌프란시스코",
+   "src": "carnival-15"
+  },
+  {
+   "id": "f-fare-15",
+   "label": "인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$958부터 · 세금 별도 · 10박",
+   "value": 958,
+   "src": "carnival-15"
+  },
+  {
+   "id": "f-krw",
+   "label": "원화로(1달러 1,341.55원, 2026-12-15)",
+   "text": "카니발 레전드 총 약 76만 원",
+   "value": 76,
+   "src": "fx-ecb"
+  },
+  {
+   "id": "f-ports",
+   "label": "들르는 항구",
+   "text": "4곳(스캐그웨이, 주노, 케치칸, 빅토리아)",
+   "value": 4,
+   "src": "carnival-13"
+  }
+ ],
+ "allimi": {
+  "kind": "비교 알림",
+  "rows": [
+   {
+    "k": "배",
+    "v": "카니발 레전드",
+    "v3": "카니발 레전드"
+   },
+   {
+    "k": "언제",
+    "v": "2027.4.27 출발",
+    "v3": "2027.4.27 출발"
+   },
+   {
+    "k": "어디서",
+    "v": "시애틀 출발",
+    "v3": "시애틀 출발"
+   },
+   {
+    "k": "며칠",
+    "v": "[7박] · 항구 4곳",
+    "v3": "[7박] · 항구 4곳"
+   },
+   {
+    "k": "얼마부터",
+    "v": "1인 [US$564]부터",
+    "s": "2인 1실 · 세금 별도",
+    "v3": "1인 [US$564]부터"
+   },
+   {
+    "k": "이런 분께",
+    "v": "항구 4곳을 한 번에 들르고 싶은 분",
+    "who": true,
+    "v3": [
+     "항구 4곳을 한 번에",
+     "들르고 싶은 분"
+    ]
+   }
+  ],
+  "foot": [
+   "카니발 크루즈",
+   "2026.12.15 확인"
+  ]
+ },
+ "_auto": {
+  "region": "알래스카",
+  "line": "카니발 크루즈"
+ },
+ "_from": {
+  "data_file": "data/auto-cheap-top3-2027-04-27.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/auto-cheap-top3-2027-04-27",
+  "posted_at": "2026-12-16T00:25:08.405Z"
+ }
+}
