@@ -4,9 +4,9 @@
  "format": "cheap-top3",
  "slug": "auto-cheap-top3-2027-07-02",
  "title": "일본 크루즈 싼 순 TOP3, 다이아몬드 프린세스, 사파이어 프린세스",
- "summary": "다이아몬드 프린세스 2027.7.2 요코하마 출발 9박 1인 US$1,249부터(세금 포함) / 사파이어 프린세스 2027.6.27 도쿄 출발 10박 1인 US$1,519부터(세금 포함) / 사파이어 프린세스 2027.1.23 도쿄 출발 14박 1인 US$2,347부터(세금 포함)",
+ "summary": "다이아몬드 프린세스 2027.7.2 요코하마 출발 9박 1인 US$1,149부터(세금 포함) / 사파이어 프린세스 2027.6.27 도쿄 출발 10박 1인 US$1,379부터(세금 포함) / 사파이어 프린세스 2027.1.23 도쿄 출발 14박 1인 US$2,347부터(세금 포함)",
  "status": "확인됨",
- "checked_at": "2026-12-09",
+ "checked_at": "2026-12-16",
  "scope_note": "프린세스 크루즈 공식 기준",
  "sources": [
   {
@@ -14,18 +14,18 @@
    "name": "Princess Cruises 공식 — 다이아몬드 프린세스 2027-07-02",
    "short": "프린세스 크루즈 공식",
    "url": "https://www.princess.com/itinerary-details?voyageCode=M718",
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-16",
    "official_kind": "cruise_line",
-   "quote": "Interior from 1,249 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
+   "quote": "Interior from 1,149 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
   },
   {
    "id": "princess-9",
    "name": "Princess Cruises 공식 — 사파이어 프린세스 2027-06-27",
    "short": "프린세스 크루즈 공식",
    "url": "https://www.princess.com/itinerary-details?voyageCode=H717",
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-16",
    "official_kind": "cruise_line",
-   "quote": "Interior from 1,519 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
+   "quote": "Interior from 1,379 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
   },
   {
    "id": "princess-27",
@@ -41,9 +41,9 @@
    "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
    "short": "유럽중앙은행 기준환율",
    "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
-   "checked_at": "2026-12-08",
+   "checked_at": "2026-12-15",
    "official_kind": "government",
-   "quote": "1달러 1,318.96원(2026-12-08, EUR 기준 교차)"
+   "quote": "1달러 1,341.55원(2026-12-15, EUR 기준 교차)"
   }
  ],
  "line": "프린세스 크루즈",
@@ -112,46 +112,46 @@
  ],
  "fares": [
   {
-   "amount": 1249,
+   "amount": 1149,
    "currency": "USD",
    "per": "1인",
    "occupancy": "2인 1실",
    "cabin": "인테리어(창 없는 방)",
    "tax_included": true,
    "tip_included": false,
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-16",
    "source": "princess-7",
    "price_kind": "from",
    "per_basis": "2인 1실 두 사람 요금의 1인 평균",
    "valid_for": "2027-07-02",
-   "basis": "Interior from 1,249 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
-   "quote": "Interior $1,249",
+   "basis": "Interior from 1,149 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
+   "quote": "Interior $1,149",
    "krw_approx": {
-    "amount": 1650000,
-    "rate": 1318.96,
-    "rate_date": "2026-12-08",
+    "amount": 1500000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
     "src": "fx-ecb"
    }
   },
   {
-   "amount": 1519,
+   "amount": 1379,
    "currency": "USD",
    "per": "1인",
    "occupancy": "2인 1실",
    "cabin": "인테리어(창 없는 방)",
    "tax_included": true,
    "tip_included": false,
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-16",
    "source": "princess-9",
    "price_kind": "from",
    "per_basis": "2인 1실 두 사람 요금의 1인 평균",
    "valid_for": "2027-06-27",
-   "basis": "Interior from 1,519 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
-   "quote": "Interior $1,519",
+   "basis": "Interior from 1,379 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
+   "quote": "Interior $1,379",
    "krw_approx": {
-    "amount": 2000000,
-    "rate": 1318.96,
-    "rate_date": "2026-12-08",
+    "amount": 1800000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
     "src": "fx-ecb"
    }
   },
@@ -172,8 +172,8 @@
    "quote": "Interior $2,347",
    "krw_approx": {
     "amount": 3100000,
-    "rate": 1318.96,
-    "rate_date": "2026-12-08",
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
     "src": "fx-ecb"
    }
   }
@@ -181,23 +181,23 @@
  "facts": [
   {
    "id": "f-pd-27",
-   "label": "사파이어 프린세스 2027-01-23 1박 값(1인 요금 ÷ 14박 × 1달러 1318.96원)",
+   "label": "사파이어 프린세스 2027-01-23 1박 값(1인 요금 ÷ 14박 × 1달러 1341.55원)",
    "text": "1박 약 22만 원",
    "value": 220000,
    "src": "princess-27"
   },
   {
    "id": "f-pd-9",
-   "label": "사파이어 프린세스 2027-06-27 1박 값(1인 요금 ÷ 10박 × 1달러 1318.96원)",
-   "text": "1박 약 20만 원",
-   "value": 200000,
+   "label": "사파이어 프린세스 2027-06-27 1박 값(1인 요금 ÷ 10박 × 1달러 1341.55원)",
+   "text": "1박 약 18만 5천 원",
+   "value": 185000,
    "src": "princess-9"
   },
   {
    "id": "f-pd-7",
-   "label": "다이아몬드 프린세스 2027-07-02 1박 값(1인 요금 ÷ 9박 × 1달러 1318.96원)",
-   "text": "1박 약 18만 원",
-   "value": 180000,
+   "label": "다이아몬드 프린세스 2027-07-02 1박 값(1인 요금 ÷ 9박 × 1달러 1341.55원)",
+   "text": "1박 약 17만 원",
+   "value": 170000,
    "src": "princess-7"
   },
   {
@@ -215,8 +215,8 @@
   {
    "id": "f-fare-7",
    "label": "인테리어(창 없는 방) 2인 1실 1인",
-   "text": "US$1,249부터 · 세금 포함 · 9박",
-   "value": 1249,
+   "text": "US$1,149부터 · 세금 포함 · 9박",
+   "value": 1149,
    "src": "princess-7"
   },
   {
@@ -234,8 +234,8 @@
   {
    "id": "f-fare-9",
    "label": "인테리어(창 없는 방) 2인 1실 1인",
-   "text": "US$1,519부터 · 세금 포함 · 10박",
-   "value": 1519,
+   "text": "US$1,379부터 · 세금 포함 · 10박",
+   "value": 1379,
    "src": "princess-9"
   },
   {
@@ -259,9 +259,9 @@
   },
   {
    "id": "f-krw",
-   "label": "원화로(1달러 1,318.96원, 2026-12-08)",
-   "text": "다이아몬드 프린세스 총 약 165만 원",
-   "value": 165,
+   "label": "원화로(1달러 1,341.55원, 2026-12-15)",
+   "text": "다이아몬드 프린세스 총 약 154만 원",
+   "value": 154,
    "src": "fx-ecb"
   },
   {
@@ -297,9 +297,9 @@
    },
    {
     "k": "얼마부터",
-    "v": "1인 [US$1,249]부터",
+    "v": "1인 [US$1,149]부터",
     "s": "2인 1실 · 세금 포함",
-    "v3": "1인 [US$1,249]부터"
+    "v3": "1인 [US$1,149]부터"
    },
    {
     "k": "이런 분께",
@@ -313,7 +313,7 @@
   ],
   "foot": [
    "프린세스 크루즈 공식",
-   "2026.12.09 확인"
+   "2026.12.16 확인(3위 12.9)"
   ]
  },
  "_auto": {
