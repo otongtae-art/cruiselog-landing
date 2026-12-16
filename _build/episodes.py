@@ -387,6 +387,14 @@ def cond_html(text):
     return " · ".join(f'<span class="nw">{e(x)}</span>' for x in text.split(" · "))
 
 
+def promo_line(f):
+    """혜택은 확인한 날짜를 같이 낸다. 날짜가 없으면 혜택 줄을 내지 않는다(끝났을 수 있으니)."""
+    when = kdate(f.get("promo_checked_at") or "")
+    if not (f.get("promo") and when):
+        return ""
+    return f'<p class="ps-promo">혜택 · {e(plain(f["promo"]))} <span class="nw">({e(when)} 확인)</span></p>'
+
+
 def won_text(f):
     krw = (f or {}).get("krw_approx") or {}
     if not (krw.get("amount") and krw.get("rate")):
@@ -491,7 +499,7 @@ class Page:
                     f'<p class="ps-price">{money_short(f)}</p>'
                     + (f'<p class="ps-won">{wt}</p>' if wt else "")
                     + f'<p class="ps-cond">{cond_html(fare_cond(f))}</p>'
-                    + (f'<p class="ps-promo">혜택 · {e(f["promo"])}</p>' if f.get("promo") else "") + "</div>")
+                    + promo_line(f) + "</div>")
         return ('<article class="ps" aria-label="탑승권 요약">'
                 f'<p class="ps-head"><span>SHIP</span><b>{e(s.get("ship", ""))}</b><em>BOARDING PASS</em></p>'
                 f'<div class="ps-route">{legs}</div><dl class="ps-row">{dl}</dl>'
