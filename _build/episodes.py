@@ -19,7 +19,9 @@ from pathlib import Path
 # 화면에 옮겨 오는 칸. 영상 장면(video)·게시 문구(posts)·기획(brief)은 옮기지 않는다.
 KEEP = ["id", "kind", "format", "slug", "title", "summary", "status", "checked_at", "scope_note", "sources",
         "line", "ship", "depart_date", "nights", "embark_port", "disembark_port", "sailings", "itinerary",
-        "fares", "facts", "allimi", "tip_items", "tip_nights", "krw_basis", "compare", "ship_facts"]
+        "fares", "facts", "allimi", "tip_items", "tip_nights", "krw_basis", "compare", "ship_facts",
+        # 안내(guide)·배(ship) 편: 질문·짧은 답·표·배 숫자
+        "question", "answer_short", "table", "name_ko", "name_en", "gross_tonnage", "passengers", "length_m", "crew"]
 
 # 제작 쪽 콘텐츠 기준(콘텐츠_기준.md 4장)과 같은 금지 문장. 하나라도 있으면 그 편 페이지를 만들지 않는다.
 BANNED = ["뺐어요", "확인이 안 돼서", "안 적혀 있어서", "예약할 때 확인", "한 번 더 확인", "직접 확인",
@@ -36,13 +38,16 @@ TOPICS = [
      "formats": ["month-top3"]},
     {"key": "deal", "name": "싼 일정·가격 알림", "tag": "가격",
      "desc": "요금이 내린 일정, 1인 요금이 낮은 순 TOP3, 1박 값이 낮은 일정을 모았어요",
-     "formats": ["cheap-top3", "price-drop", "per-day", "same-money", "one-number"]},
+     "formats": ["cheap-top3", "price-drop", "per-day", "same-money", "one-number", "ref-korea-deal"]},
     {"key": "pick", "name": "추천 일정·새 배", "tag": "추천",
      "desc": "배 이름·출발 항구·날짜·요금을 하나씩 짚은 일정이에요",
      "formats": ["pick-alert", "new-ship", "port-map"]},
     {"key": "ship", "name": "배 비교", "tag": "배",
      "desc": "배 크기·승객 수를 숫자로 나란히 놓았어요",
      "formats": ["ship-size"]},
+    {"key": "guide", "name": "처음 타는 분께", "tag": "안내",
+     "desc": "방 종류, 요금에 들어 있는 것처럼 처음 탈 때 궁금한 것을 선사 공식 안내로 풀었어요",
+     "formats": []},
     {"key": "tip", "name": "꿀팁", "tag": "꿀팁",
      "desc": "팁·짐·입국처럼 타기 전에 알아 둘 숫자를 선사 공식 안내에서 모았어요",
      "formats": ["tip-cost", "tip-compare", "tip-entry", "tip-checklist", "tip-question", "tip-table",
@@ -94,6 +99,11 @@ def plain(text):
     return str(text).replace("[", "").replace("]", "")
 
 
+def wrap(text):
+    """keep-all 줄바꿈에서 '·' 가 줄 맨 앞으로 내려가지 않게, '·' 뒤에서만 끊기도록 표시한다."""
+    return e(plain(text)).replace("·", "\u2060·<wbr>").replace(":", ":<wbr>")
+
+
 def d(value):
     try:
         y, m, dd = (int(x) for x in str(value)[:10].split("-"))
@@ -127,8 +137,13 @@ def topic_of(data):
     for t in TOPICS:
         if fmt_id in t["formats"]:
             return t
-    if data.get("kind") == "tip" or fmt_id.startswith("tip-"):
+    kind = data.get("kind")
+    if kind == "tip" or fmt_id.startswith("tip-"):
         return TOPIC_BY_KEY["tip"]
+    if kind in ("guide", "line"):
+        return TOPIC_BY_KEY["guide"]
+    if kind == "ship":
+        return TOPIC_BY_KEY["ship"]
     return TOPIC_BY_KEY["pick"]
 
 
@@ -148,8 +163,12 @@ def template_of(data):
         return "compare"
     if topic_of(data)["key"] == "tip":
         return "tips"
-    if fmt_id in RANK_FORMATS or len(sailings_of(data)) >= 2:
+    if fmt_id in RANK_FORMATS:
         return "rank"
+    if len(sailings_of(data)) >= 2:
+        return "multi"
+    if not sailings_of(data):
+        return "info"      # 안내·배 편: 짧은 답·표·숫자
     return "single"
 
 
@@ -234,7 +253,8 @@ def load_episodes(folder, log):
             problems.append("출처 없음")
         if not d(data.get("checked_at")):
             problems.append("확인일 없음")
-        if not (sailings_of(data) or (data.get("allimi") or {}).get("rows") or data.get("tip_items")):
+        if not (sailings_of(data) or (data.get("allimi") or {}).get("rows") or data.get("tip_items")
+                or data.get("facts") or (data.get("table") or {}).get("rows")):
             problems.append("배·일정·항목이 하나도 없음")
         if problems:
             log.skip(f"episodes/{path.name}", problems)
@@ -281,7 +301,7 @@ def card(data):
              f' data-line="{e("|".join(data["_lines"]))}" data-month="{e("|".join(data["_months"]))}"')
     return (f'<li class="sched-card ep-card"{attrs}><a href="{data["_url"]}">'
             f'<div class="sched-card-top">{"".join(top)}</div>'
-            f'<p class="sched-card-route">{e(plain(data["title"]))}</p>'
+            f'<p class="sched-card-route">{wrap(data["title"])}</p>'
             + (f'<p class="sched-card-ship">{e(ships)}</p>' if ships else "")
             + fare_html
             + f'<p class="sched-card-check">확인일 {fmt(data["checked_at"])}</p></a></li>')
@@ -404,8 +424,9 @@ class Page:
     def key_card(self):
         data, sails = self.data, self.sails
         kind = plain((data.get("allimi") or {}).get("kind") or data["_topic"]["name"])
+        sub = f"<span>{e(kind)}</span>" if kind != data["_topic"]["name"] else ""
         head = (f'<p class="ep-crumb"><a href="/topic/{data["_topic"]["key"]}">{e(data["_topic"]["name"])}</a>'
-                f'<span>{e(kind)}</span></p><h1 class="ep-title">{e(plain(data["title"]))}</h1>')
+                f'{sub}</p><h1 class="ep-title">{wrap(data["title"])}</h1>')
         if self.template == "tips" or (self.template == "compare" and not sails):
             rows = (data.get("allimi") or {}).get("rows") or []
             items = "".join(f"<li><span>{e(plain(r.get('k', '')))}</span><b>{e(plain(r.get('v', '')))}</b></li>" for r in rows)
@@ -437,9 +458,38 @@ class Page:
             if f and f.get("promo"):
                 body += f'<p class="ep-key-note">공식 페이지 혜택 표시: {e(f["promo"])}</p>'
         else:
-            body = ""
+            body = self.info_key()
         check = f'<p class="ep-key-check">확인일 {fmt(data["checked_at"])}' + (f' · {e(data["scope_note"])}' if data.get("scope_note") else "") + "</p>"
         return f'<header class="ep-head">{head}<div class="ep-key">{body}{check}</div></header>'
+
+    def info_rows(self):
+        """안내·배 편의 핵심 줄: 표가 있으면 표 줄, 없으면 숫자(facts) 앞 5줄."""
+        tb = self.data.get("table") or {}
+        if tb.get("rows"):
+            return [(plain(r[0]), " · ".join(plain(x) for x in r[1:] if x)) for r in tb["rows"] if r]
+        return [(plain(f.get("label", "")), plain(f.get("text", ""))) for f in (self.data.get("facts") or [])[:5]
+                if f.get("label") and f.get("text")]
+
+    def info_key(self):
+        data = self.data
+        out = ""
+        if data.get("answer_short"):
+            q = f'<p class="ep-q">{e(plain(data["question"]))}</p>' if data.get("question") else ""
+            out += f'{q}<p class="ep-answer">{wrap(data["answer_short"])}</p>'
+        rows = self.info_rows()
+        if rows:
+            out += '<ul class="ep-key-list">' + "".join(f"<li><span>{e(k)}</span><b>{e(v)}</b></li>" for k, v in rows) + "</ul>"
+        return out
+
+    def record_link(self):
+        """사이트에 같은 내용의 정보 페이지(/guide/…, /ship/…, /schedule/…)가 있으면 잇는다."""
+        slug = self.data.get("slug")
+        for rows in self.site.by_kind.values():
+            for r in rows:
+                if r.get("slug") == slug and r.get("_url"):
+                    return (f'<nav class="ep-sec"><a class="ep-btn ghost" href="{r["_url"]}">'
+                            f'더 자세히 보기<small>{e(r.get("title", ""))}</small></a></nav>')
+        return ""
 
     # ── ② 일정 ──
     def days(self):
@@ -466,6 +516,8 @@ class Page:
         rows = [("언제", f"{self.when(s)}" + (f" · {s['nights']}박" if s.get("nights") else "")), ("어디서", self.where(s))]
         if stops:
             rows.append(("들르는 곳", " · ".join(stops)))
+        if s.get("note"):
+            rows.append(("함께 볼 것", plain(s["note"])))
         dl = "".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in rows if v)
         price = ""
         if f:
@@ -498,7 +550,7 @@ class Page:
         return f'<section class="ep-sec"><h2>{title}</h2><ul class="ep-check">{"".join(items)}</ul>{note}</section>'
 
     # ── ④ 숫자 ──
-    def facts(self):
+    def facts(self, open_=False):
         seen = {"배", "출발"}
         items = []
         for f in self.data.get("facts") or []:
@@ -508,6 +560,8 @@ class Page:
             items.append(f"<li><span>{e(label)}</span><b>{e(text)}</b></li>")
         if not items:
             return ""
+        if open_:
+            return f'<section class="ep-sec"><h2>숫자로 보기</h2><ul class="ep-facts">{"".join(items)}</ul></section>'
         return (f'<section class="ep-sec"><details class="ep-more"><summary>숫자로 더 보기 ({len(items)})</summary>'
                 f'<ul class="ep-facts">{"".join(items)}</ul></details></section>')
 
@@ -563,7 +617,12 @@ class Page:
             btn = self.book_btn(sails[0])
             if btn:
                 parts.append(f'<div class="ep-sec">{btn}</div>')
-        parts.append(self.facts())
+        if self.template == "info":
+            # 표를 요약 카드에 썼으면 숫자를 펼쳐 두고, 숫자를 요약에 썼으면 나머지만 접어 둔다
+            parts.append(self.facts(open_=bool((self.data.get("table") or {}).get("rows"))))
+            parts.append(self.record_link())
+        else:
+            parts.append(self.facts())
         parts += self.related()
         parts.append(self.sources())
         return '    <div class="ep">\n' + "\n".join(p for p in parts if p) + "\n    </div>"

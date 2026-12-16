@@ -297,3 +297,13 @@
 .ep-list .page-hero-copy { font-size: 16px; margin: 0; }
 .ep-list .info-section { padding-top: 12px; }
 .ep-list .info-body { padding-left: 0; padding-right: 0; }
+
+/* 안내·배 편(표·숫자로 답하는 편) */
+.ep-q { margin: 0 0 4px; font-size: 15px; color: rgba(255, 255, 255, 0.78); }
+.ep-answer { margin: 0 0 12px; font-size: 20px; font-weight: 800; line-height: 1.45; color: #ffd400; }
+.ep-key-list span { flex: 1 1 auto; }
+.ep-key-list b { flex: 0 1 auto; max-width: 62%; overflow-wrap: normal; word-break: keep-all; }
+/* 요약 줄: 이름 위, 값 아래(긴 값도 한 줄 폭을 다 쓴다) */
+.ep-key-list li { display: grid; gap: 2px; padding: 10px 0; }
+.ep-key-list span { font-size: 14px; }
+.ep-key-list b { max-width: none; text-align: left; font-size: 19px; line-height: 1.4; }

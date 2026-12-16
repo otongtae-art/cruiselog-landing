@@ -1,5 +1,5 @@
 {
- "page_count": 41,
+ "page_count": 52,
  "files": [
   "about/index.html",
   "data-deletion/index.html",
@@ -18,7 +18,10 @@
   "ship/msc-bellissima/index.html",
   "sitemap.xml",
   "topic/deal/index.html",
+  "topic/guide/index.html",
   "topic/month/index.html",
+  "topic/pick/index.html",
+  "topic/ship/index.html",
   "topic/tip/index.html",
   "v/1/i/index.html",
   "v/1/index.html",
@@ -46,10 +49,18 @@
   "v/5/t/index.html",
   "v/5/y/index.html",
   "v/auto-cheap-top3-2027-04-27/index.html",
+  "v/auto-cheap-top3-2027-07-02/index.html",
   "v/auto-month-top3-2027-06-09/index.html",
+  "v/busan-msc-bellissima-2027-01-26/index.html",
+  "v/cabin-types/index.html",
+  "v/carnival-firenze/index.html",
   "v/index.html",
+  "v/korea-ports-2027/index.html",
   "v/pick-diamond-princess-japan-9n/index.html",
+  "v/sapphire-princess/index.html",
+  "v/tip-checklist-carnival-2026-12-10/index.html",
   "v/tip-compare-lines-2026-12-16/index.html",
+  "v/whats-included/index.html",
   "vercel.json"
  ]
 }

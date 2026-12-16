@@ -1,0 +1,130 @@
+{
+ "id": "gde-whats-included",
+ "kind": "guide",
+ "slug": "whats-included",
+ "title": "크루즈 요금에 들어 있는 것, 따로 내는 것",
+ "summary": "로얄캐리비안 공식 안내 기준 포함·별도 항목과 MSC 아시아 일정의 선상 봉사료",
+ "status": "확인됨",
+ "checked_at": "2026-12-02",
+ "scope_note": "로얄캐리비안·MSC 공식 안내 기준",
+ "sources": [
+  {
+   "id": "rc-incl",
+   "name": "Royal Caribbean 공식 — What Is Included on a Cruise?",
+   "short": "로얄캐리비안 공식",
+   "url": "https://www.royalcaribbean.com/guides/what-is-included-on-a-cruise",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "Guided shore excursions in every port are booked separately"
+  },
+  {
+   "id": "msc-hsc",
+   "name": "MSC Cruises 공식 — Hotel Service Charge",
+   "short": "MSC 공식",
+   "url": "https://www.msccruises.com/int/manage-booking/before-you-go/hotel-service-charge",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "ASIA (CHINA, JAPAN AND REPUBLIC OF KOREA) Asia MSC YACHT CLUB Asia Adults (2 years old and over) US $ 18 per night"
+  },
+  {
+   "id": "msc-faq",
+   "name": "MSC Cruises 공식 FAQ — Cabins / On board information",
+   "short": "MSC 공식 FAQ",
+   "url": "https://www.msccruises.com/int/faq/cabins",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "Wi-Fi is available on board all of our ships (at a fee)."
+  },
+  {
+   "id": "msc-onboard",
+   "name": "MSC Cruises 공식 FAQ — On board information",
+   "short": "MSC 공식 FAQ",
+   "url": "https://www.msccruises.com/int/faq/on-board-information",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "15% gratuity"
+  },
+  {
+   "id": "ick-busan",
+   "name": "MSC 공식 파트너 ICK — 2027년 1월~2월 부산 출도착 MSC 벨리시마 크루즈",
+   "short": "MSC 공식 파트너(ICK)",
+   "url": "https://cruisebooking.co.kr/bbs/board.php?bo_table=p1&wr_id=79",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line_kr_agent",
+   "quote": "Day 1. 부산 Day 2. 해상 Day 3. 상하이, 중국 Day 4. 강정(제주) Day 5. 부산",
+   "partner_basis": {
+    "url": "https://www.msccruises.com/int/korea/contact-us",
+    "partner": "ICK — International Cruise Korea",
+    "operator_evidence": "사이트 하단 \"COPYRIGHT ⓒICK, ALL RIGHTS RESERVED.\"",
+    "checked_at": "2026-12-02"
+   }
+  },
+  {
+   "id": "ick-busan-fare",
+   "name": "MSC 공식 파트너 ICK — 2027년 1월~2월 부산 출도착 MSC 벨리시마 크루즈 (요금 조건)",
+   "short": "MSC 공식 파트너(ICK)",
+   "url": "https://cruisebooking.co.kr/bbs/board.php?bo_table=p1&wr_id=79",
+   "checked_at": "2026-12-07",
+   "official_kind": "cruise_line_kr_agent",
+   "quote": "상기 요금은 2인 1실 기준 1인 최저 비용이며, 세금, 선상팁(1일 $18), 개인 경비는 별도입니다.",
+   "partner_basis": {
+    "url": "https://www.msccruises.com/int/korea/contact-us",
+    "partner": "ICK — International Cruise Korea",
+    "operator_evidence": "사이트 하단 \"COPYRIGHT ⓒICK, ALL RIGHTS RESERVED.\"",
+    "checked_at": "2026-12-02"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "id": "hsc-asia",
+   "label": "MSC 한·중·일 일정 팁(2세 이상)",
+   "text": "1인 1박 US$18",
+   "value": 18,
+   "unit": "USD",
+   "src": "msc-hsc"
+  },
+  {
+   "id": "hsc-yc",
+   "label": "MSC 요트클럽 아시아 일정",
+   "text": "1인 1박 US$21",
+   "value": 21,
+   "unit": "USD",
+   "src": "msc-hsc"
+  },
+  {
+   "id": "hsc-baby",
+   "label": "2세 미만",
+   "text": "봉사료 없음",
+   "src": "msc-hsc"
+  },
+  {
+   "id": "bar-tip",
+   "label": "MSC 한·중·일 일정, 바에서 음료 살 때",
+   "text": "15%",
+   "value": 15,
+   "unit": "%",
+   "src": "msc-onboard"
+  },
+  {
+   "id": "ex-bel-busan",
+   "label": "MSC 벨리시마 부산 왕복",
+   "text": "2027년 1월 26일 부산 출발 · 4박",
+   "src": "ick-busan"
+  },
+  {
+   "id": "ex-bel-tip",
+   "label": "이 일정의 팁",
+   "text": "1인 US$72 (1인 1박 US$18 × 4박, 한국 판매 요금과 별도)",
+   "value": 72,
+   "src": "ick-busan-fare"
+  }
+ ],
+ "question": "크루즈 요금에 뭐가 들어 있나요?",
+ "answer_short": "방·기본 식사·공연은 포함, 술·와이파이·항구 관광은 별도",
+ "_auto": {},
+ "_from": {
+  "data_file": "data/guide-whats-included.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/whats-included"
+ }
+}

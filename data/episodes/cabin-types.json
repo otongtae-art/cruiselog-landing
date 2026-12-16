@@ -1,0 +1,123 @@
+{
+ "id": "gde-cabin-types",
+ "kind": "guide",
+ "slug": "cabin-types",
+ "title": "크루즈 방 네 종류: 인사이드·오션뷰·발코니·스위트",
+ "summary": "창과 발코니로 나뉘는 방 네 종류, MSC 벨리시마 방 넓이 예",
+ "status": "확인됨",
+ "checked_at": "2026-12-02",
+ "scope_note": "MSC 공식 안내 기준(흔들림은 로얄캐리비안 안내)",
+ "sources": [
+  {
+   "id": "msc-faq",
+   "name": "MSC Cruises 공식 FAQ — Cabins",
+   "short": "MSC 공식 FAQ",
+   "url": "https://www.msccruises.com/int/faq/cabins",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "External cabins feature a porthole or a balcony, while internal ones do not."
+  },
+  {
+   "id": "msc-cabin",
+   "name": "MSC Cruises 공식 — MSC Bellissima Cabins & Suites",
+   "short": "MSC 공식",
+   "url": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima/cabins-suites",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "Surface 10 sqm, deck 5-14 (single use)"
+  },
+  {
+   "id": "rc-rooms",
+   "name": "Royal Caribbean 공식 — What Are the Best Rooms on a Cruise Ship",
+   "short": "로얄캐리비안 공식",
+   "url": "https://www.royalcaribbean.com/guides/what-are-the-best-rooms-on-a-cruise-ship",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "They have the least movement."
+  },
+  {
+   "id": "msc-kr",
+   "name": "MSC 크루즈 코리아 공식 — 아시아 크루즈 2026-2027",
+   "short": "MSC 공식",
+   "url": "https://www.msccruises.com/int/korea/cruise-deals/asia",
+   "checked_at": "2026-12-02",
+   "official_kind": "cruise_line",
+   "quote": "Leaving from: Incheon Disembarkation port: Keelung (Taipei)"
+  }
+ ],
+ "facts": [
+  {
+   "id": "def",
+   "label": "MSC 방 구분",
+   "text": "바깥쪽 방은 창이나 발코니가 있고, 안쪽 방은 없어요",
+   "src": "msc-faq"
+  },
+  {
+   "id": "min",
+   "label": "벨리시마 가장 작은 방(1인용)",
+   "text": "10㎡",
+   "value": 10,
+   "src": "msc-cabin"
+  },
+  {
+   "id": "max",
+   "label": "벨리시마 요트클럽 로열 스위트",
+   "text": "58㎡",
+   "value": 58,
+   "src": "msc-cabin"
+  },
+  {
+   "id": "mid",
+   "label": "흔들림이 가장 적은 곳",
+   "text": "배 가운데 방",
+   "src": "rc-rooms"
+  },
+  {
+   "id": "ex-bel-0620",
+   "label": "MSC 벨리시마 인천 출발",
+   "text": "2027년 6월 20일 · 3박 · 지룽(타이베이)에서 내림",
+   "src": "msc-kr"
+  }
+ ],
+ "question": "크루즈 방은 어떻게 나뉘나요?",
+ "answer_short": "창이 없으면 인사이드, 창이 있으면 오션뷰, 발코니가 있으면 발코니·스위트",
+ "table": {
+  "columns": [
+   "종류",
+   "바깥 쪽",
+   "벨리시마 넓이 예"
+  ],
+  "widths": [
+   0.9,
+   1.15,
+   1.45
+  ],
+  "rows": [
+   [
+    "인사이드",
+    "창 없음",
+    "15㎡"
+   ],
+   [
+    "오션뷰",
+    "창 있음",
+    "16㎡"
+   ],
+   [
+    "발코니",
+    "[발코니]",
+    "17㎡ + 발코니 4㎡"
+   ],
+   [
+    "스위트",
+    "[발코니]",
+    "25㎡ + 발코니 6㎡"
+   ]
+  ]
+ },
+ "_auto": {},
+ "_from": {
+  "data_file": "data/guide-cabin-types.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/cabin-types"
+ }
+}

@@ -1,0 +1,327 @@
+{
+ "id": "pck-cheap-top3-2027-07-02",
+ "kind": "schedule",
+ "format": "cheap-top3",
+ "slug": "auto-cheap-top3-2027-07-02",
+ "title": "일본 크루즈 싼 순 TOP3, 다이아몬드 프린세스, 사파이어 프린세스",
+ "summary": "다이아몬드 프린세스 2027.7.2 요코하마 출발 9박 1인 US$1,249부터(세금 포함) / 사파이어 프린세스 2027.6.27 도쿄 출발 10박 1인 US$1,519부터(세금 포함) / 사파이어 프린세스 2027.1.23 도쿄 출발 14박 1인 US$2,347부터(세금 포함)",
+ "status": "확인됨",
+ "checked_at": "2026-12-09",
+ "scope_note": "프린세스 크루즈 공식 기준",
+ "sources": [
+  {
+   "id": "princess-7",
+   "name": "Princess Cruises 공식 — 다이아몬드 프린세스 2027-07-02",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/itinerary-details?voyageCode=M718",
+   "checked_at": "2026-12-09",
+   "official_kind": "cruise_line",
+   "quote": "Interior from 1,249 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
+  },
+  {
+   "id": "princess-9",
+   "name": "Princess Cruises 공식 — 사파이어 프린세스 2027-06-27",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/itinerary-details?voyageCode=H717",
+   "checked_at": "2026-12-09",
+   "official_kind": "cruise_line",
+   "quote": "Interior from 1,519 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
+  },
+  {
+   "id": "princess-27",
+   "name": "Princess Cruises 공식 — 사파이어 프린세스 2027-01-23",
+   "short": "프린세스 크루즈 공식",
+   "url": "https://www.princess.com/itinerary-details?voyageCode=H703",
+   "checked_at": "2026-12-09",
+   "official_kind": "cruise_line",
+   "quote": "Interior from 2,347 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests"
+  },
+  {
+   "id": "fx-ecb",
+   "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
+   "short": "유럽중앙은행 기준환율",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked_at": "2026-12-08",
+   "official_kind": "government",
+   "quote": "1달러 1,318.96원(2026-12-08, EUR 기준 교차)"
+  }
+ ],
+ "line": "프린세스 크루즈",
+ "ship": "다이아몬드 프린세스",
+ "depart_date": "2027-07-02",
+ "nights": 9,
+ "embark_port": "요코하마",
+ "disembark_port": "요코하마",
+ "sailings": [
+  {
+   "line": "프린세스 크루즈",
+   "ship": "다이아몬드 프린세스",
+   "depart_date": "2027-07-02",
+   "nights": 9,
+   "embark_port": "요코하마",
+   "disembark_port": "요코하마",
+   "route": [
+    "요코하마",
+    "하코다테",
+    "니가타",
+    "부산",
+    "나가사키",
+    "가고시마",
+    "요코하마"
+   ],
+   "src": "princess-7"
+  },
+  {
+   "line": "프린세스 크루즈",
+   "ship": "사파이어 프린세스",
+   "depart_date": "2027-06-27",
+   "nights": 10,
+   "embark_port": "도쿄",
+   "disembark_port": "도쿄",
+   "route": [
+    "도쿄",
+    "하코다테",
+    "사카타",
+    "가나자와",
+    "부산",
+    "나가사키",
+    "가고시마",
+    "도쿄"
+   ],
+   "src": "princess-9"
+  },
+  {
+   "line": "프린세스 크루즈",
+   "ship": "사파이어 프린세스",
+   "depart_date": "2027-01-23",
+   "nights": 14,
+   "embark_port": "도쿄",
+   "disembark_port": "싱가포르",
+   "route": [
+    "도쿄",
+    "가고시마",
+    "나하",
+    "가오슝",
+    "홍콩",
+    "다낭(찬메이)",
+    "호찌민",
+    "싱가포르"
+   ],
+   "src": "princess-27"
+  }
+ ],
+ "fares": [
+  {
+   "amount": 1249,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": true,
+   "tip_included": false,
+   "checked_at": "2026-12-09",
+   "source": "princess-7",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-07-02",
+   "basis": "Interior from 1,249 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
+   "quote": "Interior $1,249",
+   "krw_approx": {
+    "amount": 1650000,
+    "rate": 1318.96,
+    "rate_date": "2026-12-08",
+    "src": "fx-ecb"
+   }
+  },
+  {
+   "amount": 1519,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": true,
+   "tip_included": false,
+   "checked_at": "2026-12-09",
+   "source": "princess-9",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-06-27",
+   "basis": "Interior from 1,519 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
+   "quote": "Interior $1,519",
+   "krw_approx": {
+    "amount": 2000000,
+    "rate": 1318.96,
+    "rate_date": "2026-12-08",
+    "src": "fx-ecb"
+   }
+  },
+  {
+   "amount": 2347,
+   "currency": "USD",
+   "per": "1인",
+   "occupancy": "2인 1실",
+   "cabin": "인테리어(창 없는 방)",
+   "tax_included": true,
+   "tip_included": false,
+   "checked_at": "2026-12-09",
+   "source": "princess-27",
+   "price_kind": "from",
+   "per_basis": "2인 1실 두 사람 요금의 1인 평균",
+   "valid_for": "2027-01-23",
+   "basis": "Interior from 2,347 · Prices are an average per person, inclusive of taxes and fees, listed in USD / 1 room / 2 guests",
+   "quote": "Interior $2,347",
+   "krw_approx": {
+    "amount": 3100000,
+    "rate": 1318.96,
+    "rate_date": "2026-12-08",
+    "src": "fx-ecb"
+   }
+  }
+ ],
+ "facts": [
+  {
+   "id": "f-pd-27",
+   "label": "사파이어 프린세스 2027-01-23 1박 값(1인 요금 ÷ 14박 × 1달러 1318.96원)",
+   "text": "1박 약 22만 원",
+   "value": 220000,
+   "src": "princess-27"
+  },
+  {
+   "id": "f-pd-9",
+   "label": "사파이어 프린세스 2027-06-27 1박 값(1인 요금 ÷ 10박 × 1달러 1318.96원)",
+   "text": "1박 약 20만 원",
+   "value": 200000,
+   "src": "princess-9"
+  },
+  {
+   "id": "f-pd-7",
+   "label": "다이아몬드 프린세스 2027-07-02 1박 값(1인 요금 ÷ 9박 × 1달러 1318.96원)",
+   "text": "1박 약 18만 원",
+   "value": 180000,
+   "src": "princess-7"
+  },
+  {
+   "id": "f-ship-7",
+   "label": "배",
+   "text": "다이아몬드 프린세스",
+   "src": "princess-7"
+  },
+  {
+   "id": "f-date-7",
+   "label": "출발",
+   "text": "2027.7.2 요코하마",
+   "src": "princess-7"
+  },
+  {
+   "id": "f-fare-7",
+   "label": "인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$1,249부터 · 세금 포함 · 9박",
+   "value": 1249,
+   "src": "princess-7"
+  },
+  {
+   "id": "f-ship-9",
+   "label": "배",
+   "text": "사파이어 프린세스",
+   "src": "princess-9"
+  },
+  {
+   "id": "f-date-9",
+   "label": "출발",
+   "text": "2027.6.27 도쿄",
+   "src": "princess-9"
+  },
+  {
+   "id": "f-fare-9",
+   "label": "인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$1,519부터 · 세금 포함 · 10박",
+   "value": 1519,
+   "src": "princess-9"
+  },
+  {
+   "id": "f-ship-27",
+   "label": "배",
+   "text": "사파이어 프린세스",
+   "src": "princess-27"
+  },
+  {
+   "id": "f-date-27",
+   "label": "출발",
+   "text": "2027.1.23 도쿄",
+   "src": "princess-27"
+  },
+  {
+   "id": "f-fare-27",
+   "label": "인테리어(창 없는 방) 2인 1실 1인",
+   "text": "US$2,347부터 · 세금 포함 · 14박",
+   "value": 2347,
+   "src": "princess-27"
+  },
+  {
+   "id": "f-krw",
+   "label": "원화로(1달러 1,318.96원, 2026-12-08)",
+   "text": "다이아몬드 프린세스 총 약 165만 원",
+   "value": 165,
+   "src": "fx-ecb"
+  },
+  {
+   "id": "f-ports",
+   "label": "들르는 항구",
+   "text": "5곳(하코다테, 니가타, 부산, 나가사키, 가고시마)",
+   "value": 5,
+   "src": "princess-7"
+  }
+ ],
+ "allimi": {
+  "kind": "비교 알림",
+  "rows": [
+   {
+    "k": "배",
+    "v": "다이아몬드 프린세스",
+    "v3": "다이아몬드 프린세스"
+   },
+   {
+    "k": "언제",
+    "v": "2027.7.2 출발",
+    "v3": "2027.7.2 출발"
+   },
+   {
+    "k": "어디서",
+    "v": "요코하마 출발",
+    "v3": "요코하마 출발"
+   },
+   {
+    "k": "며칠",
+    "v": "[9박] · 항구 5곳",
+    "v3": "[9박] · 항구 5곳"
+   },
+   {
+    "k": "얼마부터",
+    "v": "1인 [US$1,249]부터",
+    "s": "2인 1실 · 세금 포함",
+    "v3": "1인 [US$1,249]부터"
+   },
+   {
+    "k": "이런 분께",
+    "v": "도쿄까지 직항으로 가고 싶은 분",
+    "who": true,
+    "v3": [
+     "도쿄까지 직항으로",
+     "가고 싶은 분"
+    ]
+   }
+  ],
+  "foot": [
+   "프린세스 크루즈 공식",
+   "2026.12.09 확인"
+  ]
+ },
+ "_auto": {
+  "region": "일본",
+  "line": "Princess"
+ },
+ "_from": {
+  "data_file": "data/cheap-top3-japan-2027-07.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/auto-cheap-top3-2027-07-02"
+ }
+}

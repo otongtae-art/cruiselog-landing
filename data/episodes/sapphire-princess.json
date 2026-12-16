@@ -1,0 +1,69 @@
+{
+ "id": "shp-sapphire-princess",
+ "kind": "ship",
+ "slug": "sapphire-princess",
+ "title": "사파이어 프린세스, 숫자로 보는 배",
+ "summary": "배 크기 115,875톤, 승객 2,670명, 길이 290m",
+ "status": "확인됨",
+ "checked_at": "2026-12-14",
+ "scope_note": "프린세스 크루즈 공식 배 소개 페이지 기준",
+ "sources": [
+  {
+   "id": "princess-ship-sapphire-princess",
+   "name": "프린세스 크루즈 공식 — Sapphire Princess",
+   "short": "프린세스 공식",
+   "url": "https://www.princess.com/ships-and-experience/ships/sa-sapphire-princess",
+   "checked_at": "2026-12-14",
+   "official_kind": "cruise_line",
+   "quote": "Tonnage: 115,875 / Guests 2,670 / Length: 952 feet",
+   "sha256": "cf79290cbe0cb914522408f762f2f51ab944993c3016fdccfcc0732e443c3791"
+  }
+ ],
+ "line": "프린세스 크루즈",
+ "facts": [
+  {
+   "id": "gt",
+   "label": "배 크기",
+   "text": "115,875톤",
+   "value": 115875,
+   "unit": "GT",
+   "src": "princess-ship-sapphire-princess"
+  },
+  {
+   "id": "pax",
+   "label": "승객",
+   "text": "2,670명",
+   "value": 2670,
+   "unit": "명",
+   "src": "princess-ship-sapphire-princess"
+  },
+  {
+   "id": "len",
+   "label": "길이",
+   "text": "290m",
+   "value": 290,
+   "unit": "m",
+   "note": "공식 표기 952피트를 미터로 바꿈",
+   "src": "princess-ship-sapphire-princess"
+  },
+  {
+   "id": "year",
+   "label": "첫 운항",
+   "text": "2004년",
+   "value": 2004,
+   "unit": "년",
+   "src": "princess-ship-sapphire-princess"
+  }
+ ],
+ "name_ko": "사파이어 프린세스",
+ "name_en": "Sapphire Princess",
+ "gross_tonnage": 115875,
+ "passengers": 2670,
+ "length_m": 290,
+ "crew": 1100,
+ "_auto": {},
+ "_from": {
+  "data_file": "data/ship-sapphire-princess.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/sapphire-princess"
+ }
+}

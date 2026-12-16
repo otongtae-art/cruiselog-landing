@@ -1,0 +1,61 @@
+{
+ "id": "shp-carnival-firenze",
+ "kind": "ship",
+ "slug": "carnival-firenze",
+ "title": "카니발 피렌체, 숫자로 보는 배",
+ "summary": "배 크기 135,156톤, 승객 4,126명, 길이 323m",
+ "status": "확인됨",
+ "checked_at": "2026-12-14",
+ "scope_note": "카니발 크루즈 공식 배 소개 페이지 기준",
+ "sources": [
+  {
+   "id": "carnival-ship-carnival-firenze",
+   "name": "카니발 크루즈 공식 — Carnival Firenze",
+   "short": "카니발 공식",
+   "url": "https://www.carnival.com/Cruise-Ships/carnival-firenze",
+   "checked_at": "2026-12-14",
+   "official_kind": "cruise_line",
+   "quote": "135,156 Gross Tonnage 4,126 Guest Capacity 1,061 Length In Feet",
+   "sha256": "6abed67e4ac28ab02698093ea48d1a6fca7dbf671b9ff985bd8428438031226e"
+  }
+ ],
+ "line": "카니발 크루즈",
+ "facts": [
+  {
+   "id": "gt",
+   "label": "배 크기",
+   "text": "135,156톤",
+   "value": 135156,
+   "unit": "GT",
+   "src": "carnival-ship-carnival-firenze"
+  },
+  {
+   "id": "pax",
+   "label": "승객",
+   "text": "4,126명",
+   "value": 4126,
+   "unit": "명",
+   "src": "carnival-ship-carnival-firenze"
+  },
+  {
+   "id": "len",
+   "label": "길이",
+   "text": "323m",
+   "value": 323,
+   "unit": "m",
+   "note": "공식 표기 1,061피트를 미터로 바꿈",
+   "src": "carnival-ship-carnival-firenze"
+  }
+ ],
+ "name_ko": "카니발 피렌체",
+ "name_en": "Carnival Firenze",
+ "gross_tonnage": 135156,
+ "passengers": 4126,
+ "length_m": 323,
+ "crew": 1425,
+ "_auto": {},
+ "_from": {
+  "data_file": "data/ship-carnival-firenze.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/carnival-firenze"
+ }
+}

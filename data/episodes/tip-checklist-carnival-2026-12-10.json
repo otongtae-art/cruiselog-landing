@@ -1,0 +1,225 @@
+{
+ "id": "tip-checklist-carnival-2026-12-10",
+ "kind": "tip",
+ "format": "tip-checklist",
+ "slug": "tip-checklist-carnival-2026-12-10",
+ "title": "카니발 탑승 전 3가지",
+ "summary": "팁 1인 하루 US$17(일반 방 팁(권장) 1인 1일 17달러), 짐 부치기 마감 배 떠나기 2시간 전(짐 부치기는 배가 떠나기 2시간 전까지만), 가방 2개(6일 이상 항해는 1인 가방 2개까지), 정장의 밤 2번(6일 이상 항해는 정장의 밤 2번)",
+ "status": "확인됨",
+ "checked_at": "2026-12-10",
+ "scope_note": "카니발 공식 기준(확인 2026.12.10)",
+ "sources": [
+  {
+   "id": "tip-carnival-gratuity-1",
+   "name": "카니발 — 팁",
+   "short": "카니발 공식",
+   "url": "https://www.carnival.com/help/gratuities",
+   "checked_at": "2026-12-10",
+   "official_kind": "cruise_line",
+   "quote": "Standard Staterooms: $17.00 USD per day"
+  },
+  {
+   "id": "tip-carnival-embarkation-22",
+   "name": "카니발 — 짐 부치기 마감",
+   "short": "카니발 공식",
+   "url": "https://www.carnival.com/help/gratuities",
+   "checked_at": "2026-12-10",
+   "official_kind": "cruise_line",
+   "quote": "only available until 2 hours before the ship's published departure time"
+  },
+  {
+   "id": "tip-carnival-luggage-34",
+   "name": "카니발 — 가방",
+   "short": "카니발 공식",
+   "url": "https://www.carnival.com/help/gratuities",
+   "checked_at": "2026-12-10",
+   "official_kind": "cruise_line",
+   "quote": "On cruises of 6 days or longer, no more than two bags, per person."
+  },
+  {
+   "id": "tip-carnival-dress_code-28",
+   "name": "카니발 — 정장의 밤",
+   "short": "카니발 공식",
+   "url": "https://www.carnival.com/help/gratuities",
+   "checked_at": "2026-12-10",
+   "official_kind": "cruise_line",
+   "quote": "6 days or longer cruises will have two Cruise Elegant evenings"
+  },
+  {
+   "id": "fx-ecb",
+   "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
+   "short": "유럽중앙은행 기준환율",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked_at": "2026-12-08",
+   "official_kind": "government",
+   "quote": "1달러 1,318.96원(2026-12-08, EUR 기준 교차)"
+  }
+ ],
+ "fares": [],
+ "facts": [
+  {
+   "id": "f-carnival-gratuity",
+   "label": "팁(일반 방 팁(권장) 1인 1일 17달러)",
+   "text": "1인 하루 US$17",
+   "value": 17,
+   "src": "tip-carnival-gratuity-1"
+  },
+  {
+   "id": "f-carnival-embarkation",
+   "label": "짐 부치기 마감(짐 부치기는 배가 떠나기 2시간 전까지만)",
+   "text": "카니발은 짐 부치기가 배가 떠나기 2시간 전에 끝나요.",
+   "value": 2,
+   "src": "tip-carnival-embarkation-22"
+  },
+  {
+   "id": "f-carnival-luggage",
+   "label": "가방(6일 이상 항해는 1인 가방 2개까지)",
+   "text": "카니발 6일 이상 일정은 가방이 한 사람 2개까지예요.",
+   "value": 2,
+   "src": "tip-carnival-luggage-34"
+  },
+  {
+   "id": "f-carnival-dress_code",
+   "label": "정장의 밤(6일 이상 항해는 정장의 밤 2번)",
+   "text": "카니발 6일 이상 일정에는 정장 입는 밤이 2번 있어요.",
+   "value": 2,
+   "src": "tip-carnival-dress_code-28"
+  },
+  {
+   "id": "f-krw1-0",
+   "label": "카니발 팁 7박 1인(1달러 1,318.96원, 2026-12-08)",
+   "text": "US$119 · 약 16만 원",
+   "value": 16,
+   "src": "tip-carnival-gratuity-1"
+  },
+  {
+   "id": "f-krw2-0",
+   "label": "카니발 팁 7박 둘이면",
+   "text": "US$238 · 약 31만 원",
+   "value": 31,
+   "src": "tip-carnival-gratuity-1"
+  }
+ ],
+ "allimi": {
+  "kind": "꿀팁 알림",
+  "columns": [
+   "항목",
+   "금액",
+   "기준",
+   "출처일"
+  ],
+  "rows": [
+   {
+    "k": "팁",
+    "v": "1인 하루 US$17",
+    "s": [
+     "일반 방 팁(권장) 1인 1일 17달러",
+     "2026.12.10 카니발 공식"
+    ],
+    "v3": "[1인 하루 US$17]"
+   },
+   {
+    "k": "짐 부치기 마감",
+    "v": "배 떠나기 2시간 전",
+    "s": [
+     "짐 부치기는 배가 떠나기 2시간 전까지만",
+     "2026.12.10 카니발 공식"
+    ],
+    "v3": "[배 떠나기 2시간 전]"
+   },
+   {
+    "k": "가방",
+    "v": "2개",
+    "s": [
+     "6일 이상 항해는 1인 가방 2개까지",
+     "2026.12.10 카니발 공식"
+    ],
+    "v3": "[2개]"
+   },
+   {
+    "k": "정장의 밤",
+    "v": "2번",
+    "s": [
+     "6일 이상 항해는 정장의 밤 2번",
+     "2026.12.10 카니발 공식"
+    ],
+    "v3": "[2번]"
+   }
+  ],
+  "foot": [
+   "카니발 공식",
+   "2026.12.10 확인"
+  ]
+ },
+ "tip_items": [
+  {
+   "id": "gratuity",
+   "topic": "cost",
+   "line": "carnival",
+   "label": "팁",
+   "amount": 17,
+   "value": 17,
+   "unit": "USD/인/일",
+   "currency": "USD",
+   "per": "person_night",
+   "basis": "일반 방 팁(권장) 1인 1일 17달러",
+   "src": "tip-carnival-gratuity-1",
+   "checked_at": "2026-12-10"
+  },
+  {
+   "id": "embarkation",
+   "topic": "check",
+   "line": "carnival",
+   "label": "짐 부치기 마감",
+   "value": 2,
+   "unit": "시간 전",
+   "basis": "짐 부치기는 배가 떠나기 2시간 전까지만",
+   "src": "tip-carnival-embarkation-22",
+   "checked_at": "2026-12-10"
+  },
+  {
+   "id": "luggage",
+   "topic": "check",
+   "days": {
+    "min": 6,
+    "max": 999
+   },
+   "line": "carnival",
+   "label": "가방",
+   "value": 2,
+   "unit": "개",
+   "basis": "6일 이상 항해는 1인 가방 2개까지",
+   "src": "tip-carnival-luggage-34",
+   "checked_at": "2026-12-10"
+  },
+  {
+   "id": "dress_code",
+   "topic": "check",
+   "days": {
+    "min": 6,
+    "max": 999
+   },
+   "line": "carnival",
+   "label": "정장의 밤",
+   "value": 2,
+   "unit": "번",
+   "basis": "6일 이상 항해는 정장의 밤 2번",
+   "src": "tip-carnival-dress_code-28",
+   "checked_at": "2026-12-10"
+  }
+ ],
+ "tip_nights": 7,
+ "krw_basis": {
+  "rate": 1318.96,
+  "rate_date": "2026-12-08",
+  "src": "fx-ecb"
+ },
+ "_auto": {
+  "region": "꿀팁",
+  "line": "carnival"
+ },
+ "_from": {
+  "data_file": "data/tip-checklist-carnival-2026-12-10.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/tip-checklist-carnival-2026-12-10"
+ }
+}
