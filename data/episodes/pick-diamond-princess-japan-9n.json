@@ -4,9 +4,9 @@
  "format": "price-drop",
  "slug": "pick-diamond-princess-japan-9n",
  "title": "요코하마에서 도는 일본·부산 9박, 다이아몬드 프린세스",
- "summary": "2027년 7월 2일 요코하마 출발 9박, 하코다테·니가타·부산·나가사키·가고시마, 2인 1실 1인 US$1,249부터(세금 포함·팁 별도)",
+ "summary": "2027년 7월 2일 요코하마 출발 9박, 하코다테·니가타·부산·나가사키·가고시마, 2인 1실 1인 US$1,149부터(세금 포함·팁 별도)",
  "status": "확인됨",
- "checked_at": "2026-12-07",
+ "checked_at": "2026-12-16",
  "scope_note": "프린세스 크루즈 공식 홈페이지(princess.com) 기준",
  "sources": [
   {
@@ -14,10 +14,10 @@
    "name": "Princess Cruises 공식 — 9-Day Circle Japan (Diamond Princess, M718)",
    "short": "프린세스 크루즈 공식",
    "url": "https://www.princess.com/itinerary-details?voyageCode=M718",
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-16",
    "official_kind": "cruise_line",
-   "quote": "Interior from $1,249 … Prices are an average per person, inclusive of taxes and fees, listed in USD",
-   "note": "1 room / 2 guests 로 조회. 나라 설정이 없어 기본(미국) 판매 화면으로 보임. Fri, Jul 2, 2027 - Sun, Jul 11, 2027 · 5 ports · 3 sea days · Guests: 2706 · Refurbished date: February 01, 2019 · 2026-12-09 다시 확인: 인테리어 US$1,374(12.07) → US$1,249, 화면에 'Up to US$400 Instant Savings + Free 3rd & 4th Guests' 표시. 가격 기록 data/price-history/princess-m718-2027-07-02.jsonl"
+   "quote": "Interior from $1,149 … Prices are an average per person, inclusive of taxes and fees, listed in USD",
+   "note": "1 room / 2 guests 로 조회. 나라 설정이 없어 기본(미국) 판매 화면으로 보임. Fri, Jul 2, 2027 - Sun, Jul 11, 2027 · 5 ports · 3 sea days · Guests: 2706 · Refurbished date: February 01, 2019 · 다시 확인: 인테리어 US$1,374(12.07) → 1,249(12.09) → 1,149(12.16, 정보수집 세션 공식 화면 확인; 오션뷰 1,199 · 발코니 1,839 · 미니 스위트 2,249 · 스위트 6,329). 가격 기록 data/price-history/princess-m718-2027-07-02.jsonl"
   },
   {
    "id": "princess-crew",
@@ -38,13 +38,13 @@
    "quote": "국토교통부는 김포-하네다 운항 횟수를 기존 주 56회에서 주 84회까지 증편한다고 7일 밝혔다."
   },
   {
-   "id": "exim-usd",
-   "name": "한국수출입은행 — 환율정보(매매기준율)",
-   "short": "한국수출입은행",
-   "url": "https://www.koreaexim.go.kr/wg/HPHKWG057M01",
-   "checked_at": "2026-12-07",
+   "id": "fx-ecb",
+   "name": "유럽중앙은행(ECB) 기준환율 — 원화·달러 교차 계산",
+   "short": "유럽중앙은행 기준환율",
+   "url": "https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html",
+   "checked_at": "2026-12-15",
    "official_kind": "government",
-   "quote": "USD 미국 달러 1,304.12 1,330.47 1,317.3"
+   "quote": "1달러 1,341.55원(2026-12-15, EUR 기준 교차)"
   }
  ],
  "line": "프린세스 크루즈",
@@ -140,7 +140,7 @@
  ],
  "fares": [
   {
-   "amount": 1249,
+   "amount": 1149,
    "currency": "USD",
    "per": "1인",
    "occupancy": "2인 1실",
@@ -148,14 +148,14 @@
    "tax_included": true,
    "tip_included": false,
    "price_kind": "from",
-   "checked_at": "2026-12-09",
+   "checked_at": "2026-12-16",
    "source": "princess-m718",
    "basis": "Prices are an average per person, inclusive of taxes and fees, listed in USD (1 room / 2 guests)",
    "krw_approx": {
-    "amount": 1650000,
-    "rate": 1317.3,
-    "rate_date": "2026-12-07",
-    "src": "exim-usd"
+    "amount": 1540000,
+    "rate": 1341.55,
+    "rate_date": "2026-12-15",
+    "src": "fx-ecb"
    },
    "promo": "Up to US$400 Instant Savings + Free 3rd & 4th Guests"
   }
@@ -185,23 +185,23 @@
   {
    "id": "dp-fare",
    "label": "인테리어(창 없는 방) 2인 1실 1인",
-   "text": "US$1,249부터 · 세금 포함",
-   "value": 1249,
+   "text": "US$1,149부터 · 세금 포함",
+   "value": 1149,
    "src": "princess-m718"
   },
   {
    "id": "dp-per-night",
    "label": "1박에",
-   "text": "약 US$139",
-   "value": 139,
+   "text": "약 US$128",
+   "value": 128,
    "src": "princess-m718"
   },
   {
    "id": "dp-krw",
-   "label": "원화로(1달러 1,317.3원, 2026.12.07 매매기준율)",
-   "text": "총 약 165만 원",
-   "value": 165,
-   "src": "exim-usd"
+   "label": "원화로(1달러 1,341.55원, 2026.12.15 기준)",
+   "text": "총 약 154만 원",
+   "value": 154,
+   "src": "fx-ecb"
   },
   {
    "id": "dp-tip",
@@ -219,8 +219,8 @@
   {
    "id": "dp-drop",
    "label": "12월 7일보다(인테리어 2인 1실 1인)",
-   "text": "US$125 내림(US$1,374 → 1,249)",
-   "value": 125,
+   "text": "US$225 내림(US$1,374 → 1,149)",
+   "value": 225,
    "src": "princess-m718"
   }
  ],
@@ -251,9 +251,9 @@
    },
    {
     "k": "얼마부터",
-    "v": "1인 [US$1,249]부터",
+    "v": "1인 [US$1,149]부터",
     "s": "2인 1실 · 세금 포함 · 팁 별도",
-    "v3": "1인 [US$1,249]부터"
+    "v3": "1인 [US$1,149]부터"
    },
    {
     "k": "이런 분께",
