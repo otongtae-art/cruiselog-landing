@@ -138,6 +138,32 @@ def won(amount):
     return f"약 {round(float(amount) / 10000):,}만 원"
 
 
+def won_fine(amount):
+    """'약 12만 5천 원'(천 원 단위). 하룻밤 환산처럼 작은 돈에 쓴다."""
+    x = int(round(float(amount) / 1000.0)) * 1000
+    man, cheon = x // 10000, (x % 10000) // 1000
+    if not man:
+        return f"약 {cheon}천 원"
+    return f"약 {man:,}만" + (f" {cheon}천" if cheon else "") + " 원"
+
+
+def usd_rate(f):
+    krw = (f or {}).get("krw_approx") or {}
+    return float(krw["rate"]) if krw.get("rate") and (f.get("currency") or "USD") == "USD" else None
+
+
+def tip_per_day(data):
+    """facts 에서 '1인 1일(하루·1박) US$N' 팁을 찾는다. 없으면 None."""
+    for f in data.get("facts") or []:
+        label, text = plain(f.get("label", "")), plain(f.get("text", ""))
+        if "팁" not in label + (f.get("id") or ""):
+            continue
+        m = re.search(r"US\$\s?(\d+(?:\.\d+)?)", text)
+        if m and re.search(r"1일|하루|1박", text + label) and not re.search(r"\d+박\s*\(?1인|둘|차이", label):
+            return float(m.group(1))
+    return None
+
+
 # ── 편 하나의 분류 ────────────────────────────────────────────────────
 def topic_of(data):
     fmt_id = data.get("format") or ""
@@ -506,12 +532,68 @@ class Page:
             stub = (f'<div class="ps-stub"><p class="ps-lb">{e(f.get("per") or "1인")} 요금</p>'
                     f'<p class="ps-price">{money_short(f)}</p>'
                     + (f'<p class="ps-won">{wt}</p>' if wt else "")
+                    + self.night_line(f, s)
                     + f'<p class="ps-cond">{cond_html(fare_cond(f))}</p>'
                     + promo_line(f) + "</div>")
         return ('<article class="ps" aria-label="탑승권 요약">'
                 f'<p class="ps-head"><span>SHIP</span><b>{e(s.get("ship", ""))}</b><em>BOARDING PASS</em></p>'
                 f'<div class="ps-route">{legs}</div><dl class="ps-row">{dl}</dl>'
                 + ('<div class="ps-cut" aria-hidden="true"></div>' + stub if stub else "") + "</article>")
+
+    @staticmethod
+    def night_line(f, s):
+        rate, n = usd_rate(f), s.get("nights")
+        if not (rate and n):
+            return ""
+        return f'<p class="ps-night">하룻밤 {won_fine(float(f["amount"]) * rate / int(n))}<small>1인 요금 ÷ {int(n)}박</small></p>'
+
+    def extra_money(self, s):
+        """붙는 돈: 팁(하루·1인)과 세금·항구 이용료 포함 여부, 합계 예상. 데이터에 있을 때만."""
+        f = self.fare_for(s, 1)
+        if not f:
+            return ""
+        rate, n, tip = usd_rate(f), s.get("nights"), tip_per_day(self.data)
+        rows = []
+        if tip and not f.get("tip_included"):
+            tip_sum = tip * int(n) if n else None
+            rows.append(("팁", f"1인 하루 US${tip:g}" + (f" × {int(n)}박 = US${tip_sum:,.0f}" if tip_sum else ""),
+                         won(tip_sum * rate) if (tip_sum and rate) else ""))
+        elif f.get("tip_included"):
+            rows.append(("팁", "요금에 포함", ""))
+        if "tax_included" in f:
+            rows.append(("세금·항구 이용료", "요금에 포함" if f.get("tax_included") else "요금과 따로", ""))
+        if not rows:
+            return ""
+        total = ""
+        if tip and not f.get("tip_included") and n and rate:
+            usd = float(f["amount"]) + tip * int(n)
+            note = "요금 + 팁" + ("" if f.get("tax_included") else ", 세금·항구 이용료 빼고")
+            total = (f'<div class="xm-total"><span>1인 합계 예상</span><b>{won(usd * rate)}</b>'
+                     f'<small>US${usd:,.0f} · {note}</small></div>')
+        li = "".join(f'<li><span>{k}</span><b>{e(v)}</b>' + (f"<small>{e(w)}</small>" if w else "") + "</li>"
+                     for k, v, w in rows)
+        return f'<section class="ep-sec xm"><h2>붙는 돈</h2><ul>{li}</ul>{total}</section>'
+
+    def other_sailings(self, s):
+        """같은 달·같은 항구에서 떠나는 다른 일정(다른 편)을 2~3개. 없으면 비운다."""
+        me = self.data
+        start = d(s.get("depart_date"))
+        port = s.get("embark_port")
+        key = (s.get("ship"), s.get("depart_date"))
+        picks = []
+        for x in self.site.episodes:
+            if x is me or not priced(x):
+                continue
+            for o in sailings_of(x):
+                od = d(o.get("depart_date"))
+                if (o.get("ship"), o.get("depart_date")) == key or not od:
+                    continue
+                if (start and (od.year, od.month) == (start.year, start.month)) or (port and o.get("embark_port") == port):
+                    picks.append(x)
+                    break
+        if not picks:
+            return ""
+        return f'<section class="ep-sec"><h2>같은 달·같은 항구 다른 일정</h2>{cards(picks[:3])}</section>'
 
     def pass_list(self):
         sails, rank = self.sails, self.template == "rank"
@@ -728,11 +810,18 @@ class Page:
                          + "".join(self.sailing_card(i + 1, s, len(sails)) for i, s in enumerate(sails)) + "</section>")
             parts.append(self.facts())
         elif sails:
-            parts.append(self.days())
-            btn = self.book_btn(sails[0])
+            # 2026-12-18 릴스 기획안 v2: DM 뒤 짧은 시간에 결정하도록 탑승권 → 붙는 돈·합계 → 다른 일정 → 버튼 하나
+            s0 = sails[0]
+            parts.append(self.extra_money(s0))
+            parts.append(self.other_sailings(s0))
+            btn = self.book_btn(s0)
             if btn:
                 parts.append(f'<div class="ep-sec ep-book">{btn}</div>')
+            parts.append(self.days())
             parts.append(self.facts())
+            parts.append(f'<p class="ep-checked">{kdate(self.data["checked_at"])} 확인한 내용이에요</p>')
+            body = "\n".join(x for x in parts if x)
+            return f'    <div class="ep">\n{self.top()}\n<div class="ep-wrap ep-body">\n{body}\n</div>\n    </div>'
         else:
             parts.append(self.facts(open_=bool((self.data.get("table") or {}).get("rows"))))
             parts.append(self.record_link())
