@@ -527,7 +527,7 @@ class Site:
     def nav(self):
         links = [(f"/{k}", F.KIND_LABEL[k]) for k in F.KINDS if self.by_kind[k]]
         # 인스타 DM·바이오 링크로 들어온 사람이 먼저 찾는 곳(게시된 편 모음)을 맨 앞에 둔다
-        first = [("/find", "크루즈 찾기"), ("/v", "일정 정리")] if self.episodes else []
+        first = [("/find", "크루즈 찾기"), ("/v", "크루즈 알림")] if self.episodes else []
         return first + links + [("/about", "소개")]
 
     def kakao_button(self, place, note=True):
@@ -561,7 +561,7 @@ class Site:
         if self.config.get("analytics_head_html"):
             head.append("  " + self.config["analytics_head_html"])
         nav = self.nav()
-        footer = nav[:-1] + ([("/v", "일정 정리")] if self.videos and not self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
+        footer = nav[:-1] + ([("/v", "크루즈 알림")] if self.videos and not self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
         if self.photos:
             footer.append(("/credits", "사진 정보"))
         current = url_path.rstrip("/") or "/"
@@ -1433,7 +1433,7 @@ class Site:
             rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                                   F.DM_KINDS[self.sheet_kind(v)]) for v in picked]
             parts.append('<section class="sheet-more"><h2>다른 자료</h2><ul class="link-rows">' + "".join(rows)
-                         + '</ul><p class="sh-note"><a href="/v">크루즈 일정 정리 전체 보기 →</a></p></section>')
+                         + '</ul><p class="sh-note"><a href="/v">크루즈 알림 전체 보기 →</a></p></section>')
         if self.kakao:
             parts.append(f'<section class="sheet-more sheet-kakao">{self.kakao_button("sheet")}</section>')
         affiliate = info.get(F.AFFILIATE) or {}
@@ -1514,7 +1514,7 @@ class Site:
             actions = (f'<div class="sheet-actions">{save}'
                        f'<a class="sh-btn sh-ghost" href="{info["_url"]}" data-track="v_detail_click">자세히 보기 →</a></div>')
             main = ad_top + self.sheet_article(video, kind, "/favicon.svg") + actions + self.sheet_extras(video) + save_box + (
-                '<footer class="sheet-site"><a href="/">크루즈알리미</a><a href="/v">크루즈 일정 정리</a><a href="/privacy">개인정보처리방침</a></footer>')
+                '<footer class="sheet-site"><a href="/">크루즈알리미</a><a href="/v">크루즈 알림</a><a href="/privacy">개인정보처리방침</a></footer>')
             description = f"{F.DM_KINDS[kind]} · {self.sheet_basis(info)}"
             canonical = f"/v/{number}"
             for suffix in ["", *F.PLATFORM_SUFFIX]:
@@ -1530,7 +1530,7 @@ class Site:
         old_rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                                   F.DM_KINDS[self.sheet_kind(v)]) for v in self.videos]
         main = EP.list_main(self, old_rows)
-        self.page("v", main, "크루즈 일정 정리", "릴스에서 말한 크루즈의 배·날짜·항구·요금을 한곳에 모았어요",
+        self.page("v", main, "크루즈 알림", "가격이 내린 일정, 곧 떠나는 배, 처음 타는 분께 필요한 숫자를 최신순으로 모았어요",
                   body_class="ep-list", head_extra=EP.css_link())
 
     # ── 손으로 쓴 본문을 공통 틀에 끼우는 페이지 ──────────────────────

@@ -873,7 +873,7 @@ class Page:
             out.append(f'<section class="ep-sec"><h2>비슷한 일정</h2>{cards(similar)}</section>')
         topic = me["_topic"]
         out.append(f'<nav class="ep-sec ep-nav"><a class="ep-btn ghost" href="/topic/{topic["key"]}">{e(topic["name"])} 더 보기</a>'
-                   '<a class="ep-btn ghost" href="/v">크루즈 일정 정리 전체</a></nav>')
+                   '<a class="ep-btn ghost" href="/v">크루즈 알림 전체</a></nav>')
         return out
 
     def html(self):
@@ -930,7 +930,7 @@ def render_episodes(site):
     for data, _ in made:
         main = Page(site, data).html()
         title = plain(data["title"])
-        site.page(data["_url"].lstrip("/"), main, f"{title} — 크루즈 일정 정리", no_basis(data.get("summary") or title)[:150],
+        site.page(data["_url"].lstrip("/"), main, f"{title} — 크루즈 알림", no_basis(data.get("summary") or title)[:150],
                   lastmod=str(data["checked_at"])[:10], body_class="ep-page", head_extra=css_link())
     for t in TOPICS:
         items = [x for x in site.episodes if x["_topic"]["key"] == t["key"]]
@@ -945,7 +945,7 @@ def render_episodes(site):
             f"        <section>{chips(site, '/topic/' + t['key'])}{filter_box(items)}{cards(items)}</section>\n"
             "      </div>\n    </section>"
         )
-        site.page(f"topic/{t['key']}", main, f"{t['name']} — 크루즈 일정 정리", t["desc"],
+        site.page(f"topic/{t['key']}", main, f"{t['name']} — 크루즈 알림", t["desc"],
                   lastmod=max(str(x["checked_at"])[:10] for x in items), body_class="ep-list", head_extra=css_link())
 
 
