@@ -860,3 +860,22 @@ body.fd-lock { overflow: hidden; }
 .qk a:hover { background: rgba(255, 255, 255, .22); }
 .qk a em { color: #ffd6cc; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
 .fd-opt-l + .fd-opt-l { margin-left: 14px; }
+/* 2026-12-19 '대충 만든' 신호 없애기: 사진 없는 일정은 빈 상자 대신 글 카드, 같은 배 묶음, 원화 큰 가격 */
+.fd-row.no-ph .fd-card .fd-ph, .fd-row.no-ph .fd-card .fd-ph:has(.fd-ph-none) { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; aspect-ratio: auto; height: auto; padding: 16px 14px 0; background: transparent; overflow: visible; }
+.fd-row.no-ph .fd-tag { position: static; padding: 0; background: transparent; box-shadow: none; }
+.fd-row.no-ph .fd-cnt { position: static; order: 2; margin-left: auto; background: #eef1ef; color: var(--ep-ink); }
+.fd-row.no-ph .fd-card .fd-m { padding-top: 8px; }
+.fd-tag b { font-size: 24px; }
+.fd-tag small { color: #e2553a; font-size: 18px; font-weight: 900; }
+.fd-more-d { margin-left: 6px; padding: 2px 7px; border-radius: 6px; background: #eef1ef; color: var(--ep-ink); font-size: 12px; font-style: normal; font-weight: 800; }
+.fd-dt { border-top: 1px solid #efe8da; }
+.fd-dt ul { display: grid; gap: 0; margin: 0; padding: 0 14px 10px; list-style: none; }
+.fd-dt li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 12px; min-height: 48px; border-top: 1px solid #f2ece1; }
+.fd-dt li:first-child { border-top: 0; }
+.fd-dt li.is-low .fd-opt-p b { color: #c4402a; }
+.fd-dt .fd-opt-p b { font-variant-numeric: tabular-nums; }
+.fd-sort button span { white-space: nowrap; }
+.hh-copy, .hh-in > * { min-width: 0; }
+.qk { max-width: 100%; }
+.fd-list { align-items: stretch; }
+.fd-list > .fd-row > .fd-opt:last-child { margin-top: auto; }

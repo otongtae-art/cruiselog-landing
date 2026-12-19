@@ -2163,3 +2163,10 @@ button {
 .cr-group ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cr-group li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid rgba(13, 34, 41, 0.12); font-size: 14px; word-break: break-all; }
 .cr-file { color: #5f6f73; font-size: 12px; }
+
+/* 2026-12-19 머리 정리: 작은 부제 글씨가 박힌 로고 그림 대신 표시 + 글자, 메뉴는 테두리 없는 아이콘 */
+.brand.brand-v2 { gap: 10px; color: var(--header-ink, #fff); }
+.brand.brand-v2 img.brand-mark, .home .brand.brand-v2 img.brand-mark { width: 32px; height: 32px; border-radius: 8px; }
+.brand-v2 .brand-name { font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.mobile-nav summary { min-width: 44px; width: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; }
+.mobile-nav summary:hover, .mobile-nav[open] summary { background: rgba(255, 255, 255, .1); }
