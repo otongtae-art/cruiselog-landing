@@ -927,7 +927,7 @@ body.fd-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .fd-bar .fd-open { transition: none; } }
 .hh-t-price i { font-size: 16px; font-style: normal; }
 /* 카탈로그 자유 라이선스 사진: 사진 위 오른쪽 아래 작은 한 줄(출처 금지 규칙의 예외) */
-.fd-pc { position: absolute; right: 8px; top: 8px; z-index: 1; max-width: 55%; padding: 2px 6px; border-radius: 4px; background: rgba(13, 34, 41, .6); color: #fff; font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fd-pc { display: block; padding: 4px 14px 0; color: #8a949a; font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* 고칠목록 7·15: 휴대폰 검색 = 차례로 여는 전체 화면 창(출발 항구 → 달 → 박수) */
 .seq { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; background: #fff; color: var(--ep-ink); transform: translateY(24px); opacity: 0; transition: transform 240ms cubic-bezier(.2, .8, .2, 1), opacity 240ms ease-out; }
 .seq.is-open { transform: none; opacity: 1; }
@@ -985,3 +985,8 @@ body.fd-lock { overflow: hidden; }
   .ep-inbox .no-when .eb-fact small { display: inline; order: 1; }
   .ep-inbox .no-when .eb-go { grid-column: 2; grid-row: 1 / span 2; }
 }
+/* 사진 라이선스 한 줄: 사진 바로 아래(카드 격자의 2번째 줄) */
+.fd-card .fd-pc { grid-column: 1 / -1; grid-row: 2; align-self: start; }
+.fd-row a.fd-card:has(.fd-pc) { grid-template-rows: auto auto 1fr; }
+.fd-card:has(.fd-pc) .fd-m, .fd-card:has(.fd-pc) .fd-go { grid-row: 3; }
+.fd-dt ul { max-height: 336px; overflow-y: auto; overscroll-behavior: contain; }

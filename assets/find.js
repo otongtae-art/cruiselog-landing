@@ -231,10 +231,19 @@
     if (wrap) wrap.hidden = !ps.length;
     if (!ps.length) return;
     ps.sort(function (a, b) { return a.sel[0].krw - b.sel[0].krw || (a.date < b.date ? -1 : 1); });
-    var max = +(box.dataset.pk || 0), more = max && ps.length > max;
-    box.innerHTML = ps.slice(0, max || ps.length).map(function (p) {
-      var b = p.sel[0], d = new Date(p.date + 'T00:00:00');
-      var photo = p.photo ? '<img src="' + p.photo + '" alt="" width="480" height="320" loading="lazy" decoding="async">' : '';
+    var byShip = {}, grp = [];
+    ps.forEach(function (p) { if (!byShip[p.ship]) { byShip[p.ship] = []; grp.push(byShip[p.ship]); } byShip[p.ship].push(p); });
+    var max = +(box.dataset.pk || 0), more = max && grp.length > max, seen = {};
+    box.innerHTML = grp.slice(0, max || grp.length).map(function (g) {
+      var p = g[0], b = p.sel[0], d = new Date(p.date + 'T00:00:00');
+      var src = p.photo && !seen[p.photo] ? p.photo : ''; if (src) seen[src] = 1;
+      var photo = src ? '<img src="' + src + '" alt="" width="480" height="320" loading="lazy" decoding="async">' : '';
+      var dates = g.length > 1 ? '<details class="fd-opt fd-dt"><summary>출발일 ' + g.length + '개 · ' + man(b.krw) + '원부터</summary><ul>' + g.slice().sort(function (a, c) { return a.date < c.date ? -1 : 1; }).map(function (q) {
+        var dq = new Date(q.date + 'T00:00:00'), x = q.sel[0];
+        return '<li' + (q === p ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + (dq.getMonth() + 1) + '.' + dq.getDate() + ' ' + PKW[(dq.getDay() + 6) % 7] + '</b><span>' + $esc(x.n) + '</span></span>' +
+          '<span class="fd-opt-p"><b>' + man(x.krw) + '원' + (x.from ? '~' : '') + '</b></span>' +
+          (x.u ? '<a class="fd-opt-b" href="' + $esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택</a>' : '') + '</li>';
+      }).join('') + '</ul></details>' : '';
       var others = p.sel.length > 1 ? '<details class="fd-opt"><summary>여행사 ' + p.sel.length + '곳</summary><ul>' + p.sel.map(function (x, i) {
         return '<li' + (i === 0 ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + $esc(x.n) + '</b>' +
           (x.st && x.st !== '예약가능' ? '<em class="fd-opt-st">' + $esc(x.st) + '</em>' : '') +
@@ -242,13 +251,14 @@
           '<span class="fd-opt-p"><b>' + Math.round(x.krw).toLocaleString('ko-KR') + '원' + (x.from ? '~' : '') + '</b></span>' +
           (x.u ? '<a class="fd-opt-b" href="' + $esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택</a>' : '') + '</li>';
       }).join('') + '</ul></details>' : '';
-      return '<li class="fd-row pk-row"><a class="fd-card" href="' + $esc(b.u) + '" target="_blank" rel="noopener noreferrer">' +
-        '<span class="fd-ph">' + photo + (p.photo && p.pc ? '<small class="fd-pc">' + $esc(p.pc) + '</small>' : '') + '<span class="fd-tag"><b>' + man(b.krw) + '</b><small>원' + (b.from ? '~' : '') + '</small><span>1인 · 패키지</span></span>' +
+      return '<li class="fd-row pk-row' + (src ? '' : ' no-ph') + '"><a class="fd-card" href="' + $esc(b.u) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="fd-ph">' + photo + '<span class="fd-tag"><b>' + man(b.krw) + '</b><small>원' + (b.from ? '~' : '') + '</small><span>1인 · 패키지</span></span>' +
         (p.sel.length > 1 ? '<span class="fd-cnt">' + p.sel.length + '곳 비교</span>' : '') + '</span>' +
+        (src && p.pc ? '<small class="fd-pc">' + $esc(p.pc) + '</small>' : '') +
         '<span class="fd-m"><b class="fd-ship">' + $esc(p.ship) + '</b>' +
         '<span class="fd-when">' + ic('cal', 14) + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + PKW[(d.getDay() + 6) % 7] + '<i></i>' + (p.nights ? ic('moon', 14) + p.nights + '박<i></i>' : '') + ic('pin', 14) + $esc(p.port) + '</span>' +
         '<span class="fd-by">' + $esc(b.n) + '</span></span>' +
-        '<span class="fd-go">선택하기' + ic('go', 16) + '</span></a>' + others + '</li>';
+        '<span class="fd-go">선택하기' + ic('go', 16) + '</span></a>' + dates + others + '</li>';
     }).join('');
     var mb = box.parentNode.querySelector('[data-pk-more]');
     if (mb) { mb.hidden = !more; mb.onclick = function () { box.dataset.pk = '0'; pkCards(list, box); }; }
@@ -487,12 +497,14 @@
     var tilde = (krwBest ? isFrom(r, krwBest) : f.from) ? '~' : '';
     var per = (krwBest ? '1박 ' + $won(krwBest.amt / n) : rate ? usd(f.amt) + ' · 1박 ' + $won(f.amt * rate / n) : '1박 ' + usd(f.amt / n));
     var more = g && g.length > 1 ? g.length - 1 : 0;
-    var photo = r.photo ? '<img src="' + r.photo + '" alt="" width="480" height="320" loading="lazy" decoding="async">' : '';
+    var src = r.photo && !PHSEEN[r.photo] ? r.photo : ''; if (src) PHSEEN[src] = 1;
+    var photo = src ? '<img src="' + src + '" alt="" width="480" height="320" loading="lazy" decoding="async">' : '';
     var nsel = r.sel && r.sel.length > 1 ? r.sel.length : (r.sellers > 1 ? r.sellers : 0);
-    if (!r.photo) li.classList.add('no-ph');
+    if (!src) li.classList.add('no-ph');
     li.innerHTML = '<a class="fd-card" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
-      '<span class="fd-ph">' + photo + (r.photo && r.pc ? '<small class="fd-pc">' + esc(r.pc) + '</small>' : '') + '<span class="fd-tag"><b>' + big + '</b><small>' + tilde + '</small><span>1인 · ' + per + '</span></span>' +
+      '<span class="fd-ph">' + photo + '<span class="fd-tag"><b>' + big + '</b><small>' + tilde + '</small><span>1인 · ' + per + '</span></span>' +
       (nsel ? '<span class="fd-cnt">' + nsel + '곳 비교</span>' : '') + '</span>' +
+      (src && r.pc ? '<small class="fd-pc">' + esc(r.pc) + '</small>' : '') +
       '<span class="fd-m"><b class="fd-ship">' + esc(r.ship) + '</b>' +
       '<span class="fd-when">' + ic('cal', 14) + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + WEEK[(d.getDay() + 6) % 7] + '<i></i>' + ic('moon', 14) + r.nights + '박<i></i>' + ic('pin', 14) + esc(r.port) + '</span>' +
       '<span class="fd-by">' + esc(best ? best.n : r.line) + (st.pax !== 1 ? ' · ' + st.pax + '명 ' + (krwBest ? $won(krwBest.amt * st.pax) : rate ? $won(f.amt * rate * st.pax) : usd(f.amt * st.pax)) : '') + '</span></span>' +
@@ -582,7 +594,9 @@
     document.querySelectorAll('[data-fd-korea]').forEach(function (c) { c.checked = st.korea; });
   }
 
+  var PHSEEN = {};
   function render() {
+    PHSEEN = {};
     var set = rows.filter(function (r) { return ok(r); });
     var sorted = sortRows(set.slice());
     var groups = [], gi = {}, merge = st.sort !== 'date' && !st.ship.length && !st.day;
