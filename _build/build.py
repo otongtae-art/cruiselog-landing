@@ -527,7 +527,7 @@ class Site:
     def nav(self):
         links = [(f"/{k}", F.KIND_LABEL[k]) for k in F.KINDS if self.by_kind[k]]
         # 인스타 DM·바이오 링크로 들어온 사람이 먼저 찾는 곳(게시된 편 모음)을 맨 앞에 둔다
-        first = [("/v", "일정 정리")] if self.episodes else []
+        first = [("/find", "크루즈 찾기"), ("/v", "일정 정리")] if self.episodes else []
         return first + links + [("/about", "소개")]
 
     def kakao_button(self, place, note=True):
@@ -1629,6 +1629,7 @@ class Site:
             renderers[record[F.KIND]](record)
         self.render_lists()
         EP.render_episodes(self)
+        EP.render_find(self)
         self.render_sheets()
         self.render_static_pages()
         self.render_credits()
