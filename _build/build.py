@@ -761,7 +761,6 @@ class Site:
         return (
             '    <section class="page-hero info-hero">\n'
             '      <div class="narrow">\n'
-            f'          <p class="eyebrow">{e(eyebrow)}</p>\n'
             f"          {tag_html}<h1 class=\"display\">{e(title)}</h1>{under_title}\n"
             f'          <p class="page-hero-copy">{e(copy)}</p>{scope}\n'
             f"          {self.check_line(record, check_extra)}\n"
@@ -1115,7 +1114,6 @@ class Site:
         return (
             '    <section class="page-hero">\n'
             '      <div class="narrow">\n'
-            f'          <p class="eyebrow">{e(F.KIND_LABEL[kind])}</p>\n'
             f'          <h1 class="display">{e(F.KIND_LIST_TITLE[kind])}</h1>\n'
             f'          <p class="page-hero-copy">{e(F.KIND_LIST_COPY[kind])}</p>\n'
             "      </div>\n"
@@ -1161,23 +1159,25 @@ class Site:
         cfg = self.config
         blocks = []
         kakao = f'\n        <div class="kakao-cta">\n          {self.kakao_button("home_top")}\n        </div>' if self.kakao else ""
-        blocks.append(
-            '      <section class="hub-intro">\n'
-            # 쉼표 뒤에서 줄을 바꾼다: "크루즈 궁금한 거, / 대신 찾아봤어요."
-            f'        <h1>{e(cfg["site_tagline"]).replace(", ", ",<br>", 1)}</h1>\n'
-            "        <p>언제 떠나는지, 어떤 배인지, 돈은 얼마나 드는지 찾아서 확인한 날짜와 같이 정리했어요</p>"
-            f"{kakao}\n"
-            "      </section>"
-        )
+        if self.episodes:
+            blocks.append(EP.home_hero(self, e(cfg["site_tagline"]).replace(", ", ",<br>", 1), kakao))
+        else:
+            blocks.append(
+                '      <section class="hub-intro">\n'
+                f'        <h1>{e(cfg["site_tagline"]).replace(", ", ",<br>", 1)}</h1>\n'
+                "        <p>언제 떠나는지, 어떤 배인지, 돈은 얼마나 드는지 찾아서 확인한 날짜와 같이 정리했어요</p>"
+                f"{kakao}\n"
+                "      </section>"
+            )
         # 게시된 편: 새로 올린 크루즈 + 주제 묶음(episodes.py)
         blocks += EP.home_blocks(self, self.hub_block)
-        if self.videos:
+        if self.videos and not self.episodes:   # 편 페이지가 있으면 옛 영상 요약은 /v 에만 둔다
             rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                                   F.DM_KINDS[self.sheet_kind(v)])
                     for v in self.videos[: cfg.get("home_video_count", 5)]]
             blocks.append(self.hub_block("영상 자료 한 장 요약", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", "/v", "전체 보기"))
         upcoming, _ = self.sorted_schedules()
-        if upcoming:
+        if upcoming and not self.episodes:   # 다가오는 출발(안내판)이 같은 일을 한다
             # 한국 출발을 먼저, 그 안에서는 떠나는 날이 가까운 순서
             ordered = sorted(upcoming, key=lambda r: (not r.get(F.KOREA_DEPARTURE), r["_next"]))
             cards = [self.schedule_card(r) for r in ordered[: cfg.get("home_schedule_count", 3)]]
@@ -1202,7 +1202,8 @@ class Site:
             "publisher": {"@type": "Organization", "name": cfg["site_name"],
                           "logo": {"@type": "ImageObject", "url": self.site_url + "/assets/visuals/logo-dark-allimi.png"}},
         }, ensure_ascii=False, indent=2)
-        main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
+        hero = blocks.pop(0) if self.episodes else ""
+        main = hero + '\n    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
         self.page("", main, f"{cfg['site_name']} — {cfg['site_tagline']}",
                   "한국에서 떠나는 크루즈의 일정과 배, 드는 돈, 준비할 것을 확인한 날짜와 같이 정리했어요",
                   body_class="hub-page", head_extra=EP.css_link() + f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>')

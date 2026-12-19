@@ -288,3 +288,111 @@
 .xm-total b { font-size: 26px; font-weight: 900; letter-spacing: -0.02em; }
 .xm-total small { grid-column: 1 / -1; opacity: 0.75; font-size: 13px; }
 .ep-body > .xm:first-child { margin-top: 24px; }
+
+/* ════ 2026-12-19 homepage-build: 출발 안내판 · 첫 화면 · 손에 닿는 움직임 ════ */
+
+/* 출발 안내판(목록): 같은 카드 줄세우기 대신 날짜 기준선에 맞춘 한 줄씩 */
+.ep-board { display: block; gap: 0; border-radius: 16px; background: var(--ep-cream); overflow: hidden; }
+.ep-board > li + li { border-top: 1px solid var(--ep-line); }
+.ep-board .ep-card a {
+  display: grid; grid-template-columns: 58px minmax(0, 1fr) auto 20px; align-items: center; gap: 4px 14px;
+  padding: 16px 14px 16px 16px; border-radius: 0; background: transparent; box-shadow: none;
+  color: var(--ep-ink); text-decoration: none;
+  transition: background-color 200ms ease-out, transform 200ms ease-out;
+}
+.ep-board .ep-card a:hover { background: #fbf8f1; transform: none; }
+.ep-board .ep-card a:active { background: #efe8da; }
+.eb-when { display: grid; align-self: start; padding-top: 2px; font-variant-numeric: tabular-nums; }
+.eb-when b { font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; }
+.eb-when small { margin-top: 3px; color: var(--ep-mute); font-size: 11px; font-weight: 600; line-height: 1.3; }
+.eb-when-tag b { display: inline-block; justify-self: start; padding: 4px 8px; border-radius: 6px; background: var(--ep-navy); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0; }
+.eb-main { display: grid; gap: 3px; min-width: 0; }
+.eb-title { font-size: 16px; font-weight: 800; line-height: 1.4; letter-spacing: -0.015em; word-break: keep-all; text-wrap: balance; }
+.eb-meta { color: #4b5b60; font-size: 13px; font-weight: 600; }
+.eb-cond { color: var(--ep-mute); font-size: 12px; font-weight: 500; }
+.eb-price { display: grid; justify-items: end; color: var(--ep-red); font-size: 20px; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.eb-price i { font-style: normal; font-size: 0.6em; }
+.eb-price small, .eb-fact small { color: var(--ep-mute); font-size: 11px; font-weight: 600; letter-spacing: 0; }
+.eb-fact { display: grid; justify-items: end; max-width: 7.5em; font-size: 14px; font-weight: 800; text-align: right; }
+.eb-go { color: #9aa6a8; transition: transform 200ms ease-out, color 200ms ease-out; }
+.ep-board .ep-card a:hover .eb-go { transform: translateX(3px); color: var(--ep-navy); }
+@media (max-width: 480px) {
+  .ep-board .ep-card a { grid-template-columns: 50px minmax(0, 1fr) 16px; padding: 14px 12px 14px 14px; }
+  .eb-price, .eb-fact { grid-column: 2; grid-row: 2; justify-items: start; text-align: left; max-width: none; }
+  .eb-price { display: flex; align-items: baseline; gap: 6px; font-size: 19px; }
+  .eb-fact { display: flex; flex-direction: row-reverse; justify-content: flex-end; align-items: baseline; gap: 6px; }
+  .eb-go { grid-column: 3; grid-row: 1 / span 2; }
+  .eb-when { grid-row: 1 / span 2; }
+}
+@media (min-width: 760px) { .ep-board { columns: auto; } .eb-title { font-size: 17px; } }
+
+/* 주제로 찾기: 목록(같은 카드 아님) */
+.topic-index { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--ep-navy); font-family: var(--ep-font); }
+.topic-index li { border-bottom: 1px solid var(--ep-line); }
+.topic-index a { display: grid; grid-template-columns: minmax(0, 1fr) auto 20px; gap: 2px 14px; align-items: center; padding: 16px 4px; color: var(--ep-ink); text-decoration: none; transition: padding 200ms ease-out, background-color 200ms ease-out; }
+.topic-index a:hover { padding-left: 10px; background: rgba(246, 241, 231, 0.7); }
+.topic-index b { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.topic-index span { grid-column: 1; color: var(--ep-mute); font-size: 14px; line-height: 1.5; }
+.topic-index em { grid-column: 2; grid-row: 1 / span 2; color: var(--ep-navy); font-style: normal; font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.topic-index .eb-go { grid-column: 3; grid-row: 1 / span 2; }
+
+/* 첫 화면: 바다 사진 + 한 줄 + 다음에 떠나는 배 한 장 */
+.home-hero { position: relative; isolation: isolate; overflow: hidden; background: var(--ep-navy); color: #fff; font-family: var(--ep-font); }
+.hh-bg { position: absolute; inset: 0; z-index: -1; }
+.hh-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.hh-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13, 34, 41, 0.35) 0%, rgba(13, 34, 41, 0.72) 55%, rgba(13, 34, 41, 0.94) 100%); }
+.hh-in { display: grid; gap: 28px; width: min(calc(100% - 40px), 1120px); margin-inline: auto; padding: 56px 0 40px; }
+.hh-copy h1 { margin: 0; font-size: clamp(34px, 8.6vw, 64px); font-weight: 900; line-height: 1.12; letter-spacing: -0.035em; text-wrap: balance; }
+.hh-copy p { max-width: 30em; margin: 14px 0 0; color: rgba(255, 255, 255, 0.86); font-size: 17px; line-height: 1.6; word-break: keep-all; }
+.hh-act { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hh-btn { min-width: 200px; border-color: #fff; background: #fff; color: var(--ep-navy); }
+.hh-btn:hover { background: var(--ep-cream); color: var(--ep-navy); }
+.home-hero .kakao-cta { margin-top: 12px; }
+.hh-ticket {
+  position: relative; display: grid; gap: 6px; align-self: end; padding: 18px 20px 20px; border-radius: 18px;
+  background: var(--ep-cream); color: var(--ep-ink); text-decoration: none;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); transition: transform 220ms ease-out, box-shadow 220ms ease-out;
+}
+.hh-ticket:hover { transform: translateY(-2px); box-shadow: 0 22px 46px rgba(0, 0, 0, 0.4); }
+.hh-t-k { color: var(--ep-mute); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+.hh-t-ship { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+.hh-t-row { display: flex; align-items: baseline; gap: 10px; }
+.hh-t-row b { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.hh-t-row span { color: #4b5b60; font-size: 15px; font-weight: 700; }
+.hh-t-cut { position: relative; height: 0; margin: 8px -20px 6px; border-top: 2px dashed var(--ep-line); }
+.hh-t-cut::before, .hh-t-cut::after { content: ""; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 50%; background: #10272e; }
+.hh-t-cut::before { left: -10px; } .hh-t-cut::after { right: -10px; }
+.hh-t-price { display: grid; color: var(--ep-red); font-size: 36px; font-weight: 900; line-height: 1.1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.hh-t-price i { font-style: normal; font-size: 0.55em; }
+.hh-t-price small { margin-top: 4px; color: #4b5b60; font-size: 13px; font-weight: 600; letter-spacing: 0; }
+@media (min-width: 900px) {
+  .hh-in { grid-template-columns: minmax(0, 1fr) 360px; align-items: end; gap: 56px; min-height: min(78vh, 680px); padding: 72px 0 64px; }
+}
+.hub-page .hub { width: min(calc(100% - 40px), 760px); }
+
+/* 단추·카드: 누르면 눌리고, 올리면 살짝(200ms ease-out) */
+.ep-btn { transition: background-color 200ms ease-out, color 200ms ease-out, transform 160ms ease-out; }
+.ep-btn:active { transform: scale(0.97); }
+.ep-btn-t { display: inline-flex; align-items: center; gap: 6px; }
+.ep-crumb { gap: 4px; }
+.ep-crumb::before { content: none; }
+.ep-crumb svg { transition: transform 200ms ease-out; }
+.ep-crumb:hover svg { transform: translateX(-3px); }
+
+/* 숫자로 보기: 한쪽 막대 대신 바탕색 */
+.ep-facts li { border-left: 0; border-radius: 12px; background: #fff; }
+
+/* 첫 화면은 불러올 때 한 번만 들어온다 */
+@keyframes hh-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.hh-copy, .hh-ticket, .ep-top .nt, .ep-top .ps { animation: hh-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.hh-ticket, .ep-top .ps { animation-delay: 120ms; }
+
+/* 브라우저가 그리는 부분도 브랜드 색으로 */
+::selection { background: rgba(226, 85, 58, 0.22); color: inherit; }
+:focus-visible { outline: 3px solid #ffcf5c; outline-offset: 3px; border-radius: 6px; }
+input, textarea, select { caret-color: var(--ep-red); accent-color: var(--ep-navy); }
+html { scrollbar-color: #9aa6a8 transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
