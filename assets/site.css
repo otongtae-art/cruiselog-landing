@@ -20,7 +20,7 @@
   --font-display: "Pretendard Variable", Pretendard, "Noto Sans KR", sans-serif;
   --font-body: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
   --font-mono: "IBM Plex Mono", Consolas, monospace;
-  --max-width: 1180px;
+  --max-width: 1200px;
   --radius: 10px;
   --shadow-soft: 0 18px 50px rgba(8, 43, 57, 0.08);
 }

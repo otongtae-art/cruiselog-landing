@@ -396,3 +396,32 @@ html { scrollbar-color: #9aa6a8 transparent; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* gate 1회차: 머리줄과 같은 가장자리, 첫 화면은 한 화면, 구분선 대신 여백 */
+.home-hero { display: flex; min-height: calc(100svh - 60px); }
+.home-hero .hh-in { align-content: end; }
+.hub-page main > .hub-block { margin: 0 auto; padding: 72px 0 8px; }
+.hub-page main > .hub-block:last-child { padding-bottom: 96px; }
+.hub-page main > .hub-block .hub-block-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 18px; }
+.hub-page main > .hub-block .hub-block-head h2 { font-family: var(--ep-font); font-size: clamp(24px, 3vw, 32px); font-weight: 900; letter-spacing: -0.03em; }
+.topic-index { border-top: 0; }
+.topic-index li { border-bottom: 0; }
+.topic-index li + li { border-top: 1px solid var(--ep-line); }
+.hub-page main > .hub-block .link-rows { margin: 0; }
+
+/* gate 2회차: 작은 '~'는 진한 빨강(4.5:1), 포커스 테두리는 바탕에 맞는 색, 맨 아래 행동 단추 */
+.ps-price i, .ec-price i, .eb-price i, .hh-t-price i, .ps-lp i, .pc-price td i { color: #a8361f; }
+:focus-visible { outline-color: var(--ep-navy); }
+.home-hero :focus-visible, .ep-top :focus-visible, .site-header :focus-visible, .site-footer :focus-visible, .xm-total :focus-visible { outline-color: #ffcf5c; }
+.ep-board .ep-card a:focus-visible { outline-offset: -4px; border-radius: 12px; }
+.home-close { display: grid; gap: 16px; justify-items: start; }
+.home-close p { margin: 0; color: var(--ep-mute); font-size: 16px; }
+.home-close .ep-btn { min-width: 220px; }
+/* gate 3회차: 첫 화면 글도 머리줄과 같은 가장자리, 화면 끝에 딱 맞게, 목록 줄은 사이에만 */
+.hh-in.container { width: min(calc(100% - 48px), var(--max-width)); }
+@media (max-width: 620px) { .hh-in.container { width: calc(100% - 32px); } }
+.home-hero { min-height: calc(100svh - 77px); }
+@media (min-width: 900px) { .hh-in.container { min-height: 0; } }
+.hub-page main > .hub-block .link-rows li, .hub-page main > .hub-block .link-rows a { border-bottom: 0; }
+.hub-page main > .hub-block .link-rows li + li { border-top: 1px solid var(--ep-line); }
+.hub-page main > .hub-block .hub-block-head a:focus-visible, .topic-index a:focus-visible { outline: 2px solid var(--ep-navy); outline-offset: 3px; border-radius: 8px; }

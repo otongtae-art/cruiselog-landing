@@ -962,7 +962,7 @@ def home_hero(site, tagline, kakao=""):
     return (
         '      <section class="home-hero">\n'
         '        <picture class="hh-bg"><img src="/assets/media/hero-cruise-poster.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>\n'
-        '        <div class="hh-in">\n'
+        '        <div class="hh-in container">\n'
         f'          <div class="hh-copy"><h1>{tagline}</h1>\n'
         '          <p>떠나는 날, 타는 항구, 1인 요금, 따로 드는 팁까지 배마다 정리해 두었어요</p>\n'
         '          <div class="hh-act"><a class="ep-btn hh-btn" href="/v"><span class="ep-btn-t">크루즈 일정 보기</span></a></div>'

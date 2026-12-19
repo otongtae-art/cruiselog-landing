@@ -1189,6 +1189,10 @@ class Site:
                     for r in guides[: cfg.get("home_guide_count", 6)]]
             more = "/guide" if self.by_kind[F.KIND_GUIDE] else ""
             blocks.append(self.hub_block("처음이라면", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", more, "가이드 전체 보기" if more else ""))
+        if self.episodes:   # 맨 아래도 행동 하나로 끝낸다
+            blocks.append(self.hub_block("어느 배가 언제 떠나는지 한곳에",
+                '<div class="home-close"><p>날짜·항구·1인 요금·붙는 돈까지 배마다 정리했어요</p>'
+                '<a class="ep-btn" href="/v"><span class="ep-btn-t">크루즈 일정 보기</span></a></div>'))
         names = {"youtube": "유튜브", "instagram": "인스타그램", "threads": "스레드"}
         channels = [(names[k], v) for k, v in (cfg.get("channels") or {}).items() if k in names and is_web_url(v)]
         if channels:
@@ -1203,7 +1207,10 @@ class Site:
                           "logo": {"@type": "ImageObject", "url": self.site_url + "/assets/visuals/logo-dark-allimi.png"}},
         }, ensure_ascii=False, indent=2)
         hero = blocks.pop(0) if self.episodes else ""
-        main = hero + '\n    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
+        if self.episodes:   # 첫 화면 다음 블록도 <main> 바로 아래 섹션으로, 머리줄과 같은 가장자리(.container)에 맞춘다
+            main = hero + "\n" + "\n".join(x.replace('<section class="hub-block">', '<section class="hub-block container">', 1) for x in blocks)
+        else:
+            main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
         self.page("", main, f"{cfg['site_name']} — {cfg['site_tagline']}",
                   "한국에서 떠나는 크루즈의 일정과 배, 드는 돈, 준비할 것을 확인한 날짜와 같이 정리했어요",
                   body_class="hub-page", head_extra=EP.css_link() + f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>')
