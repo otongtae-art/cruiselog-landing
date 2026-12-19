@@ -124,7 +124,7 @@ button {
   color: var(--accent-dark);
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.4;
   text-transform: uppercase;
@@ -148,7 +148,7 @@ button {
 .display {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: -0.03em;
   line-height: 1.08;
 }
@@ -162,7 +162,7 @@ button {
   max-width: 65ch;
   margin: 24px 0 0;
   color: var(--muted);
-  font-size: 18px;
+  font-size: 20px;
   line-height: 1.75;
 }
 
@@ -312,7 +312,7 @@ button {
   position: relative;
   color: rgba(255, 255, 255, 0.84);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -386,7 +386,7 @@ button {
   padding: 12px 10px;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -453,13 +453,13 @@ button {
 .video-hero h1 em {
   color: #ffb39e;
   font-style: italic;
-  font-weight: 570;
+  font-weight: 400;
 }
 
 .video-hero-content > p {
   margin: 26px 0 0;
   color: rgba(255, 255, 255, 0.84);
-  font-size: 19px;
+  font-size: 20px;
   line-height: 1.65;
   word-break: keep-all;
 }
@@ -497,7 +497,7 @@ button {
   color: white;
   cursor: pointer;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 700;
   backdrop-filter: blur(10px);
 }
 
@@ -627,7 +627,7 @@ button {
   max-width: 52ch;
   margin: 24px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .verified-preview-copy .button {
@@ -668,8 +668,8 @@ button {
 .verified-preview-number {
   color: var(--accent-dark);
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.08em;
 }
 
@@ -680,8 +680,8 @@ button {
 
 .verified-preview-list strong {
   font-family: var(--font-display);
-  font-size: 23px;
-  font-weight: 650;
+  font-size: 24px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -689,7 +689,7 @@ button {
 .verified-preview-list small {
   margin-top: 5px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .section {
@@ -736,15 +736,15 @@ button {
   margin-bottom: 60px;
   color: #ffb39e;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 0.08em;
 }
 
 .pathway-step h3 {
   margin: 0 0 16px;
   font-family: var(--font-display);
-  font-size: 29px;
-  font-weight: 620;
+  font-size: 32px;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -814,7 +814,7 @@ button {
   color: var(--ocean);
   font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -835,15 +835,15 @@ button {
 
 .cost-ledger span {
   color: var(--ocean);
-  font-size: 13px;
-  font-weight: 800;
+  font-size: 14px;
+  font-weight: 700;
 }
 
 .cost-ledger p {
   margin: 0;
   color: var(--ink);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .guide-layout {
@@ -907,16 +907,16 @@ button {
   padding-top: 5px;
   color: var(--accent-dark);
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.08em;
 }
 
 .guide-checklist h3 {
   margin: 0 0 7px;
   font-family: var(--font-display);
-  font-size: 25px;
-  font-weight: 650;
+  font-size: 24px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -945,7 +945,7 @@ button {
   font-family: var(--font-display);
   font-size: 84px;
   font-style: italic;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 0.8;
 }
 
@@ -999,12 +999,12 @@ button {
   color: var(--accent-dark);
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .principle h3 {
   margin: 0 0 8px;
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
 }
 
@@ -1040,7 +1040,7 @@ button {
 
 .footer-minimal a {
   color: rgba(255, 255, 255, 0.86);
-  font-size: 13px;
+  font-size: 14px;
   text-decoration: none;
 }
 
@@ -1080,7 +1080,7 @@ button {
   max-width: 62ch;
   margin: 28px 0 0;
   color: var(--muted);
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .page-hero-aside {
@@ -1125,7 +1125,7 @@ button {
 .about-scope span {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -1192,15 +1192,15 @@ button {
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 10px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .record-card h3 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 39px;
-  font-weight: 650;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.12;
 }
@@ -1236,16 +1236,16 @@ button {
 .record-meta dt {
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .record-meta dd {
   margin: 7px 0 0;
-  font-size: 13px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -1260,8 +1260,8 @@ button {
 .record-body h4 {
   margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 650;
+  font-size: 24px;
+  font-weight: 700;
 }
 
 .record-scroll-hint {
@@ -1269,7 +1269,7 @@ button {
   margin: -4px 0 12px;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .record-table-wrap {
@@ -1284,7 +1284,7 @@ button {
   width: 100%;
   min-width: 600px;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .record-table th,
@@ -1303,8 +1303,8 @@ button {
   background: var(--foam);
   color: var(--ocean);
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
+  font-size: 12px;
+  font-weight: 700;
   letter-spacing: 0.05em;
 }
 
@@ -1349,7 +1349,7 @@ button {
 .media-kit-intro-copy p {
   margin: 0;
   color: var(--muted);
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .media-kit-intro-copy p + p {
@@ -1376,8 +1376,8 @@ button {
 .scope-panel h3 {
   margin: 0 0 26px;
   font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 650;
+  font-size: 32px;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
@@ -1414,8 +1414,8 @@ button {
 .brief-box h3 {
   margin: 0 0 16px;
   font-family: var(--font-display);
-  font-size: 33px;
-  font-weight: 620;
+  font-size: 32px;
+  font-weight: 700;
 }
 
 .brief-box > p {
@@ -1437,7 +1437,7 @@ button {
   padding: 12px 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   color: rgba(255, 255, 255, 0.8);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .brief-actions {
@@ -1462,8 +1462,8 @@ button {
   margin: 54px 0 16px;
   color: var(--ink);
   font-family: var(--font-display);
-  font-size: 31px;
-  font-weight: 650;
+  font-size: 32px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -1471,12 +1471,12 @@ button {
 .prose h3 {
   margin: 32px 0 10px;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .prose p,
 .prose li {
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .prose ul,
@@ -1495,7 +1495,7 @@ button {
   margin-top: 28px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .error-page {
@@ -1516,7 +1516,7 @@ button {
   color: var(--accent);
   font-family: var(--font-mono);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.1em;
 }
 
@@ -1844,7 +1844,7 @@ button {
   }
 
   .topic-grid small {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .topic-grid li:nth-child(2) {
@@ -1870,7 +1870,7 @@ button {
   }
 
   .verified-preview-list strong {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .record-card {
@@ -1893,7 +1893,7 @@ button {
   }
 
   .record-card h3 {
-    font-size: 31px;
+    font-size: 32px;
   }
 
   .record-meta {
@@ -1948,11 +1948,11 @@ button {
   }
 
   .guide-checklist h3 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .guide-checklist p {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .cabin-list > div {
@@ -1962,11 +1962,11 @@ button {
   }
 
   .cabin-list dt {
-    font-size: 21px;
+    font-size: 20px;
   }
 
   .cabin-list dd {
-    font-size: 13px;
+    font-size: 14px;
   }
 
   .cost-ledger {
@@ -1989,7 +1989,7 @@ button {
   }
 
   .reader-question h2 {
-    font-size: 34px;
+    font-size: 32px;
   }
 
   .reader-question .button {
@@ -2154,12 +2154,12 @@ button {
 }
 
 /* 2026-12-16 영상과 같은 Pretendard 굵기 대비 */
-.display { font-weight: 800; letter-spacing: -0.025em; }
+.display { font-weight: 700; letter-spacing: -0.025em; }
 
 /* 사진 정보(/credits): 맨 아래 작은 링크, 목록 */
 .site-footer a.footer-small { font-size: 12px; opacity: 0.7; }
 .credits { display: grid; gap: 28px; max-width: 760px; }
-.cr-group h2 { margin: 0 0 10px; font-size: 18px; font-weight: 800; }
+.cr-group h2 { margin: 0 0 10px; font-size: 20px; font-weight: 700; }
 .cr-group ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .cr-group li { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid rgba(13, 34, 41, 0.12); font-size: 14px; word-break: break-all; }
 .cr-file { color: #5f6f73; font-size: 12px; }
@@ -2167,6 +2167,6 @@ button {
 /* 2026-12-19 머리 정리: 작은 부제 글씨가 박힌 로고 그림 대신 표시 + 글자, 메뉴는 테두리 없는 아이콘 */
 .brand.brand-v2 { gap: 10px; color: var(--header-ink, #fff); }
 .brand.brand-v2 img.brand-mark, .home .brand.brand-v2 img.brand-mark { width: 32px; height: 32px; border-radius: 8px; }
-.brand-v2 .brand-name { font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.brand-v2 .brand-name { font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
 .mobile-nav summary { min-width: 44px; width: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; }
 .mobile-nav summary:hover, .mobile-nav[open] summary { background: rgba(255, 255, 255, .1); }

@@ -1414,14 +1414,16 @@ def search_box(rows, action="/find"):
 
 
 def month_cards(rows, link=False):
+    """출발 달 = 가격 막대 띠. 달·개수는 자료에서, 원화 가격·막대 높이·색은 find.js 가 환율로 매번 칠한다."""
     months = sorted({r["date"][:7] for r in rows})
-    lows = {m: _low(rows, lambda r, m=m: r["date"][:7] == m) for m in months}
-    best = min(lows, key=lows.get) if lows else None
-    out = []
+    out, prev = [], ""
     for m in months:
-        tag = '<em>가장 싼 달</em>' if m == best and len(months) > 1 else ""
-        inner = f'<span class="mc-m">{int(m[5:])}월</span><small>{m[:4]}</small><b>{_usd(lows[m])}부터</b>{tag}'
-        out.append(f'<a class="mc" href="/find?month={m}">{inner}</a>' if link else
+        n = sum(1 for r in rows if r["date"][:7] == m)
+        y = f"{m[:4]}년" if m[:4] != prev else ""
+        prev = m[:4]
+        inner = (f'<span class="mc-y">{y}</span><b></b><i class="mc-bar lv0" style="height:64px"></i>'
+                 f'<span class="mc-m">{int(m[5:])}월</span><small>일정 {n}개</small>')
+        out.append(f'<a class="mc" data-m="{m}" href="/find?month={m}">{inner}</a>' if link else
                    f'<button type="button" class="mc" data-m="{m}" aria-pressed="false">{inner}</button>')
     return "".join(out)
 

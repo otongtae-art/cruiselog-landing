@@ -15,8 +15,8 @@
 .hub-intro h1 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 650;
+  font-size: 32px;
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.2;
 }
@@ -24,7 +24,7 @@
 .hub-intro p {
   margin: 12px 0 0;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .hub-block {
@@ -44,15 +44,15 @@
 .hub-block-head h2 {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 650;
+  font-size: 24px;
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
 
 .hub-block-head a {
   flex: none;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   text-decoration: none;
 }
 
@@ -88,12 +88,12 @@
   color: var(--accent-dark);
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .link-rows .row-title {
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.45;
 }
 
@@ -129,7 +129,7 @@
 .kakao-note {
   margin: 10px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -157,7 +157,7 @@
 
   .kakao-sticky .button-kakao {
     min-height: 48px;
-    font-size: 15px;
+    font-size: 16px;
   }
 
   body.has-sticky .site-footer {
@@ -209,7 +209,7 @@
   color: white;
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .dday.is-ended {
@@ -220,8 +220,8 @@
 .sched-card-route {
   margin: 12px 0 0;
   font-family: var(--font-display);
-  font-size: 23px;
-  font-weight: 650;
+  font-size: 24px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -235,7 +235,7 @@
 .sched-card-fare {
   margin: 12px 0 0;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .sched-card-fare small {
@@ -266,7 +266,7 @@
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -320,7 +320,7 @@
   margin: 14px 0 0;
   color: var(--muted);
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 20px;
   font-style: italic;
 }
 
@@ -336,8 +336,8 @@
 .info-body h2 {
   margin: 0 0 16px;
   font-family: var(--font-display);
-  font-size: 27px;
-  font-weight: 650;
+  font-size: 24px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
@@ -367,7 +367,7 @@
   background: var(--paper);
   font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.4;
 }
 
@@ -379,7 +379,7 @@
   border-radius: 999px;
   color: var(--muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .callout {
@@ -394,7 +394,7 @@
   display: block;
   margin-bottom: 6px;
   color: var(--warning);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .callout p {
@@ -409,7 +409,7 @@
 
 .two-lists h3 {
   margin: 0 0 10px;
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .steps {
@@ -435,8 +435,8 @@
 .steps li::before {
   color: var(--accent-dark);
   font-family: var(--font-mono);
-  font-size: 15px;
-  font-weight: 600;
+  font-size: 16px;
+  font-weight: 700;
   content: counter(step, decimal-leading-zero);
 }
 
@@ -456,7 +456,7 @@
   margin-top: 6px;
   color: var(--muted);
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .source-list {
@@ -572,7 +572,7 @@
   color: var(--accent-dark);
   font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .v-points {
@@ -584,7 +584,7 @@
 .v-points li {
   padding: 12px 0;
   border-top: 1px solid var(--line);
-  font-size: 15px;
+  font-size: 16px;
 }
 
 .v-actions {
@@ -611,7 +611,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
 }
 
@@ -626,7 +626,7 @@
 
 @media (max-width: 720px) {
   .hub-intro h1 {
-    font-size: 28px;
+    font-size: 32px;
   }
 
   .info-hero h1 {
@@ -773,7 +773,7 @@ p, li, dd, td, th, .page-hero-copy, .answer-short {
   grid-column: 1 / -1;
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 .ep-card[hidden] { display: none; }
 .ep-rank {
@@ -808,8 +808,8 @@ p, li, dd, td, th, .page-hero-copy, .answer-short {
   cursor: pointer;
 }
 .ep-check input { width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--ocean); grid-row: span 3; }
-.ep-check strong { font-size: 15px; }
-.ep-check .ep-val { font-size: 19px; font-weight: 700; }
+.ep-check strong { font-size: 16px; }
+.ep-check .ep-val { font-size: 20px; font-weight: 700; }
 .ep-check small { color: var(--muted); font-size: 12px; }
 .ep-check input:checked ~ * { color: var(--muted); text-decoration: line-through; }
 @media (min-width: 760px) {
