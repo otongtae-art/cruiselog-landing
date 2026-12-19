@@ -378,7 +378,14 @@ def card(data, today=None, fx=None):
              f' data-line="{e("|".join(data["_lines"]))}" data-month="{e("|".join(data["_months"]))}"')
     ph = next((ship_img(n, small=True) for n in ship_names(data) if ship_photo(n)), "")
     photo = f'<span class="eb-ph">{ph}</span>' if ph else f'<span class="eb-ph eb-ph-none" aria-hidden="true">{SHIP_ICON}</span>'
-    return (f'<li class="ep-card"{attrs}><a href="{data["_url"]}">{photo}{when}'
+    cls = ""
+    if today and not ph:
+        # 알림함: 사진이 없으면 빈 상자를 두지 않는다. 출발일이 없으면 주제 꼬리표도 빼고(딱지와 겹침) 글과 큰 숫자만.
+        photo, cls = "", " no-ph"
+        if not first:
+            when, cls = "", " no-ph no-when"
+            right = right.replace('class="eb-fact"', f'class="eb-fact k-t-{alert_kind(data)}"')
+    return (f'<li class="ep-card{cls}"{attrs}><a href="{data["_url"]}">{photo}{when}'
             f'<span class="eb-main">'
             + (f'<span class="eb-k"><i class="k-{alert_kind(data)}">{ALERT_KINDS[alert_kind(data)]}</i>'
                f'<time datetime="{posted_day(data)}">{ago(posted_day(data), today)}</time></span>' if today else "")
