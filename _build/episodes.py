@@ -1177,7 +1177,16 @@ def _inc(v):
     return out
 
 
-def _seller(x, fx):
+def _track(url):
+    """판매처로 보내는 주소에 우리 추적 값만 붙인다(개인정보 없음)."""
+    if not url or not url.startswith("http"):
+        return ""
+    if "utm_source=" in url:
+        return url
+    return url + ("&" if "?" in url else "?") + "utm_source=cruise_allimi"
+
+
+def _seller(x, fx, fallback_url=""):
     """판매처 한 줄. 원화 가격은 원 그대로, 달러는 환율로 원화 약값(환율 기준일은 data.fx)."""
     try:
         amt = float(x.get("amount"))
@@ -1195,11 +1204,15 @@ def _seller(x, fx):
         inc.append("tax")
     if x.get("tip_included") and "tip" not in inc:
         inc.append("tip")
-    return {"n": x.get("name") or x.get("seller") or "", "k": x.get("kind") or "", "amt": round(amt, 2), "cur": cur,
-            "krw": round(float(krw)) if krw else None, "inc": inc, "pkg": "flight" in inc or "hotel" in inc,
+    kind = x.get("kind") or ""
+    url = x.get("url") or x.get("product_url") or (fallback_url if kind.startswith("cruise_line") else "")
+    pkg = x.get("package") if isinstance(x.get("package"), bool) else ("flight" in inc or "hotel" in inc)
+    return {"n": x.get("name") or x.get("seller") or "", "k": kind, "amt": round(amt, 2), "cur": cur,
+            "krw": round(float(krw)) if krw else None, "inc": inc, "pkg": pkg,
+            "from": (x.get("price_kind") or x.get("kind_price") or "") == "from",
             "prod": x.get("product") or x.get("product_name") or x.get("title") or "",
             "per": x.get("per") or "", "at": str(x.get("checked_at") or "")[:16],
-            "u": x.get("url") or x.get("product_url") or ""}
+            "u": _track(url)}
 
 
 def _row(site, s, fares, url, tip, checked, rate, sellers=None):
@@ -1215,16 +1228,24 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
         "port": port, "end": end, "route": route, "group": port_group(port),
         "region": _region(s, route, port, end),
         "korea": any(k in port for k in KOREA), "url": url, "photo": ship_photo(s.get("ship"), small=True),
-        "fares": fj, "tip": _tip(tip), "checked": checked, "rate": rate,
+        "fares": fj, "tip": _tip(tip), "checked": checked, "rate": getattr(site, "fx", (None, ""))[0] or rate,
         "sellers": len(names) if names else len({f["seller"] for f in fj if f["seller"]}),
-        "sel": sorted((x for x in (_seller(v, getattr(site, "fx", (None, ""))[0]) for v in (s.get("sellers") or [])
+        "sel": sorted((x for x in (_seller(v, getattr(site, "fx", (None, ""))[0], s.get("src_url") or s.get("book_url") or "")
+                                   for v in (s.get("sellers") or [])
                                    if isinstance(v, dict)) if x and x["n"]),
                       key=lambda x: (x["pkg"], x["krw"] if x["krw"] is not None else 9e12)),
     }
 
 
 def site_fx(site):
-    """원화 환산용 달러 환율과 기준일. 편 요금의 krw_approx 중 기준일이 가장 늦은 것."""
+    """원화 환산용 달러 환율과 기준일. data/fx.json(감시가 공개 환율을 자동으로 받아 둠)이 먼저,
+    없으면 편 요금의 krw_approx 중 기준일이 가장 늦은 것."""
+    try:
+        fx = _json.loads((Path(__file__).resolve().parent.parent / "data" / "fx.json").read_text(encoding="utf-8"))
+        if fx.get("usd_krw"):
+            return (float(fx["usd_krw"]), str(fx.get("date") or ""))
+    except (OSError, ValueError):
+        pass
     best = (None, "")
     for x in site.episodes:
         for f in (x.get("fares") or []):
@@ -1415,7 +1436,7 @@ def render_find(site):
     built = datetime.now(timezone(_td(hours=9))).strftime("%Y-%m-%dT%H:%M")
     site.pages["find/data.json"] = _json.dumps({"rows": rows, "alert": alert, "checked": checked, "built": built,
                                               "fx": {"usd": site.fx[0], "date": site.fx[1]},
-                                              "sellerLinks": bool(site.config.get("seller_links")),
+                                              "sellerLinks": site.config.get("seller_links", True) is not False,
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},
                                                 ensure_ascii=False, separators=(",", ":"))
     first = sorted(rows, key=lambda r: r["fares"][0]["amt"])[:20]

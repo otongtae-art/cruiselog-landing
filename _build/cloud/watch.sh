@@ -33,6 +33,7 @@ build_and_push() {
 git pull -q --rebase || true
 python _build/sync_episodes.py || echo "::warning::장부를 못 읽음(다음 차례에 다시)"
 python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음(다음 차례에 다시)"
+python _build/sync_fx.py --force || echo "::warning::환율을 못 받음(직전 값 유지)"
 build_and_push "전체 다시 만들기"
 
 LAST=$(git rev-parse HEAD)
@@ -47,7 +48,8 @@ while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
   fi
   # 정보수집 세션의 일정 목록(매일 09:10 갱신)이 바뀌었으면 다시 만든다 — 요금·편수·선택지가 사람 손 없이 바뀐다
   python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음"
-  if [ -n "$(git status --porcelain -- data/sailings)" ]; then
+  python _build/sync_fx.py || echo "::warning::환율을 못 받음(직전 값 유지)"
+  if [ -n "$(git status --porcelain -- data/sailings data/fx.json)" ]; then
     build_and_push "일정 목록 갱신"; LAST=$(git rev-parse HEAD)
   fi
   if ! python _build/sync_episodes.py; then echo "::warning::장부를 못 읽음"; continue; fi
