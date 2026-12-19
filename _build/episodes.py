@@ -1234,7 +1234,7 @@ def _seller(x, fx, fallback_url=""):
     else:
         pkg = x.get("package") if isinstance(x.get("package"), bool) else ("flight" in inc or "hotel" in inc)
     return {"n": x.get("name") or x.get("seller") or "", "k": stype,
-            "st": x.get("status") or "", "ad": str(x.get("agency_depart_date") or "")[:10], "amt": round(amt, 2), "cur": cur,
+            "st": x.get("status") or "", "tx": x.get("tax_included") is True, "ad": str(x.get("agency_depart_date") or "")[:10], "amt": round(amt, 2), "cur": cur,
             "krw": round(float(krw)) if krw else None, "inc": inc, "pkg": pkg,
             "from": (x.get("price_kind") or x.get("kind_price") or "") == "from",
             "prod": x.get("product") or x.get("product_name") or x.get("title") or "",

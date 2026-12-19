@@ -928,3 +928,28 @@ body.fd-lock { overflow: hidden; }
 .hh-t-price i { font-size: 16px; font-style: normal; }
 /* 카탈로그 자유 라이선스 사진: 사진 위 오른쪽 아래 작은 한 줄(출처 금지 규칙의 예외) */
 .fd-pc { position: absolute; right: 8px; top: 8px; z-index: 1; max-width: 55%; padding: 2px 6px; border-radius: 4px; background: rgba(13, 34, 41, .6); color: #fff; font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* 고칠목록 7·15: 휴대폰 검색 = 차례로 여는 전체 화면 창(출발 항구 → 달 → 박수) */
+.seq { position: fixed; inset: 0; z-index: 70; display: flex; flex-direction: column; background: #fff; color: var(--ep-ink); transform: translateY(24px); opacity: 0; transition: transform 240ms cubic-bezier(.2, .8, .2, 1), opacity 240ms ease-out; }
+.seq.is-open { transform: none; opacity: 1; }
+.seq-h { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; min-height: 56px; padding: 0 8px; border-bottom: 1px solid #e6e0d4; }
+.seq-h b { font-size: 16px; font-weight: 700; text-align: center; }
+.seq-n { color: var(--ep-mute); font-size: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+.seq-x { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: transparent; color: var(--ep-ink); cursor: pointer; }
+.seq-l { flex: 1; margin: 0; padding: 8px 16px; overflow-y: auto; list-style: none; }
+.seq-l button { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 64px; padding: 8px 4px; border: 0; border-bottom: 1px solid #f0ebe1; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 150ms ease-out; }
+.seq-l button:active { background: #f6f1e7; }
+.seq-l button span { display: grid; gap: 2px; font-size: 16px; font-weight: 700; line-height: 24px; }
+.seq-l button small { color: var(--ep-mute); font-size: 12px; font-weight: 400; line-height: 16px; }
+.seq-l button em { color: var(--ep-ink); font-size: 16px; font-style: normal; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.seq-l button.is-low em { color: #1f8a63; }
+.seq-l button[aria-pressed="true"] { background: #f6f1e7; box-shadow: inset 3px 0 0 #0d2229; }
+.seq-f { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); border-top: 1px solid #e6e0d4; }
+.seq-go { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: #c4402a; color: #fff; font: 700 16px/1 var(--ep-font); cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .seq { transition: none; } }
+/* 고칠목록 8: 결과 위 ‹ 달 › 한 번 = 한 달 */
+.fd-step { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; padding: 4px; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(22, 22, 22, .12); }
+.fd-step[hidden] { display: none; }
+.fd-step b { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fd-step button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--ep-ink); cursor: pointer; }
+.fd-step button:hover:not(:disabled) { background: #f6f1e7; }
+.fd-step button:disabled { color: #c1c7cf; cursor: default; }

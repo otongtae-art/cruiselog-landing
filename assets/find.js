@@ -21,6 +21,76 @@
   function opt(v, lb, cur) { return '<option value="' + $esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + $esc(lb) + '</option>'; }
   function SHIP() { return '<svg viewBox="0 0 48 32" width="40" height="27"><path d="M6 20h36l-5 8H11z M12 20v-6h22v6 M17 14v-4h12v4 M22 10V6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'; }
 
+  // 박수 구간은 자료에서: 서로 다른 박수가 6개 이하면 하나씩, 많으면 일정 수 3분위로 세 구간. 예전 주소(short·mid·long)도 계속 받는다.
+  function nbLabel(lo, hi) { return lo === hi ? lo + '박' : hi >= 999 ? lo + '박 이상' : lo <= 0 ? hi + '박 이하' : lo + '~' + hi + '박'; }
+  function nbObj(key) {
+    var m = /^n(\d+)-(\d+)$/.exec(key || ''), old = { short: [0, 5], mid: [6, 9], long: [10, 999] }[key];
+    var r = m ? [+m[1], +m[2]] : old; return r ? [key, nbLabel(r[0], r[1]), r[0], r[1]] : null;
+  }
+  function nbBands(rs) {
+    var ns = rs.map(function (r) { return r.nights || 0; }).sort(function (a, b) { return a - b; }), u = uniq(ns, function (n) { return String(n); }).map(Number);
+    if (!ns.length) return [];
+    if (u.length <= 6) return u.map(function (n) { return ['n' + n + '-' + n, n + '박', n, n]; });
+    var q1 = ns[Math.floor(ns.length / 3)], q2 = ns[Math.floor(ns.length * 2 / 3)], lo = ns[0], hi = ns[ns.length - 1];
+    if (q2 <= q1) q2 = q1 + 1;
+    return [[lo, q1], [q1 + 1, q2], [q2 + 1, hi]].filter(function (b) { return b[0] <= b[1] && ns.some(function (n) { return n >= b[0] && n <= b[1]; }); })
+      .map(function (b) { return ['n' + b[0] + '-' + b[1], nbLabel(b[0], b[1]), b[0], b[1]]; });
+  }
+  var ALL = [];
+  // 휴대폰 검색: 출발 항구 → 출발 달 → 박수를 차례로 여는 창. 칸마다 원화 최저가·일정 수, 0개는 안 보임.
+  function seqMatch(r, s) {
+    if (s.port && r.port !== s.port) return false;
+    if (s.month && r.date.slice(0, 7) !== s.month) return false;
+    if (s.nb) { var b = nbObj(s.nb); if (b && (r.nights < b[2] || r.nights > b[3])) return false; }
+    return true;
+  }
+  function openSeq(rs, cur, done) {
+    var STEPS = [['port', '출발 항구', '어디서든'], ['month', '출발 달', '언제든'], ['nb', '박수', '몇 박이든']];
+    var s = { port: cur.port || '', month: cur.month || '', nb: cur.nb || '' }, i = 0;
+    var box = document.createElement('div'); box.className = 'seq'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true');
+    document.body.appendChild(box); document.body.classList.add('fd-lock');
+    function close() { box.classList.remove('is-open'); document.body.classList.remove('fd-lock'); setTimeout(function () { box.remove(); }, 260); document.removeEventListener('keydown', key); }
+    function key(ev) { if (ev.key === 'Escape') close(); }
+    document.addEventListener('keydown', key);
+    function opts(k) {
+      var base = rs.filter(function (r) { var o = {}; for (var x in s) o[x] = x === k ? '' : s[x]; return seqMatch(r, o); });
+      var keys;
+      if (k === 'port') {
+        var mid = median(rs), lo = {}; base.forEach(function (r) { if (lo[r.port] === undefined || r.fares[0].amt < lo[r.port]) lo[r.port] = r.fares[0].amt; });
+        var kr = function (p) { return /부산|인천|제주|속초|포항|여수/.test(p) && lo[p] <= mid ? 0 : 1; };
+        var cnt = {}; base.forEach(function (r) { cnt[r.port] = (cnt[r.port] || 0) + 1; });
+        keys = Object.keys(cnt).sort(function (a, b) { return kr(a) - kr(b) || cnt[b] - cnt[a]; }).map(function (p) { return [p, p + ' 출발']; });
+      } else if (k === 'month') keys = uniq(base, function (r) { return r.date.slice(0, 7); }).sort().map(function (m) { return [m, m.slice(0, 4) + '년 ' + (+m.slice(5)) + '월']; });
+      else keys = nbBands(rs).map(function (b) { return [b[0], b[1]]; });
+      var out = [['', STEPS[i][2], base]];
+      keys.forEach(function (kk) { var o = {}; o[k] = kk[0]; var xs = base.filter(function (r) { return seqMatch(r, o); }); if (xs.length) out.push([kk[0], kk[1], xs]); });
+      return out;
+    }
+    function draw() {
+      var st0 = STEPS[i], list = opts(st0[0]), total = rs.filter(function (r) { return seqMatch(r, s); }).length;
+      var best = null; list.slice(1).forEach(function (o) { var v = minAmt(o[2]); if (best === null || v < best[1]) best = [o[0], v]; });
+      box.innerHTML = '<div class="seq-h"><button type="button" class="seq-x" data-seq="back" aria-label="' + (i ? '앞 단계' : '닫기') + '">' +
+        (i ? '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+          : '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>') +
+        '</button><b>' + st0[1] + '</b><span class="seq-n">' + (i + 1) + '/' + STEPS.length + '</span></div>' +
+        '<ul class="seq-l">' + list.map(function (o) {
+          var on = s[st0[0]] === o[0];
+          return '<li><button type="button" data-v="' + $esc(o[0]) + '" aria-pressed="' + on + '"' + (best && o[0] === best[0] && list.length > 2 ? ' class="is-low"' : '') + '><span>' + $esc(o[1]) + '<small>일정 ' + o[2].length + '개</small></span><em>' + $krw(minAmt(o[2])) + '부터</em></button></li>';
+        }).join('') + '</ul>' +
+        '<div class="seq-f"><button type="button" class="seq-go" data-seq="go">결과 ' + total + '개 보기</button></div>';
+      var first = box.querySelector('[aria-pressed="true"]') || box.querySelector('.seq-l button'); if (first) first.focus({ preventScroll: true });
+    }
+    box.addEventListener('click', function (ev) {
+      var b = ev.target.closest('button'); if (!b) return;
+      if (b.dataset.seq === 'back') { if (i) { i--; draw(); } else close(); return; }
+      if (b.dataset.seq === 'go') { close(); done(s); return; }
+      if (b.dataset.v !== undefined) { s[STEPS[i][0]] = b.dataset.v; if (i < STEPS.length - 1) { i++; draw(); } else { close(); done(s); } }
+    });
+    draw(); requestAnimationFrame(function () { box.classList.add('is-open'); });
+  }
+  function seqQuery(s) { var p = new URLSearchParams(); ['port', 'month', 'nb'].forEach(function (k) { if (s[k]) p.set(k, s[k]); }); return p.toString(); }
+  var PHONE = matchMedia('(max-width: 759px)');
+
   function fillSearch(rs) {
     document.querySelectorAll('form.sb').forEach(function (f) {
       var sel = function (n) { return f.querySelector('select[name="' + n + '"]'); };
@@ -44,7 +114,7 @@
       }
       if ((s = sel('nb'))) {
         cur = s.value;
-        s.innerHTML = '<option value="">몇 박이든</option>' + NBL.filter(function (b) { return rs.some(function (r) { return r.nights >= b[2] && r.nights <= b[3]; }); }).map(function (b) { return opt(b[0], b[1], cur); }).join('');
+        s.innerHTML = '<option value="">몇 박이든</option>' + nbBands(rs).map(function (b) { return opt(b[0], b[1] + ' · ' + $krw(minAmt(rs.filter(function (r) { return r.nights >= b[2] && r.nights <= b[3]; }))) + '부터', cur); }).join('');
       }
       if ((s = sel('cabin'))) {
         cur = s.value;
@@ -196,7 +266,7 @@
     box.hidden = !out.length;
   }
   function hydrate(j, rs) {
-    FX = (j.fx && j.fx.usd) || 0;
+    FX = (j.fx && j.fx.usd) || 0; ALL = rs;
     fillSearch(rs);
     document.querySelectorAll('[data-live-months]').forEach(function (b) { monthCards(rs, b, false); });
     document.querySelectorAll('[data-live-rc]').forEach(function (b) { regionCards(rs, b); });
@@ -215,7 +285,10 @@
     hb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>어디서든<i></i>언제든<i></i>몇 박이든</span>';
     hero.querySelector('form.sb').before(hb);
     hero.classList.add('is-folded');
-    hb.addEventListener('click', function () { var open = hero.classList.toggle('is-folded') === false; hb.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+    hb.addEventListener('click', function () {
+      if (PHONE.matches && ALL.length) { openSeq(ALL, {}, function (s) { var q = seqQuery(s); location.href = '/find' + (q ? '?' + q : ''); }); return; }
+      var open = hero.classList.toggle('is-folded') === false; hb.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
   }
   var list = document.querySelector('[data-fd-list]');
   if (!list) {
@@ -227,8 +300,21 @@
   var DIMS = ['port', 'region', 'month', 'nb', 'ship', 'line', 'cabin', 'pb'];
   var LABEL = { port: '출발 항구', region: '가는 지역', nb: '박수', ship: '배', line: '선사', cabin: '방 종류', pb: '1인 요금', month: '출발 달' };
   var KR = ['부산', '인천', '제주', '속초', '포항', '여수'];
-  var NB = [['short', '5박 이하', 0, 5], ['mid', '6~9박', 6, 9], ['long', '10박 이상', 10, 999]];
-  var PB = [['p1', '$500 아래', 0, 499.99], ['p2', '$500~$999', 500, 999.99], ['p3', '$1,000~$1,999', 1000, 1999.99], ['p4', '$2,000 이상', 2000, 1e9]];
+  var NB = [], PB = [];
+  function nice(v) { return v < 1000 ? Math.round(v / 50) * 50 : Math.round(v / 100) * 100; }
+  function pbObj(key) {
+    var m = /^p(\d*)-(\d*)$/.exec(key || ''), old = { p1: [0, 499.99], p2: [500, 999.99], p3: [1000, 1999.99], p4: [2000, 1e9] }[key];
+    var r = m ? [m[1] ? +m[1] : 0, m[2] ? +m[2] - .01 : 1e9] : old; return r ? [key, '', r[0], r[1]] : null;
+  }
+  // 1인 요금 구간 = 자료 4분위(보기 좋게 반올림). 이름은 환율로 원화.
+  function pbBands(rs) {
+    var v = rs.map(function (r) { return r.fares[0].amt; }).sort(function (a, b) { return a - b; }), cuts = [];
+    if (v.length < 4) return [];
+    [.25, .5, .75].forEach(function (q) { var c = nice(v[Math.floor(v.length * q)]); if (c > 0 && cuts.indexOf(c) < 0 && (!cuts.length || c > cuts[cuts.length - 1])) cuts.push(c); });
+    var b = [0].concat(cuts), out = [];
+    b.forEach(function (lo, i) { var hi = b[i + 1]; out.push(['p' + (lo || '') + '-' + (hi || ''), '', lo, hi ? hi - .01 : 1e9]); });
+    return out;
+  }
   var CABIN = { inside: '안쪽 방(창 없음)', ocean: '창 있는 방', balcony: '발코니', suite: '스위트', any: '가장 싼 방' };
   var SORTS = [['amt', '가장 싼'], ['night', '1박 싼'], ['date', '가까운 출발'], ['short', '짧은 일정']];
   var PAGE = 20;
@@ -251,7 +337,7 @@
     var w = Math.round(a * rate / 1000) * 1000, man = Math.floor(w / 10000), cheon = Math.round((w % 10000) / 1000);
     return '약 ' + (man ? man + '만' : '') + (cheon ? ' ' + cheon + '천' : '') + ' 원';
   }
-  function pbName(x) { if (!FX) return x[1]; return x[2] <= 0 ? $krw(x[3] + .01) + ' 아래' : x[3] > 1e8 ? $krw(x[2]) + ' 이상' : $krw(x[2]) + '~' + $krw(x[3] + .01).replace('원', ''); }
+  function pbName(x) { if (!FX) return x[1]; return x[2] <= 0 ? $krw(x[3] + .01) + ' 아래' : x[3] > 1e8 ? $krw(x[2]) + ' 이상' : $krw(x[2]).replace('원', '') + '~' + $krw(x[3] + .01); }
   function band(list, v) { for (var i = 0; i < list.length; i++) if (v >= list[i][2] && v <= list[i][3]) return list[i][0]; return ''; }
   function fare(r) {
     if (!st.cabin.length) return r.fares[0];
@@ -260,8 +346,8 @@
   }
   function val(r, k) {
     if (k === 'month') return [r.date.slice(0, 7)];
-    if (k === 'nb') return [band(NB, r.nights)];
-    if (k === 'pb') { var f = fare(r); return f ? [band(PB, f.amt)] : []; }
+    if (k === 'nb') return NB.concat(st.nb.map(nbObj).filter(Boolean)).filter(function (b) { return r.nights >= b[2] && r.nights <= b[3]; }).map(function (b) { return b[0]; });
+    if (k === 'pb') { var f = fare(r); return f ? PB.concat(st.pb.map(pbObj).filter(Boolean)).filter(function (b) { return f.amt >= b[2] && f.amt <= b[3]; }).map(function (b) { return b[0]; }) : []; }
     if (k === 'cabin') return r.fares.map(function (f) { return f.cabin; });
     return [r[k]];
   }
@@ -460,6 +546,7 @@
         return '<li' + (i === 0 ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + esc(x.n) + '</b>' +
           (x.ad && x.ad !== r.date ? '<em class="fd-opt-st">' + esc(kday(x.ad)) + ' 출발</em>' : '') +
           (x.st && x.st !== '예약가능' ? '<em class="fd-opt-st">' + esc(x.st) + '</em>' : '') +
+          (x.tx && !x.pkg ? '<em class="fd-opt-st">세금 포함</em>' : '') +
           '<span class="fd-opt-i">' + x.inc.map(function (k) { return '<i title="' + (INC[k] || k) + '">' + ic(k, 14) + '<span>' + (INC[k] || k).replace(' 포함', '') + '</span></i>'; }).join('') + '</span></span>' +
           '<span class="fd-opt-p"><b>' + money(x) + (isFrom(r, x) ? '~' : '') + '</b>' + (x.cur !== 'KRW' && x.krw ? '<small>약 ' + wonShort(x.krw) + '</small>' : '') + '</span>' + go + '</li>';
       }).join('') + '</ul>';
@@ -518,7 +605,7 @@
     drawSort(set); drawMonths(); drawPanel(); syncInputs();
     var c2 = document.querySelector('[data-fd-count2]'); if (c2) c2.textContent = sorted.length + '개';
     var c3 = document.querySelector('[data-fd-count3]'); if (c3) c3.textContent = sorted.length + '/' + rows.length;
-    drawActive();
+    drawActive(); drawStep();
     var n = DIMS.reduce(function (s, k) { return s + st[k].length; }, 0) + (st.korea ? 1 : 0) + (st.day ? 1 : 0);
     document.querySelector('[data-fd-n]').textContent = n ? n : '';
     var p = new URLSearchParams();
@@ -533,8 +620,8 @@
 
   function chipName(k, v) {
     if (k === 'month') return (+v.slice(5)) + '월';
-    if (k === 'nb') return (NB.filter(function (x) { return x[0] === v; })[0] || [0, v])[1];
-    if (k === 'pb') { var x = PB.filter(function (x) { return x[0] === v; })[0]; return x ? pbName(x) : v; }
+    if (k === 'nb') { var nb = nbObj(v); return nb ? nb[1] : v; }
+    if (k === 'pb') { var x = pbObj(v); return x ? pbName(x) : v; }
     if (k === 'cabin') return CABIN[v] || v;
     if (k === 'port') return v + ' 출발';
     return v;
@@ -542,6 +629,19 @@
   var act = el('div', 'fd-act');
   act.setAttribute('aria-label', '걸린 조건');
   list.before(act);
+  var step = el('div', 'fd-step');
+  act.before(step);
+  function drawStep() {
+    var ms = uniq(rows.filter(function (r) { return ok(r, 'month'); }), function (r) { return r.date.slice(0, 7); }).sort();
+    var cur = st.month.length === 1 ? st.month[0] : '', i = ms.indexOf(cur);
+    step.hidden = ms.length < 2;
+    var prev = cur && i > 0 ? ms[i - 1] : '', next = cur ? ms[i + 1] || '' : ms[0];
+    var nm = function (m) { return (+m.slice(5)) + '월'; };
+    step.innerHTML = '<button type="button" data-step="' + prev + '"' + (prev ? '' : ' disabled') + ' aria-label="' + (prev ? nm(prev) : '앞 달 없음') + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
+      '<b>' + (cur ? cur.slice(0, 4) + '년 ' + nm(cur) : '모든 달') + '</b>' +
+      '<button type="button" data-step="' + (next || '') + '"' + (next ? '' : ' disabled') + ' aria-label="' + (next ? nm(next) : '뒤 달 없음') + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  }
+  step.addEventListener('click', function (ev) { var b = ev.target.closest('[data-step]'); if (!b || !b.dataset.step) return; st.month = [b.dataset.step]; st.day = ''; st.shown = PAGE; render(); });
   function drawActive() {
     var xs = [];
     if (st.korea) xs.push(['korea', '', '한국에서 타기']);
@@ -591,6 +691,13 @@
     top.querySelector('form.sb').before(sumBtn);
     top.classList.add('is-folded');
     sumBtn.addEventListener('click', function () {
+      if (PHONE.matches && rows.length) {
+        openSeq(rows, { port: st.port[0], month: st.month[0], nb: st.nb[0] }, function (s) {
+          st.port = s.port ? [s.port] : []; st.month = s.month ? [s.month] : []; st.nb = s.nb ? [s.nb] : []; st.day = ''; st.shown = PAGE; render();
+          document.querySelector('.fd-sum').scrollIntoView({ block: 'start' });
+        });
+        return;
+      }
       var open = top.classList.toggle('is-folded') === false;
       sumBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
@@ -621,7 +728,7 @@
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && panel.classList.contains('is-open')) closeSheet(); });
 
   fetch('/find/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
-    data = j; rows = live(j);
+    data = j; rows = live(j); NB = nbBands(rows); PB = pbBands(rows);
     hydrate(j, rows);
     monthCards(rows, document.querySelector('.fd-months'), true);
     render();
