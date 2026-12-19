@@ -278,14 +278,47 @@
       '<span class="fd-m"><b class="fd-ship">' + esc(r.ship) + '</b><small class="fd-line">' + esc(r.line) + '</small>' +
       '<span class="fd-when"><b>' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + WEEK[(d.getDay() + 6) % 7] + ')</b> ' + esc(r.port) + ' 출발 · ' + r.nights + '박</span>' +
       '<span class="fd-route">' + route + '</span>' +
-      (r.sellers > 1 ? '<span class="fd-sel">판매처 ' + r.sellers + '곳 중 최저</span>' : '') + '</span>' +
+      selBadge(r) + '</span>' +
       '<span class="fd-p"><span class="fd-pn"><b>' + usd(night) + '</b><small>하룻밤</small></span>' +
       '<span class="fd-pt">1인 ' + usd(f.amt) + (f.from ? '~' : '') + ' · ' + r.nights + '박' + (r.rate ? ' <small>' + won(f.amt, r.rate) + '</small>' : '') + '</span>' +
       (st.pax !== 1 ? '<span class="fd-pt">' + st.pax + '명 ' + usd(f.amt * st.pax) + '</span>' : '') +
       (r.tip ? '<span class="fd-pt">팁 포함 1인 약 ' + usd(total) + '</span>' : '') +
       '<span class="fd-cab">' + esc([f.cabin_ko || CABIN[f.cabin] || '', cond(f)].filter(Boolean).join(' · ')) + (old(r.checked) ? ' · ' + kday(r.checked) + ' 확인' : '') + '</span>' +
       '<span class="fd-go">' + (r.out ? 'DM으로 물어보기' : '자세히') + '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>';
+    if (r.sel && r.sel.length > 1) li.appendChild(sellerOptions(r));
     return li;
+  }
+  // ── 판매처 비교(예약 옵션 N개): 배만 / 패키지를 나눠 원화 기준으로 싼 순 ──
+  var INC = { flight: '항공 포함', hotel: '숙박 포함', tip: '팁 포함', guide: '가이드 포함', tax: '세금 포함', tour: '관광 포함', visa: '비자 포함', insurance: '보험 포함' };
+  function money(x) { return x.cur === 'KRW' ? Math.round(x.amt).toLocaleString('ko-KR') + '원' : (x.cur === 'USD' ? usd(x.amt) : x.cur + ' ' + Math.round(x.amt).toLocaleString('en-US')); }
+  function wonShort(v) { return '₩' + Math.round(v).toLocaleString('ko-KR'); }
+  function cheapest(r) { var a = r.sel.filter(function (x) { return !x.pkg && x.krw; }); if (!a.length) a = r.sel.filter(function (x) { return x.krw; }); return a[0]; }
+  function selBadge(r) {
+    var n = r.sel && r.sel.length ? r.sel.length : r.sellers;
+    if (!(n > 1)) return '';
+    var c = r.sel && r.sel.length ? cheapest(r) : null;
+    return '<span class="fd-sel">판매처 ' + n + '곳 중 최저' + (c ? ' ' + (c.cur === 'KRW' ? wonShort(c.amt) : money(c)) : '') + '</span>';
+  }
+  function when(at) { if (!at) return ''; var t = at.length > 10 ? ' ' + at.slice(11, 16) : ''; return kday(at) + t + ' 확인'; }
+  function sellerOptions(r) {
+    var box = el('details', 'fd-opt'), groups = [['배만', r.sel.filter(function (x) { return !x.pkg; })], ['패키지(항공·숙박 포함)', r.sel.filter(function (x) { return x.pkg; })]];
+    var sig = r.sel.map(function (x) { return x.inc.slice().sort().join(','); }), mixed = sig.some(function (s) { return s !== sig[0]; });
+    var html = '<summary>예약 옵션 ' + r.sel.length + '개 <small>판매처별 가격</small></summary>' +
+      (mixed ? '<p class="fd-opt-n">포함 내역이 달라 단순 비교는 아니에요</p>' : '');
+    groups.forEach(function (g) {
+      if (!g[1].length) return;
+      html += '<p class="fd-opt-h">' + g[0] + '</p><ul>' + g[1].map(function (x, i) {
+        var go = data.sellerLinks && x.u ? '<a class="fd-opt-b" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">보기</a>'
+          : (data.alert ? '<a class="fd-opt-b" href="' + esc(data.alert) + '" target="_blank" rel="noopener noreferrer">문의</a>' : '');
+        return '<li' + (i === 0 ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + esc(x.n) + '</b>' + (x.prod ? '<small>' + esc(x.prod) + '</small>' : '') +
+          '<span class="fd-opt-i">' + x.inc.map(function (k) { return '<i>' + (INC[k] || k) + '</i>'; }).join('') + '</span></span>' +
+          '<span class="fd-opt-p"><b>' + money(x) + '</b>' + (x.cur !== 'KRW' && x.krw ? '<small>약 ' + wonShort(x.krw) + '</small>' : '') +
+          '<small>' + (x.per ? esc(x.per) + ' · ' : '') + when(x.at) + '</small></span>' + go + '</li>';
+      }).join('') + '</ul>';
+    });
+    if (r.sel.some(function (x) { return x.cur !== 'KRW'; }) && data.fx && data.fx.usd) html += '<p class="fd-opt-f">원화는 1달러 ' + Math.round(data.fx.usd).toLocaleString('ko-KR') + '원(' + kday(data.fx.date) + ' 기준)으로 계산한 약값이에요</p>';
+    box.innerHTML = html;
+    return box;
   }
   function alertCard() {
     var li = el('li', 'fd-alert');

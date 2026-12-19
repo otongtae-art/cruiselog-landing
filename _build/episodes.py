@@ -1156,6 +1156,52 @@ def _region(s, route, port, end):
     return got if got != "그 밖의 지역" or not given or given in ("한국 출발", "기타") else given
 
 
+INC_WORDS = [("flight", "항공", ("flight", "air", "항공")), ("hotel", "숙박", ("hotel", "stay", "숙박", "호텔")),
+             ("tip", "팁", ("tip", "gratuit", "팁")), ("guide", "가이드", ("guide", "가이드", "인솔")),
+             ("tax", "세금", ("tax", "port", "세금", "항만")), ("tour", "기항지 관광", ("tour", "excursion", "관광")),
+             ("visa", "비자", ("visa", "비자")), ("insurance", "보험", ("insur", "보험"))]
+
+
+def _inc(v):
+    """포함 내역을 키 목록으로. {flight: true} · ["항공", "숙박"] · "항공·숙박 포함" 모두 받는다."""
+    if isinstance(v, dict):
+        words = [k for k, on in v.items() if on]
+    elif isinstance(v, (list, tuple)):
+        words = [str(x) for x in v]
+    else:
+        words = [v] if v else []
+    out = []
+    for key, _, keys in INC_WORDS:
+        if any(any(k in str(w).lower() for k in keys) for w in words) and key not in out:
+            out.append(key)
+    return out
+
+
+def _seller(x, fx):
+    """판매처 한 줄. 원화 가격은 원 그대로, 달러는 환율로 원화 약값(환율 기준일은 data.fx)."""
+    try:
+        amt = float(x.get("amount"))
+    except (TypeError, ValueError):
+        return None
+    cur = (x.get("currency") or "USD").upper()
+    ka = x.get("krw_approx")
+    krw = x.get("krw") or (ka.get("amount") if isinstance(ka, dict) else ka if isinstance(ka, (int, float)) else None)
+    if cur == "KRW":
+        krw = amt
+    if not krw:
+        krw = amt if cur == "KRW" else (amt * fx if cur == "USD" and fx else None)
+    inc = _inc(x.get("includes") or x.get("included") or x.get("inclusions"))
+    if x.get("tax_included") and "tax" not in inc:
+        inc.append("tax")
+    if x.get("tip_included") and "tip" not in inc:
+        inc.append("tip")
+    return {"n": x.get("name") or x.get("seller") or "", "k": x.get("kind") or "", "amt": round(amt, 2), "cur": cur,
+            "krw": round(float(krw)) if krw else None, "inc": inc, "pkg": "flight" in inc or "hotel" in inc,
+            "prod": x.get("product") or x.get("product_name") or x.get("title") or "",
+            "per": x.get("per") or "", "at": str(x.get("checked_at") or "")[:16],
+            "u": x.get("url") or x.get("product_url") or ""}
+
+
 def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     day = d(s.get("depart_date"))
     route = _route(s)
@@ -1171,12 +1217,27 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
         "korea": any(k in port for k in KOREA), "url": url, "photo": ship_photo(s.get("ship"), small=True),
         "fares": fj, "tip": _tip(tip), "checked": checked, "rate": rate,
         "sellers": len(names) if names else len({f["seller"] for f in fj if f["seller"]}),
+        "sel": sorted((x for x in (_seller(v, getattr(site, "fx", (None, ""))[0]) for v in (s.get("sellers") or [])
+                                   if isinstance(v, dict)) if x and x["n"]),
+                      key=lambda x: (x["pkg"], x["krw"] if x["krw"] is not None else 9e12)),
     }
+
+
+def site_fx(site):
+    """원화 환산용 달러 환율과 기준일. 편 요금의 krw_approx 중 기준일이 가장 늦은 것."""
+    best = (None, "")
+    for x in site.episodes:
+        for f in (x.get("fares") or []):
+            k = (f or {}).get("krw_approx") or {}
+            if k.get("rate") and (f.get("currency") or "USD") == "USD" and str(k.get("rate_date") or "") >= best[1]:
+                best = (float(k["rate"]), str(k.get("rate_date") or ""))
+    return best
 
 
 def all_sailings(site):
     """화면에 쓸 일정 줄. 오늘 이후 출발 + 그 일정의 USD 요금이 있는 것만. 같은 일정은 한 줄(정리 페이지 하나짜리 편을 먼저)."""
     seen = {}
+    site.fx = site_fx(site)
     for x in site.episodes:
         sails = sailings_of(x)
         for s in sails:
@@ -1203,7 +1264,7 @@ def all_sailings(site):
             have = seen[key]
             new = _row(site, s, fares, have["url"], s.get("tip_per_day") if s.get("tip_per_day") is not None else have["tip"],
                        str(s.get("checked_at") or have["checked"])[:10], have["rate"])
-            for k in ("fares", "tip", "checked", "sellers"):
+            for k in ("fares", "tip", "checked", "sellers", "sel"):
                 have[k] = new[k]
             continue
         rate = next((usd_rate(f) for f in fares if usd_rate(f)), None)
@@ -1353,6 +1414,8 @@ def render_find(site):
     from datetime import datetime, timezone, timedelta as _td
     built = datetime.now(timezone(_td(hours=9))).strftime("%Y-%m-%dT%H:%M")
     site.pages["find/data.json"] = _json.dumps({"rows": rows, "alert": alert, "checked": checked, "built": built,
+                                              "fx": {"usd": site.fx[0], "date": site.fx[1]},
+                                              "sellerLinks": bool(site.config.get("seller_links")),
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},
                                                 ensure_ascii=False, separators=(",", ":"))
     first = sorted(rows, key=lambda r: r["fares"][0]["amt"])[:20]

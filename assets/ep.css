@@ -681,3 +681,30 @@ body.fd-lock { overflow: hidden; }
 .hh-upd { margin: 10px 0 0; color: rgba(255,255,255,.72); font-size: 13px; }
 .hh-upd:empty { display: none; }
 .fd-upd { color: var(--ep-ink); }
+
+/* 판매처 비교(예약 옵션 N개) */
+.fd-opt { margin: 0 14px 14px; border-top: 1px dashed #e3d9c6; padding-top: 10px; }
+.fd-opt summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; color: var(--ep-ink); }
+.fd-opt summary::-webkit-details-marker { display: none; }
+.fd-opt summary::after { content: ""; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .2s ease-out; }
+.fd-opt[open] summary::after { transform: rotate(-135deg); }
+.fd-opt summary small { color: #6b6455; font-weight: 600; }
+.fd-opt ul { list-style: none; margin: 0; padding: 0; }
+.fd-opt li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid #efe7d8; }
+.fd-opt li.is-low .fd-opt-p b { color: #c8452d; }
+.fd-opt-s b { display: block; }
+.fd-opt-s small { display: block; color: #6b6455; font-size: 12px; }
+.fd-opt-i { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.fd-opt-i i { font-style: normal; font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 999px; background: #eef2f3; color: #24434c; }
+.fd-opt-p { text-align: right; }
+.fd-opt-p b { display: block; font-size: 17px; }
+.fd-opt-p small { display: block; color: #6b6455; font-size: 12px; }
+.fd-opt-b { grid-column: 1 / -1; justify-self: end; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; background: #0d2229; color: #fff; font-weight: 800; text-decoration: none; }
+.fd-opt-h { margin: 10px 0 0; font-size: 13px; font-weight: 800; color: #24434c; }
+.fd-opt-n, .fd-opt-f { margin: 6px 0 0; font-size: 12px; color: #6b6455; }
+@media (min-width: 760px) { .fd-opt li { grid-template-columns: minmax(0, 1fr) auto auto; } .fd-opt-b { grid-column: auto; } }
+.fd-row:has(.fd-opt) > a { border-radius: 16px 16px 0 0; box-shadow: none; }
+.fd-row:has(.fd-opt) > a:hover { transform: none; }
+.fd-row .fd-opt { margin: 0; padding: 4px 14px 12px; background: #fff; border-radius: 0 0 16px 16px; border-top: 1px dashed #e3d9c6; box-shadow: 0 1px 0 var(--ep-line); }
+.fd-row .fd-opt a.fd-opt-b { display: inline-flex; grid-template-columns: none; padding: 0 16px; border-radius: 999px; background: #0d2229; color: #fff; box-shadow: none; }
+.fd-row .fd-opt a.fd-opt-b:hover { transform: none; background: #1b3a44; }
