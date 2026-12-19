@@ -5,7 +5,9 @@
   var TODAY = (function () { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); })();
   var NBL = [['short', '5박 이하', 0, 5], ['mid', '6~9박', 6, 9], ['long', '10박 이상', 10, 999]];
   var CAB = { inside: '안쪽 방(창 없음)', ocean: '창 있는 방', balcony: '발코니', suite: '스위트' };
-  var GROUPS = ['한국 출발', '일본 출발', '중국·대만·홍콩 출발', '동남아 출발', '그 밖의 출발'];
+  var GROUPS = ['한국 출발', '일본 출발', '중국·대만·홍콩 출발', '동남아 출발', '미국·캐나다 출발', '유럽 출발', '그 밖의 출발'];
+  function cond(f) { return f.tax === null || f.tax === undefined ? '세금·조건 미표기' : (f.occ ? f.occ + ' · ' : '') + (f.tax ? '세금 포함' : '세금 별도'); }
+  function old(c) { return c && (Date.now() - new Date(c + 'T00:00:00').getTime()) > 7 * 864e5; }
   function $usd(a) { return '$' + Math.round(a).toLocaleString('en-US'); }
   function $esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function kday(s) { if (!s) return ''; var p = s.slice(0, 10).split('-'); return (+p[1]) + '월 ' + (+p[2]) + '일'; }
@@ -78,10 +80,10 @@
     if (!pick) pick = rs.slice().sort(function (x, y) { return x.date < y.date ? -1 : 1; })[0];
     if (!pick) { a.hidden = true; return; }
     var f = pick.fares[0], d = pick.date.split('-');
-    a.href = pick.url;
+    a.href = pick.url || '/find?port=' + encodeURIComponent(pick.port);
     a.innerHTML = '<span class="hh-t-k">' + (korea ? '한국에서 다음에 떠나는 배' : '다음에 떠나는 배') + '</span><span class="hh-t-ship">' + $esc(pick.ship) + '</span>' +
       '<span class="hh-t-row"><b>' + (+d[1]) + '.' + (+d[2]) + '</b><span>' + $esc(pick.port) + ' 출발 · ' + pick.nights + '박</span></span><span class="hh-t-cut" aria-hidden="true"></span>' +
-      '<span class="hh-t-price"><span>' + $usd(f.amt) + (f.from ? '<i>~</i>' : '') + '</span><small>1인 · ' + $esc(f.occ) + ' 기준 · ' + (f.tax ? '세금 포함' : '세금 별도') + '</small></span>';
+      '<span class="hh-t-price"><span>' + $usd(f.amt) + (f.from ? '<i>~</i>' : '') + '</span><small>1인 · ' + $esc(cond(f)) + '</small></span>';
   }
   function hydrate(j, rs) {
     fillSearch(rs);
@@ -272,7 +274,7 @@
       : '<span class="fd-ph fd-ph-none" aria-hidden="true"><svg viewBox="0 0 48 32" width="40" height="27"><path d="M6 20h36l-5 8H11z M12 20v-6h22v6 M17 14v-4h12v4 M22 10V6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span>';
     var route = r.route.map(esc).join('<span class="fd-ar" aria-hidden="true"> → </span>');
     var li = el('li', 'fd-row');
-    li.innerHTML = '<a href="' + esc(r.url) + '"' + (r.out ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + photo +
+    li.innerHTML = '<a href="' + esc(r.url || (r.out && data.alert) || '/find') + '"' + (r.out ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + photo +
       '<span class="fd-m"><b class="fd-ship">' + esc(r.ship) + '</b><small class="fd-line">' + esc(r.line) + '</small>' +
       '<span class="fd-when"><b>' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + WEEK[(d.getDay() + 6) % 7] + ')</b> ' + esc(r.port) + ' 출발 · ' + r.nights + '박</span>' +
       '<span class="fd-route">' + route + '</span>' +
@@ -281,8 +283,8 @@
       '<span class="fd-pt">1인 ' + usd(f.amt) + (f.from ? '~' : '') + ' · ' + r.nights + '박' + (r.rate ? ' <small>' + won(f.amt, r.rate) + '</small>' : '') + '</span>' +
       (st.pax !== 1 ? '<span class="fd-pt">' + st.pax + '명 ' + usd(f.amt * st.pax) + '</span>' : '') +
       (r.tip ? '<span class="fd-pt">팁 포함 1인 약 ' + usd(total) + '</span>' : '') +
-      '<span class="fd-cab">' + esc(f.cabin_ko || CABIN[f.cabin] || '') + ' · ' + esc(f.occ) + (f.tax ? ' · 세금 포함' : ' · 세금 별도') + '</span>' +
-      '<span class="fd-go">' + (r.out ? '예약 페이지' : '자세히') + '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>';
+      '<span class="fd-cab">' + esc([f.cabin_ko || CABIN[f.cabin] || '', cond(f)].filter(Boolean).join(' · ')) + (old(r.checked) ? ' · ' + kday(r.checked) + ' 확인' : '') + '</span>' +
+      '<span class="fd-go">' + (r.out ? 'DM으로 물어보기' : '자세히') + '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>';
     return li;
   }
   function alertCard() {

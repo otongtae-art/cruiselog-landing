@@ -1064,6 +1064,11 @@ PORT_GROUPS = [
     ("일본 출발", ("도쿄", "요코하마", "고베", "오사카", "후쿠오카", "하카타", "나가사키", "오키나와", "나하", "시미즈")),
     ("중국·대만·홍콩 출발", ("상하이", "톈진", "홍콩", "지룽", "기륭", "타이베이", "가오슝", "샤먼", "칭다오")),
     ("동남아 출발", ("싱가포르", "푸껫", "페낭", "호찌민", "마닐라")),
+    ("미국·캐나다 출발", ("마이애미", "포트커내버럴", "케이프커내버럴", "올랜도", "갤버스턴", "노퍽", "탬파", "뉴욕", "모빌",
+                     "롱비치", "뉴올리언스", "볼티모어", "시애틀", "샌프란시스코", "잭슨빌", "샌디에이고", "포트로더데일",
+                     "밴쿠버", "보스턴", "찰스턴", "호놀룰루", "시워드", "휘티어", "케이프 리버티", "베이온", "로스앤젤레스")),
+    ("유럽 출발", ("도버", "사우샘프턴", "바르셀로나", "로마", "치비타베키아", "리스본", "베네치아", "코펜하겐", "암스테르담",
+                "피레우스", "아테네", "제노바", "마르세유", "킬", "함부르크", "스톡홀름", "이스탄불", "라벤나", "트리에스테")),
 ]
 NIGHT_BANDS = [("short", "5박 이하", 0, 5), ("mid", "6~9박", 6, 9), ("long", "10박 이상", 10, 999)]
 PRICE_BANDS = [("p1", "$500 아래", 0, 499.99), ("p2", "$500~$999", 500, 999.99), ("p3", "$1,000~$1,999", 1000, 1999.99), ("p4", "$2,000 이상", 2000, 1e9)]
@@ -1116,27 +1121,51 @@ def _route(s):
     return out
 
 
-def _fare_json(f):
+def _fare_json(f, seller=""):
+    """요금 한 줄. 조건이 적혀 있지 않은 요금(tax_included·per 가 null)은 tax=None 으로 두고 화면에 '세금·조건 미표기'."""
+    tax = f.get("tax_included")
+    unknown = tax is None and f.get("per") is None and "occupancy" in f
     return {"cabin": cabin_key(f.get("cabin")), "cabin_ko": cabin_ko(f.get("cabin") or "") or "",
-            "amt": round(float(f["amount"]), 2), "from": f.get("price_kind") == "from",
-            "tax": bool(f.get("tax_included")), "occ": f.get("occupancy") or "2인 1실",
-            "seller": f.get("seller") or f.get("source") or ""}
+            "amt": round(float(f["amount"]), 2), "from": (f.get("price_kind") or f.get("kind")) == "from",
+            "tax": None if unknown else bool(tax), "occ": "" if unknown else (f.get("occupancy") or "2인 1실"),
+            "tipin": bool(f.get("tip_included")),
+            "seller": seller or f.get("seller") or f.get("source") or ""}
 
 
-def _row(site, s, fares, url, tip, checked, rate):
+LINE_KO = {"MSC": "MSC 크루즈", "PONANT": "포낭", "로열캐리비안": "로얄캐리비안", "셀러브리티": "셀러브리티 크루즈"}
+
+
+def _tip(v):
+    """1인 하루 팁(USD). 정보수집 목록은 {amount, currency}, 0 이면 요금에 포함."""
+    if isinstance(v, dict):
+        return v.get("amount") if (v.get("currency") or "USD") == "USD" else None
+    return v
+
+
+def _region(s, route, port, end):
+    """가는 지역. 목록의 region 이 '한국 출발'·'기타'면 들르는 항구로 다시 정한다."""
+    given = s.get("region") or ""
+    if given and given not in ("한국 출발", "기타"):
+        return given
+    got = dest_region(route, port, end)
+    return got if got != "그 밖의 지역" or not given or given in ("한국 출발", "기타") else given
+
+
+def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     day = d(s.get("depart_date"))
     route = _route(s)
     port = s.get("embark_port") or (route[0] if route else "")
     end = s.get("disembark_port") or (route[-1] if route else "")
     n = int(s.get("nights") or 0)
-    fj = sorted((_fare_json(f) for f in fares), key=lambda f: f["amt"])
+    names = [x.get("name") for x in (s.get("sellers") or []) if isinstance(x, dict) and x.get("name")]
+    fj = sorted((_fare_json(f, names[0] if len(names) == 1 else "") for f in fares), key=lambda f: f["amt"])
     return {
-        "ship": s.get("ship") or "", "line": s.get("line") or "", "date": f"{day:%Y-%m-%d}", "nights": n,
+        "ship": s.get("ship") or "", "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""), "date": f"{day:%Y-%m-%d}", "nights": n,
         "port": port, "end": end, "route": route, "group": port_group(port),
-        "region": s.get("region") or dest_region(route, port, end),
+        "region": _region(s, route, port, end),
         "korea": any(k in port for k in KOREA), "url": url, "photo": ship_photo(s.get("ship"), small=True),
-        "fares": fj, "tip": tip, "checked": checked, "rate": rate,
-        "sellers": len({f["seller"] for f in fj if f["seller"]}),
+        "fares": fj, "tip": _tip(tip), "checked": checked, "rate": rate,
+        "sellers": len(names) if names else len({f["seller"] for f in fj if f["seller"]}),
     }
 
 
@@ -1165,10 +1194,12 @@ def all_sailings(site):
         if not day or day < site.today or not fares:
             continue
         key = (s.get("ship"), s.get("depart_date"), s.get("embark_port"))
-        if key in seen:      # 편 페이지가 있는 일정은 편 쪽을 쓰고, 판매처 요금만 보탠다
+        if key in seen:      # 편 페이지가 있는 일정: 주소는 편 페이지, 요금·판매처는 매일 갱신되는 목록 것을 쓴다
             have = seen[key]
-            have["fares"] = sorted(have["fares"] + [_fare_json(f) for f in fares], key=lambda f: f["amt"])
-            have["sellers"] = len({f["seller"] for f in have["fares"] if f["seller"]})
+            new = _row(site, s, fares, have["url"], s.get("tip_per_day") if s.get("tip_per_day") is not None else have["tip"],
+                       str(s.get("checked_at") or have["checked"])[:10], have["rate"])
+            for k in ("fares", "tip", "checked", "sellers"):
+                have[k] = new[k]
             continue
         rate = next((usd_rate(f) for f in fares if usd_rate(f)), None)
         row = _row(site, s, fares, s.get("page_url") or s.get("book_url") or "", s.get("tip_per_day"),
@@ -1193,9 +1224,12 @@ def load_extra_sailings(folder, log):
             log.skip(f"sailings/{path.name}", [f"파일을 읽을 수 없음: {error}"])
             continue
         items = raw.get("sailings") if isinstance(raw, dict) else raw
+        n = 0
         for s in items or []:
-            if s.get("ship") and s.get("depart_date") and s.get("fares"):
+            if isinstance(s, dict) and s.get("ship") and s.get("depart_date") and s.get("fares"):
                 out.append(s)
+                n += 1
+        print(f"  일정 목록 {path.name}: {n}편")
     return out
 
 
@@ -1379,7 +1413,7 @@ def find_row(r):
     photo = (f'<span class="fd-ph">{ph}</span>' if ph else f'<span class="fd-ph fd-ph-none" aria-hidden="true">{SHIP_ICON}</span>')
     route = '<span class="fd-ar" aria-hidden="true"> → </span>'.join(e(p) for p in r["route"])
     total = f["amt"] + (r["tip"] or 0) * r["nights"]
-    return (f'<li class="fd-row"><a href="{e(r["url"])}">{photo}'
+    return (f'<li class="fd-row"><a href="{e(r["url"] or "/find")}">{photo}'
             f'<span class="fd-m"><b class="fd-ship">{e(r["ship"])}</b><small class="fd-line">{e(r["line"])}</small>'
             f'<span class="fd-when"><b>{day.month}.{day.day} ({WEEK[day.weekday()]})</b> {e(r["port"])} 출발 · {r["nights"]}박</span>'
             f'<span class="fd-route">{route}</span></span>'

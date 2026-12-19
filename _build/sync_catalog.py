@@ -1,0 +1,36 @@
+"""정보수집 세션의 일정 목록(otongtae-art/cruise-allimi-video data/catalog/sailings.json, 매일 09:10 KST 갱신)을
+data/sailings/catalog.json 으로 가져온다. 바뀌었으면 watch.sh 가 사이트를 다시 만들어 push → Vercel 자동 배포.
+비밀값 없음(공개 저장소 raw 주소). 받은 파일이 깨졌거나 비었으면 기존 파일을 그대로 둔다."""
+import json
+import sys
+import urllib.request
+from pathlib import Path
+
+URL = "https://raw.githubusercontent.com/otongtae-art/cruise-allimi-video/main/data/catalog/sailings.json"
+OUT = Path(__file__).resolve().parent.parent / "data" / "sailings" / "catalog.json"
+
+
+def main():
+    try:
+        with urllib.request.urlopen(urllib.request.Request(URL, headers={"User-Agent": "site-build"}), timeout=60) as r:
+            raw = r.read()
+        data = json.loads(raw.decode("utf-8"))
+    except Exception as error:  # 네트워크·형식 오류: 다음 차례에 다시
+        print(f"[catalog] 못 받음: {error}")
+        return 1
+    items = data.get("sailings") if isinstance(data, dict) else None
+    if not isinstance(items, list) or not items:
+        print("[catalog] 일정이 비어 있어 그대로 둠")
+        return 1
+    text = json.dumps(data, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
+    if OUT.exists() and OUT.read_text(encoding="utf-8") == text:
+        print(f"[catalog] 그대로 ({len(items)}편)")
+        return 0
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(text, encoding="utf-8", newline="\n")
+    print(f"[catalog] 갱신 ({len(items)}편, {data.get('generated_at', '')})")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

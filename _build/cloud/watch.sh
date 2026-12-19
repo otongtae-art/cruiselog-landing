@@ -16,10 +16,10 @@ build_and_push() {
   python _build/build.py --apply
   local rc=$?
   git checkout -- _build/config.json
-  if [ $rc -ne 0 ]; then echo "::warning::사이트 검사 실패 — 반영하지 않음"; git checkout -- . ; git clean -fdq -- v data/episodes; return 1; fi
+  if [ $rc -ne 0 ]; then echo "::warning::사이트 검사 실패 — 반영하지 않음"; git checkout -- . ; git clean -fdq -- v data/episodes data/sailings; return 1; fi
   # ':!_build/...' 는 git 이 '_' 를 짧은 매직으로 읽어 실패한다(12-15~16 새 편이 안 올라간 원인). 긴 형식으로 쓴다
   if ! git add -A -- . ':(exclude)_build/config.json'; then
-    echo "::warning::git add 실패 — 되돌림"; git checkout -- . ; git clean -fdq -- v data/episodes; return 1
+    echo "::warning::git add 실패 — 되돌림"; git checkout -- . ; git clean -fdq -- v data/episodes data/sailings; return 1
   fi
   if git diff --cached --quiet; then echo "[watch] 바뀐 것 없음"; return 0; fi
   git commit -q -m "정리본 자동 생성: $why [$(TZ=Asia/Seoul date +%Y-%m-%d\ %H:%M)]"
@@ -32,17 +32,23 @@ build_and_push() {
 
 git pull -q --rebase || true
 python _build/sync_episodes.py || echo "::warning::장부를 못 읽음(다음 차례에 다시)"
+python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음(다음 차례에 다시)"
 build_and_push "전체 다시 만들기"
 
 LAST=$(git rev-parse HEAD)
 while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
   sleep 180
   # 반영 못 한 빌드 찌꺼기가 남아 있으면 pull 이 매번 막히므로 먼저 치운다
-  git checkout -- . ; git clean -fdq -- v data/episodes
+  git checkout -- . ; git clean -fdq -- v data/episodes data/sailings
   git pull -q --rebase || { echo "::warning::pull 실패"; continue; }
   if [ "$(git rev-parse HEAD)" != "$LAST" ]; then
     # 사람이 코드·정보 파일을 push 했으면 전체를 다시 만든다
     build_and_push "새 커밋 반영"; LAST=$(git rev-parse HEAD)
+  fi
+  # 정보수집 세션의 일정 목록(매일 09:10 갱신)이 바뀌었으면 다시 만든다 — 요금·편수·선택지가 사람 손 없이 바뀐다
+  python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음"
+  if [ -n "$(git status --porcelain -- data/sailings)" ]; then
+    build_and_push "일정 목록 갱신"; LAST=$(git rev-parse HEAD)
   fi
   if ! python _build/sync_episodes.py; then echo "::warning::장부를 못 읽음"; continue; fi
   if [ -n "$(git status --porcelain -- data/episodes)" ]; then
