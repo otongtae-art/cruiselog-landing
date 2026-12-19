@@ -85,11 +85,62 @@
       '<span class="hh-t-row"><b>' + (+d[1]) + '.' + (+d[2]) + '</b><span>' + $esc(pick.port) + ' 출발 · ' + pick.nights + '박</span></span><span class="hh-t-cut" aria-hidden="true"></span>' +
       '<span class="hh-t-price"><span>' + $usd(f.amt) + (f.from ? '<i>~</i>' : '') + '</span><small>1인 · ' + $esc(cond(f)) + '</small></span>';
   }
+  var IC = {
+    cal: '<path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/>',
+    pin: '<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    flight: '<path d="M10.5 13.5 3 11l1.5-1.5 8 .5 4-4a1.8 1.8 0 0 1 2.5 2.5l-4 4 .5 8L14 22l-2.5-7.5z"/>',
+    hotel: '<path d="M3 20V6 M3 14h18v6 M21 14v-2a3 3 0 0 0-3-3h-7v5 M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
+    tip: '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5 M12 6.5v1.5 M12 16v1.5"/>',
+    guide: '<circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+    tax: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/>',
+    tour: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    visa: '<path d="M6 3h12v18H6z"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
+    insurance: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.5v.01"/>',
+    go: '<path d="M9 5l7 7-7 7"/>'
+  };
+  function ic(k, s) { return '<svg class="ic" viewBox="0 0 24 24" width="' + (s || 16) + '" height="' + (s || 16) + '" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (IC[k] || '') + '</svg>'; }
+
+  // ── 한국 출발 패키지(원화, 2026-12-19 대표: 모든 여행사 비교). 달러 일정과 섞지 않는다 ──
+  var PKW = '월화수목금토일';
+  function man(v) { var m = Math.round(v / 10000); return m >= 1 ? m.toLocaleString('ko-KR') + '만' : Math.round(v).toLocaleString('ko-KR'); }
+  var PKINC = { flight: '항공', hotel: '숙박', tip: '팁', guide: '인솔', tax: '세금', tour: '관광', visa: '비자', insurance: '보험' };
+  function pkCards(list, box) {
+    var ps = (list || []).filter(function (p) { return p.date >= TODAY && p.sel && p.sel.length; });
+    var wrap = box.closest('[data-pk-wrap]');
+    if (wrap) wrap.hidden = !ps.length;
+    if (!ps.length) return;
+    ps.sort(function (a, b) { return a.sel[0].krw - b.sel[0].krw || (a.date < b.date ? -1 : 1); });
+    var max = +(box.dataset.pk || 0), more = max && ps.length > max;
+    box.innerHTML = ps.slice(0, max || ps.length).map(function (p) {
+      var b = p.sel[0], d = new Date(p.date + 'T00:00:00');
+      var photo = p.photo ? '<img src="' + p.photo + '" alt="" width="480" height="320" loading="lazy" decoding="async">'
+        : '<span class="fd-ph-none" aria-hidden="true"><svg viewBox="0 0 48 32" width="56" height="37"><path d="M6 20h36l-5 8H11z M12 20v-6h22v6 M17 14v-4h12v4 M22 10V6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>';
+      var others = p.sel.length > 1 ? '<details class="fd-opt"><summary>여행사 ' + p.sel.length + '곳</summary><ul>' + p.sel.map(function (x, i) {
+        return '<li' + (i === 0 ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + $esc(x.n) + '</b>' +
+          (x.st && x.st !== '예약가능' ? '<em class="fd-opt-st">' + $esc(x.st) + '</em>' : '') +
+          '<span class="fd-opt-i">' + x.inc.map(function (k) { return '<i title="' + (PKINC[k] || k) + '">' + ic(k, 14) + '<span>' + (PKINC[k] || k) + '</span></i>'; }).join('') + '</span></span>' +
+          '<span class="fd-opt-p"><b>' + Math.round(x.krw).toLocaleString('ko-KR') + '원' + (x.from ? '~' : '') + '</b></span>' +
+          (x.u ? '<a class="fd-opt-b" href="' + $esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택</a>' : '') + '</li>';
+      }).join('') + '</ul></details>' : '';
+      return '<li class="fd-row pk-row"><a class="fd-card" href="' + $esc(b.u) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="fd-ph">' + photo + '<span class="fd-tag"><b>' + man(b.krw) + '</b><small>원' + (b.from ? '~' : '') + '</small><span>1인 · 패키지</span></span>' +
+        (p.sel.length > 1 ? '<span class="fd-cnt">' + p.sel.length + '곳 비교</span>' : '') + '</span>' +
+        '<span class="fd-m"><b class="fd-ship">' + $esc(p.ship) + '</b>' +
+        '<span class="fd-when">' + ic('cal', 14) + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + PKW[(d.getDay() + 6) % 7] + '<i></i>' + (p.nights ? ic('moon', 14) + p.nights + '박<i></i>' : '') + ic('pin', 14) + $esc(p.port) + '</span>' +
+        '<span class="fd-by">' + $esc(b.n) + '</span></span>' +
+        '<span class="fd-go">선택하기' + ic('go', 16) + '</span></a>' + others + '</li>';
+    }).join('');
+    var mb = box.parentNode.querySelector('[data-pk-more]');
+    if (mb) { mb.hidden = !more; mb.onclick = function () { box.dataset.pk = '0'; pkCards(list, box); }; }
+  }
   function hydrate(j, rs) {
     fillSearch(rs);
     document.querySelectorAll('[data-live-months]').forEach(function (b) { monthCards(rs, b, false); });
     document.querySelectorAll('[data-live-rc]').forEach(function (b) { regionCards(rs, b); });
     document.querySelectorAll('[data-live-ticket]').forEach(function (a) { ticket(rs, a); });
+    document.querySelectorAll('[data-pk]').forEach(function (b) { pkCards(j.pk, b); });
     document.querySelectorAll('[data-fd-updated]').forEach(function (p) { p.textContent = '마지막 갱신 ' + kday(j.built || j.checked) + (j.built && j.built.length > 10 ? ' ' + j.built.slice(11, 16) : '') + (j.checked ? ' · 요금 확인 ' + kday(j.checked) : ''); });
   }
   function live(j) { return (j.rows || []).filter(function (r) { return r.date >= TODAY && r.fares && r.fares.length; }); }
@@ -106,7 +157,7 @@
   }
   var list = document.querySelector('[data-fd-list]');
   if (!list) {
-    if (!document.querySelector('[data-live-months],[data-live-rc],[data-live-ticket],form.sb')) return;
+    if (!document.querySelector('[data-live-months],[data-live-rc],[data-live-ticket],[data-pk],form.sb')) return;
     fetch('/find/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) { hydrate(j, live(j)); });
     return;
   }
@@ -283,22 +334,6 @@
   });
 
   // ── 결과 카드 ──
-  var IC = {
-    cal: '<path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/>',
-    pin: '<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
-    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
-    flight: '<path d="M10.5 13.5 3 11l1.5-1.5 8 .5 4-4a1.8 1.8 0 0 1 2.5 2.5l-4 4 .5 8L14 22l-2.5-7.5z"/>',
-    hotel: '<path d="M3 20V6 M3 14h18v6 M21 14v-2a3 3 0 0 0-3-3h-7v5 M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
-    tip: '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5 M12 6.5v1.5 M12 16v1.5"/>',
-    guide: '<circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/>',
-    tax: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/>',
-    tour: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
-    visa: '<path d="M6 3h12v18H6z"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
-    insurance: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/>',
-    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.5v.01"/>',
-    go: '<path d="M9 5l7 7-7 7"/>'
-  };
-  function ic(k, s) { return '<svg class="ic" viewBox="0 0 24 24" width="' + (s || 16) + '" height="' + (s || 16) + '" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (IC[k] || '') + '</svg>'; }
   function card(r) {
     var f = fare(r) || r.fares[0], d = new Date(r.date + 'T00:00:00'), n = r.nights || 1;
     var li = el('li', 'fd-row');

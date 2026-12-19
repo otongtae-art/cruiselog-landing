@@ -836,3 +836,6 @@ body.fd-lock { overflow: hidden; }
 .rc-t > span { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
 @media (max-width: 380px) { .fd-card .fd-when { flex-wrap: wrap; white-space: normal; } .fd-card .fd-go { padding: 0 10px 0 12px; } }
 .fd-opt-st { margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #fff3d6; color: #7a4d00; font-size: 11px; font-style: normal; font-weight: 800; }
+/* 한국 출발 패키지(원화) */
+.fd-pk { margin: 8px 0 36px; }
+.pk-row .fd-tag span { color: #24434c; }

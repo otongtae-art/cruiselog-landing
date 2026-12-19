@@ -1000,6 +1000,8 @@ def home_blocks(site, hub_block):
     rows = all_sailings(site)
     if rows:
         out.append(hub_block("출발 달", f'<div class="fd-months" data-live-months>{month_cards(rows, link=True)}</div>', "/find", "크루즈 찾기"))
+        if package_rows(site):
+            out.append(hub_block("한국 출발 패키지", package_block(True, 4, more=False), "/find#pk", "패키지 모두 보기"))
         out.append(hub_block("어디든지 크루즈", f'<ul class="rc-grid" data-live-rc>{region_cards(rows)}</ul>', "/find/anywhere", "지역 모두 보기"))
     nxt = upcoming(site)
     if nxt:
@@ -1308,6 +1310,45 @@ def all_sailings(site):
     return rows
 
 
+def package_rows(site):
+    """한국 출발 패키지(원화). 여행사 단독 일정과 선사 일정에 붙은 여행사 줄 모두. 같은 배·같은 날은 한 줄,
+    그 안에서 원화 최저 여행사를 맨 앞에. 달러 선사 요금과는 섞지 않는다."""
+    fx = getattr(site, "fx", (None, ""))[0]
+    out = {}
+    for s in getattr(site, "extra_sailings", []):
+        day = d(s.get("depart_date"))
+        if not day or day < site.today:
+            continue
+        route = _route(s)
+        port = s.get("embark_port") or (route[0] if route else "")
+        if not (s.get("korea_departure") or any(k in port for k in KOREA)):
+            continue
+        sel = [x for x in (_seller(v, fx) for v in (s.get("sellers") or []) if isinstance(v, dict))
+               if x and x["n"] and x["pkg"] and x["cur"] == "KRW" and x["krw"] and x["u"]]
+        if not sel:
+            continue
+        key = (s.get("ship") or "", f"{day:%Y-%m-%d}")
+        row = out.setdefault(key, {"ship": key[0], "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""),
+                                   "date": key[1], "nights": int(s.get("nights") or 0), "port": port,
+                                   "photo": ship_photo(s.get("ship"), small=True), "sel": []})
+        have = {(x["n"], x["u"]) for x in row["sel"]}
+        row["sel"] += [x for x in sel if (x["n"], x["u"]) not in have]
+    rows = list(out.values())
+    for r in rows:
+        best = {}
+        for x in sorted(r["sel"], key=lambda x: x["krw"]):
+            best.setdefault(x["n"], x)          # 여행사마다 가장 싼 상품 하나
+        r["sel"] = sorted(best.values(), key=lambda x: x["krw"])
+    return sorted(rows, key=lambda r: (r["sel"][0]["krw"], r["date"]))
+
+
+def package_block(pk, limit=6, more=True):
+    """한국 출발 패키지 칸(빈 틀만 두고 find.js 가 data.json 의 pk 로 채운다)."""
+    return ('<div data-pk-wrap' + ('' if pk else ' hidden') + f'><ol class="fd-list pk-list" data-pk="{limit}"></ol>'
+            + ('<button type="button" class="ep-btn ghost fd-more" data-pk-more hidden><span class="ep-btn-t">패키지 더 보기</span></button>' if more else '')
+            + '</div>')
+
+
 def load_extra_sailings(folder, log):
     """정보수집 세션이 넣는 일정 파일(data/sailings/*.json). 한 파일에 {"sailings": [...]} 또는 목록."""
     out = []
@@ -1320,7 +1361,7 @@ def load_extra_sailings(folder, log):
         items = raw.get("sailings") if isinstance(raw, dict) else raw
         n = 0
         for s in items or []:
-            if isinstance(s, dict) and s.get("ship") and s.get("depart_date") and s.get("fares"):
+            if isinstance(s, dict) and s.get("ship") and s.get("depart_date") and (s.get("fares") or s.get("sellers")):
                 out.append(s)
                 n += 1
         print(f"  일정 목록 {path.name}: {n}편")
@@ -1444,6 +1485,7 @@ def render_find(site):
     site.pages["find/data.json"] = _json.dumps({"rows": rows, "alert": alert, "checked": checked, "built": built,
                                               "fx": {"usd": site.fx[0], "date": site.fx[1]},
                                               "sellerLinks": site.config.get("seller_links", True) is not False,
+                                              "pk": package_rows(site),
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},
                                                 ensure_ascii=False, separators=(",", ":"))
     first = sorted(rows, key=lambda r: r["fares"][0]["amt"])[:20]
@@ -1456,6 +1498,7 @@ def render_find(site):
         '      <div class="fd-dates"><div class="fd-dh"><h2>출발 달</h2></div>'
         f'<div class="fd-months" role="group" aria-label="출발 달">{month_cards(rows)}</div>'
         '<div class="fd-cal" data-fd-cal hidden></div></div>\n'
+      f'      <section class="fd-pk" id="pk"{"" if package_rows(site) else " hidden"} data-pk-wrap><div class="fd-dh"><h2>한국 출발 패키지</h2></div>{package_block(True, 4)}</section>\n'
         '      <div class="fd-layout"><aside class="fd-filter" id="fd-filter" aria-label="필터"></aside><div class="fd-res">\n'
         f'        <p class="fd-sum" aria-live="polite"><b data-fd-count>{len(rows)}개</b> <span data-fd-min>{_usd(first[0]["fares"][0]["amt"])}부터</span></p>\n'
         '        <div class="fd-bar"><div class="fd-sort" role="tablist" aria-label="정렬"></div>'
