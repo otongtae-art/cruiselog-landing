@@ -953,3 +953,17 @@ body.fd-lock { overflow: hidden; }
 .fd-step button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--ep-ink); cursor: pointer; }
 .fd-step button:hover:not(:disabled) { background: #f6f1e7; }
 .fd-step button:disabled { color: #c1c7cf; cursor: default; }
+/* 채널 컨셉 B 「알리미 언니의 크루즈 알림」: /v = 알림함(최신순). 딱지 색은 종류마다 하나 — 가격 빨강 · 출발 초록 · 처음 노랑 */
+.eb-k { display: flex; align-items: center; gap: 8px; }
+.eb-k i, .ak { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 4px; font-size: 12px; font-style: normal; font-weight: 700; line-height: 1; }
+.eb-k time { color: var(--ep-mute); font-size: 12px; }
+.k-price { background: #fde4de; color: #b8321c; }
+.k-go { background: #dcf1e7; color: #1b6e4f; }
+.k-new { background: #fbefc8; color: #7a5a00; }
+.ak-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.ak-row .ak { height: 24px; font-size: 14px; }
+.ep-inbox .ep-card { position: relative; }
+.ep-inbox .ep-card:has(.k-price) > a { box-shadow: inset 3px 0 0 #d4532f; }
+.ep-inbox .ep-card:has(.k-go) > a { box-shadow: inset 3px 0 0 #1f8a63; }
+.ep-inbox .ep-card:has(.k-new) > a { box-shadow: inset 3px 0 0 #d9a514; }
+@media (min-width: 900px) { .ep-list .page-hero .narrow { width: min(860px, 100%); max-width: 860px; } }

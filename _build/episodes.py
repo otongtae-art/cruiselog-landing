@@ -317,7 +317,36 @@ CHEVRON = ('<svg class="eb-go" viewBox="0 0 24 24" width="20" height="20" aria-h
            '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
 
-def card(data):
+ALERT_KINDS = {"price": "가격", "go": "출발", "new": "처음"}
+
+
+def alert_kind(data):
+    """알림 종류는 자료로 정한다: 가격 주제(요금 내림·싼 순 등) → 가격, 배·출발일이 있는 편 → 출발, 나머지(방 종류·팁·배 숫자) → 처음."""
+    if data["_topic"]["key"] == "deal":
+        return "price"
+    return "go" if sailings_of(data) else "new"
+
+
+def alert_counts(items):
+    """머리 한 줄: 종류별 알림 수(자료로 셈). 예: 가격 6 · 출발 3 · 처음 7"""
+    n = {k: 0 for k in ALERT_KINDS}
+    for x in items:
+        n[alert_kind(x)] += 1
+    return "".join(f'<span class="ak k-{k}">{v} {n[k]}</span>' for k, v in ALERT_KINDS.items() if n[k]) or ""
+
+
+def posted_day(data):
+    return d(str((data.get("_from") or {}).get("posted_at") or data.get("checked_at") or "")[:10])
+
+
+def ago(day, today):
+    if not day or not today:
+        return ""
+    n = (today - day).days
+    return "오늘" if n <= 0 else "어제" if n == 1 else f"{n}일 전" if n < 7 else f"{day.month}월 {day.day}일"
+
+
+def card(data, today=None, fx=None):
     """목록 한 줄(출발 안내판, 2026-12-19): 왼쪽 출발일 → 가운데 제목·배·조건 → 오른쪽 1인 요금.
     같은 카드를 줄세우지 않고, 공항 출발 안내판처럼 날짜 기준선에 맞춰 읽게 한다."""
     sails = sailings_of(data)
@@ -338,7 +367,7 @@ def card(data):
         meta.append(data["_region"])
     fare = cheapest(data)
     if fare:
-        right = f'<span class="eb-price"><span class="eb-amt">{money_short(fare)}</span><small>{e(fare.get("per") or "1인")}{" · 가장 싼 일정" if len(sails) > 1 else ""}</small></span>'
+        right = f'<span class="eb-price"><span class="eb-amt">{money_krw(fare, fx) if fx else money_short(fare)}</span><small>{e(fare.get("per") or "1인")}{" · 가장 싼 일정" if len(sails) > 1 else ""}</small></span>'
         cond = f'<small class="eb-cond">{cond_html(fare_cond(fare, False))}</small>'
     else:
         rows = (data.get("allimi") or {}).get("rows") or []
@@ -350,13 +379,16 @@ def card(data):
     ph = next((ship_img(n, small=True) for n in ship_names(data) if ship_photo(n)), "")
     photo = f'<span class="eb-ph">{ph}</span>' if ph else f'<span class="eb-ph eb-ph-none" aria-hidden="true">{SHIP_ICON}</span>'
     return (f'<li class="ep-card"{attrs}><a href="{data["_url"]}">{photo}{when}'
-            f'<span class="eb-main"><b class="eb-title">{wrap(data["title"])}</b>'
+            f'<span class="eb-main">'
+            + (f'<span class="eb-k"><i class="k-{alert_kind(data)}">{ALERT_KINDS[alert_kind(data)]}</i>'
+               f'<time datetime="{posted_day(data)}">{ago(posted_day(data), today)}</time></span>' if today else "")
+            + f'<b class="eb-title">{wrap(data["title"])}</b>'
             + (f'<small class="eb-meta">{e(" · ".join(meta))}</small>' if meta else "")
             + cond + f"</span>{right}{CHEVRON}</a></li>")
 
 
-def cards(items):
-    return '<ul class="ep-cards ep-board">' + "".join(card(x) for x in items) + "</ul>"
+def cards(items, today=None, fx=None):
+    return f'<ul class="ep-cards ep-board{" ep-inbox" if today else ""}">' + "".join(card(x, today, fx) for x in items) + "</ul>"
 
 
 def chips(site, current=""):
@@ -400,6 +432,20 @@ def kdate(value):
     """'12월 16일' (확인일 표시용, 근거 이름 없이 날짜만)."""
     x = d(value)
     return f"{x.month}월 {x.day}일" if x else ""
+
+
+def money_krw(f, fx):
+    """알림함 가격: 원화 만원 단위(환율은 빌드 때 받은 값). 달러가 아니면 원래 모양."""
+    cur = f.get("currency", "USD")
+    if cur == "KRW":
+        n = float(f["amount"])
+    elif cur == "USD" and fx:
+        n = float(f["amount"]) * fx
+    else:
+        return money_short(f)
+    m = n / 10000
+    s = f"{round(m):,}" if m >= 100 else f"{round(m, 1):g}"
+    return f"{s}만원" + ("<i>~</i>" if f.get("price_kind") == "from" else "")
 
 
 def money_short(f):
@@ -907,14 +953,14 @@ def list_main(site, old_rows):
     """/v: 크루즈 일정 정리 전체(주제·지역·선사·출발 월로 거르기) + 예전 영상 자료(#번호)."""
     parts = []
     if site.episodes:
-        parts.append(f"        <section>{chips(site, '/v')}{filter_box(site.episodes, with_topic=True)}{cards(site.episodes)}</section>")
+        parts.append(f"        <section>{chips(site, '/v')}{filter_box(site.episodes, with_topic=True)}{cards(site.episodes, site.today, (getattr(site, 'fx', None) or (None,))[0])}</section>")
     if old_rows:
         parts.append('        <section>\n          <h2>영상 자료 한 장 요약</h2>\n          <ul class="link-rows">'
                      + "".join(old_rows) + "</ul>\n        </section>")
     return (
         '    <section class="page-hero">\n      <div class="narrow">\n'
-        '          <h1 class="display">크루즈 일정 정리</h1>\n'
-        '          <p class="page-hero-copy">릴스에서 말한 배·날짜·항구·요금을 한곳에 모았어요</p>\n'
+        '          <h1 class="display">크루즈 알림</h1>\n'
+        f'          <p class="ak-row">{alert_counts(site.episodes)}</p>\n'
         '          <p class="recheck-banner" id="v-missing" hidden>찾는 주소의 페이지가 없어 전체 목록을 보여 드려요</p>\n'
         "      </div>\n    </section>\n"
         '    <section class="section section-paper info-section">\n      <div class="info-body">\n'
