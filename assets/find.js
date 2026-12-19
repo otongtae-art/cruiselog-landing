@@ -351,6 +351,8 @@
         var go = data.sellerLinks && x.u ? '<a class="fd-opt-b" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택</a>'
           : (data.alert ? '<a class="fd-opt-b" href="' + esc(data.alert) + '" target="_blank" rel="noopener noreferrer">문의</a>' : '');
         return '<li' + (i === 0 ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + esc(x.n) + '</b>' +
+          (x.ad && x.ad !== r.date ? '<em class="fd-opt-st">' + esc(kday(x.ad)) + ' 출발</em>' : '') +
+          (x.st && x.st !== '예약가능' ? '<em class="fd-opt-st">' + esc(x.st) + '</em>' : '') +
           '<span class="fd-opt-i">' + x.inc.map(function (k) { return '<i title="' + (INC[k] || k) + '">' + ic(k, 14) + '<span>' + (INC[k] || k).replace(' 포함', '') + '</span></i>'; }).join('') + '</span></span>' +
           '<span class="fd-opt-p"><b>' + money(x) + (isFrom(r, x) ? '~' : '') + '</b>' + (x.cur !== 'KRW' && x.krw ? '<small>약 ' + wonShort(x.krw) + '</small>' : '') + '</span>' + go + '</li>';
       }).join('') + '</ul>';

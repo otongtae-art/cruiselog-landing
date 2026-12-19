@@ -1204,10 +1204,17 @@ def _seller(x, fx, fallback_url=""):
         inc.append("tax")
     if x.get("tip_included") and "tip" not in inc:
         inc.append("tip")
+    # 2026-12-19 정보수집: kind 는 cruise_only(배만)/package(항공·숙박 포함), 판매처 종류는 seller_type.
+    # 옛 목록은 kind 에 판매처 종류가 들어 있으니 둘 다 받는다.
     kind = x.get("kind") or ""
-    url = x.get("url") or x.get("product_url") or (fallback_url if kind.startswith("cruise_line") else "")
-    pkg = x.get("package") if isinstance(x.get("package"), bool) else ("flight" in inc or "hotel" in inc)
-    return {"n": x.get("name") or x.get("seller") or "", "k": kind, "amt": round(amt, 2), "cur": cur,
+    stype = x.get("seller_type") or ("" if kind in ("cruise_only", "package") else kind)
+    url = x.get("url") or x.get("product_url") or (fallback_url if stype.startswith("cruise_line") else "")
+    if kind in ("cruise_only", "package"):
+        pkg = kind == "package"
+    else:
+        pkg = x.get("package") if isinstance(x.get("package"), bool) else ("flight" in inc or "hotel" in inc)
+    return {"n": x.get("name") or x.get("seller") or "", "k": stype,
+            "st": x.get("status") or "", "ad": str(x.get("agency_depart_date") or "")[:10], "amt": round(amt, 2), "cur": cur,
             "krw": round(float(krw)) if krw else None, "inc": inc, "pkg": pkg,
             "from": (x.get("price_kind") or x.get("kind_price") or "") == "from",
             "prod": x.get("product") or x.get("product_name") or x.get("title") or "",
@@ -1229,7 +1236,7 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
         "region": _region(s, route, port, end),
         "korea": any(k in port for k in KOREA), "url": url, "photo": ship_photo(s.get("ship"), small=True),
         "fares": fj, "tip": _tip(tip), "checked": checked, "rate": getattr(site, "fx", (None, ""))[0] or rate,
-        "sellers": len(names) if names else len({f["seller"] for f in fj if f["seller"]}),
+        "sellers": s.get("seller_count") or (len(names) if names else len({f["seller"] for f in fj if f["seller"]})),
         "sel": sorted((x for x in (_seller(v, getattr(site, "fx", (None, ""))[0], s.get("src_url") or s.get("book_url") or "")
                                    for v in (s.get("sellers") or [])
                                    if isinstance(v, dict)) if x and x["n"]),
