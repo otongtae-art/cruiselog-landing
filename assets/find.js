@@ -59,7 +59,7 @@
   }
   function regionCards(rs, box) {
     var by = {}; rs.forEach(function (r) { (by[r.region] = by[r.region] || []).push(r); });
-    var used = {}, regs = Object.keys(by).sort(function (a, b) { return minAmt(by[a]) - minAmt(by[b]); });
+    var used = {}, regs = Object.keys(by).sort(function (a, b) { return (a === '그 밖의 지역') - (b === '그 밖의 지역') || minAmt(by[a]) - minAmt(by[b]); });
     box.innerHTML = regs.map(function (reg) {
       var xs = by[reg].slice().sort(function (a, b) { return a.fares[0].amt - b.fares[0].amt; });
       var shot = xs.filter(function (x) { return x.photo && !used[x.photo]; })[0] || xs.filter(function (x) { return x.photo; })[0];
