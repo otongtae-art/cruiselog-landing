@@ -1209,6 +1209,7 @@ class Site:
         hero = blocks.pop(0) if self.episodes else ""
         if self.episodes:   # 첫 화면 다음 블록도 <main> 바로 아래 섹션으로, 머리줄과 같은 가장자리(.container)에 맞춘다
             main = hero + "\n" + "\n".join(x.replace('<section class="hub-block">', '<section class="hub-block container">', 1) for x in blocks)
+            main += '\n    <script src="/assets/find.js" defer></script>'
         else:
             main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
         self.page("", main, f"{cfg['site_name']} — {cfg['site_tagline']}",

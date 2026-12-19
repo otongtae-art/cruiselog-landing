@@ -678,3 +678,6 @@ body.fd-lock { overflow: hidden; }
   .fc span { min-width: 0; }
   .fc em { white-space: nowrap; }
 }
+.hh-upd { margin: 10px 0 0; color: rgba(255,255,255,.72); font-size: 13px; }
+.hh-upd:empty { display: none; }
+.fd-upd { color: var(--ep-ink); }
