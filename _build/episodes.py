@@ -1050,6 +1050,24 @@ def ship_photo(name, small=False):
     return f"/assets/ships/{key}{'-s' if small else ''}.webp"
 
 
+def cat_photo(s, small=True):
+    """사진 하나 고르기: 우리 배 사진 사전 먼저, 없으면 카탈로그 photo(글자 주소 또는 {url, license, author, kind, subject}).
+    카탈로그 사진은 사진 밑에 라이선스 한 줄(출처 금지 규칙의 예외)을 단다. 돌려주는 값: (주소, 라이선스 줄, 항구 사진이면 항구 이름)."""
+    own = ship_photo(s.get("ship"), small)
+    if own:
+        return own, "", ""
+    ph = s.get("photo")
+    if isinstance(ph, str) and ph.startswith("http"):
+        return ph, "", ""
+    if isinstance(ph, dict) and str(ph.get("url") or "").startswith("http"):
+        who = " ".join(str(ph.get("author") or "").split())[:40]
+        lic = str(ph.get("license") or "").strip()
+        credit = "사진: " + " · ".join(x for x in (who, lic) if x) if (who or lic) else ""
+        subj = str(ph.get("subject") or "") if ph.get("kind") == "port" else ""
+        return ph["url"], credit, subj
+    return "", "", ""
+
+
 def ship_img(name, small=False, cls="", lazy=True):
     src = ship_photo(name, small)
     if not src:
@@ -1236,7 +1254,7 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
         "ship": s.get("ship") or "", "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""), "date": f"{day:%Y-%m-%d}", "nights": n,
         "port": port, "end": end, "route": route, "group": port_group(port),
         "region": _region(s, route, port, end),
-        "korea": any(k in port for k in KOREA), "url": url, "photo": ship_photo(s.get("ship"), small=True),
+        "korea": any(k in port for k in KOREA), "url": url, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "ps": cat_photo(s)[2],
         "fares": fj, "tip": _tip(tip), "checked": checked, "rate": getattr(site, "fx", (None, ""))[0] or rate,
         "sellers": s.get("seller_count") or (len(names) if names else len({f["seller"] for f in fj if f["seller"]})),
         "sel": sorted((x for x in (_seller(v, getattr(site, "fx", (None, ""))[0], s.get("src_url") or s.get("book_url") or "")
@@ -1330,7 +1348,7 @@ def package_rows(site):
         key = (s.get("ship") or "", f"{day:%Y-%m-%d}")
         row = out.setdefault(key, {"ship": key[0], "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""),
                                    "date": key[1], "nights": int(s.get("nights") or 0), "port": port,
-                                   "photo": ship_photo(s.get("ship"), small=True), "sel": []})
+                                   "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "sel": []})
         have = {(x["n"], x["u"]) for x in row["sel"]}
         row["sel"] += [x for x in sel if (x["n"], x["u"]) not in have]
     rows = list(out.values())
@@ -1484,7 +1502,14 @@ def render_find(site):
     checked = max(r["checked"] for r in rows if r["checked"])
     from datetime import datetime, timezone, timedelta as _td
     built = datetime.now(timezone(_td(hours=9))).strftime("%Y-%m-%dT%H:%M")
-    site.pages["find/data.json"] = _json.dumps({"rows": rows, "alert": alert, "checked": checked, "built": built,
+    def _slim(o):
+        """data.json 가볍게(3천 편 대비): 빈 글자·null 칸은 빼고 보낸다. find.js 는 빈 값을 없는 값으로 읽는다(목록·참거짓은 그대로)."""
+        if isinstance(o, dict):
+            return {k: _slim(v) for k, v in o.items() if v is not None and v != ""}
+        if isinstance(o, list):
+            return [_slim(v) for v in o]
+        return o
+    site.pages["find/data.json"] = _json.dumps({"rows": _slim(rows), "alert": alert, "checked": checked, "built": built,
                                               "fx": {"usd": site.fx[0], "date": site.fx[1]},
                                               "sellerLinks": site.config.get("seller_links", True) is not False,
                                               "pk": package_rows(site),

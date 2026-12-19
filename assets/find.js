@@ -116,7 +116,7 @@
       var styles = []; xs.forEach(function (x) { (x.styles || []).forEach(function (s) { if (styles.indexOf(s) < 0) styles.push(s); }); });
       var ports = uniq(xs, function (x) { return x.port; }).sort().slice(0, 3).map($esc).join(', ');
       return '<li class="rc" data-styles="' + styles.join(' ') + '"><a href="/find?region=' + encodeURIComponent(reg) + '"><span class="rc-ph">' +
-        (shot ? '<img src="' + shot.photo.replace('-s.webp', '.webp') + '" alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ship) + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
+        (shot ? '<img src="' + shot.photo.replace('-s.webp', '.webp') + '" alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ps || shot.ship) + (shot.pc ? ' · ' + $esc(shot.pc) : '') + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
         '</span><span class="rc-t"><b>' + $esc(reg) + '</b><span>일정 ' + xs.length + '개 · ' + ports + ' 출발</span></span><span class="rc-p"><small>최저</small><b>' + $krw(xs[0].fares[0].amt) + '부터</b></span></a></li>';
     }).join('');
     var pressed = document.querySelector('.st[aria-pressed="true"]');
@@ -173,7 +173,7 @@
           (x.u ? '<a class="fd-opt-b" href="' + $esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택</a>' : '') + '</li>';
       }).join('') + '</ul></details>' : '';
       return '<li class="fd-row pk-row"><a class="fd-card" href="' + $esc(b.u) + '" target="_blank" rel="noopener noreferrer">' +
-        '<span class="fd-ph">' + photo + '<span class="fd-tag"><b>' + man(b.krw) + '</b><small>원' + (b.from ? '~' : '') + '</small><span>1인 · 패키지</span></span>' +
+        '<span class="fd-ph">' + photo + (p.photo && p.pc ? '<small class="fd-pc">' + $esc(p.pc) + '</small>' : '') + '<span class="fd-tag"><b>' + man(b.krw) + '</b><small>원' + (b.from ? '~' : '') + '</small><span>1인 · 패키지</span></span>' +
         (p.sel.length > 1 ? '<span class="fd-cnt">' + p.sel.length + '곳 비교</span>' : '') + '</span>' +
         '<span class="fd-m"><b class="fd-ship">' + $esc(p.ship) + '</b>' +
         '<span class="fd-when">' + ic('cal', 14) + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + PKW[(d.getDay() + 6) % 7] + '<i></i>' + (p.nights ? ic('moon', 14) + p.nights + '박<i></i>' : '') + ic('pin', 14) + $esc(p.port) + '</span>' +
@@ -405,7 +405,7 @@
     var nsel = r.sel && r.sel.length > 1 ? r.sel.length : (r.sellers > 1 ? r.sellers : 0);
     if (!r.photo) li.classList.add('no-ph');
     li.innerHTML = '<a class="fd-card" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
-      '<span class="fd-ph">' + photo + '<span class="fd-tag"><b>' + big + '</b><small>' + tilde + '</small><span>1인 · ' + per + '</span></span>' +
+      '<span class="fd-ph">' + photo + (r.photo && r.pc ? '<small class="fd-pc">' + esc(r.pc) + '</small>' : '') + '<span class="fd-tag"><b>' + big + '</b><small>' + tilde + '</small><span>1인 · ' + per + '</span></span>' +
       (nsel ? '<span class="fd-cnt">' + nsel + '곳 비교</span>' : '') + '</span>' +
       '<span class="fd-m"><b class="fd-ship">' + esc(r.ship) + '</b>' +
       '<span class="fd-when">' + ic('cal', 14) + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + WEEK[(d.getDay() + 6) % 7] + '<i></i>' + ic('moon', 14) + r.nights + '박<i></i>' + ic('pin', 14) + esc(r.port) + '</span>' +

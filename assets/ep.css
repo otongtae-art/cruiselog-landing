@@ -926,3 +926,5 @@ body.fd-lock { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) { .fd-bar .fd-open { transition: none; } }
 .hh-t-price i { font-size: 16px; font-style: normal; }
+/* 카탈로그 자유 라이선스 사진: 사진 위 오른쪽 아래 작은 한 줄(출처 금지 규칙의 예외) */
+.fd-pc { position: absolute; right: 8px; top: 8px; z-index: 1; max-width: 55%; padding: 2px 6px; border-radius: 4px; background: rgba(13, 34, 41, .6); color: #fff; font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
