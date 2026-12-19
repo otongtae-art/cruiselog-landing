@@ -985,7 +985,7 @@ def home_hero(site, tagline, kakao=""):
         f'          <div class="hh-copy"><h1>{tagline}</h1>\n'
 
         f'          {search_box(all_sailings(site))}'
-        f'{kakao}<p class="hh-upd" data-fd-updated></p></div>\n'
+        f'<nav class="qk" data-qk aria-label="바로 찾기"></nav>{kakao}<p class="hh-upd" data-fd-updated></p></div>\n'
         f'          {ticket}\n'
         '        </div>\n'
         '      </section>'

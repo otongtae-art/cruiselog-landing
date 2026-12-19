@@ -839,3 +839,24 @@ body.fd-lock { overflow: hidden; }
 /* 한국 출발 패키지(원화) */
 .fd-pk { margin: 8px 0 36px; }
 .pk-row .fd-tag span { color: #24434c; }
+/* 2026-12-19 편의성(스카이스캐너 수치 기준): 걸린 조건 칩·시트 완료·바로 찾기 칩 */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fd-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.fd-act[hidden] { display: none; }
+.fd-x { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px 0 14px; border: 0; border-radius: 8px; background: #0d2229; color: #fff; font: 700 14px/1 var(--ep-font); cursor: pointer; }
+.fd-x svg { opacity: .8; }
+.fd-x-all { padding: 0 14px; background: transparent; color: var(--ep-ink); box-shadow: inset 0 0 0 1px #c1c7cf; }
+.fd-fh { display: flex; align-items: center; gap: 4px; }
+.fd-fh b { flex: 1; }
+.fd-fh b span { margin-left: 6px; color: var(--ep-mute); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fd-fh .fd-reset, .fd-fh .fd-done { min-height: 44px; padding: 0 10px; border: 0; background: transparent; color: var(--ep-ink); font: 700 15px/1 var(--ep-font); cursor: pointer; }
+.fd-fh .fd-reset { color: var(--ep-mute); text-decoration: none; }
+.fd-fh .fd-done { text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 900px) { .fd-fh .fd-done { display: none; } }
+.qk { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: none; }
+.qk::-webkit-scrollbar { display: none; }
+.qk[hidden] { display: none; }
+.qk a { text-decoration: none; flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(255, 255, 255, .12); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .28); color: #fff; font-size: 14px; font-weight: 700; white-space: nowrap; transition: background-color 200ms ease-out; }
+.qk a:hover { background: rgba(255, 255, 255, .22); }
+.qk a em { color: #ffd6cc; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fd-opt-l + .fd-opt-l { margin-left: 14px; }
