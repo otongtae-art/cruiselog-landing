@@ -1335,6 +1335,25 @@ def site_fx(site):
     return best
 
 
+def _krw_cruise_fares(s, fx):
+    """달러 요금이 없고 원화 '배만'(cruise_only) 판매처만 있는 일정(한국 출발 트립닷컴 등): 원화를 환율로 나눈 값을 비교용 요금으로.
+    화면에는 원화로 다시 보이고, 판매처 줄에는 원래 원화 값이 그대로 나간다. 패키지(항공·숙박 포함) 값은 섞지 않는다."""
+    out = []
+    for x in s.get("sellers") or []:
+        if not isinstance(x, dict) or x.get("kind") == "package" or x.get("package"):
+            continue
+        if (x.get("currency") or "").upper() != "KRW":
+            continue
+        try:
+            amt = float(x.get("amount"))
+        except (TypeError, ValueError):
+            continue
+        out.append({"cabin": x.get("cabin"), "amount": round(amt / fx, 2), "currency": "USD", "per": x.get("per") or "1인",
+                    "occupancy": x.get("occupancy"), "tax_included": x.get("tax_included"), "tip_included": x.get("tip_included"),
+                    "kind": x.get("price_kind") or "from", "price_kind": x.get("price_kind") or "from", "checked_at": x.get("checked_at")})
+    return sorted(out, key=lambda f: f["amount"])[:1]
+
+
 def all_sailings(site):
     """화면에 쓸 일정 줄. 오늘 이후 출발 + 그 일정의 USD 요금이 있는 것만. 같은 일정은 한 줄(정리 페이지 하나짜리 편을 먼저)."""
     seen = {}
@@ -1355,9 +1374,14 @@ def all_sailings(site):
             row = _row(site, s, [f], x["_url"], tip_per_day(x), str(f.get("checked_at") or x.get("checked_at"))[:10], usd_rate(f))
             row["_n"] = len(sails)
             seen[key] = row
+    fx = site.fx[0] if site.fx else None
     for s in getattr(site, "extra_sailings", []):
         day = d(s.get("depart_date"))
+        if not s.get("ship"):
+            continue                      # 배 이름 없는 여행사 상품은 패키지 칸에만
         fares = [f for f in s.get("fares") or [] if f.get("amount") not in (None, "") and (f.get("currency") or "USD") == "USD"]
+        if not fares and fx:
+            fares = _krw_cruise_fares(s, fx)
         if not day or day < site.today or not fares:
             continue
         key = (s.get("ship"), s.get("depart_date"), s.get("embark_port"))
@@ -1381,6 +1405,18 @@ def all_sailings(site):
     return rows
 
 
+def _pkg_name(s):
+    """배 이름이 없는 여행사 상품: 상품 이름에서 [부산출발] 같은 머리표를 떼고 짧게."""
+    import re
+    for v in s.get("sellers") or []:
+        n = isinstance(v, dict) and (v.get("product_name") or "")
+        if n:
+            n = re.sub(r"^\s*(\[[^\]]*\]\s*)+", "", n).strip()
+            n = re.sub(r"\s*\([^)]*\)\s*$", "", n).strip()
+            return n[:40]
+    return ""
+
+
 def package_rows(site):
     """한국 출발 패키지(원화). 여행사 단독 일정과 선사 일정에 붙은 여행사 줄 모두. 같은 배·같은 날은 한 줄,
     그 안에서 원화 최저 여행사를 맨 앞에. 달러 선사 요금과는 섞지 않는다."""
@@ -1398,8 +1434,11 @@ def package_rows(site):
                if x and x["n"] and x["pkg"] and x["cur"] == "KRW" and x["krw"] and x["u"]]
         if not sel:
             continue
-        key = (s.get("ship") or "", f"{day:%Y-%m-%d}")
-        row = out.setdefault(key, {"ship": key[0], "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""),
+        name = s.get("ship") or _pkg_name(s)
+        if not name:
+            continue
+        key = (name, f"{day:%Y-%m-%d}")
+        row = out.setdefault(key, {"ship": name, "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""),
                                    "date": key[1], "nights": int(s.get("nights") or 0), "port": port,
                                    "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "sel": []})
         have = {(x["n"], x["u"]) for x in row["sel"]}
@@ -1432,7 +1471,8 @@ def load_extra_sailings(folder, log):
         items = raw.get("sailings") if isinstance(raw, dict) else raw
         n = 0
         for s in items or []:
-            if isinstance(s, dict) and s.get("ship") and s.get("depart_date") and (s.get("fares") or s.get("sellers")):
+            if isinstance(s, dict) and s.get("depart_date") and (s.get("fares") or s.get("sellers")) and (
+                    s.get("ship") or any(isinstance(v, dict) and (v.get("kind") == "package" or v.get("package")) for v in s.get("sellers") or [])):
                 out.append(s)
                 n += 1
         print(f"  일정 목록 {path.name}: {n}편")
