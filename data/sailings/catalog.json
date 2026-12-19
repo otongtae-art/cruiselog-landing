@@ -39,26 +39,26 @@
 "fails": [
 "princess: 매일 수집 결과가 없거나 3일 넘게 안 바뀜 — 지난 목록 유지"
 ],
-"generated_at": "2026-12-19T15:11:48.810Z",
+"generated_at": "2026-12-19T17:00:26.035Z",
 "kind": "catalog",
 "korea_departures": 122,
 "notes": [
-"cel: 사이트맵 1040, 이번에 연 것 70, 읽은 일정 70, 오류 0",
-"rci: 사이트맵 1799, 이번에 연 것 185, 읽은 일정 185, 오류 0",
+"rci: 사이트맵 1799, 이번에 연 것 0, 읽은 일정 0, 오류 0",
+"cel: 사이트맵 1040, 이번에 연 것 0, 읽은 일정 0, 오류 0",
 "참좋은여행: 상품 34, 오늘 요청 7, 오늘 받은 출발 0, 저장된 출발 565",
 "하나투어: 출발일 있는 카드 5",
 "교원투어: 상품 1, 출발 3",
 "온라인투어: 상품 89, 오늘 출발일 요청 0, 받은 출발 0, 저장된 출발 668",
-"트립닷컴: 쪽 98, 항로 977, 출발일 가격 4332",
+"트립닷컴: 오늘 이미 받음(출발일 가격 4334)",
 "롯데관광: 행사 35",
 "상세 페이지에서 배 이름 찾기: 오늘 20곳 열어 0곳 찾음",
 "트립닷컴 판매가: 출발일 가격 4334, 선사 일정에 붙은 것 361, 새 한국·아시아 일정 1206",
-"여행사 판매가: 상품 출발 1267, 선사 일정에 붙은 것 158, 여행사 단독 일정 95",
+"여행사 판매가: 상품 출발 1267, 선사 일정에 붙은 것 159, 여행사 단독 일정 95",
 "배 이름을 못 찾은 여행사 단독 상품 3개: [부산출도착] 부산/후쿠오카/상하이 크루즈 6일 #아도라 / [부산출도착] 부산/하코다테/아모모리 크루즈 6일 #아도라 / [부산출발] 부산/나가사키/고베/도쿄 크루즈 6일 #로얄캐리비안",
-"배 이름 맞춤 2925편: Msc Bellissima → MSC 벨리시마(42), Le Soléal → 르 솔레알(14), Silver Muse → 실버 뮤즈(36), Celebrity Beyond → 셀러브리티 비욘드(67), Celebrity Infinity → 셀러브리티 인피니티(67), Celebrity Millennium → 셀러브리티 밀레니엄(2), Celebrity Reflection → 셀러브리티 리플렉션(71), Freedom of the Seas → 프리덤 오브 더 시즈(76), Oasis of the Seas → 오아시스 오브 더 시즈(24), Utopia of the Seas → 유토피아 오브 더 시즈(23), Voyager of the Seas → 보이저 오브 더 시즈(1), Harmony of the Seas → 하모니 오브 더 시즈(46), Celebrity Ascent → 셀러브리티 어센트(48), Wonder of the Seas → 원더 오브 더 시즈(24), Grandeur of the Seas → 그랜저 오브 더 시즈(38), Icon of the Seas → 아이콘 오브 더 시즈(25), Celebrity Xcel → 셀러브리티 엑셀(60), Enchantment of the Seas → 인챈트먼트 오브 더 시즈(33), Odyssey of the Seas → 오디세이 오브 더 시즈(17), Navigator of the Seas → 네비게이터 오브 더 시즈(27), Quantum of the Seas → 퀀텀 오브 더 시즈(14), Spectrum of the Seas → 스펙트럼 오브 더 시즈(8), Celebrity Eclipse → 셀러브리티 이클립스(66), Independence of the Seas → 인디펜던스 오브 더 시즈(54), Vision of the Seas → 비전 오브 더 시즈(47), Explorer of the Seas → 익스플로러 오브 더 시즈(56), Celebrity Constellation → 셀러브리티 컨스텔레이션(47), Rhapsody of the Seas → 랩소디 오브 더 시즈(57), Adventure of the Seas → 어드벤처 오브 더 시즈(55), Allure of the Seas → 얼루어 오브 더 시즈(28), Brilliance of the Seas → 브릴리언스 오브 더 시즈(54), Mariner of the Seas → 마리너 오브 더 시즈(55), Celebrity Silhouette → 셀러브리티 실루엣(58), Liberty of the Seas → 리버티 오브 더 시즈(43), Celebrity Equinox → 셀러브리티 이퀴녹스(100), Jewel of the Seas → 주얼 오브 더 시즈(80), Celebrity Summit → 셀러브리티 서밋(49), Celebrity Apex → 셀러브리티 에이펙스(61), Star of the Seas → 스타 오브 더 시즈(29), Symphony of the Seas → 심포니 오브 더 시즈(52), Celebrity Flora → 셀러브리티 플로라(13), Hero of the Seas → 히어로 오브 더 시즈(23), Celebrity Compass → 셀러브리티 컴퍼스(24), Celebrity Seeker → 셀러브리티 시커(17), Celebrity Wanderer → 셀러브리티 원더러(9), Celebrity Roamer → 셀러브리티 로머(7), Celebrity Boundless → 셀러브리티 바운들리스(8), Celebrity Xcite → 셀러브리티 엑사이트(8), Disney Adventure → 디즈니 어드벤처(107), Genting Dream → 겐팅 드림(229), Adora Magic City → 아도라 매직 시티(90), Norwegian Jade → 노르웨이지안 제이드(27), Mediterranea → 아도라 메디테라니아(42), Seabourn Encore → 시본 앙코르(34), Adora Flora City → 아도라 플로라 시티(75), Star Navigator → 스타 내비게이터(85), Star Voyager → 스타 보이저(18), Century Legend → 센추리 레전드(10), Diamond Princess → 다이아몬드 프린세스(78), Sapphire Princess → 사파이어 프린세스(70), Silver Dawn → 실버 던(1), Mitsui Ocean Sakura → 미쓰이 오션 사쿠라(61), Westerdam → 웨스터담(2), Silver Moon → 실버 문(21), MITSUI OCEAN FUJI  → 미쓰이 오션 후지(7), Azamara Quest → 아자마라 퀘스트(2), Silver Cloud → 실버 클라우드(2), Noordam → 누르담(27), EXPLORA III → 익스플로라 III(45), Grand Princess → 그랜드 프린세스(4), Coral Princess → 코럴 프린세스(2), Volendam → 볼렌담(1), PAUL GAUGUIN → 폴 고갱(1), Norwegian Spirit → 노르웨이지안 스피릿(1), LE JACQUES CARTIER → 르 자크 카르티에(4), MSC Orchestra → MSC 오케스트라(16)",
+"배 이름 맞춤 1206편: Msc Bellissima → MSC 벨리시마(42), Le Soléal → 르 솔레알(14), Silver Muse → 실버 뮤즈(36), Celebrity Millennium → 셀러브리티 밀레니엄(2), Voyager of the Seas → 보이저 오브 더 시즈(1), Navigator of the Seas → 네비게이터 오브 더 시즈(27), Quantum of the Seas → 퀀텀 오브 더 시즈(14), Spectrum of the Seas → 스펙트럼 오브 더 시즈(8), Disney Adventure → 디즈니 어드벤처(107), Genting Dream → 겐팅 드림(229), Adora Magic City → 아도라 매직 시티(90), Norwegian Jade → 노르웨이지안 제이드(27), Mediterranea → 아도라 메디테라니아(42), Seabourn Encore → 시본 앙코르(34), Adora Flora City → 아도라 플로라 시티(75), Star Navigator → 스타 내비게이터(85), Star Voyager → 스타 보이저(18), Century Legend → 센추리 레전드(10), Diamond Princess → 다이아몬드 프린세스(78), Sapphire Princess → 사파이어 프린세스(70), Silver Dawn → 실버 던(1), Mitsui Ocean Sakura → 미쓰이 오션 사쿠라(61), Westerdam → 웨스터담(2), Silver Moon → 실버 문(21), MITSUI OCEAN FUJI  → 미쓰이 오션 후지(7), Azamara Quest → 아자마라 퀘스트(2), Silver Cloud → 실버 클라우드(2), Noordam → 누르담(27), EXPLORA III → 익스플로라 III(45), Grand Princess → 그랜드 프린세스(4), Coral Princess → 코럴 프린세스(2), Volendam → 볼렌담(1), PAUL GAUGUIN → 폴 고갱(1), Norwegian Spirit → 노르웨이지안 스피릿(1), LE JACQUES CARTIER → 르 자크 카르티에(4), MSC Orchestra → MSC 오케스트라(16)",
 "한글 표에 없는 항구 4개(원문 그대로): Gdansk (Gdynia), Klaipeda, Ronne, Prins Christian Sund",
 "한국 출발인데 배 사진이 없는 배(항구 사진으로 대신, 자유 라이선스 사진 없음): 팬스타 크루즈 미라클, (배 이름 없음)",
-"사진: 오늘 찾아본 것 9(배 새로 0, 항구 새로 1), 사진 있는 일정 3662/4370"
+"사진: 오늘 찾아본 것 0(배 새로 0, 항구 새로 0), 사진 있는 일정 3662/4370"
 ],
 "sailings": [
 {
@@ -135646,7 +135646,7 @@
 "레이캬비크",
 "레이캬비크"
 ],
-"seller_count": 1,
+"seller_count": 2,
 "sellers": [
 {
 "amount": 1408.08,
@@ -135661,6 +135661,31 @@
 "seller_type": "cruise_line",
 "tax_included": null,
 "url": "https://www.celebritycruises.com/itinerary/7-night-iceland-intensive-from-reykjavik-on-silhouette-SI07U263"
+},
+{
+"agency_depart_date": "2027-08-13",
+"agency_nights": 8,
+"amount": 8790000,
+"checked_at": "2026-12-19",
+"currency": "KRW",
+"id": "onlinetour",
+"includes": {
+"flight": null,
+"from_title_only": true,
+"guide": null,
+"hotel": null,
+"tax": null,
+"tips": null
+},
+"kind": "package",
+"name": "온라인투어",
+"package": true,
+"per": "1인",
+"price_kind": "from",
+"product_name": "아이슬란드 일주 크루즈 10일 (셀러브리티 실루엣호)",
+"seller_type": "travel_agency",
+"status": "예약가능",
+"url": "https://www.onlinetour.co.kr/tour/w/goods/view?goodCode=OCEU25000029"
 }
 ],
 "ship": "셀러브리티 실루엣",
