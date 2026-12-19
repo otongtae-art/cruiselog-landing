@@ -546,3 +546,135 @@ body.fd-lock { overflow: hidden; }
 .ep-photo:not(.ep-photo-2) figure { aspect-ratio: 2 / 1; }
 @media (min-width: 760px) { .ep-photo:not(.ep-photo-2) figure { aspect-ratio: 5 / 2; } }
 @media (max-width: 899px) { .fd-apply { position: sticky; bottom: 0; box-shadow: 0 -12px 16px -6px var(--ep-cream); } .fd-filter fieldset { padding: 8px 0; } }
+
+/* ── 2026-12-19 크루즈 찾기 v2 (스카이스캐너 분석 1~3번 구조) ── */
+.sb { grid-template-columns: 1fr 1fr; }
+.sb-port, .sb-region { grid-column: span 1; }
+.sb-pax { grid-column: 1 / -1; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; }
+.sb-pax span { grid-column: 1 / -1; }
+.sb-pax select + select { border-left: 1px solid var(--ep-line); padding-left: 10px; }
+.sb-chk { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 4px; color: var(--ep-ink); font-size: 15px; font-weight: 700; cursor: pointer; }
+.sb-chk input { width: 20px; height: 20px; margin: 0; accent-color: var(--ep-navy); }
+@media (min-width: 900px) {
+  .fd-top .sb { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr); }
+  .fd-top .sb-pax { grid-column: auto; }
+  .fd-top .sb-chk { grid-column: 1 / 5; }
+  .fd-top .sb-go { grid-column: 5; grid-row: 1; }
+}
+.home-hero .sb-pax { grid-column: 1 / -1; }
+.fd-top h1 { margin-bottom: 4px; }
+
+/* 출발 달 카드: "$X부터" + 가장 싼 달 */
+.fd-dates { margin-bottom: 20px; }
+.fd-dh { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.fd-dh h2 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+.fd-dh p { margin: 0; color: var(--ep-mute); font-size: 13px; }
+.fd-dh a { color: var(--ep-ink); font-size: 14px; font-weight: 700; }
+.fd-months { display: flex; gap: 8px; margin: 0 -16px; padding: 2px 16px 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+.fd-months::-webkit-scrollbar { display: none; }
+.mc { position: relative; flex: 0 0 auto; display: grid; justify-items: start; gap: 1px; min-width: 104px; padding: 10px 12px; border: 1px solid var(--ep-line); border-radius: 14px; background: #fff; color: var(--ep-ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer; scroll-snap-align: start; transition: border-color 200ms ease-out, background-color 200ms ease-out, transform 160ms ease-out; }
+.mc .mc-m { font-size: 16px; font-weight: 800; }
+.mc small { color: var(--ep-mute); font-size: 11px; }
+.mc b { color: #a8361f; font-size: 15px; font-variant-numeric: tabular-nums; }
+.mc em { margin-top: 4px; padding: 2px 7px; border-radius: 999px; background: #e7f0e9; color: #1f6b3a; font-size: 11px; font-style: normal; font-weight: 800; }
+.mc:hover { border-color: var(--ep-navy); }
+.mc:active { transform: scale(0.97); }
+.mc[aria-pressed="true"] { border-color: var(--ep-navy); background: var(--ep-navy); color: #fff; }
+.mc[aria-pressed="true"] small { color: rgba(255,255,255,.7); }
+.mc[aria-pressed="true"] b { color: #ffb4a3; }
+.mc:disabled { opacity: .45; cursor: default; }
+@media (min-width: 900px) { .fd-months { margin: 0; padding: 2px 0 8px; flex-wrap: wrap; overflow: visible; } }
+
+/* 날짜 색 달력 */
+.fd-cal { display: block; margin: 12px 0 0; padding: 14px; border-radius: 16px; background: #fff; overflow: visible; }
+.cal-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-bottom: 10px; font-size: 15px; }
+.cal-key { display: inline-flex; align-items: center; gap: 4px; color: var(--ep-mute); font-size: 12px; }
+.cal-key i { display: inline-block; width: 10px; height: 10px; margin-left: 6px; border-radius: 3px; }
+.cal-key small { margin-left: 4px; }
+.lv1 { --lv: #2f8a4f; --lv-bg: #e7f3ea; } .lv2 { --lv: #b26a12; --lv-bg: #fbf0dc; } .lv3 { --lv: #b8402a; --lv-bg: #fbe5df; }
+.cal-key i.lv1, .cal-key i.lv2, .cal-key i.lv3 { background: var(--lv); }
+.cal-g { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.cal-w { padding: 2px 0 4px; color: var(--ep-mute); font-size: 12px; text-align: center; }
+.cal-d { display: grid; place-items: center; min-height: 44px; border-radius: 10px; color: #b9ae9b; font-size: 13px; }
+.cal-d.has { gap: 0; padding: 4px 0; border: 1px solid transparent; background: var(--lv-bg); color: var(--ep-ink); font: inherit; cursor: pointer; transition: border-color 200ms ease-out; }
+.cal-d.has span { font-size: 13px; font-weight: 700; }
+.cal-d.has b { color: var(--lv); font-size: 11px; font-variant-numeric: tabular-nums; }
+.cal-d.has:hover, .cal-d.has[aria-pressed="true"] { border-color: var(--ep-navy); }
+.cal-all { margin-top: 10px; min-height: 40px; padding: 0 12px; border: 1px solid var(--ep-line); border-radius: 10px; background: #fff; font: 700 14px var(--ep-font); cursor: pointer; }
+
+/* 정렬 탭: 탭마다 가격 */
+.fd-sort { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; }
+.fd-sort button { display: grid; gap: 1px; min-height: 54px; padding: 6px 4px; line-height: 1.2; }
+.fd-sort button span { font-size: 12.5px; }
+.fd-sort button b { color: var(--ep-ink); font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fd-sort button b small { color: var(--ep-mute); font-size: 11px; font-weight: 700; }
+.fd-sort button[aria-selected="false"] b { color: var(--ep-mute); }
+.fd-bar { align-items: stretch; }
+.fd-open { min-height: auto; }
+
+/* 필터 항목마다 "$X부터" */
+.fc { justify-content: flex-start; }
+.fc span { flex: 1; display: flex; align-items: baseline; gap: 6px; }
+.fc span small { color: var(--ep-mute); font-size: 12px; }
+.fc em { color: #a8361f; font-size: 13px; font-style: normal; font-weight: 800; font-variant-numeric: tabular-nums; }
+.fc.is-off { opacity: .45; }
+.fc-k { padding: 4px 0 10px; font-weight: 700; }
+
+/* 결과 카드: 하룻밤 크게 + 총액 */
+.fd-p { grid-template-columns: 1fr auto; gap: 2px 10px; }
+.fd-pn { grid-column: 1; display: flex; align-items: baseline; gap: 6px; }
+.fd-pn b { color: var(--ep-red, #e2553a); font-size: 28px; font-weight: 900; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.fd-pn small { color: var(--ep-ink); font-size: 14px; font-weight: 800; }
+.fd-pt { grid-column: 1; color: var(--ep-ink); font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fd-pt small { color: var(--ep-mute); font-weight: 600; }
+.fd-cab { grid-column: 1; color: var(--ep-mute); font-size: 12px; }
+.fd-p .fd-go { grid-column: 2; grid-row: 1 / span 4; }
+.fd-sel { justify-self: start; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: #e7f0e9; color: #1f6b3a; font-size: 12px; font-weight: 800; }
+@media (min-width: 900px) {
+  .fd-p { grid-template-columns: auto; justify-items: end; min-width: 220px; }
+  .fd-pn, .fd-pt, .fd-cab { grid-column: auto; }
+  .fd-p .fd-go { grid-column: auto; grid-row: auto; }
+}
+.fd-more { width: 100%; margin-top: 12px; }
+.fd-note { margin: 16px 0 0; color: var(--ep-mute); font-size: 13px; line-height: 1.6; }
+.fd-alert { display: grid; grid-template-columns: auto 1fr; gap: 10px 12px; align-items: center; padding: 16px; border-radius: 16px; background: var(--ep-navy); color: #fff; }
+.fd-alert p { margin: 0; display: grid; gap: 2px; }
+.fd-alert p span { color: rgba(255,255,255,.75); font-size: 13px; }
+.fd-alert .ep-btn { grid-column: 1 / -1; background: #fff; color: var(--ep-navy); }
+@media (min-width: 900px) { .fd-alert { grid-template-columns: auto 1fr auto; } .fd-alert .ep-btn { grid-column: auto; } }
+
+/* 어디든지 크루즈 */
+.fd-any { margin-top: 40px; }
+.rc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.rc a { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; overflow: hidden; border-radius: 16px; background: #fff; color: var(--ep-ink); text-decoration: none; transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+.rc a:hover { transform: translateY(-2px); box-shadow: 0 12px 26px -18px rgba(13,34,41,.5); }
+.rc-ph { position: relative; grid-column: 1 / -1; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #dfe6e7; }
+.rc-ph img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease-out; }
+.rc a:hover .rc-ph img { transform: scale(1.02); }
+.rc-ph small { position: absolute; left: 10px; bottom: 10px; padding: 3px 9px; border-radius: 999px; background: rgba(13,34,41,.75); color: #fff; font-size: 12px; font-weight: 700; }
+.rc-none { display: grid; place-items: center; height: 100%; color: #5b7078; }
+.rc-t { display: grid; gap: 2px; padding: 0 0 14px 14px; }
+.rc-t b { font-size: 18px; font-weight: 900; }
+.rc-t span { color: var(--ep-mute); font-size: 13px; }
+.rc-p { display: grid; justify-items: end; align-content: start; padding: 0 14px 14px 0; }
+.rc-p small { color: var(--ep-mute); font-size: 12px; }
+.rc-p b { color: var(--ep-red, #e2553a); font-size: 19px; font-weight: 900; font-variant-numeric: tabular-nums; }
+.rc[hidden] { display: none; }
+.st-row { display: flex; gap: 8px; margin: 0 -16px 16px; padding: 2px 16px 6px; overflow-x: auto; scrollbar-width: none; }
+.st { flex: 0 0 auto; min-height: 44px; padding: 0 16px; border: 1px solid var(--ep-line); border-radius: 999px; background: #fff; color: var(--ep-ink); font: 700 14px var(--ep-font); cursor: pointer; transition: background-color 200ms ease-out; }
+.st[aria-pressed="true"] { border-color: var(--ep-navy); background: var(--ep-navy); color: #fff; }
+.fd-page .fd-body .fd-dh + .fd-months { margin-bottom: 8px; }
+.hub-page main > .hub-block .fd-months { margin-bottom: 0; }
+@media (max-width: 759px) {
+  .hub-page .rc-grid, .fd-any .rc-grid { display: flex; gap: 10px; margin: 0 -16px; padding: 2px 16px 8px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .hub-page .rc-grid .rc, .fd-any .rc-grid .rc { flex: 0 0 78%; scroll-snap-align: start; }
+}
+@media (min-width: 900px) {
+  .fd-top .sb { grid-template-columns: repeat(5, minmax(0, 1fr)) auto; }
+  .fd-top .sb-pax { grid-column: auto; }
+  .fd-top .sb-go { grid-column: 6; grid-row: 1; }
+  .fd-top .sb-chk { grid-column: 1 / -1; }
+  .fd-layout { grid-template-columns: 290px minmax(0, 1fr); }
+  .fc span { min-width: 0; }
+  .fc em { white-space: nowrap; }
+}

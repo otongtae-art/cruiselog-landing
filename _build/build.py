@@ -1629,6 +1629,7 @@ class Site:
             renderers[record[F.KIND]](record)
         self.render_lists()
         EP.render_episodes(self)
+        self.extra_sailings = EP.load_extra_sailings(ROOT / "data" / "sailings", self.log)
         EP.render_find(self)
         self.render_sheets()
         self.render_static_pages()
