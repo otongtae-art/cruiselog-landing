@@ -94,6 +94,16 @@
   }
   function live(j) { return (j.rows || []).filter(function (r) { return r.date >= TODAY && r.fares && r.fares.length; }); }
 
+  // 메인 첫 화면(휴대폰): 검색 상자를 조건 요약 한 줄로 접어 두고 누르면 펼친다
+  var hero = document.querySelector('.home-hero');
+  if (hero && hero.querySelector('form.sb')) {
+    var hb = document.createElement('button');
+    hb.type = 'button'; hb.className = 'sb-sum'; hb.setAttribute('aria-expanded', 'false');
+    hb.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>어디서든<i></i>언제든<i></i>몇 박이든</span>';
+    hero.querySelector('form.sb').before(hb);
+    hero.classList.add('is-folded');
+    hb.addEventListener('click', function () { var open = hero.classList.toggle('is-folded') === false; hb.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+  }
   var list = document.querySelector('[data-fd-list]');
   if (!list) {
     if (!document.querySelector('[data-live-months],[data-live-rc],[data-live-ticket],form.sb')) return;
@@ -106,7 +116,7 @@
   var NB = [['short', '5박 이하', 0, 5], ['mid', '6~9박', 6, 9], ['long', '10박 이상', 10, 999]];
   var PB = [['p1', '$500 아래', 0, 499.99], ['p2', '$500~$999', 500, 999.99], ['p3', '$1,000~$1,999', 1000, 1999.99], ['p4', '$2,000 이상', 2000, 1e9]];
   var CABIN = { inside: '안쪽 방(창 없음)', ocean: '창 있는 방', balcony: '발코니', suite: '스위트', any: '가장 싼 방' };
-  var SORTS = [['amt', '가장 싼'], ['night', '하룻밤 가장 싼'], ['date', '가장 빨리 출발'], ['korea', '한국 출발']];
+  var SORTS = [['amt', '싼 순'], ['night', '박당'], ['date', '빠른 출발'], ['korea', '한국 출발']];
   var PAGE = 20;
   var rows = [], data = {};
   var st = { korea: false, pax: 2, sort: 'amt', day: '', shown: PAGE };
@@ -176,25 +186,31 @@
   function drawPanel() {
     var html = '<div class="fd-fh"><b>필터</b><button type="button" class="fd-reset" data-fd-reset>모두 지우기</button></div>';
     var kset = rows.filter(function (r) { return ok(r, 'korea'); });
-    html += '<label class="fc fc-k"><input type="checkbox" data-k="korea"' + (st.korea ? ' checked' : '') + '><span>비행기 없이 한국에서 타기</span>' +
-      (kset.some(function (r) { return r.korea; }) ? '<em>' + usd(low(kset.filter(function (r) { return r.korea; }))) + '부터</em>' : '') + '</label>';
+    html += '<label class="fc fc-k"><input type="checkbox" data-k="korea"' + (st.korea ? ' checked' : '') + '><span>한국에서 타기</span>' +
+      (kset.some(function (r) { return r.korea; }) ? '<em>' + usd(low(kset.filter(function (r) { return r.korea; }))) + '</em>' : '') + '</label>';
     ['port', 'region', 'nb', 'line', 'cabin', 'pb'].forEach(function (k) {
       var opts = options(k);
       if (opts.length < 2 && !st[k].length) return;
       var base = rows.filter(function (r) { return ok(r, k); });
-      html += '<fieldset><legend>' + LABEL[k] + '</legend>';
+      html += '<fieldset' + (opts.length > 8 && openSets.indexOf(k) < 0 ? ' class="is-long"' : '') + ' data-set="' + k + '"><legend>' + LABEL[k] + '</legend>';
       opts.forEach(function (o) {
         var hit = base.filter(function (r) { return val(r, k).indexOf(o[0]) > -1; });
         var on = st[k].indexOf(o[0]) > -1;
         var price = k === 'cabin' ? (function () { var m = null; hit.forEach(function (r) { r.fares.forEach(function (f) { if (f.cabin === o[0] && (m === null || f.amt < m)) m = f.amt; }); }); return m; })() : low(hit);
         html += '<label class="fc' + (hit.length ? '' : ' is-off') + '"><input type="checkbox" data-k="' + k + '" value="' + esc(o[0]) + '"' + (on ? ' checked' : '') + (hit.length || on ? '' : ' disabled') + '>' +
-          '<span>' + esc(o[1]) + '<small>' + hit.length + '개</small></span>' + (price !== null && hit.length ? '<em>' + usd(price) + '부터</em>' : '') + '</label>';
+          '<span>' + esc(o[1]) + '<small>' + hit.length + '개</small></span>' + (price !== null && hit.length ? '<em>' + usd(price) + '</em>' : '') + '</label>';
       });
+      if (opts.length > 8) html += '<button type="button" class="fc-more" data-fc-more>+' + (opts.length - 8) + '</button>';
       html += '</fieldset>';
     });
     html += '<button type="button" class="ep-btn fd-apply" data-fd-close><span class="ep-btn-t">결과 <b data-fd-count2></b> 보기</span></button>';
     panel.innerHTML = html;
   }
+  var openSets = [];
+  panel.addEventListener('click', function (ev) {
+    var b = ev.target.closest('[data-fc-more]'); if (!b) return;
+    var fs = b.closest('fieldset'); openSets.push(fs.dataset.set); fs.classList.remove('is-long'); b.remove();
+  });
   panel.addEventListener('change', function (ev) {
     var c = ev.target; if (!c.dataset.k) return;
     if (c.dataset.k === 'korea') st.korea = c.checked;
@@ -211,7 +227,7 @@
       if (s[0] === 'korea' && !sub.length && st.sort !== 'korea') return;
       var price = '';
       if (sub.length) {
-        if (s[0] === 'night') price = usd(low(sub, 'night')) + '<small>/박</small>';
+        if (s[0] === 'night') price = usd(low(sub, 'night'));
         else if (s[0] === 'date') { var first = sub.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0]; price = usd((fare(first) || first.fares[0]).amt); }
         else price = usd(low(sub));
       }
@@ -267,34 +283,43 @@
   });
 
   // ── 결과 카드 ──
+  var IC = {
+    cal: '<path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/>',
+    pin: '<path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    flight: '<path d="M10.5 13.5 3 11l1.5-1.5 8 .5 4-4a1.8 1.8 0 0 1 2.5 2.5l-4 4 .5 8L14 22l-2.5-7.5z"/>',
+    hotel: '<path d="M3 20V6 M3 14h18v6 M21 14v-2a3 3 0 0 0-3-3h-7v5 M7 11.5a1.5 1.5 0 1 0 0-.01"/>',
+    tip: '<circle cx="12" cy="12" r="8"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.6 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1 0-2-.5-2.5-1.5 M12 6.5v1.5 M12 16v1.5"/>',
+    guide: '<circle cx="12" cy="7" r="3"/><path d="M5 21a7 7 0 0 1 14 0"/>',
+    tax: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6"/>',
+    tour: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    visa: '<path d="M6 3h12v18H6z"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/>',
+    insurance: '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6 M12 7.5v.01"/>',
+    go: '<path d="M9 5l7 7-7 7"/>'
+  };
+  function ic(k, s) { return '<svg class="ic" viewBox="0 0 24 24" width="' + (s || 16) + '" height="' + (s || 16) + '" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (IC[k] || '') + '</svg>'; }
   function card(r) {
     var f = fare(r) || r.fares[0], d = new Date(r.date + 'T00:00:00'), n = r.nights || 1;
-    var night = f.amt / n, total = f.amt + (r.tip || 0) * n;
-    var photo = r.photo ? '<span class="fd-ph"><img src="' + r.photo + '" alt="' + esc(r.ship) + '" width="480" height="320" loading="lazy" decoding="async"></span>'
-      : '<span class="fd-ph fd-ph-none" aria-hidden="true"><svg viewBox="0 0 48 32" width="40" height="27"><path d="M6 20h36l-5 8H11z M12 20v-6h22v6 M17 14v-4h12v4 M22 10V6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></span>';
-    var route = r.route.map(esc).join('<span class="fd-ar" aria-hidden="true"> → </span>');
     var li = el('li', 'fd-row');
     var best = r.sel && r.sel.length ? cheapest(r) : null, go = data.sellerLinks && best && best.u ? best.u : '';
     var href = go || r.url || (data.alert || '/find'), ext = !!go || (!r.url && !!data.alert);
-    var goLabel = go ? '선택하기' : (r.url ? '자세히' : 'DM으로 물어보기');
+    var goLabel = go ? '선택' : (r.url ? '자세히' : '문의');
     var lineKrw = r.rate ? f.amt * r.rate : null;
     var krwBest = best && best.cur === 'KRW' && !best.pkg && !st.cabin.length && lineKrw && best.krw < lineKrw ? best : null;
-    li.innerHTML = '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + photo +
-      '<span class="fd-m"><b class="fd-ship">' + esc(r.ship) + '</b><small class="fd-line">' + esc(r.line) + '</small>' +
-      '<span class="fd-when"><b>' + (d.getMonth() + 1) + '.' + d.getDate() + ' (' + WEEK[(d.getDay() + 6) % 7] + ')</b> ' + esc(r.port) + ' 출발 · ' + r.nights + '박</span>' +
-      '<span class="fd-route">' + route + '</span>' +
-      selBadge(r) + '</span>' +
-      (krwBest ? '<span class="fd-p"><span class="fd-pn"><b>' + wonShort(krwBest.amt / n) + '</b><small>하룻밤</small></span>' +
-        '<span class="fd-pt">1인 ' + wonShort(krwBest.amt) + (isFrom(r, krwBest) ? '~' : '') + ' · ' + r.nights + '박</span>' +
-        (st.pax !== 1 ? '<span class="fd-pt">' + st.pax + '명 ' + wonShort(krwBest.amt * st.pax) + '</span>' : '') +
-        '<span class="fd-cab">' + esc([krwBest.n, krwBest.inc.map(function (k) { return INC[k] || k; }).join(' · ')].filter(Boolean).join(' · ')) + '</span>' :
-      '<span class="fd-p"><span class="fd-pn"><b>' + usd(night) + '</b><small>하룻밤</small></span>' +
-      '<span class="fd-pt">1인 ' + usd(f.amt) + (f.from ? '~' : '') + ' · ' + r.nights + '박' + (r.rate ? ' <small>' + won(f.amt, r.rate) + '</small>' : '') + '</span>' +
-      (st.pax !== 1 ? '<span class="fd-pt">' + st.pax + '명 ' + usd(f.amt * st.pax) + '</span>' : '') +
-      (r.tip ? '<span class="fd-pt">팁 포함 1인 약 ' + usd(total) + '</span>' : '') +
-      '<span class="fd-cab">' + esc([f.cabin_ko || CABIN[f.cabin] || '', cond(f)].filter(Boolean).join(' · ')) + (old(r.checked) ? ' · ' + kday(r.checked) + ' 확인' : '') + '</span>') +
-      '<span class="fd-go">' + goLabel + '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a>';
-    if (r.sel && (r.sel.length > 1 || (r.sel.length && r.url && go))) li.appendChild(sellerOptions(r));
+    var big = krwBest ? wonShort(krwBest.amt / n) : usd(f.amt / n);
+    var per = krwBest ? wonShort(krwBest.amt) + (isFrom(r, krwBest) ? '~' : '') : usd(f.amt) + (f.from ? '~' : '');
+    var photo = r.photo ? '<img src="' + r.photo + '" alt="" width="480" height="320" loading="lazy" decoding="async">'
+      : '<span class="fd-ph-none" aria-hidden="true"><svg viewBox="0 0 48 32" width="56" height="37"><path d="M6 20h36l-5 8H11z M12 20v-6h22v6 M17 14v-4h12v4 M22 10V6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></span>';
+    var nsel = r.sel && r.sel.length > 1 ? r.sel.length : (r.sellers > 1 ? r.sellers : 0);
+    li.innerHTML = '<a class="fd-card" href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+      '<span class="fd-ph">' + photo + '<span class="fd-tag"><b>' + big + '</b><small>/박</small><span>1인 ' + per + '</span></span>' +
+      (nsel ? '<span class="fd-cnt">' + nsel + '곳 비교</span>' : '') + '</span>' +
+      '<span class="fd-m"><b class="fd-ship">' + esc(r.ship) + '</b>' +
+      '<span class="fd-when">' + ic('cal', 14) + (d.getMonth() + 1) + '.' + d.getDate() + ' ' + WEEK[(d.getDay() + 6) % 7] + '<i></i>' + ic('moon', 14) + r.nights + '박<i></i>' + ic('pin', 14) + esc(r.port) + '</span>' +
+      '<span class="fd-by">' + esc(best ? best.n : r.line) + (krwBest ? '' : (st.pax !== 1 ? ' · ' + st.pax + '명 ' + usd(f.amt * st.pax) : '')) + '</span></span>' +
+      '<span class="fd-go">' + goLabel + ic('go', 16) + '</span></a>';
+    li.appendChild(sellerOptions(r, f));
     return li;
   }
   // ── 판매처 비교(예약 옵션 N개): 배만 / 패키지를 나눠 원화 기준으로 싼 순 ──
@@ -312,27 +337,29 @@
       ' · ' + esc(c.n) + (mixed ? ' · ' + (c.pkg ? '패키지 기준' : '배만 기준') : '') + '</span>';
   }
   function when(at) { if (!at) return ''; var t = at.length > 10 ? ' ' + at.slice(11, 16) : ''; return kday(at) + t + ' 확인'; }
-  function sellerOptions(r) {
-    var box = el('details', 'fd-opt'), groups = [['배만', r.sel.filter(function (x) { return !x.pkg; }).sort(byKrw)], ['패키지(항공·숙박 포함)', r.sel.filter(function (x) { return x.pkg; }).sort(byKrw)]];
-    var sig = r.sel.map(function (x) { return x.inc.slice().sort().join(','); }), mixed = sig.some(function (s) { return s !== sig[0]; });
-    var html = '<summary>예약 옵션 ' + r.sel.length + '개 <small>판매처별 가격</small></summary>' +
-      (mixed ? '<p class="fd-opt-n">포함 내역이 달라 단순 비교는 아니에요</p>' : '');
-    groups.forEach(function (g) {
+  function sellerOptions(r, f) {
+    var sel = r.sel || [], box = el('details', 'fd-opt');
+    var groups = [['배만', sel.filter(function (x) { return !x.pkg; }).sort(byKrw)], ['패키지', sel.filter(function (x) { return x.pkg; }).sort(byKrw)]];
+    var sig = sel.map(function (x) { return x.inc.slice().sort().join(','); }), mixed = sig.some(function (s) { return s !== sig[0]; });
+    var tipTotal = r.tip ? f.amt + r.tip * (r.nights || 1) : 0;
+    var html = '<summary>' + (sel.length > 1 ? '예약 옵션 ' + sel.length + '개' : '요금 조건') + '</summary>' +
+      '<p class="fd-opt-c">' + [f.cabin_ko || CABIN[f.cabin] || '', cond(f), r.tip ? '팁 포함 1인 약 ' + usd(tipTotal) : '', r.rate ? '1인 ' + won(f.amt, r.rate) : '', when(r.checked)].filter(Boolean).map(esc).join(' · ') + '</p>' +
+      (mixed ? '<p class="fd-opt-n">' + ic('info', 14) + '포함 내역이 달라 단순 비교 아님</p>' : '');
+    if (sel.length > 1) groups.forEach(function (g) {
       if (!g[1].length) return;
-      html += '<p class="fd-opt-h">' + g[0] + '</p><ul>' + g[1].map(function (x, i) {
-        var go = data.sellerLinks && x.u ? '<a class="fd-opt-b" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택하기</a>'
+      html += (groups[1][1].length ? '<p class="fd-opt-h">' + g[0] + '</p>' : '') + '<ul>' + g[1].map(function (x, i) {
+        var go = data.sellerLinks && x.u ? '<a class="fd-opt-b" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택</a>'
           : (data.alert ? '<a class="fd-opt-b" href="' + esc(data.alert) + '" target="_blank" rel="noopener noreferrer">문의</a>' : '');
-        return '<li' + (i === 0 ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + esc(x.n) + '</b>' + (x.prod ? '<small>' + esc(x.prod) + '</small>' : '') +
-          '<span class="fd-opt-i">' + x.inc.map(function (k) { return '<i>' + (INC[k] || k) + '</i>'; }).join('') + '</span></span>' +
-          '<span class="fd-opt-p"><b>' + money(x) + (isFrom(r, x) ? '부터' : '') + '</b>' + (x.cur !== 'KRW' && x.krw ? '<small>약 ' + wonShort(x.krw) + '</small>' : '') +
-          '<small>' + (x.per ? esc(x.per) + ' · ' : '') + when(x.at || r.checked) + '</small></span>' + go + '</li>';
+        return '<li' + (i === 0 ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + esc(x.n) + '</b>' +
+          '<span class="fd-opt-i">' + x.inc.map(function (k) { return '<i title="' + (INC[k] || k) + '">' + ic(k, 14) + '<span>' + (INC[k] || k).replace(' 포함', '') + '</span></i>'; }).join('') + '</span></span>' +
+          '<span class="fd-opt-p"><b>' + money(x) + (isFrom(r, x) ? '~' : '') + '</b>' + (x.cur !== 'KRW' && x.krw ? '<small>약 ' + wonShort(x.krw) + '</small>' : '') + '</span>' + go + '</li>';
       }).join('') + '</ul>';
     });
-    if (r.sel.some(function (x) { return x.cur !== 'KRW'; }) && data.fx && data.fx.usd) html += '<p class="fd-opt-f">원화는 1달러 ' + Math.round(data.fx.usd).toLocaleString('ko-KR') + '원(' + kday(data.fx.date) + ' 기준)으로 계산한 약값이에요</p>';
-    if (r.url) html += '<p class="fd-opt-f"><a href="' + esc(r.url) + '">이 일정 정리 보기 →</a></p>';
+    if (r.url && (go0(r) || sel.length > 1)) html += '<a class="fd-opt-l" href="' + esc(r.url) + '">이 일정 정리 ' + ic('go', 14) + '</a>';
     box.innerHTML = html;
     return box;
   }
+  function go0(r) { var b = r.sel && r.sel.length ? cheapest(r) : null; return data.sellerLinks && b && b.u; }
   function alertCard() {
     var li = el('li', 'fd-alert');
     li.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>' +
@@ -367,9 +394,10 @@
       if (i === 2 && data.alert) list.appendChild(alertCard());
     });
     document.querySelector('[data-fd-more]').hidden = sorted.length <= st.shown;
-    document.querySelector('[data-fd-count]').textContent = sorted.length + '개 일정' + (sorted.length !== rows.length ? ' / 전체 ' + rows.length + '개' : '');
+    document.querySelector('[data-fd-count]').textContent = sorted.length + '개' + (sorted.length !== rows.length ? ' / ' + rows.length : '');
     var m = low(sorted);
-    document.querySelector('[data-fd-min]').innerHTML = m !== null ? '· 가장 싼 ' + usd(m) + ' · 하룻밤 ' + usd(low(sorted, 'night')) + '부터' : '';
+    document.querySelector('[data-fd-min]').innerHTML = m !== null ? usd(m) + '부터' : '';
+    foldSum();
     document.querySelector('.fd-none').hidden = sorted.length > 0;
     drawSort(set); drawMonths(); drawPanel(); syncInputs();
     var c2 = document.querySelector('[data-fd-count2]'); if (c2) c2.textContent = sorted.length + '개';
@@ -402,6 +430,26 @@
     });
     f.addEventListener('change', function () { take(); render(); });
   });
+
+  // 휴대폰: 검색 상자는 조건 요약 한 줄로 접어 두고 누르면 펼친다
+  var top = document.querySelector('.fd-top'), sumBtn = null;
+  if (top && top.querySelector('form.sb')) {
+    sumBtn = el('button', 'sb-sum');
+    sumBtn.type = 'button';
+    sumBtn.setAttribute('aria-expanded', 'false');
+    top.querySelector('form.sb').before(sumBtn);
+    top.classList.add('is-folded');
+    sumBtn.addEventListener('click', function () {
+      var open = top.classList.toggle('is-folded') === false;
+      sumBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    top.querySelector('form.sb').addEventListener('submit', function () { top.classList.add('is-folded'); sumBtn.setAttribute('aria-expanded', 'false'); });
+  }
+  function foldSum() {
+    if (!sumBtn) return;
+    var parts = [st.port[0] || '어디서든', st.region[0] || '어디든', st.month[0] ? (+st.month[0].slice(5)) + '월' : '언제든', st.pax + '명'];
+    sumBtn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>' + parts.map(esc).join('<i></i>') + '</span>';
+  }
 
   // 휴대폰: 필터는 아래에서 올라오는 시트
   var scrim = document.querySelector('.fd-scrim'), opener = document.querySelector('[data-fd-open]');

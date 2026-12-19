@@ -1191,7 +1191,7 @@ class Site:
             blocks.append(self.hub_block("처음이라면", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", more, "가이드 전체 보기" if more else ""))
         if self.episodes:   # 맨 아래도 행동 하나로 끝낸다
             blocks.append(self.hub_block("어느 배가 언제 떠나는지 한곳에",
-                '<div class="home-close"><p>날짜·항구·1인 요금·붙는 돈까지 배마다 정리했어요</p>'
+                '<div class="home-close">'
                 '<a class="ep-btn" href="/v"><span class="ep-btn-t">크루즈 일정 보기</span></a></div>'))
         names = {"youtube": "유튜브", "instagram": "인스타그램", "threads": "스레드"}
         channels = [(names[k], v) for k, v in (cfg.get("channels") or {}).items() if k in names and is_web_url(v)]

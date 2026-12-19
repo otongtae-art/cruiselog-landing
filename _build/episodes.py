@@ -983,7 +983,7 @@ def home_hero(site, tagline, kakao=""):
         '        <picture class="hh-bg"><img src="/assets/media/hero-cruise-poster.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>\n'
         '        <div class="hh-in container">\n'
         f'          <div class="hh-copy"><h1>{tagline}</h1>\n'
-        '          <p>출발 항구와 달만 고르면 1인 요금, 하룻밤 요금 순으로 비교해 드려요</p>\n'
+
         f'          {search_box(all_sailings(site))}'
         f'{kakao}<p class="hh-upd" data-fd-updated></p></div>\n'
         f'          {ticket}\n'
@@ -1006,7 +1006,7 @@ def home_blocks(site, hub_block):
         out.append(hub_block("다가오는 출발", cards(nxt[:6]), "/v", "전체 보기"))
     used = [tp for tp in TOPICS if any(x["_topic"]["key"] == tp["key"] for x in site.episodes)]
     rows = "".join(
-        f'<li><a href="/topic/{tp["key"]}"><b>{e(tp["name"])}</b><span>{e(tp["desc"])}</span>'
+        f'<li><a href="/topic/{tp["key"]}" title="{e(tp["desc"])}"><b>{e(tp["name"])}</b>'
         f'<em>{sum(1 for x in site.episodes if x["_topic"]["key"] == tp["key"])}편</em>{CHEVRON}</a></li>' for tp in used)
     out.append(hub_block("주제로 찾기", f'<ul class="topic-index">{rows}</ul>'))
     return out
@@ -1390,7 +1390,7 @@ def region_cards(rows):
         shot = next((x for x in rs if x["photo"] and x["photo"] not in used), None) or next((x for x in rs if x["photo"]), None)
         if shot:
             used.add(shot["photo"])
-        img = (f'<img src="{shot["photo"].replace("-s.webp", ".webp")}" alt="" width="1200" height="800" loading="lazy" decoding="async">'
+        img = (f'<img src="{shot["photo"].replace("-s.webp", ".webp")}" alt="" width="1200" height="800" loading="eager" decoding="async">'
                if shot else f'<span class="rc-none" aria-hidden="true">{SHIP_ICON}</span>')
         styles = sorted({st for x in rs for st in row_styles(x)})
         out.append(
@@ -1446,18 +1446,18 @@ def render_find(site):
         f'      {search_box(rows)}\n'
         '    </div></section>\n'
         '    <section class="fd-body"><div class="container">\n'
-        '      <div class="fd-dates"><div class="fd-dh"><h2>출발 달</h2><p>달마다 1인 최저 요금이에요</p></div>'
+        '      <div class="fd-dates"><div class="fd-dh"><h2>출발 달</h2></div>'
         f'<div class="fd-months" role="group" aria-label="출발 달">{month_cards(rows)}</div>'
         '<div class="fd-cal" data-fd-cal hidden></div></div>\n'
         '      <div class="fd-layout"><aside class="fd-filter" id="fd-filter" aria-label="필터"></aside><div class="fd-res">\n'
-        f'        <p class="fd-sum" aria-live="polite"><b data-fd-count>{len(rows)}개 일정</b> <span data-fd-min>· 가장 싼 {_usd(first[0]["fares"][0]["amt"])}</span></p>\n'
+        f'        <p class="fd-sum" aria-live="polite"><b data-fd-count>{len(rows)}개</b> <span data-fd-min>{_usd(first[0]["fares"][0]["amt"])}부터</span></p>\n'
         '        <div class="fd-bar"><div class="fd-sort" role="tablist" aria-label="정렬"></div>'
         '<button type="button" class="fd-open" data-fd-open aria-controls="fd-filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
         '<path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>필터<em data-fd-n></em></button></div>\n'
         f'        <ol class="fd-list" data-fd-list>{"".join(find_row(r) for r in first)}</ol>\n'
         '        <button type="button" class="ep-btn ghost fd-more" data-fd-more hidden><span class="ep-btn-t">일정 더 보기</span></button>\n'
         '        <div class="fd-none" hidden><p>고른 조건에 맞는 일정이 없어요.</p><button type="button" class="ep-btn" data-fd-reset><span class="ep-btn-t">조건 지우고 모두 보기</span></button></div>\n'
-        f'        <p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(checked)}</b> · 2인 1실 기준 1인 요금이고, 인원을 바꾸면 1인 요금 × 인원으로 계산해요.</p>\n'
+        f'        <p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(checked)}</b></p>\n'
         '      </div></div>\n'
         '      <section class="fd-any"><div class="fd-dh"><h2>어디든지 크루즈</h2><a href="/find/anywhere">지역 모두 보기</a></div>'
         f'<ul class="rc-grid" data-live-rc>{region_cards(rows)}</ul></section>\n'
@@ -1473,12 +1473,12 @@ def render_find(site):
     any_main = (
         '    <section class="fd-top"><div class="container">\n'
         '      <h1>어디든지 크루즈</h1>\n'
-        '      <p class="fd-lead">가고 싶은 곳이 아직 없다면, 지역마다 가장 싼 요금부터 보세요</p>\n'
+
         '    </div></section>\n'
         '    <section class="fd-body"><div class="container">\n'
         f'      <div class="st-row" role="group" aria-label="여행 스타일">{pills}</div>\n'
         f'      <ul class="rc-grid rc-grid-lg" data-rc data-live-rc>{region_cards(rows)}</ul>\n'
-        '      <div class="fd-dh"><h2>출발 달</h2><p>달마다 1인 최저 요금이에요</p></div>'
+        '      <div class="fd-dh"><h2>출발 달</h2></div>'
         f'<div class="fd-months" data-live-months>{month_cards(rows, link=True)}</div>\n'
         f'      <p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(max(r["checked"] for r in rows if r["checked"]))}</b></p>\n'
         '    </div></section>\n'
