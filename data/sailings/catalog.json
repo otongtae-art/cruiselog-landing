@@ -15,7 +15,7 @@
 "아도라 크루즈": 209,
 "아자마라": 2,
 "익스플로라 저니": 45,
-"카니발 크루즈": 299,
+"카니발 크루즈": 296,
 "팬스타": 89,
 "프린세스 크루즈": 157,
 "홀랜드 아메리카": 30
@@ -29,36 +29,36 @@
 "알래스카": 572,
 "일본": 417,
 "지중해": 348,
-"카리브": 1392,
+"카리브": 1389,
 "캐나다·뉴잉글랜드": 25,
 "하와이": 4,
 "한국 출발": 121,
 "호주·뉴질랜드": 156
 },
-"count": 4378,
+"count": 4375,
 "fails": [
 "princess: 매일 수집 결과가 없거나 3일 넘게 안 바뀜 — 지난 목록 유지"
 ],
-"generated_at": "2026-12-20T17:35:37.010Z",
+"generated_at": "2026-12-21T01:18:34.106Z",
 "kind": "catalog",
 "korea_departures": 121,
 "notes": [
-"cel: 사이트맵 1040, 이번에 연 것 70, 읽은 일정 69, 오류 0",
-"rci: 사이트맵 1799, 이번에 연 것 185, 읽은 일정 185, 오류 0",
-"참좋은여행: 상품 34, 오늘 요청 210, 오늘 받은 출발 526, 저장된 출발 565",
+"cel: 사이트맵 1040, 이번에 연 것 0, 읽은 일정 0, 오류 0",
+"rci: 사이트맵 1799, 이번에 연 것 0, 읽은 일정 0, 오류 0",
+"참좋은여행: 상품 34, 오늘 요청 53, 오늘 받은 출발 39, 저장된 출발 565",
 "하나투어: 출발일 있는 카드 5",
 "교원투어: 상품 1, 출발 3",
-"온라인투어: 상품 89, 오늘 출발일 요청 89, 받은 출발 666, 저장된 출발 666",
-"트립닷컴: 쪽 98, 항로 977, 출발일 가격 4320",
+"온라인투어: 상품 88, 오늘 출발일 요청 0, 받은 출발 0, 저장된 출발 665",
+"트립닷컴: 오늘 이미 받음(출발일 가격 4355)",
 "롯데관광: 행사 35",
 "상세 페이지에서 배 이름 찾기: 오늘 20곳 열어 0곳 찾음",
 "트립닷컴 판매가: 출발일 가격 4355, 선사 일정에 붙은 것 362, 새 한국·아시아 일정 1212",
-"여행사 판매가: 상품 출발 1265, 선사 일정에 붙은 것 160, 여행사 단독 일정 94",
+"여행사 판매가: 상품 출발 1264, 선사 일정에 붙은 것 159, 여행사 단독 일정 94",
 "배 이름을 못 찾은 여행사 단독 상품 3개: [부산출도착] 부산/후쿠오카/상하이 크루즈 6일 #아도라 / [부산출도착] 부산/하코다테/아모모리 크루즈 6일 #아도라 / [부산출발] 부산/나가사키/고베/도쿄 크루즈 6일 #로얄캐리비안",
 "배 이름 맞춤 1212편: Msc Bellissima → MSC 벨리시마(43), Le Soléal → 르 솔레알(14), Silver Muse → 실버 뮤즈(36), Celebrity Millennium → 셀러브리티 밀레니엄(2), Voyager of the Seas → 보이저 오브 더 시즈(1), Navigator of the Seas → 네비게이터 오브 더 시즈(27), Quantum of the Seas → 퀀텀 오브 더 시즈(14), Spectrum of the Seas → 스펙트럼 오브 더 시즈(8), Disney Adventure → 디즈니 어드벤처(107), Genting Dream → 겐팅 드림(230), Adora Magic City → 아도라 매직 시티(90), Norwegian Jade → 노르웨이지안 제이드(27), Mediterranea → 아도라 메디테라니아(42), Seabourn Encore → 시본 앙코르(34), Adora Flora City → 아도라 플로라 시티(75), Star Navigator → 스타 내비게이터(85), Star Voyager → 스타 보이저(18), Century Legend → 센추리 레전드(10), Diamond Princess → 다이아몬드 프린세스(78), Sapphire Princess → 사파이어 프린세스(72), Silver Dawn → 실버 던(1), Mitsui Ocean Sakura → 미쓰이 오션 사쿠라(61), Westerdam → 웨스터담(2), Silver Moon → 실버 문(21), MITSUI OCEAN FUJI  → 미쓰이 오션 후지(7), Azamara Quest → 아자마라 퀘스트(2), Silver Cloud → 실버 클라우드(2), Noordam → 누르담(27), EXPLORA III → 익스플로라 III(45), Grand Princess → 그랜드 프린세스(4), Coral Princess → 코럴 프린세스(3), Volendam → 볼렌담(1), PAUL GAUGUIN → 폴 고갱(1), Norwegian Spirit → 노르웨이지안 스피릿(1), LE JACQUES CARTIER → 르 자크 카르티에(4), MSC Orchestra → MSC 오케스트라(17)",
 "한글 표에 없는 항구 4개(원문 그대로): Gdansk (Gdynia), Klaipeda, Ronne, Prins Christian Sund",
 "한국 출발인데 배 사진이 없는 배(항구 사진으로 대신, 자유 라이선스 사진 없음): 팬스타 크루즈 미라클, (배 이름 없음)",
-"사진: 오늘 찾아본 것 0(배 새로 0, 항구 새로 0), 사진 있는 일정 3669/4378"
+"사진: 오늘 찾아본 것 0(배 새로 0, 항구 새로 0), 사진 있는 일정 3666/4375"
 ],
 "sailings": [
 {
@@ -17492,7 +17492,7 @@
 },
 {
 "arrive_date": "2027-01-30",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-01-26",
 "disembark_port": "부산",
 "embark_port": "부산",
@@ -17551,7 +17551,7 @@
 {
 "amount": 369,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "ick",
 "kind": "cruise_only",
@@ -19262,7 +19262,7 @@
 },
 {
 "arrive_date": "2027-02-04",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-01-30",
 "disembark_port": "부산",
 "embark_port": "부산",
@@ -19323,7 +19323,7 @@
 {
 "amount": 539,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "ick",
 "kind": "cruise_only",
@@ -21955,7 +21955,7 @@
 },
 {
 "arrive_date": "2027-02-08",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-02-04",
 "disembark_port": "부산",
 "embark_port": "부산",
@@ -22011,7 +22011,7 @@
 {
 "amount": 419,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "ick",
 "kind": "cruise_only",
@@ -24084,7 +24084,7 @@
 },
 {
 "arrive_date": "2027-02-13",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-02-08",
 "disembark_port": "부산",
 "embark_port": "부산",
@@ -24145,7 +24145,7 @@
 {
 "amount": 539,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "ick",
 "kind": "cruise_only",
@@ -26119,7 +26119,7 @@
 },
 {
 "arrive_date": "2027-02-17",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-02-13",
 "disembark_port": "부산",
 "embark_port": "부산",
@@ -26178,7 +26178,7 @@
 {
 "amount": 369,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "ick",
 "kind": "cruise_only",
@@ -28375,7 +28375,7 @@
 },
 {
 "arrive_date": "2027-02-22",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-02-17",
 "disembark_port": "부산",
 "embark_port": "부산",
@@ -28436,7 +28436,7 @@
 {
 "amount": 539,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "ick",
 "kind": "cruise_only",
@@ -30371,7 +30371,7 @@
 },
 {
 "arrive_date": "2027-02-26",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-02-22",
 "disembark_port": "부산",
 "embark_port": "부산",
@@ -30430,7 +30430,7 @@
 {
 "amount": 369,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "ick",
 "kind": "cruise_only",
@@ -31834,7 +31834,7 @@
 },
 {
 "arrive_date": "2027-03-03",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-02-26",
 "disembark_port": "부산",
 "embark_port": "부산",
@@ -31895,7 +31895,7 @@
 {
 "amount": 539,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "ick",
 "kind": "cruise_only",
@@ -43072,345 +43072,6 @@
 "tip_per_day": null
 },
 {
-"arrive_date": "2027-03-25",
-"checked_at": "2026-12-20",
-"depart_date": "2027-03-20",
-"disembark_port": "탬파",
-"embark_port": "탬파",
-"fares": [
-{
-"amount": 471,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 571,
-"cabin": "오션뷰",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1031,
-"cabin": "발코니",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1071,
-"cabin": "스위트",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-}
-],
-"id": "carnival-bad-pa-2027-03-20",
-"korea_departure": false,
-"korea_ports": [],
-"line": "카니발 크루즈",
-"lowest": {
-"amount": 471,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"per": "1인",
-"tax_included": false
-},
-"nights": 5,
-"per_night": 94.2,
-"photo": {
-"article_url": "https://en.wikipedia.org/wiki/Carnival_Paradise",
-"author": "Crew Center",
-"kind": "ship",
-"license": "CC BY 4.0",
-"license_url": "https://creativecommons.org/licenses/by/4.0",
-"original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/Carnival_Paradise_in_Carnival_Cruise_Line%27s_new_livery.jpg",
-"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Paradise_in_Carnival_Cruise_Line's_new_livery.jpg",
-"subject": "Carnival Paradise",
-"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Carnival_Paradise_in_Carnival_Cruise_Line%27s_new_livery.jpg/1280px-Carnival_Paradise_in_Carnival_Cruise_Line%27s_new_livery.jpg"
-},
-"ports": [
-"셀러브레이션 키",
-"나소"
-],
-"region": "카리브",
-"route": [
-"탬파",
-"셀러브레이션 키",
-"나소",
-"탬파"
-],
-"seller_count": 1,
-"sellers": [
-{
-"amount": 471,
-"cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
-"currency": "USD",
-"id": "carnival",
-"kind": "cruise_only",
-"name": "카니발 크루즈",
-"per": "1인",
-"price_kind": "from",
-"seller_type": "cruise_line",
-"tax_included": false,
-"url": "https://www.carnival.com/itinerary/5-day-the-bahamas-cruise/tampa/paradise/5-days/bad?itinportcode=TPA&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=03202027&numGuests=2"
-}
-],
-"ship": "카니발 파라다이스",
-"ship_en": "Carnival Paradise",
-"source": "carnival",
-"src_url": "https://www.carnival.com/itinerary/5-day-the-bahamas-cruise/tampa/paradise/5-days/bad?itinportcode=TPA&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=03202027&numGuests=2",
-"tip_per_day": {
-"amount": 17,
-"basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
-"currency": "USD"
-}
-},
-{
-"arrive_date": "2027-03-27",
-"checked_at": "2026-12-20",
-"depart_date": "2027-03-20",
-"disembark_port": "갤버스턴",
-"embark_port": "갤버스턴",
-"fares": [
-{
-"amount": 818,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1028,
-"cabin": "오션뷰",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1288,
-"cabin": "발코니",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 2618,
-"cabin": "스위트",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-}
-],
-"id": "carnival-cwc-dr-2027-03-20",
-"korea_departure": false,
-"korea_ports": [],
-"line": "카니발 크루즈",
-"lowest": {
-"amount": 818,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"per": "1인",
-"tax_included": false
-},
-"nights": 7,
-"per_night": 116.86,
-"photo": {
-"article_url": "https://en.wikipedia.org/wiki/Carnival_Dream",
-"author": "Larry D. Moore",
-"kind": "ship",
-"license": "CC BY 4.0",
-"license_url": "https://creativecommons.org/licenses/by/4.0",
-"original_url": "https://upload.wikimedia.org/wikipedia/commons/4/49/Carnival_Dream_Key_West_2022.jpg",
-"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Dream_Key_West_2022.jpg",
-"subject": "Carnival Dream",
-"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Carnival_Dream_Key_West_2022.jpg/1280px-Carnival_Dream_Key_West_2022.jpg"
-},
-"ports": [
-"몬테고베이",
-"그랜드케이맨",
-"코수멜"
-],
-"region": "카리브",
-"route": [
-"갤버스턴",
-"몬테고베이",
-"그랜드케이맨",
-"코수멜",
-"갤버스턴"
-],
-"seller_count": 1,
-"sellers": [
-{
-"amount": 818,
-"cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
-"currency": "USD",
-"id": "carnival",
-"kind": "cruise_only",
-"name": "카니발 크루즈",
-"per": "1인",
-"price_kind": "from",
-"seller_type": "cruise_line",
-"tax_included": false,
-"url": "https://www.carnival.com/itinerary/7-day-western-caribbean-cruise/galveston/dream/7-days/cwc?itinportcode=GAL&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=03202027&numGuests=2"
-}
-],
-"ship": "카니발 드림",
-"ship_en": "Carnival Dream",
-"source": "carnival",
-"src_url": "https://www.carnival.com/itinerary/7-day-western-caribbean-cruise/galveston/dream/7-days/cwc?itinportcode=GAL&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=03202027&numGuests=2",
-"tip_per_day": {
-"amount": 17,
-"basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
-"currency": "USD"
-}
-},
-{
-"arrive_date": "2027-03-29",
-"checked_at": "2026-12-20",
-"depart_date": "2027-03-20",
-"disembark_port": "모빌",
-"embark_port": "모빌",
-"fares": [
-{
-"amount": 822,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1077,
-"cabin": "오션뷰",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1302,
-"cabin": "발코니",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 2422,
-"cabin": "스위트",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-}
-],
-"id": "carnival-jw1-sp-2027-03-20",
-"korea_departure": false,
-"korea_ports": [],
-"line": "카니발 크루즈",
-"lowest": {
-"amount": 822,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"per": "1인",
-"tax_included": false
-},
-"nights": 9,
-"per_night": 91.33,
-"photo": {
-"article_url": "https://en.wikipedia.org/wiki/Carnival_Spirit",
-"author": "Jack Adamenko",
-"kind": "ship",
-"license": "CC BY 4.0",
-"license_url": "https://creativecommons.org/licenses/by/4.0",
-"original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Carnival_Spirit_%28ship%2C_2001%29_in_Ogden_Point%2C_Canada_%28May_2025%29.jpg",
-"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Spirit_(ship%2C_2001)_in_Ogden_Point%2C_Canada_(May_2025).jpg",
-"subject": "Carnival Spirit",
-"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Carnival_Spirit_%28ship%2C_2001%29_in_Ogden_Point%2C_Canada_%28May_2025%29.jpg/1280px-Carnival_Spirit_%28ship%2C_2001%29_in_Ogden_Point%2C_Canada_%28May_2025%29.jpg"
-},
-"ports": [
-"코수멜",
-"이슬라 트로피칼레",
-"그랜드케이맨",
-"몬테고베이"
-],
-"region": "카리브",
-"route": [
-"모빌",
-"코수멜",
-"이슬라 트로피칼레",
-"그랜드케이맨",
-"몬테고베이",
-"모빌"
-],
-"seller_count": 1,
-"sellers": [
-{
-"amount": 822,
-"cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
-"currency": "USD",
-"id": "carnival",
-"kind": "cruise_only",
-"name": "카니발 크루즈",
-"per": "1인",
-"price_kind": "from",
-"seller_type": "cruise_line",
-"tax_included": false,
-"url": "https://www.carnival.com/itinerary/9-day-western-caribbean-cruise/mobile/spirit/9-days/jw1?itinportcode=MOB&military=N&senior=N&pastGuest=N&evsel=J&hideSailingEvents=true&locality=1&currency=USD&sailDate=03202027&numGuests=2"
-}
-],
-"ship": "카니발 스피릿",
-"ship_en": "Carnival Spirit",
-"source": "carnival",
-"src_url": "https://www.carnival.com/itinerary/9-day-western-caribbean-cruise/mobile/spirit/9-days/jw1?itinportcode=MOB&military=N&senior=N&pastGuest=N&evsel=J&hideSailingEvents=true&locality=1&currency=USD&sailDate=03202027&numGuests=2",
-"tip_per_day": {
-"amount": 17,
-"basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
-"currency": "USD"
-}
-},
-{
 "arrive_date": "2027-03-27",
 "checked_at": "2026-12-19",
 "depart_date": "2027-03-20",
@@ -44068,7 +43729,7 @@
 },
 {
 "arrive_date": "2027-03-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-21",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -44163,7 +43824,7 @@
 {
 "amount": 735,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -44182,13 +43843,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-03-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-21",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -44283,7 +43944,7 @@
 {
 "amount": 624,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -44302,7 +43963,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -44866,7 +44527,7 @@
 },
 {
 "arrive_date": "2027-03-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-22",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -44952,7 +44613,7 @@
 {
 "amount": 362,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -44971,13 +44632,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-03-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-22",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -45063,7 +44724,7 @@
 {
 "amount": 481,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -45082,7 +44743,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -47240,7 +46901,7 @@
 },
 {
 "arrive_date": "2027-04-01",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-27",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -47328,7 +46989,7 @@
 {
 "amount": 540,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -47347,13 +47008,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-27",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -47441,7 +47102,7 @@
 {
 "amount": 701,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -47460,7 +47121,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -48178,7 +47839,7 @@
 },
 {
 "arrive_date": "2027-04-03",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-28",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -48266,7 +47927,7 @@
 {
 "amount": 1034,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -48285,13 +47946,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-28",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -48381,7 +48042,7 @@
 {
 "amount": 841,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -48400,13 +48061,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-28",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -48496,7 +48157,7 @@
 {
 "amount": 774,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -48515,7 +48176,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -49310,7 +48971,7 @@
 },
 {
 "arrive_date": "2027-04-08",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-29",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -49400,7 +49061,7 @@
 {
 "amount": 686,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -49419,13 +49080,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-14",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-03-29",
 "disembark_port": "시애틀",
 "embark_port": "모빌",
@@ -49453,6 +49114,16 @@
 {
 "amount": 1529,
 "cabin": "발코니",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 4569,
+"cabin": "스위트",
 "currency": "USD",
 "kind": "from",
 "occupancy": "2인 1실",
@@ -49503,7 +49174,7 @@
 {
 "amount": 929,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -49522,7 +49193,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -50632,7 +50303,7 @@
 },
 {
 "arrive_date": "2027-04-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-01",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -50723,7 +50394,7 @@
 {
 "amount": 446,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -50742,13 +50413,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-06",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-01",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -50841,7 +50512,7 @@
 {
 "amount": 371,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -50860,7 +50531,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -51731,7 +51402,7 @@
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-03",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -51826,7 +51497,7 @@
 {
 "amount": 801,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -51845,13 +51516,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-03",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -51941,7 +51612,7 @@
 {
 "amount": 793,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -51960,19 +51631,19 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-03",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
 "fares": [
 {
-"amount": 515,
+"amount": 520,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -52017,14 +51688,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 515,
+"amount": 520,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 8,
-"per_night": 64.38,
+"per_night": 65,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Magic",
 "author": "Master0Garfield",
@@ -52052,9 +51723,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 515,
+"amount": 520,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -52073,13 +51744,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-03",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -52157,7 +51828,7 @@
 {
 "amount": 657,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -52176,13 +51847,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-03",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -52270,7 +51941,7 @@
 {
 "amount": 588,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -52289,13 +51960,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-03",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -52380,7 +52051,7 @@
 {
 "amount": 840,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -52399,7 +52070,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -52948,7 +52619,7 @@
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-04",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -53036,7 +52707,7 @@
 {
 "amount": 806,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -53055,13 +52726,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-04",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -53149,7 +52820,7 @@
 {
 "amount": 487,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -53168,13 +52839,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-04",
 "disembark_port": "시애틀",
 "embark_port": "탬파",
@@ -53264,7 +52935,7 @@
 {
 "amount": 1011,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -53283,7 +52954,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -53969,7 +53640,7 @@
 },
 {
 "arrive_date": "2027-04-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-05",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -54055,7 +53726,7 @@
 {
 "amount": 395,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -54074,7 +53745,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -55225,7 +54896,7 @@
 },
 {
 "arrive_date": "2027-04-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-08",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -55316,7 +54987,7 @@
 {
 "amount": 467,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -55335,7 +55006,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -56354,7 +56025,7 @@
 },
 {
 "arrive_date": "2027-04-15",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-10",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -56449,7 +56120,7 @@
 {
 "amount": 345,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -56468,13 +56139,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-10",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -56569,7 +56240,7 @@
 {
 "amount": 567,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -56588,13 +56259,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-10",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -56681,7 +56352,7 @@
 {
 "amount": 609,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -56700,13 +56371,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-10",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -56794,7 +56465,7 @@
 {
 "amount": 656,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -56813,13 +56484,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-10",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -56916,7 +56587,7 @@
 {
 "amount": 501,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -56935,7 +56606,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -57719,7 +57390,7 @@
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-11",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -57812,7 +57483,7 @@
 {
 "amount": 619,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -57831,13 +57502,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-11",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -57927,7 +57598,7 @@
 {
 "amount": 374,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -57946,13 +57617,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-11",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -58040,7 +57711,7 @@
 {
 "amount": 390,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -58059,13 +57730,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-11",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -58153,7 +57824,7 @@
 {
 "amount": 424,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -58172,7 +57843,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -59346,7 +59017,7 @@
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-12",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -59432,7 +59103,7 @@
 {
 "amount": 321,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -59451,13 +59122,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -59545,7 +59216,7 @@
 {
 "amount": 306,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -59564,13 +59235,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-12",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -59656,7 +59327,7 @@
 {
 "amount": 391,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -59675,13 +59346,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-12",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -59773,7 +59444,7 @@
 {
 "amount": 837,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -59792,7 +59463,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -60961,7 +60632,7 @@
 },
 {
 "arrive_date": "2027-04-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-15",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -61047,7 +60718,7 @@
 {
 "amount": 362,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -61066,7 +60737,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -61921,7 +61592,7 @@
 },
 {
 "arrive_date": "2027-04-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-17",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -62009,7 +61680,7 @@
 {
 "amount": 306,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -62028,13 +61699,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-17",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -62124,7 +61795,7 @@
 {
 "amount": 504,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -62143,13 +61814,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-17",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -62237,7 +61908,7 @@
 {
 "amount": 754,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -62256,7 +61927,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -62471,7 +62142,7 @@
 },
 {
 "arrive_date": "2027-04-24",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-18",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -62566,7 +62237,7 @@
 {
 "amount": 511,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -62585,13 +62256,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-18",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -62669,7 +62340,7 @@
 {
 "amount": 383,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -62688,7 +62359,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -63375,7 +63046,7 @@
 },
 {
 "arrive_date": "2027-04-24",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -63463,7 +63134,7 @@
 {
 "amount": 385,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -63482,13 +63153,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-23",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -63574,7 +63245,7 @@
 {
 "amount": 316,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -63593,7 +63264,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -64449,7 +64120,7 @@
 },
 {
 "arrive_date": "2027-04-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-20",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -64539,7 +64210,7 @@
 {
 "amount": 593,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -64558,7 +64229,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -66611,7 +66282,7 @@
 },
 {
 "arrive_date": "2027-05-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-24",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -66701,7 +66372,7 @@
 {
 "amount": 645,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -66720,7 +66391,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -67554,7 +67225,7 @@
 },
 {
 "arrive_date": "2027-05-01",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-25",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -67649,7 +67320,7 @@
 {
 "amount": 609,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -67668,13 +67339,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-25",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -67762,7 +67433,7 @@
 {
 "amount": 468,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -67781,19 +67452,19 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-04-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-25",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
 "fares": [
 {
-"amount": 335,
+"amount": 340,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -67838,14 +67509,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 335,
+"amount": 340,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 4,
-"per_night": 83.75,
+"per_night": 85,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Radiance",
 "author": "Jack Adamenko",
@@ -67861,13 +67532,6 @@
 "카탈리나섬",
 "엔세나다"
 ],
-"price_drop": {
-"currency": "USD",
-"from": 340,
-"from_date": "2026-12-19",
-"to": 335,
-"to_date": "2026-12-20"
-},
 "region": "멕시코",
 "route": [
 "롱비치(LA)",
@@ -67878,9 +67542,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 335,
+"amount": 340,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -67899,13 +67563,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-25",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -67993,7 +67657,7 @@
 {
 "amount": 515,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -68012,7 +67676,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -68964,7 +68628,7 @@
 },
 {
 "arrive_date": "2027-05-06",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-26",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -69051,7 +68715,7 @@
 {
 "amount": 831,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -69070,7 +68734,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -69912,7 +69576,7 @@
 },
 {
 "arrive_date": "2027-05-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-27",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -70002,7 +69666,7 @@
 {
 "amount": 564,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -70021,7 +69685,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -70193,7 +69857,7 @@
 },
 {
 "arrive_date": "2027-05-03",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-28",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -70286,7 +69950,7 @@
 {
 "amount": 741,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -70305,7 +69969,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -70527,7 +70191,7 @@
 },
 {
 "arrive_date": "2027-05-06",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-04-29",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -70617,7 +70281,7 @@
 {
 "amount": 564,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -70636,7 +70300,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -71458,7 +71122,7 @@
 },
 {
 "arrive_date": "2027-05-06",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-01",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -71544,7 +71208,7 @@
 {
 "amount": 773,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -71563,13 +71227,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-09",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-01",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -71659,7 +71323,7 @@
 {
 "amount": 808,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -71678,13 +71342,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-09",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-01",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -71772,7 +71436,7 @@
 {
 "amount": 578,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -71791,13 +71455,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-08",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-01",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -71882,7 +71546,7 @@
 {
 "amount": 696,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -71901,7 +71565,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -72576,7 +72240,7 @@
 },
 {
 "arrive_date": "2027-05-09",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-02",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -72664,7 +72328,7 @@
 {
 "amount": 520,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -72683,19 +72347,19 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-08",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-02",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
 "fares": [
 {
-"amount": 540,
+"amount": 500,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -72740,14 +72404,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 540,
+"amount": 500,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 6,
-"per_night": 90,
+"per_night": 83.33,
 "photo": {
 "article_url": "https://ko.wikipedia.org/wiki/%EB%A7%88%EC%9D%B4%EC%95%A0%EB%AF%B8",
 "author": "Averette",
@@ -72764,6 +72428,13 @@
 "몬테고베이",
 "그랜드케이맨"
 ],
+"price_drop": {
+"currency": "USD",
+"from": 540,
+"from_date": "2026-12-20",
+"to": 500,
+"to_date": "2026-12-21"
+},
 "region": "카리브",
 "route": [
 "마이애미",
@@ -72775,9 +72446,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 540,
+"amount": 500,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -72796,7 +72467,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -73504,7 +73175,7 @@
 },
 {
 "arrive_date": "2027-05-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-03",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -73601,7 +73272,7 @@
 {
 "amount": 948,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -73620,7 +73291,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -74864,7 +74535,7 @@
 },
 {
 "arrive_date": "2027-05-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-06",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -74948,7 +74619,7 @@
 {
 "amount": 832,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -74967,13 +74638,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-06",
 "disembark_port": "리스본",
 "embark_port": "갤버스턴",
@@ -75051,7 +74722,7 @@
 {
 "amount": 981,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -75070,7 +74741,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -76819,7 +76490,7 @@
 },
 {
 "arrive_date": "2027-05-15",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-08",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -76904,7 +76575,7 @@
 {
 "amount": 771,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -76923,13 +76594,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-08",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -77014,7 +76685,7 @@
 {
 "amount": 668,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -77033,13 +76704,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-15",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-08",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -77127,7 +76798,7 @@
 {
 "amount": 676,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -77146,7 +76817,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -77533,7 +77204,7 @@
 },
 {
 "arrive_date": "2027-05-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-09",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -77621,7 +77292,7 @@
 {
 "amount": 776,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -77640,13 +77311,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-09",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -77736,7 +77407,7 @@
 {
 "amount": 495,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -77755,7 +77426,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -78656,7 +78327,7 @@
 },
 {
 "arrive_date": "2027-05-15",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-10",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -78742,7 +78413,7 @@
 {
 "amount": 639,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -78761,13 +78432,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-14",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-10",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -78853,7 +78524,7 @@
 {
 "amount": 271,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -78872,13 +78543,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-14",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-10",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -78962,7 +78633,7 @@
 {
 "amount": 391,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -78981,7 +78652,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -80039,7 +79710,7 @@
 },
 {
 "arrive_date": "2027-05-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-13",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -80123,7 +79794,7 @@
 {
 "amount": 509,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -80142,7 +79813,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -82236,7 +81907,7 @@
 },
 {
 "arrive_date": "2027-05-23",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-15",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -82324,7 +81995,7 @@
 {
 "amount": 523,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -82343,13 +82014,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-15",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -82385,7 +82056,7 @@
 "tip_included": false
 },
 {
-"amount": 1787,
+"amount": 1747,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -82437,7 +82108,7 @@
 {
 "amount": 550,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -82456,13 +82127,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-15",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -82542,7 +82213,7 @@
 {
 "amount": 688,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -82561,13 +82232,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-15",
 "disembark_port": "도버(런던)",
 "embark_port": "노퍽",
@@ -82659,7 +82330,7 @@
 {
 "amount": 937,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -82678,7 +82349,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -83068,7 +82739,7 @@
 },
 {
 "arrive_date": "2027-05-21",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-16",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -83153,7 +82824,7 @@
 {
 "amount": 407,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -83172,13 +82843,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-16",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -83266,7 +82937,7 @@
 {
 "amount": 451,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -83285,13 +82956,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-16",
 "disembark_port": "뉴욕",
 "embark_port": "마이애미",
@@ -83378,7 +83049,7 @@
 {
 "amount": 623,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -83397,13 +83068,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-16",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -83491,7 +83162,7 @@
 {
 "amount": 326,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -83510,13 +83181,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-16",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -83600,7 +83271,7 @@
 {
 "amount": 471,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -83619,13 +83290,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-23",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-16",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -83720,7 +83391,7 @@
 {
 "amount": 534,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -83739,7 +83410,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -84203,7 +83874,7 @@
 },
 {
 "arrive_date": "2027-05-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-17",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -84300,7 +83971,7 @@
 {
 "amount": 930,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -84319,7 +83990,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -85202,7 +84873,7 @@
 },
 {
 "arrive_date": "2027-05-23",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -85278,7 +84949,7 @@
 {
 "amount": 1038,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -85297,13 +84968,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-05-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-19",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -85391,7 +85062,7 @@
 {
 "amount": 906,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -85410,7 +85081,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -85950,7 +85621,7 @@
 },
 {
 "arrive_date": "2027-05-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-20",
 "disembark_port": "도버(런던)",
 "embark_port": "리스본",
@@ -86053,7 +85724,7 @@
 {
 "amount": 936,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -86072,7 +85743,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -87731,7 +87402,7 @@
 },
 {
 "arrive_date": "2027-05-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-22",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -87826,7 +87497,7 @@
 {
 "amount": 526,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -87845,7 +87516,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -88324,7 +87995,7 @@
 },
 {
 "arrive_date": "2027-05-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-23",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -88412,7 +88083,7 @@
 {
 "amount": 702,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -88431,7 +88102,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -88810,7 +88481,7 @@
 },
 {
 "arrive_date": "2027-05-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-24",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -88898,7 +88569,7 @@
 {
 "amount": 587,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -88917,7 +88588,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -90111,7 +89782,7 @@
 },
 {
 "arrive_date": "2027-06-01",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-27",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -90194,7 +89865,7 @@
 {
 "amount": 587,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -90213,7 +89884,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -92515,7 +92186,7 @@
 },
 {
 "arrive_date": "2027-06-07",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-29",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -92616,7 +92287,7 @@
 {
 "amount": 1129,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -92635,7 +92306,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -93394,7 +93065,7 @@
 },
 {
 "arrive_date": "2027-06-06",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-30",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -93489,7 +93160,7 @@
 {
 "amount": 874,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -93508,13 +93179,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-06-09",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-30",
 "disembark_port": "바르셀로나",
 "embark_port": "도버(런던)",
@@ -93615,7 +93286,7 @@
 {
 "amount": 708,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -93634,7 +93305,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -94129,7 +93800,7 @@
 },
 {
 "arrive_date": "2027-06-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-31",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -94215,7 +93886,7 @@
 {
 "amount": 307,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -94234,13 +93905,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-06-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-05-31",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -94333,7 +94004,7 @@
 {
 "amount": 454,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -94352,7 +94023,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -97359,7 +97030,7 @@
 },
 {
 "arrive_date": "2027-06-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-06",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -97444,7 +97115,7 @@
 {
 "amount": 1066,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -97463,7 +97134,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -97860,7 +97531,7 @@
 },
 {
 "arrive_date": "2027-06-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-07",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -97948,7 +97619,7 @@
 {
 "amount": 528,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -97967,13 +97638,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-06-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-07",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -98069,7 +97740,7 @@
 {
 "amount": 1156,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -98088,7 +97759,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -99066,7 +98737,7 @@
 },
 {
 "arrive_date": "2027-06-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-09",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -99160,7 +98831,7 @@
 {
 "amount": 891,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -99179,7 +98850,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -100824,7 +100495,7 @@
 },
 {
 "arrive_date": "2027-06-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-12",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -100912,7 +100583,7 @@
 {
 "amount": 673,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -100931,13 +100602,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-06-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -101025,7 +100696,7 @@
 {
 "amount": 535,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -101044,13 +100715,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-06-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -101138,7 +100809,7 @@
 {
 "amount": 880,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -101157,7 +100828,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -103075,7 +102746,7 @@
 },
 {
 "arrive_date": "2027-06-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-17",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -103148,7 +102819,7 @@
 {
 "amount": 637,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -103167,7 +102838,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -104769,7 +104440,7 @@
 },
 {
 "arrive_date": "2027-06-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-19",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -104863,7 +104534,7 @@
 {
 "amount": 1021,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -104882,13 +104553,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-06-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-19",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -104980,7 +104651,7 @@
 {
 "amount": 731,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -104999,7 +104670,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -108574,7 +108245,7 @@
 },
 {
 "arrive_date": "2027-07-03",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-26",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -108590,7 +108261,7 @@
 "tip_included": false
 },
 {
-"amount": 1299,
+"amount": 1308,
 "cabin": "오션뷰",
 "currency": "USD",
 "kind": "from",
@@ -108662,7 +108333,7 @@
 {
 "amount": 1028,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -108681,7 +108352,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -108994,7 +108665,7 @@
 },
 {
 "arrive_date": "2027-07-07",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-27",
 "disembark_port": "로마(치비타베키아)",
 "embark_port": "바르셀로나",
@@ -109078,7 +108749,7 @@
 {
 "amount": 1138,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -109097,7 +108768,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -109572,7 +109243,7 @@
 },
 {
 "arrive_date": "2027-07-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-28",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -109658,7 +109329,7 @@
 {
 "amount": 462,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -109677,13 +109348,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-07-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-28",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -109779,7 +109450,7 @@
 {
 "amount": 1204,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -109798,7 +109469,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -110423,7 +110094,7 @@
 },
 {
 "arrive_date": "2027-07-08",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-06-30",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -110491,7 +110162,7 @@
 {
 "amount": 921,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -110510,7 +110181,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -113336,7 +113007,7 @@
 },
 {
 "arrive_date": "2027-07-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-07-05",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -113424,7 +113095,7 @@
 {
 "amount": 530,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -113443,7 +113114,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -114309,7 +113980,7 @@
 },
 {
 "arrive_date": "2027-07-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-07-07",
 "disembark_port": "바르셀로나",
 "embark_port": "로마(치비타베키아)",
@@ -114335,7 +114006,7 @@
 "tip_included": false
 },
 {
-"amount": 1876,
+"amount": 1885,
 "cabin": "발코니",
 "currency": "USD",
 "kind": "from",
@@ -114410,7 +114081,7 @@
 {
 "amount": 1180,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -114429,7 +114100,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -114723,7 +114394,7 @@
 },
 {
 "arrive_date": "2027-07-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-07-08",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -114789,7 +114460,7 @@
 {
 "amount": 923,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -114808,7 +114479,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -116393,7 +116064,7 @@
 },
 {
 "arrive_date": "2027-07-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-07-10",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -116487,7 +116158,7 @@
 {
 "amount": 1259,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -116506,7 +116177,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -120468,7 +120139,7 @@
 },
 {
 "arrive_date": "2027-07-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-07-19",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -120562,7 +120233,7 @@
 {
 "amount": 970,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -120581,7 +120252,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -121252,7 +120923,7 @@
 },
 {
 "arrive_date": "2027-07-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-07-21",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -121310,7 +120981,7 @@
 {
 "amount": 911,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -121329,7 +121000,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -123191,7 +122862,7 @@
 },
 {
 "arrive_date": "2027-07-31",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-07-24",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -123279,7 +122950,7 @@
 {
 "amount": 972,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -123298,7 +122969,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -125238,7 +124909,7 @@
 },
 {
 "arrive_date": "2027-08-03",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-07-29",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -125311,7 +124982,7 @@
 {
 "amount": 687,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -125330,7 +125001,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -127815,7 +127486,7 @@
 },
 {
 "arrive_date": "2027-08-08",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-01",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -127903,7 +127574,7 @@
 {
 "amount": 862,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -127922,13 +127593,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-08-07",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-01",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -128016,7 +127687,7 @@
 {
 "amount": 760,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -128035,7 +127706,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -129190,7 +128861,7 @@
 },
 {
 "arrive_date": "2027-08-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-03",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -129258,7 +128929,7 @@
 {
 "amount": 911,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -129277,7 +128948,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -129449,7 +129120,7 @@
 },
 {
 "arrive_date": "2027-08-14",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-04",
 "disembark_port": "바르셀로나",
 "embark_port": "로마(치비타베키아)",
@@ -129550,7 +129221,7 @@
 {
 "amount": 1020,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -129569,7 +129240,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -131626,7 +131297,7 @@
 },
 {
 "arrive_date": "2027-08-15",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-07",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -131713,7 +131384,7 @@
 {
 "amount": 1274,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -131732,7 +131403,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -133521,7 +133192,7 @@
 },
 {
 "arrive_date": "2027-08-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-11",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -133537,7 +133208,7 @@
 "tip_included": false
 },
 {
-"amount": 1146,
+"amount": 1186,
 "cabin": "오션뷰",
 "currency": "USD",
 "kind": "from",
@@ -133589,7 +133260,7 @@
 {
 "amount": 831,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -133608,7 +133279,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -135542,7 +135213,7 @@
 },
 {
 "arrive_date": "2027-08-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-14",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -135634,7 +135305,7 @@
 {
 "amount": 909,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -135653,7 +135324,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -136446,7 +136117,7 @@
 },
 {
 "arrive_date": "2027-08-21",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-15",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -136532,7 +136203,7 @@
 {
 "amount": 399,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -136551,7 +136222,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -138768,7 +138439,7 @@
 },
 {
 "arrive_date": "2027-08-24",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-19",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -138851,7 +138522,7 @@
 {
 "amount": 677,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -138870,7 +138541,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -141306,7 +140977,7 @@
 },
 {
 "arrive_date": "2027-08-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-21",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -141402,7 +141073,7 @@
 {
 "amount": 1150,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -141421,7 +141092,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -141890,7 +141561,7 @@
 },
 {
 "arrive_date": "2027-09-01",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-22",
 "disembark_port": "로마(치비타베키아)",
 "embark_port": "바르셀로나",
@@ -141984,7 +141655,7 @@
 {
 "amount": 785,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -142003,7 +141674,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -143881,7 +143552,7 @@
 },
 {
 "arrive_date": "2027-08-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-26",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -143965,7 +143636,7 @@
 {
 "amount": 406,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -143984,7 +143655,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -146265,7 +145936,7 @@
 },
 {
 "arrive_date": "2027-09-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-28",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -146353,7 +146024,7 @@
 {
 "amount": 669,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -146372,13 +146043,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-28",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -146468,7 +146139,7 @@
 {
 "amount": 502,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -146487,7 +146158,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -147049,7 +146720,7 @@
 },
 {
 "arrive_date": "2027-09-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-29",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -147146,7 +146817,7 @@
 {
 "amount": 500,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -147165,13 +146836,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-29",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -147249,7 +146920,7 @@
 {
 "amount": 647,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -147268,13 +146939,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-29",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -147362,7 +147033,7 @@
 {
 "amount": 518,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -147381,7 +147052,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -147706,7 +147377,7 @@
 },
 {
 "arrive_date": "2027-09-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-30",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -147794,7 +147465,7 @@
 {
 "amount": 338,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -147813,13 +147484,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-30",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -147905,7 +147576,7 @@
 {
 "amount": 365,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -147924,13 +147595,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-08-30",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -148033,7 +147704,7 @@
 {
 "amount": 1169,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -148052,7 +147723,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -149107,7 +148778,7 @@
 },
 {
 "arrive_date": "2027-09-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-01",
 "disembark_port": "바르셀로나",
 "embark_port": "로마(치비타베키아)",
@@ -149201,7 +148872,7 @@
 {
 "amount": 780,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -149220,7 +148891,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -149526,7 +149197,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-04",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-02",
 "disembark_port": null,
 "embark_port": "부산",
@@ -149562,7 +149233,7 @@
 "agency_depart_date": "2027-09-02",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -151325,7 +150996,7 @@
 },
 {
 "arrive_date": "2027-09-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-04",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -151413,7 +151084,7 @@
 {
 "amount": 409,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -151432,13 +151103,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-04",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -151533,7 +151204,7 @@
 {
 "amount": 746,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -151552,13 +151223,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-04",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -151638,7 +151309,7 @@
 {
 "amount": 959,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -151657,7 +151328,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -152241,7 +151912,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-07",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-05",
 "disembark_port": null,
 "embark_port": "부산",
@@ -152277,7 +151948,7 @@
 "agency_depart_date": "2027-09-05",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -152309,7 +151980,7 @@
 },
 {
 "arrive_date": "2027-09-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-05",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -152387,7 +152058,7 @@
 {
 "amount": 390,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -152406,7 +152077,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -153118,7 +152789,7 @@
 },
 {
 "arrive_date": "2027-09-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-06",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -153204,7 +152875,7 @@
 {
 "amount": 274,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -153223,13 +152894,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-06",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -153315,7 +152986,7 @@
 {
 "amount": 279,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -153334,13 +153005,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-06",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -153376,7 +153047,7 @@
 "tip_included": false
 },
 {
-"amount": 3986,
+"amount": 4716,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -153432,7 +153103,7 @@
 {
 "amount": 1171,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -153451,7 +153122,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -154011,7 +153682,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-09",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-07",
 "disembark_port": null,
 "embark_port": "부산",
@@ -154047,7 +153718,7 @@
 "agency_depart_date": "2027-09-07",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -154079,7 +153750,7 @@
 },
 {
 "arrive_date": "2027-09-14",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-07",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -154169,7 +153840,7 @@
 {
 "amount": 815,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -154188,7 +153859,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -154695,7 +154366,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-11",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-09",
 "disembark_port": null,
 "embark_port": "부산",
@@ -154731,7 +154402,7 @@
 "agency_depart_date": "2027-09-09",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -154763,7 +154434,7 @@
 },
 {
 "arrive_date": "2027-09-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-09",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -154849,7 +154520,7 @@
 {
 "amount": 379,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -154868,7 +154539,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -156155,7 +155826,7 @@
 },
 {
 "arrive_date": "2027-09-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-11",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -156233,7 +155904,7 @@
 {
 "amount": 398,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -156252,13 +155923,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-11",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -156348,7 +156019,7 @@
 {
 "amount": 502,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -156367,13 +156038,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-11",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -156461,7 +156132,7 @@
 {
 "amount": 696,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -156480,13 +156151,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-11",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -156578,7 +156249,7 @@
 {
 "amount": 1034,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -156597,13 +156268,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-11",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -156695,7 +156366,7 @@
 {
 "amount": 756,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -156714,7 +156385,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -157266,7 +156937,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-12",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -157282,7 +156953,7 @@
 "tip_included": false
 },
 {
-"amount": 519,
+"amount": 509,
 "cabin": "오션뷰",
 "currency": "USD",
 "kind": "from",
@@ -157292,7 +156963,7 @@
 "tip_included": false
 },
 {
-"amount": 799,
+"amount": 779,
 "cabin": "발코니",
 "currency": "USD",
 "kind": "from",
@@ -157352,7 +157023,7 @@
 {
 "amount": 369,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -157371,13 +157042,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -157465,7 +157136,7 @@
 {
 "amount": 502,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -157484,13 +157155,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-12",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -157568,7 +157239,7 @@
 {
 "amount": 657,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -157587,13 +157258,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -157671,7 +157342,7 @@
 {
 "amount": 440,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -157690,7 +157361,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -158195,7 +157866,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-13",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -158283,7 +157954,7 @@
 {
 "amount": 285,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -158302,13 +157973,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-13",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -158374,7 +158045,7 @@
 {
 "amount": 555,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -158393,13 +158064,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-13",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -158487,7 +158158,7 @@
 {
 "amount": 432,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -158506,7 +158177,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -159536,7 +159207,7 @@
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-16",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -159628,7 +159299,7 @@
 {
 "amount": 1050,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -159647,7 +159318,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -160052,7 +159723,7 @@
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-17",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -160134,7 +159805,7 @@
 {
 "amount": 1622,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -160153,7 +159824,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -160671,7 +160342,7 @@
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-18",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -160766,7 +160437,7 @@
 {
 "amount": 399,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -160785,13 +160456,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-18",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -160859,7 +160530,7 @@
 {
 "amount": 728,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -160878,13 +160549,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-18",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -160979,7 +160650,7 @@
 {
 "amount": 713,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -160998,13 +160669,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-18",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -161082,7 +160753,7 @@
 {
 "amount": 1028,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -161101,13 +160772,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-18",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -161185,7 +160856,7 @@
 {
 "amount": 589,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -161204,13 +160875,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-18",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -161298,7 +160969,7 @@
 {
 "amount": 572,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -161317,13 +160988,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-18",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -161411,7 +161082,7 @@
 {
 "amount": 530,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -161430,7 +161101,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -161837,7 +161508,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-21",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-19",
 "disembark_port": null,
 "embark_port": "부산",
@@ -161873,7 +161544,7 @@
 "agency_depart_date": "2027-09-19",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -161905,7 +161576,7 @@
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-19",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -161993,7 +161664,7 @@
 {
 "amount": 956,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -162012,13 +161683,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-19",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -162115,7 +161786,7 @@
 {
 "amount": 475,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -162134,13 +161805,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-19",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -162228,7 +161899,7 @@
 {
 "amount": 390,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -162247,13 +161918,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-19",
 "disembark_port": "로마(치비타베키아)",
 "embark_port": "도버(런던)",
@@ -162347,7 +162018,7 @@
 {
 "amount": 900,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -162366,13 +162037,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-19",
 "disembark_port": "로마(치비타베키아)",
 "embark_port": "바르셀로나",
@@ -162466,7 +162137,7 @@
 {
 "amount": 761,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -162485,13 +162156,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-23",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-19",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -162575,7 +162246,7 @@
 {
 "amount": 282,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -162594,7 +162265,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -163311,7 +162982,7 @@
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-20",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -163389,7 +163060,7 @@
 {
 "amount": 398,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -163408,13 +163079,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-09-24",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-20",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -163498,7 +163169,7 @@
 {
 "amount": 318,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -163517,7 +163188,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -163919,7 +163590,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-23",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-21",
 "disembark_port": null,
 "embark_port": "부산",
@@ -163955,7 +163626,7 @@
 "agency_depart_date": "2027-09-21",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -163987,7 +163658,7 @@
 },
 {
 "arrive_date": "2027-10-07",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-21",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -164023,7 +163694,7 @@
 "tip_included": false
 },
 {
-"amount": 4745,
+"amount": 4705,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -164079,7 +163750,7 @@
 {
 "amount": 1593,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -164098,7 +163769,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -164330,7 +164001,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-23",
 "disembark_port": null,
 "embark_port": "부산",
@@ -164366,7 +164037,7 @@
 "agency_depart_date": "2027-09-23",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -165349,7 +165020,7 @@
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-25",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -165444,7 +165115,7 @@
 {
 "amount": 520,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -165463,13 +165134,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-25",
 "disembark_port": "갤버스턴",
 "embark_port": "시애틀",
@@ -165547,7 +165218,7 @@
 {
 "amount": 925,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -165566,7 +165237,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -166283,7 +165954,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-28",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-26",
 "disembark_port": null,
 "embark_port": "부산",
@@ -166319,7 +165990,7 @@
 "agency_depart_date": "2027-09-26",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -166351,7 +166022,7 @@
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-26",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -166437,7 +166108,7 @@
 {
 "amount": 556,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -166456,13 +166127,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-03",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-26",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -166557,7 +166228,7 @@
 {
 "amount": 571,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -166576,13 +166247,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-26",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -166678,7 +166349,7 @@
 {
 "amount": 1172,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -166697,13 +166368,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-03",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-26",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -166791,7 +166462,7 @@
 {
 "amount": 546,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -166810,7 +166481,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -167449,7 +167120,7 @@
 },
 {
 "arrive_date": "2027-10-01",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-27",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -167535,7 +167206,7 @@
 {
 "amount": 250,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -167554,13 +167225,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-27",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -167646,7 +167317,7 @@
 {
 "amount": 386,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -167665,7 +167336,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -168647,7 +168318,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-09-30",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-28",
 "disembark_port": null,
 "embark_port": "부산",
@@ -168683,7 +168354,7 @@
 "agency_depart_date": "2027-09-28",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -168715,7 +168386,7 @@
 },
 {
 "arrive_date": "2027-10-08",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-28",
 "disembark_port": "로마(치비타베키아)",
 "embark_port": "로마(치비타베키아)",
@@ -168806,7 +168477,7 @@
 {
 "amount": 1300,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -168825,7 +168496,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -169222,7 +168893,7 @@
 },
 {
 "arrive_date": "2027-10-09",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-29",
 "disembark_port": "바르셀로나",
 "embark_port": "로마(치비타베키아)",
@@ -169313,7 +168984,7 @@
 {
 "amount": 883,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -169332,7 +169003,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -169537,7 +169208,7 @@
 {
 "agency_only": true,
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-30",
 "disembark_port": null,
 "embark_port": "부산",
@@ -169573,7 +169244,7 @@
 "agency_depart_date": "2027-09-30",
 "agency_nights": 2,
 "amount": 499000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -169605,7 +169276,7 @@
 },
 {
 "arrive_date": "2027-10-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-30",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -169681,7 +169352,7 @@
 {
 "amount": 386,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -169700,13 +169371,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-09-30",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -169780,7 +169451,7 @@
 {
 "amount": 482,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -169799,7 +169470,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -170915,7 +170586,7 @@
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-02",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -171003,7 +170674,7 @@
 {
 "amount": 822,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -171022,13 +170693,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-02",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -171106,7 +170777,7 @@
 {
 "amount": 591,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -171125,13 +170796,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-02",
 "disembark_port": "도쿄",
 "embark_port": "샌프란시스코",
@@ -171167,7 +170838,7 @@
 "tip_included": false
 },
 {
-"amount": 4391,
+"amount": 4896,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -171221,7 +170892,7 @@
 {
 "amount": 1561,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -171240,7 +170911,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -171621,7 +171292,7 @@
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-03",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -171716,7 +171387,7 @@
 {
 "amount": 481,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -171735,7 +171406,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -172122,7 +171793,7 @@
 },
 {
 "arrive_date": "2027-10-09",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-04",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -172198,7 +171869,7 @@
 {
 "amount": 580,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -172217,7 +171888,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -174341,7 +174012,7 @@
 },
 {
 "arrive_date": "2027-10-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-08",
 "disembark_port": "로마(치비타베키아)",
 "embark_port": "로마(치비타베키아)",
@@ -174433,7 +174104,7 @@
 {
 "amount": 1002,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -174452,7 +174123,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -174674,7 +174345,7 @@
 },
 {
 "arrive_date": "2027-10-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-09",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -174742,7 +174413,7 @@
 {
 "amount": 738,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -174761,13 +174432,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-09",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -174857,7 +174528,7 @@
 {
 "amount": 813,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -174876,7 +174547,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -176129,7 +175800,7 @@
 },
 {
 "arrive_date": "2027-10-21",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-11",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -176219,7 +175890,7 @@
 {
 "amount": 846,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -176238,7 +175909,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -177785,7 +177456,7 @@
 },
 {
 "arrive_date": "2027-10-24",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-16",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -177865,7 +177536,7 @@
 {
 "amount": 945,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -177884,13 +177555,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-16",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -177988,7 +177659,7 @@
 {
 "amount": 1409,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -178007,13 +177678,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-16",
 "disembark_port": "마이애미",
 "embark_port": "바르셀로나",
@@ -178093,7 +177764,7 @@
 {
 "amount": 657,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -178112,7 +177783,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -178994,7 +178665,7 @@
 },
 {
 "arrive_date": "2027-10-23",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-18",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -179072,7 +178743,7 @@
 {
 "amount": 399,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -179091,7 +178762,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -180888,7 +180559,7 @@
 },
 {
 "arrive_date": "2027-10-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-23",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -180966,7 +180637,7 @@
 {
 "amount": 399,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -180985,13 +180656,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-23",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -181088,7 +180759,7 @@
 {
 "amount": 512,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -181107,7 +180778,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -181884,7 +181555,7 @@
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-24",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -181977,7 +181648,7 @@
 {
 "amount": 572,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -181996,13 +181667,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-31",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-24",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -182099,7 +181770,7 @@
 {
 "amount": 544,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -182118,13 +181789,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-07",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-24",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -182216,7 +181887,7 @@
 {
 "amount": 1406,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -182235,13 +181906,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-24",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -182327,7 +181998,7 @@
 {
 "amount": 594,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -182346,7 +182017,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -182958,7 +182629,7 @@
 },
 {
 "arrive_date": "2027-10-31",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-25",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -183046,7 +182717,7 @@
 {
 "amount": 360,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -183065,13 +182736,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-25",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -183159,7 +182830,7 @@
 {
 "amount": 287,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -183178,13 +182849,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-10-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-25",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -183258,7 +182929,7 @@
 {
 "amount": 447,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -183277,13 +182948,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-25",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -183373,7 +183044,7 @@
 {
 "amount": 986,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -183392,7 +183063,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -183941,7 +183612,7 @@
 },
 {
 "arrive_date": "2027-11-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-26",
 "disembark_port": "로마(치비타베키아)",
 "embark_port": "로마(치비타베키아)",
@@ -184035,7 +183706,7 @@
 {
 "amount": 922,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -184054,7 +183725,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -184712,7 +184383,7 @@
 },
 {
 "arrive_date": "2027-11-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-28",
 "disembark_port": "브리즈번",
 "embark_port": "홍콩",
@@ -184792,7 +184463,7 @@
 {
 "amount": 1396,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -184811,7 +184482,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -186194,7 +185865,7 @@
 },
 {
 "arrive_date": "2027-11-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-30",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -186280,7 +185951,7 @@
 {
 "amount": 345,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -186299,13 +185970,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-06",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-30",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -186393,7 +186064,7 @@
 {
 "amount": 560,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -186412,13 +186083,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-07",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-30",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -186506,7 +186177,7 @@
 {
 "amount": 599,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -186525,7 +186196,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -187219,7 +186890,7 @@
 },
 {
 "arrive_date": "2027-11-14",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-10-31",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -187313,7 +186984,7 @@
 {
 "amount": 1555,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -187332,7 +187003,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -187873,7 +187544,7 @@
 },
 {
 "arrive_date": "2027-11-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-01",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -187967,7 +187638,7 @@
 {
 "amount": 725,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -187986,13 +187657,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-01",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -188078,7 +187749,7 @@
 {
 "amount": 323,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -188097,7 +187768,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -188623,7 +188294,7 @@
 },
 {
 "arrive_date": "2027-11-14",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-02",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "뉴욕",
@@ -188695,7 +188366,7 @@
 {
 "amount": 787,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -188714,7 +188385,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -188953,7 +188624,7 @@
 },
 {
 "arrive_date": "2027-11-08",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-04",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -189037,7 +188708,7 @@
 {
 "amount": 512,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -189056,7 +188727,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -189540,7 +189211,7 @@
 },
 {
 "arrive_date": "2027-11-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-05",
 "disembark_port": "볼티모어",
 "embark_port": "로마(치비타베키아)",
@@ -189620,7 +189291,7 @@
 {
 "amount": 843,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -189639,7 +189310,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -191519,7 +191190,7 @@
 },
 {
 "arrive_date": "2027-11-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-07",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -191612,7 +191283,7 @@
 {
 "amount": 503,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -191631,13 +191302,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-07",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -191725,7 +191396,7 @@
 {
 "amount": 452,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -191744,7 +191415,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -192724,7 +192395,7 @@
 },
 {
 "arrive_date": "2027-11-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-08",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -192812,7 +192483,7 @@
 {
 "amount": 287,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -192831,13 +192502,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-08",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -192923,7 +192594,7 @@
 {
 "amount": 279,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -192942,13 +192613,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-08",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -193034,7 +192705,7 @@
 {
 "amount": 323,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -193053,13 +192724,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-08",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -193151,7 +192822,7 @@
 {
 "amount": 892,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -193170,7 +192841,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -193787,7 +193458,7 @@
 "agency_depart_date": "2027-11-08",
 "agency_nights": 4,
 "amount": 2490000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -195117,7 +194788,7 @@
 },
 {
 "arrive_date": "2027-11-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-13",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -195205,7 +194876,7 @@
 {
 "amount": 548,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -195224,13 +194895,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-21",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-13",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -195310,7 +194981,7 @@
 {
 "amount": 960,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -195329,13 +195000,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-21",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-13",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -195430,7 +195101,7 @@
 {
 "amount": 585,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -195449,13 +195120,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-13",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -195550,7 +195221,7 @@
 {
 "amount": 526,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -195569,7 +195240,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -196347,7 +196018,7 @@
 },
 {
 "arrive_date": "2027-11-21",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-14",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -196444,7 +196115,7 @@
 {
 "amount": 564,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -196463,13 +196134,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-14",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -196535,7 +196206,7 @@
 {
 "amount": 449,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -196554,13 +196225,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-20",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-14",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -196646,7 +196317,7 @@
 {
 "amount": 496,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -196665,7 +196336,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -197521,7 +197192,7 @@
 },
 {
 "arrive_date": "2027-11-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-15",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -197607,7 +197278,7 @@
 {
 "amount": 289,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -197626,13 +197297,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-15",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -197716,7 +197387,7 @@
 {
 "amount": 264,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -197735,7 +197406,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -198566,7 +198237,7 @@
 },
 {
 "arrive_date": "2027-11-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-17",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -198652,7 +198323,7 @@
 {
 "amount": 421,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -198671,7 +198342,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -198993,7 +198664,7 @@
 },
 {
 "arrive_date": "2027-11-22",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-18",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -199079,7 +198750,7 @@
 {
 "amount": 264,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -199098,7 +198769,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -199561,7 +199232,7 @@
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -199587,7 +199258,7 @@
 "tip_included": false
 },
 {
-"amount": 1373,
+"amount": 1378,
 "cabin": "발코니",
 "currency": "USD",
 "kind": "from",
@@ -199631,7 +199302,7 @@
 {
 "amount": 778,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -199650,7 +199321,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -200092,7 +199763,7 @@
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-20",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -200180,7 +199851,7 @@
 {
 "amount": 907,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -200199,13 +199870,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-20",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -200293,7 +199964,7 @@
 {
 "amount": 953,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -200312,13 +199983,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-20",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -200406,7 +200077,7 @@
 {
 "amount": 794,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -200425,13 +200096,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-20",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -200521,7 +200192,7 @@
 {
 "amount": 913,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -200540,7 +200211,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -200973,7 +200644,7 @@
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-21",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -201066,7 +200737,7 @@
 {
 "amount": 653,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -201085,13 +200756,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-21",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -201179,7 +200850,7 @@
 {
 "amount": 584,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -201198,13 +200869,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-21",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -201292,7 +200963,7 @@
 {
 "amount": 683,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -201311,7 +200982,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -202108,7 +201779,7 @@
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-22",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -202196,7 +201867,7 @@
 {
 "amount": 648,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -202215,13 +201886,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-22",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -202309,7 +201980,7 @@
 {
 "amount": 557,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -202328,13 +201999,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-22",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -202360,7 +202031,7 @@
 "tip_included": false
 },
 {
-"amount": 1535,
+"amount": 1544,
 "cabin": "발코니",
 "currency": "USD",
 "kind": "from",
@@ -202424,7 +202095,7 @@
 {
 "amount": 964,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -202443,7 +202114,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -203918,7 +203589,7 @@
 },
 {
 "arrive_date": "2027-12-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-27",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -204013,7 +203684,7 @@
 {
 "amount": 440,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -204032,13 +203703,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-27",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -204126,7 +203797,7 @@
 {
 "amount": 610,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -204145,13 +203816,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-27",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -204243,7 +203914,7 @@
 {
 "amount": 1426,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -204262,13 +203933,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-27",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -204354,7 +204025,7 @@
 {
 "amount": 421,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -204373,7 +204044,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -205372,7 +205043,7 @@
 },
 {
 "arrive_date": "2027-12-02",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-28",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -205458,7 +205129,7 @@
 {
 "amount": 246,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -205477,13 +205148,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-28",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -205586,7 +205257,7 @@
 {
 "amount": 1069,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -205605,13 +205276,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-28",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -205703,7 +205374,7 @@
 {
 "amount": 1529,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -205722,13 +205393,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-28",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -205744,7 +205415,7 @@
 "tip_included": false
 },
 {
-"amount": 1561,
+"amount": 1580,
 "cabin": "오션뷰",
 "currency": "USD",
 "kind": "from",
@@ -205806,7 +205477,7 @@
 {
 "amount": 1135,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -205825,13 +205496,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-28",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -205919,7 +205590,7 @@
 {
 "amount": 634,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -205938,13 +205609,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-05",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-28",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -206039,7 +205710,7 @@
 {
 "amount": 512,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -206058,7 +205729,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -207079,7 +206750,7 @@
 },
 {
 "arrive_date": "2027-12-10",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-29",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -207173,7 +206844,7 @@
 {
 "amount": 701,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -207192,13 +206863,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-03",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-29",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -207284,7 +206955,7 @@
 {
 "amount": 318,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -207303,13 +206974,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-04",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-11-29",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -207395,7 +207066,7 @@
 {
 "amount": 410,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -207414,7 +207085,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -208614,7 +208285,7 @@
 },
 {
 "arrive_date": "2027-12-06",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-02",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -208700,7 +208371,7 @@
 {
 "amount": 369,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -208719,13 +208390,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-06",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-02",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -208809,7 +208480,7 @@
 {
 "amount": 453,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -208828,7 +208499,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -209553,7 +209224,7 @@
 },
 {
 "arrive_date": "2027-12-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-04",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -209641,7 +209312,7 @@
 {
 "amount": 945,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -209660,7 +209331,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -210596,7 +210267,7 @@
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-05",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -210689,7 +210360,7 @@
 {
 "amount": 493,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -210708,13 +210379,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-12",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-05",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -210811,7 +210482,7 @@
 {
 "amount": 522,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -210830,13 +210501,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-05",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -210929,7 +210600,7 @@
 {
 "amount": 405,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -210948,7 +210619,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -211984,7 +211655,7 @@
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-06",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -212070,7 +211741,7 @@
 {
 "amount": 346,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -212089,13 +211760,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-06",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -212121,7 +211792,7 @@
 "tip_included": false
 },
 {
-"amount": 1268,
+"amount": 1278,
 "cabin": "발코니",
 "currency": "USD",
 "kind": "from",
@@ -212185,7 +211856,7 @@
 {
 "amount": 828,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -212204,13 +211875,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-06",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -212296,7 +211967,7 @@
 {
 "amount": 426,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -212315,7 +211986,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -213229,7 +212900,7 @@
 },
 {
 "arrive_date": "2027-12-13",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-09",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -213313,7 +212984,7 @@
 {
 "amount": 471,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -213332,7 +213003,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -213576,7 +213247,7 @@
 },
 {
 "arrive_date": "2027-12-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-10",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -213666,7 +213337,7 @@
 {
 "amount": 993,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -213685,7 +213356,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -214373,7 +214044,7 @@
 },
 {
 "arrive_date": "2027-12-16",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-11",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -214459,7 +214130,7 @@
 {
 "amount": 366,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -214478,13 +214149,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-11",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -214572,7 +214243,7 @@
 {
 "amount": 586,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -214591,13 +214262,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-11",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -214694,7 +214365,7 @@
 {
 "amount": 648,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -214713,13 +214384,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-11",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -214807,7 +214478,7 @@
 {
 "amount": 574,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -214826,7 +214497,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -215375,7 +215046,7 @@
 },
 {
 "arrive_date": "2027-12-19",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -215470,7 +215141,7 @@
 {
 "amount": 554,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -215489,13 +215160,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-17",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-12",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -215571,7 +215242,7 @@
 {
 "amount": 431,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -215590,13 +215261,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-18",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-12",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -215682,7 +215353,7 @@
 {
 "amount": 566,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -215701,7 +215372,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -218266,7 +217937,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-17",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -218336,7 +218007,7 @@
 {
 "amount": 987,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -218355,7 +218026,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -218576,7 +218247,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-18",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -218664,7 +218335,7 @@
 {
 "amount": 965,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -218683,13 +218354,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-18",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -218777,7 +218448,7 @@
 {
 "amount": 1148,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -218796,7 +218467,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -219661,7 +219332,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-19",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -219749,7 +219420,7 @@
 {
 "amount": 1160,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -219768,13 +219439,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -219852,7 +219523,7 @@
 {
 "amount": 1563,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -219871,13 +219542,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-19",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -219955,7 +219626,7 @@
 {
 "amount": 1020,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -219974,13 +219645,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-19",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -220070,7 +219741,7 @@
 {
 "amount": 978,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -220089,13 +219760,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-27",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-19",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -220183,7 +219854,7 @@
 {
 "amount": 713,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -220202,7 +219873,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -221753,7 +221424,7 @@
 "agency_depart_date": "2027-12-18",
 "agency_nights": 6,
 "amount": 3090000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
@@ -221932,7 +221603,7 @@
 },
 {
 "arrive_date": "2027-12-24",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-20",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -222016,7 +221687,7 @@
 {
 "amount": 606,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -222035,13 +221706,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-20",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -222129,7 +221800,7 @@
 {
 "amount": 908,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -222148,13 +221819,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-20",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -222242,7 +221913,7 @@
 {
 "amount": 709,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -222261,13 +221932,13 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
 {
 "arrive_date": "2027-12-29",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "depart_date": "2027-12-20",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -222357,7 +222028,7 @@
 {
 "amount": 1432,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-20",
+"checked_at": "2026-12-21",
 "currency": "USD",
 "id": "carnival",
 "kind": "cruise_only",
@@ -222376,7 +222047,7 @@
 "tip_per_day": {
 "amount": 17,
 "basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-16",
+"checked_at": "2026-12-21",
 "currency": "USD"
 }
 },
@@ -232009,7 +231680,7 @@
 "agency_depart_date": "2028-01-03",
 "agency_nights": 4,
 "amount": 2490000,
-"checked_at": "2026-12-19",
+"checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "verygoodtour",
 "includes": {
