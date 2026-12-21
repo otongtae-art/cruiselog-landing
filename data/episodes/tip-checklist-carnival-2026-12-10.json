@@ -6,7 +6,7 @@
  "title": "카니발 탑승 전 3가지",
  "summary": "팁 1인 하루 US$17(일반 방 팁(권장) 1인 1일 17달러), 짐 부치기 마감 배 떠나기 2시간 전(짐 부치기는 배가 떠나기 2시간 전까지만), 가방 2개(6일 이상 항해는 1인 가방 2개까지), 정장의 밤 2번(6일 이상 항해는 정장의 밤 2번)",
  "status": "확인됨",
- "checked_at": "2026-12-10",
+ "checked_at": "2026-12-16",
  "scope_note": "카니발 공식 기준(확인 2026.12.10)",
  "sources": [
   {
@@ -14,7 +14,7 @@
    "name": "카니발 — 팁",
    "short": "카니발 공식",
    "url": "https://www.carnival.com/help/gratuities",
-   "checked_at": "2026-12-10",
+   "checked_at": "2026-12-16",
    "official_kind": "cruise_line",
    "quote": "Standard Staterooms: $17.00 USD per day"
   },
@@ -23,7 +23,7 @@
    "name": "카니발 — 짐 부치기 마감",
    "short": "카니발 공식",
    "url": "https://www.carnival.com/help/gratuities",
-   "checked_at": "2026-12-10",
+   "checked_at": "2026-12-16",
    "official_kind": "cruise_line",
    "quote": "only available until 2 hours before the ship's published departure time"
   },
@@ -32,7 +32,7 @@
    "name": "카니발 — 가방",
    "short": "카니발 공식",
    "url": "https://www.carnival.com/help/gratuities",
-   "checked_at": "2026-12-10",
+   "checked_at": "2026-12-16",
    "official_kind": "cruise_line",
    "quote": "On cruises of 6 days or longer, no more than two bags, per person."
   },
@@ -41,7 +41,7 @@
    "name": "카니발 — 정장의 밤",
    "short": "카니발 공식",
    "url": "https://www.carnival.com/help/gratuities",
-   "checked_at": "2026-12-10",
+   "checked_at": "2026-12-16",
    "official_kind": "cruise_line",
    "quote": "6 days or longer cruises will have two Cruise Elegant evenings"
   },
@@ -220,6 +220,7 @@
  },
  "_from": {
   "data_file": "data/tip-checklist-carnival-2026-12-10.json",
-  "page_url": "https://cruise-allimi.vercel.app/v/tip-checklist-carnival-2026-12-10"
+  "page_url": "https://cruise-allimi.vercel.app/v/tip-checklist-carnival-2026-12-10",
+  "posted_at": "2026-12-21T10:45:05.798Z"
  }
 }
