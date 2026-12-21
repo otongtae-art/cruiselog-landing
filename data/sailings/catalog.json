@@ -39,21 +39,21 @@
 "fails": [
 "princess: 매일 수집 결과가 없거나 3일 넘게 안 바뀜 — 지난 목록 유지"
 ],
-"generated_at": "2026-12-21T01:18:34.106Z",
+"generated_at": "2026-12-21T05:27:07.981Z",
 "kind": "catalog",
 "korea_departures": 121,
 "notes": [
-"cel: 사이트맵 1040, 이번에 연 것 0, 읽은 일정 0, 오류 0",
 "rci: 사이트맵 1799, 이번에 연 것 0, 읽은 일정 0, 오류 0",
-"참좋은여행: 상품 34, 오늘 요청 53, 오늘 받은 출발 39, 저장된 출발 565",
+"cel: 사이트맵 1040, 이번에 연 것 0, 읽은 일정 0, 오류 0",
+"참좋은여행: 상품 34, 오늘 요청 7, 오늘 받은 출발 0, 저장된 출발 565",
 "하나투어: 출발일 있는 카드 5",
 "교원투어: 상품 1, 출발 3",
-"온라인투어: 상품 88, 오늘 출발일 요청 0, 받은 출발 0, 저장된 출발 665",
+"온라인투어: 상품 90, 오늘 출발일 요청 2, 받은 출발 2, 저장된 출발 667",
 "트립닷컴: 오늘 이미 받음(출발일 가격 4355)",
 "롯데관광: 행사 35",
-"상세 페이지에서 배 이름 찾기: 오늘 20곳 열어 0곳 찾음",
+"상세 페이지에서 배 이름 찾기: 오늘 20곳 열어 2곳 찾음",
 "트립닷컴 판매가: 출발일 가격 4355, 선사 일정에 붙은 것 362, 새 한국·아시아 일정 1212",
-"여행사 판매가: 상품 출발 1264, 선사 일정에 붙은 것 159, 여행사 단독 일정 94",
+"여행사 판매가: 상품 출발 1266, 선사 일정에 붙은 것 177, 여행사 단독 일정 94",
 "배 이름을 못 찾은 여행사 단독 상품 3개: [부산출도착] 부산/후쿠오카/상하이 크루즈 6일 #아도라 / [부산출도착] 부산/하코다테/아모모리 크루즈 6일 #아도라 / [부산출발] 부산/나가사키/고베/도쿄 크루즈 6일 #로얄캐리비안",
 "배 이름 맞춤 1212편: Msc Bellissima → MSC 벨리시마(43), Le Soléal → 르 솔레알(14), Silver Muse → 실버 뮤즈(36), Celebrity Millennium → 셀러브리티 밀레니엄(2), Voyager of the Seas → 보이저 오브 더 시즈(1), Navigator of the Seas → 네비게이터 오브 더 시즈(27), Quantum of the Seas → 퀀텀 오브 더 시즈(14), Spectrum of the Seas → 스펙트럼 오브 더 시즈(8), Disney Adventure → 디즈니 어드벤처(107), Genting Dream → 겐팅 드림(230), Adora Magic City → 아도라 매직 시티(90), Norwegian Jade → 노르웨이지안 제이드(27), Mediterranea → 아도라 메디테라니아(42), Seabourn Encore → 시본 앙코르(34), Adora Flora City → 아도라 플로라 시티(75), Star Navigator → 스타 내비게이터(85), Star Voyager → 스타 보이저(18), Century Legend → 센추리 레전드(10), Diamond Princess → 다이아몬드 프린세스(78), Sapphire Princess → 사파이어 프린세스(72), Silver Dawn → 실버 던(1), Mitsui Ocean Sakura → 미쓰이 오션 사쿠라(61), Westerdam → 웨스터담(2), Silver Moon → 실버 문(21), MITSUI OCEAN FUJI  → 미쓰이 오션 후지(7), Azamara Quest → 아자마라 퀘스트(2), Silver Cloud → 실버 클라우드(2), Noordam → 누르담(27), EXPLORA III → 익스플로라 III(45), Grand Princess → 그랜드 프린세스(4), Coral Princess → 코럴 프린세스(3), Volendam → 볼렌담(1), PAUL GAUGUIN → 폴 고갱(1), Norwegian Spirit → 노르웨이지안 스피릿(1), LE JACQUES CARTIER → 르 자크 카르티에(4), MSC Orchestra → MSC 오케스트라(17)",
 "한글 표에 없는 항구 4개(원문 그대로): Gdansk (Gdynia), Klaipeda, Ronne, Prins Christian Sund",
@@ -22006,7 +22006,7 @@
 "상하이",
 "부산"
 ],
-"seller_count": 2,
+"seller_count": 3,
 "sellers": [
 {
 "amount": 419,
@@ -22021,6 +22021,31 @@
 "seller_type": "cruise_line_kr_agent",
 "tax_included": false,
 "url": "https://cruisebooking.co.kr/bbs/board.php?bo_table=p1&wr_id=79"
+},
+{
+"agency_depart_date": "2027-02-04",
+"agency_nights": 4,
+"amount": 1290000,
+"checked_at": "2026-12-21",
+"currency": "KRW",
+"id": "onlinetour",
+"includes": {
+"flight": null,
+"from_title_only": true,
+"guide": true,
+"hotel": null,
+"tax": null,
+"tips": null
+},
+"kind": "package",
+"name": "온라인투어",
+"package": true,
+"per": "1인",
+"price_kind": "from",
+"product_name": "(내측1개 가능) 부산 승·하선 겨울 MSC 벨리시마│상해 5일",
+"seller_type": "travel_agency",
+"status": "출발가능",
+"url": "https://www.onlinetour.co.kr/tour/w/goods/view?goodCode=OCAA26000091"
 },
 {
 "agency_depart_date": "2027-02-04",
@@ -54281,8 +54306,8 @@
 },
 {
 "agency_depart_date": "2027-04-06",
-"agency_nights": 7,
-"amount": 3790000,
+"agency_nights": 4,
+"amount": 2290000,
 "checked_at": "2026-12-21",
 "currency": "KRW",
 "id": "onlinetour",
@@ -54299,10 +54324,10 @@
 "package": true,
 "per": "1인",
 "price_kind": "from",
-"product_name": "[효도크루즈] 장가계 + 로얄캐리비안 스펙트럼호 상해/오키나와 7박9일",
+"product_name": "[즉시확정 2인이상] 상하이+오키나와 5일 (로얄캐리비안 스팩트럼호)",
 "seller_type": "travel_agency",
 "status": "예약가능",
-"url": "https://www.onlinetour.co.kr/tour/w/goods/view?goodCode=OCAA26100023"
+"url": "https://www.onlinetour.co.kr/tour/w/goods/view?goodCode=OCAA25000042"
 }
 ],
 "ship": "스펙트럼 오브 더 시즈",
@@ -74282,7 +74307,7 @@
 "나하",
 "상하이"
 ],
-"seller_count": 2,
+"seller_count": 3,
 "sellers": [
 {
 "amount": 573.5,
@@ -74312,6 +74337,31 @@
 "seller_type": "ota",
 "tax_included": true,
 "url": "https://kr.trip.com/cruises/line-10145-shanghai-greater-china-4night-spectrum-of-the-seas-rci/?departure=2027-05-05&locale=ko-KR&curr=KRW"
+},
+{
+"agency_depart_date": "2027-05-05",
+"agency_nights": 4,
+"amount": 2390000,
+"checked_at": "2026-12-21",
+"currency": "KRW",
+"id": "onlinetour",
+"includes": {
+"flight": null,
+"from_title_only": true,
+"guide": null,
+"hotel": null,
+"tax": null,
+"tips": null
+},
+"kind": "package",
+"name": "온라인투어",
+"package": true,
+"per": "1인",
+"price_kind": "from",
+"product_name": "[즉시확정 2인이상] 상하이+오키나와 5일 (로얄캐리비안 스팩트럼호)",
+"seller_type": "travel_agency",
+"status": "출발가능",
+"url": "https://www.onlinetour.co.kr/tour/w/goods/view?goodCode=OCAA25000042"
 }
 ],
 "ship": "스펙트럼 오브 더 시즈",
@@ -128808,7 +128858,7 @@
 "푸켓",
 "싱가포르"
 ],
-"seller_count": 2,
+"seller_count": 3,
 "sellers": [
 {
 "amount": 401632,
@@ -128851,6 +128901,31 @@
 "seller_type": "travel_agency",
 "status": "예약가능",
 "url": "https://www.verygoodtour.com/Product/PackageDetail?ProCode=AGI000-2708017C&PriceSeq=1&MenuCode=120040103"
+},
+{
+"agency_depart_date": "2027-08-01",
+"agency_nights": 5,
+"amount": 5290000,
+"checked_at": "2026-12-21",
+"currency": "KRW",
+"id": "onlinetour",
+"includes": {
+"flight": null,
+"from_title_only": true,
+"guide": null,
+"hotel": null,
+"tax": null,
+"tips": null
+},
+"kind": "package",
+"name": "온라인투어",
+"package": true,
+"per": "1인",
+"price_kind": "from",
+"product_name": "[비즈니스석+주니어스위트선실] 싱가포르/말레이시아/태국 7일 (로얄캐리비안+기항지투어포함)",
+"seller_type": "travel_agency",
+"status": "출발가능",
+"url": "https://www.onlinetour.co.kr/tour/w/goods/view?goodCode=OCAA25000046"
 }
 ],
 "ship": "네비게이터 오브 더 시즈",
