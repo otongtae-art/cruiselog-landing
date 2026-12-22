@@ -1,14 +1,16 @@
 {
- "page_count": 60,
+ "page_count": 62,
  "files": [
   "about/index.html",
   "credits/index.html",
   "data-deletion/index.html",
   "find/anywhere/index.html",
+  "find/compare/index.html",
   "find/data.json",
   "find/geo.json",
   "find/hist.json",
   "find/index.html",
+  "find/saved/index.html",
   "find/trip/index.html",
   "guide/cabin-types/index.html",
   "guide/index.html",
