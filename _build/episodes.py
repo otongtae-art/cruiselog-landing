@@ -25,7 +25,9 @@ KEEP = ["id", "kind", "format", "slug", "title", "summary", "status", "checked_a
         "question", "answer_short", "table", "name_ko", "name_en", "gross_tonnage", "passengers", "length_m", "crew",
         # 이야기 편(2026-12-22): 맨 위 ship 칸 대신 '이 편이 가리키는 배'. 페이지가 그 배의 앞으로 떠나는 일정을 매일 자동으로 붙인다.
         # {"ship": "MSC 벨리시마", "ship_en": "MSC Bellissima", "port": "부산", "date": "2027-02-13"} — port·date·ship_en 은 없어도 된다
-        "sail_ref"]
+        "sail_ref",
+        # 2026-12-23 대장: 정보 파일이 딱지를 정하면 사이트·게시글·DM 이 같은 딱지를 쓴다("가격"·"출발"·"처음")
+        "alert_kind"]
 
 # 제작 쪽 콘텐츠 기준(콘텐츠_기준.md 4장)과 같은 금지 문장. 하나라도 있으면 그 편 페이지를 만들지 않는다.
 BANNED = ["뺐어요", "확인이 안 돼서", "안 적혀 있어서", "예약할 때 확인", "한 번 더 확인", "직접 확인",
@@ -328,8 +330,15 @@ CHEVRON = ('<svg class="eb-go" viewBox="0 0 24 24" width="20" height="20" aria-h
 ALERT_KINDS = {"price": "가격", "go": "출발", "new": "처음"}
 
 
+# 정보 파일의 alert_kind 값 → 사이트 딱지(한국어 그대로 오거나 영어 키로 와도 받는다). 그 밖의 값은 무시하고 자료 규칙으로.
+ALERT_FIXED = {"가격": "price", "출발": "go", "처음": "new", "price": "price", "go": "go", "new": "new"}
+
+
 def alert_kind(data):
     """알림 종류는 자료로 정한다: 가격 주제(요금 내림·싼 순 등) → 가격, 배·출발일이 있는 편 → 출발, 나머지(방 종류·팁·배 숫자) → 처음."""
+    fixed = ALERT_FIXED.get(str(data.get("alert_kind") or "").strip())
+    if fixed:
+        return fixed
     if data["_topic"]["key"] == "deal":
         return "price"
     return "go" if sailings_of(data) else "new"
