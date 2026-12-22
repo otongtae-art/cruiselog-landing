@@ -234,6 +234,8 @@
     var byShip = {}, grp = [];
     ps.forEach(function (p) { if (!byShip[p.ship]) { byShip[p.ship] = []; grp.push(byShip[p.ship]); } byShip[p.ship].push(p); });
     var max = +(box.dataset.pk || 0), more = max && grp.length > max, seen = {};
+    // 첫 화면처럼 몇 개만 보일 때는 출발 항구가 겹치지 않는 것부터(같은 항구는 뒤로). 안의 순서는 요금 순 그대로
+    if (max) { var pseen = {}, firsts = [], rest = []; grp.forEach(function (g) { (pseen[g[0].port] ? rest : firsts).push(g); pseen[g[0].port] = 1; }); grp = firsts.concat(rest); }
     box.innerHTML = grp.slice(0, max || grp.length).map(function (g) {
       var p = g[0], b = p.sel[0], d = new Date(p.date + 'T00:00:00');
       var src = p.photo && !seen[p.photo] ? p.photo : ''; if (src) seen[src] = 1;
@@ -266,10 +268,11 @@
   // 메인 바로 찾기 칩(스카이스캐너 '어디든지'처럼 한 번에 결과로): 한국 출발 항구 → 가장 많은 지역 → 패키지
   function median(rs) { var v = rs.map(function (r) { return r.fares[0].amt; }).sort(function (a, b) { return a - b; }); return v.length ? v[Math.floor(v.length / 2)] : 0; }
   function quick(rs, pk, box) {
-    var KRP = ['부산', '인천', '제주'], out = [], mid = median(rs);
-    KRP.forEach(function (k) { var xs = rs.filter(function (r) { return r.port === k; }); if (xs.length && minAmt(xs) <= mid) out.push(['/find?port=' + encodeURIComponent(k), k + ' 출발', $krw(minAmt(xs))]); });
+    // 2026-12-23 대표 "왜 부산만": 한국 항구를 하나씩 늘어놓지 않고 '한국 출발' 하나로, 그다음 일정이 많은 지역(일본 먼저)
+    var out = [], kr = rs.filter(function (r) { return r.korea; });
+    if (kr.length) out.push(['/find?korea=1', '한국 출발', $krw(minAmt(kr))]);
     var cnt = {}; rs.forEach(function (r) { if (r.region && r.region !== '그 밖의 지역') cnt[r.region] = (cnt[r.region] || 0) + 1; });
-    Object.keys(cnt).sort(function (a, b) { return (b === '일본') - (a === '일본') || cnt[b] - cnt[a]; }).slice(0, 2).forEach(function (g) { out.push(['/find?region=' + encodeURIComponent(g), g, $krw(minAmt(rs.filter(function (r) { return r.region === g; })))]); });
+    Object.keys(cnt).sort(function (a, b) { return (b === '일본') - (a === '일본') || cnt[b] - cnt[a]; }).slice(0, 3).forEach(function (g) { out.push(['/find?region=' + encodeURIComponent(g), g, $krw(minAmt(rs.filter(function (r) { return r.region === g; })))]); });
     var ps = (pk || []).filter(function (p) { return p.date >= TODAY && p.sel && p.sel.length; });
     if (ps.length) out.push(['/find#pk', '패키지', man(Math.min.apply(null, ps.map(function (p) { return p.sel[0].krw; }))) + '원']);
     box.innerHTML = out.map(function (x) { return '<a href="' + x[0] + '">' + $esc(x[1]) + '<em>' + x[2] + '</em></a>'; }).join('');
@@ -287,6 +290,15 @@
   }
   function live(j) { return (j.rows || []).filter(function (r) { return r.date >= TODAY && r.fares && r.fares.length; }); }
 
+  // 첫 화면 지역 탑승권: 지역 이름을 누르면 그 탑승권으로, 넘기면 이름표가 따라온다
+  document.querySelectorAll('[data-rail-box]').forEach(function (box) {
+    var rail = box.querySelector('.hh-rail-in'), bs = [].slice.call(box.querySelectorAll('[data-rail]')), ts = [].slice.call(rail.children);
+    bs.forEach(function (b) { b.addEventListener('click', function () { var t = ts[+b.dataset.rail]; if (t) rail.scrollTo({ left: t.offsetLeft - rail.offsetLeft, behavior: 'smooth' }); }); });
+    rail.addEventListener('scroll', function () {
+      var i = Math.round(rail.scrollLeft / Math.max(1, (ts[1] ? ts[1].offsetLeft - ts[0].offsetLeft : rail.clientWidth)));
+      bs.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    }, { passive: true });
+  });
   // 메인 첫 화면(휴대폰): 검색 상자를 조건 요약 한 줄로 접어 두고 누르면 펼친다
   var hero = document.querySelector('.home-hero');
   if (hero && hero.querySelector('form.sb')) {

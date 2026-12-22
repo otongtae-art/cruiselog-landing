@@ -3,6 +3,7 @@ data/sailings/catalog.json 으로 가져온다. 바뀌었으면 watch.sh 가 사
 비밀값 없음(공개 저장소 raw 주소). 받은 파일이 깨졌거나 비었으면 기존 파일을 그대로 둔다."""
 import json
 import sys
+sys.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent))
 import urllib.request
 from pathlib import Path
 
@@ -22,6 +23,15 @@ def main():
     if not isinstance(items, list) or not items:
         print("[catalog] 일정이 비어 있어 그대로 둠")
         return 1
+    # 처음 들어온 날 장부(첫 화면 '새로 들어온 크루즈'): 목록이 그대로여도 부르면 아무것도 안 바뀐다
+    try:
+        import first_seen
+        led = first_seen.load()
+        n = first_seen.update(led, data)
+        if first_seen.save(led):
+            print(f"[catalog] 처음 들어온 일정 장부 갱신(처음 본 일정 {n}개)")
+    except Exception as error:   # 장부가 안 돼도 목록 갱신은 한다
+        print(f"[catalog] 처음 들어온 일정 장부를 못 고침: {error}")
     text = json.dumps(data, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
     if OUT.exists() and OUT.read_text(encoding="utf-8") == text:
         print(f"[catalog] 그대로 ({len(items)}편)")
