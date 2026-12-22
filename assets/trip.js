@@ -44,6 +44,9 @@
   function map(r, geo, land) {
     var pts = [], rt = r.route || []; if (!land.length || rt.some(function (p) { return !geo[p] && !C.scenic.test(p); })) return ''; rt.forEach(function (p) { if (geo[p] && (!pts.length || pts[pts.length - 1].n !== p)) pts.push({ n: p, la: geo[p][0], lo: geo[p][1] }); });
     var names = pts.map(function (p) { return p.n; }).filter(function (n, i, a) { return a.indexOf(n) === i; }); if (names.length < 2) return '';
+    // 이름이 같은 다른 항구(시드니: 호주·캐나다)면 그 박수에 못 가는 거리가 된다. 그런 지도는 그리지 않는다
+    var far = 0; pts.forEach(function (p, i) { var o = pts[i - 1]; if (!o) return; var k = Math.PI / 180, h = Math.pow(Math.sin((p.la - o.la) * k / 2), 2) + Math.cos(p.la * k) * Math.cos(o.la * k) * Math.pow(Math.sin((p.lo - o.lo) * k / 2), 2); far += 12742 * Math.asin(Math.sqrt(h)); });
+    if (far > Math.max(1, r.nights) * 1067) return '';
     var R = Math.PI / 180, sx = 0, sy = 0; pts.forEach(function (p) { sx += Math.cos(p.lo * R); sy += Math.sin(p.lo * R); });
     var c0 = Math.atan2(sy, sx) / R, X = function (lo) { return ((lo - c0 + 540) % 360 + 360) % 360 - 180; }, Y = function (la) { la = Math.max(-80, Math.min(82, la)); return -Math.log(Math.tan(Math.PI / 4 + la * R / 2)) / R; };
     var xs = pts.map(function (p) { return p.x = X(p.lo); }), ys = pts.map(function (p) { return p.y = Y(p.la); });

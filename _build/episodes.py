@@ -1575,7 +1575,7 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     return {
         "ship": s.get("ship") or "", "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""), "date": f"{day:%Y-%m-%d}", "nights": n,
         "port": port, "end": known_end, "route": route, "group": port_group(port), "se": s.get("ship_en") or "",
-        "cty": sorted({g["country"] for g in map(ports_geo().get, route) if g and g.get("country")}),
+        "cty": sorted({g["country"] for g in map(ports_geo().get, route_places(route, n)) if g.get("country")}),
         "region": _region(s, route, port, end),
         "korea": any(k in port for k in KOREA), "url": url, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "ps": cat_photo(s)[2],
         "fares": fj, "tip": _tip(tip), "checked": checked, "rate": getattr(site, "fx", (None, ""))[0] or rate,
@@ -1601,6 +1601,21 @@ def ports_geo():
             raw = {}
         _GEO = {k: v for k, v in raw.items() if v}
     return _GEO
+
+
+def route_places(route, nights):
+    """항로에서 위치가 맞는 항구만. 이름이 같은 다른 항구(시드니: 호주·캐나다)가 섞이면 그 박수에 못 가는 거리(24노트)가 되므로,
+    빼면 가장 많이 짧아지는 항구부터 뺀다."""
+    from sync_ports import km
+    geo = ports_geo()
+    ps = [p for p in route if p in geo]
+
+    def length(xs):
+        return sum(km(geo[a]["ll"], geo[b]["ll"]) for a, b in zip(xs, xs[1:]))
+    while len(ps) > 1 and length(ps) > max(1, nights) * 24 * 44.448:
+        out = min(set(ps), key=lambda q: length([p for p in ps if p != q]))
+        ps = [p for p in ps if p != out]
+    return ps
 
 
 def near_ports(rows):

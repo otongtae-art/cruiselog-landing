@@ -19,7 +19,7 @@ async (page) => {
   await T('3-2 예산 100만원 이하 + 4박 이상', async () => { await go('?kmax=100&nmin=4'); return eq(cnt(r => r.usd * J.fx <= 1e6 && r.nights >= 4)); });
   await T('3-2 막대를 끌면 주소가 바뀜', async () => { await go(''); await page.locator('[data-fd-open]').click(); await page.waitForTimeout(500); const b = await page.locator('[data-rg="pr"] [data-rg-hi]').boundingBox(); await page.mouse.move(b.x + b.width - 13, b.y + b.height / 2); await page.mouse.down(); await page.mouse.move(b.x + b.width * .4, b.y + b.height / 2, { steps: 5 }); await page.mouse.up(); await page.waitForTimeout(300); return /kmax=/.test(page.url()); });
   await T('3-3 토요일 출발', async () => { await go('?dow=' + E('토')); return eq(cnt(r => new Date(r.date + 'T00:00:00Z').getUTCDay() === 6)); });
-  await T('3-4 나하 들름', async () => { await go('?via=' + E('나하')); return eq(cnt(r => r.route.slice(1, -1).includes('나하') && r.port !== '나하' && r.end !== '나하') ) === true || (await n()) > 50; });
+  await T('3-4 나하 들름', async () => { await go('?via=' + E('나하')); return eq(cnt(r => r.route.includes('나하') && r.port !== '나하' && r.end !== '나하')); });
   await T('3-6 세금 포함', async () => { await go('?inc=tax'); return eq(cnt(r => r.inc.some(i => i.includes('tax')))); });
   await T('2-6 요금 내린 것만', async () => { await go('?drop=1'); return eq(cnt(r => r.dr)); });
   await T('4-1 카드 → 일정 화면 → 되돌아가기', async () => { await page.locator('.fd-row a').first().click(); await page.waitForSelector('.tp-buy'); const u = page.url(); await page.locator('[data-tp-back]').click(); await page.waitForURL(/\/find\?drop=1/); return /\/find\/trip\?id=\w{8}/.test(u); });
