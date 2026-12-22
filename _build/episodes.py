@@ -1308,6 +1308,9 @@ def home_blocks(site, hub_block):
     nb = new_block(site, rows) if rows else ""
     if nb:
         out.append(hub_block("새로 들어온 크루즈", nb, "/find?sort=date", "모든 일정"))
+    db = drop_block(site, rows) if rows else ""
+    if db:
+        out.append(hub_block("요금 내린 크루즈", db, "/find?drop=1", "모두 보기"))
     if rows:
         out.append(hub_block("출발 달", f'<div class="fd-months" data-live-months>{month_cards(rows, link=True)}</div>', "/find", "크루즈 찾기"))
         if package_rows(site):
@@ -1392,6 +1395,7 @@ def ship_img(name, small=False, cls="", lazy=True):
 # 데이터: 편(data/episodes) 일정 + 정보수집 세션이 넣을 data/sailings/*.json(같은 모양). 빌드가 find/data.json 하나로 묶고,
 # 화면은 그 JSON 을 브라우저에서 거른다(수천 편이 되어도 HTML 이 무거워지지 않게 20개씩 그린다).
 import json as _json
+import price_log
 
 KOREA = ("부산", "인천", "제주", "속초", "포항", "여수", "서귀포")
 PORT_GROUPS = [
@@ -1557,12 +1561,15 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     route = _route(s)
     port = s.get("embark_port") or (route[0] if route else "")
     end = s.get("disembark_port") or (route[-1] if route else "")
+    # 내리는 항구를 모르는 일정(항로에 출발 항구만 있음)은 비워 둔다. 화면의 '돌아옴 / 다른 항구' 어느 쪽에도 넣지 않는다
+    known_end = s.get("disembark_port") or (route[-1] if len(route) > 1 else "")
     n = int(s.get("nights") or 0)
     names = [x.get("name") for x in (s.get("sellers") or []) if isinstance(x, dict) and x.get("name")]
     fj = sorted((_fare_json(f, names[0] if len(names) == 1 else "") for f in fares), key=lambda f: f["amt"])
     return {
         "ship": s.get("ship") or "", "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""), "date": f"{day:%Y-%m-%d}", "nights": n,
-        "port": port, "end": end, "route": route, "group": port_group(port),
+        "port": port, "end": known_end, "route": route, "group": port_group(port), "se": s.get("ship_en") or "",
+        "cty": sorted({g["country"] for g in map(ports_geo().get, route) if g and g.get("country")}),
         "region": _region(s, route, port, end),
         "korea": any(k in port for k in KOREA), "url": url, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "ps": cat_photo(s)[2],
         "fares": fj, "tip": _tip(tip), "checked": checked, "rate": getattr(site, "fx", (None, ""))[0] or rate,
@@ -1572,6 +1579,36 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
                                    if isinstance(v, dict)) if x and x["n"]),
                       key=lambda x: (x["pkg"], x["krw"] if x["krw"] is not None else 9e12)),
     }
+
+
+_GEO = None
+NEAR_KM = 250
+
+
+def ports_geo():
+    """항구 위치 장부(sync_ports.py). 위치를 확인하지 못한 항구는 빠진다."""
+    global _GEO
+    if _GEO is None:
+        try:
+            raw = _json.loads((Path(__file__).resolve().parent.parent / "data" / "ports_geo.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            raw = {}
+        _GEO = {k: v for k, v in raw.items() if v}
+    return _GEO
+
+
+def near_ports(rows):
+    """출발 항구마다 직선 250km 안의 다른 출발 항구 [이름, km] (가까운 순)."""
+    from sync_ports import km
+    geo = ports_geo()
+    ps = sorted({r["port"] for r in rows if r["port"] in geo})
+    out = {}
+    for a in ps:
+        xs = sorted((round(km(geo[a]["ll"], geo[b]["ll"])), b) for b in ps if b != a)
+        xs = [[b, k] for k, b in xs if k <= NEAR_KM]
+        if xs:
+            out[a] = xs
+    return out
 
 
 def site_fx(site):
@@ -1666,11 +1703,43 @@ def all_sailings(site):
         row["out"] = not s.get("page_url")
         seen[key] = row
     rows = sorted(seen.values(), key=lambda r: (r["date"], r["fares"][0]["amt"]))
-    for i, r in enumerate(rows):
+    if not hasattr(site, "price_log"):
+        site.price_log = price_log.load()
+    log, site.hist = site.price_log, {}
+    for r in rows:
         r.pop("_n", None)
         r.pop("_cat", None)
-        r["id"] = i
+        r["id"] = price_log.sid(r["ship"], r["date"], r["port"], r["nights"])     # 일정 주소(/find/trip?id=)
+        x = r["sel"][0] if r["sel"] else None
+        h = price_log.history(log, r["id"], {**x, "raw": x["n"]}) if x else None
+        site.hist[r["id"]] = h
+        fell = price_log.dropped(log, r["id"], h, x, site.fx[0] or 0) if h else None
+        if fell:
+            r["dr"] = fell
     return rows
+
+
+def drop_block(site, rows):
+    """'요금 내린 크루즈': 그동안 본 모든 판매처 요금보다 3% 이상 싸진 일정. 많이 내린 순, 배마다 하나."""
+    lead = site.today + timedelta(days=7)
+    xs = [r for r in rows if r.get("dr") and d(r["date"]) >= lead]
+    xs.sort(key=lambda r: r["sel"][0]["krw"] / r["dr"][1])
+    used, lis = set(), []
+    for r in xs:
+        if r["ship"] in used:
+            continue
+        used.add(r["ship"])
+        day, x = d(r["date"]), r["sel"][0]
+        cut = money_krw({"currency": "KRW", "amount": r["dr"][1] - x["krw"]}, 0)
+        price, _, _ = row_price(r)
+        lis.append(
+            f'<li><a href="/find/trip?id={r["id"]}"><span class="rs-d"><b>{day.month}.{day.day}</b><small>{day.year}</small></span>'
+            f'<span class="rs-m"><b>{e(r["ship"])}</b><small>{e(r["port"])} 출발 · {r["nights"]}박</small>'
+            f'<em class="nw-in">지난 최저보다 {cut} 내림</em></span>'
+            f'<span class="rs-p"><b>{price}</b><small>1인 · {e(x["n"])}</small></span>{CHEVRON}</a></li>')
+        if len(lis) == 6:
+            break
+    return f'<ul class="rs-list nw-list dr-list">{"".join(lis)}</ul>' if len(lis) > 1 else ""
 
 
 def _pkg_name(s):
@@ -1732,6 +1801,8 @@ def load_extra_sailings(folder, log):
     """정보수집 세션이 넣는 일정 파일(data/sailings/*.json). 한 파일에 {"sailings": [...]} 또는 목록."""
     out = []
     for path in sorted(Path(folder).glob("*.json")):
+        if path.name in ("first_seen.json", "price_log.json"):      # 장부는 일정 목록이 아니다
+            continue
         try:
             raw = _json.loads(path.read_text(encoding="utf-8"))
         except (ValueError, OSError) as error:
@@ -1875,7 +1946,7 @@ def render_find(site):
                 idx[v] = len(table)
                 table.append(v)
             return idx[v]
-        top = ("ship", "line", "port", "end", "group", "region", "photo", "pc", "ps", "checked")
+        top = ("ship", "line", "port", "end", "group", "region", "photo", "pc", "ps", "checked", "se")
         sub = {"sel": ("n", "k", "cur", "at", "prod", "per", "st"), "fares": ("cabin", "seller", "occ", "cabin_ko")}
         out = []
         for r in rs:
@@ -1885,7 +1956,7 @@ def render_find(site):
             for k in top:
                 if k in r:
                     r[k] = ref(r[k])
-            for k in ("route", "styles"):
+            for k in ("route", "styles", "cty"):
                 if isinstance(r.get(k), list):
                     r[k] = [ref(x) for x in r[k]]
             for k, keys in sub.items():
@@ -1905,6 +1976,9 @@ def render_find(site):
                                               "fx": {"usd": site.fx[0], "date": site.fx[1]},
                                               "sellerLinks": site.config.get("seller_links", True) is not False,
                                               "pk": package_rows(site),
+                                              "near": near_ports(rows),
+                                              "places": {p: [x for x in (g.get("state"), g.get("country")) if x]
+                                                         for p, g in ports_geo().items() if p in {q for r in rows for q in r["route"]}},
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},
                                                 ensure_ascii=False, separators=(",", ":"))
     first = sorted(rows, key=lambda r: r["fares"][0]["amt"])[:20]
@@ -1957,6 +2031,17 @@ def render_find(site):
         'b.setAttribute("aria-pressed",on?"true":"false");document.querySelectorAll("[data-rc] .rc").forEach(function(c){'
         'c.hidden=on&&(" "+c.dataset.styles+" ").indexOf(" "+b.dataset.style+" ")<0})})})</script>'
     )
+    # 일정 하나의 화면(4-1): 주소는 /find/trip?id=…, 내용은 find.js + trip.js 가 data.json 에서 그린다
+    keep = {r["id"] for r in rows}
+    site.pages["find/hist.json"] = _json.dumps(
+        {k: {"p": h["p"], "d": h["d"], "l": h["l"]} for k, h in site.hist.items() if k in keep and h and h["d"] >= price_log.MIN_DAYS and price_log.steady(h)},
+        ensure_ascii=False, separators=(",", ":"))
+    site.pages["find/geo.json"] = _json.dumps({p: g["ll"] for p, g in ports_geo().items()}, ensure_ascii=False, separators=(",", ":"))
+    site.page("find/trip",
+              '    <div class="tp" data-tp><div class="container"><p class="tp-wait" role="status">일정을 불러오고 있어요</p></div></div>\n'
+              '    <script src="/assets/find.js" defer></script>\n    <script src="/assets/trip.js" defer></script>',
+              "크루즈 일정 — 요금·항로·판매처", "배와 출발일, 들르는 항구, 판매처별 1인 요금을 한 화면에서 보여 드려요",
+              robots="noindex, follow", in_sitemap=False, body_class="fd-page", head_extra=css_link())
     site.page("find/anywhere", any_main, "어디든지 크루즈 — 지역마다 가장 싼 요금",
               "일본·중국·알래스카·지중해·북유럽 크루즈를 지역마다 가장 싼 1인 요금부터 보여 드려요",
               body_class="fd-page", head_extra=css_link())
@@ -1971,7 +2056,7 @@ def find_row(r):
     photo = (f'<span class="fd-ph">{ph}</span>' if ph else f'<span class="fd-ph fd-ph-none" aria-hidden="true">{SHIP_ICON}</span>')
     route = '<span class="fd-ar" aria-hidden="true"> → </span>'.join(e(p) for p in r["route"])
     total = f["amt"] + (r["tip"] or 0) * r["nights"]
-    return (f'<li class="fd-row"><a href="{e(r["url"] or "/find")}">{photo}'
+    return (f'<li class="fd-row"><a href="/find/trip?id={r["id"]}">{photo}'
             f'<span class="fd-m"><b class="fd-ship">{e(r["ship"])}</b><small class="fd-line">{e(r["line"])}</small>'
             f'<span class="fd-when"><b>{day.month}.{day.day} ({WEEK[day.weekday()]})</b> {e(r["port"])} 출발 · {r["nights"]}박</span>'
             f'<span class="fd-route">{route}</span></span>'

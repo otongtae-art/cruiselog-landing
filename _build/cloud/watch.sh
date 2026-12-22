@@ -33,6 +33,7 @@ build_and_push() {
 git pull -q --rebase || true
 python _build/sync_episodes.py || echo "::warning::장부를 못 읽음(다음 차례에 다시)"
 python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음(다음 차례에 다시)"
+timeout 300 python _build/sync_ports.py || echo "::warning::새 항구 위치를 못 찾음(다음 차례에 다시)"
 python _build/sync_fx.py --force || echo "::warning::환율을 못 받음(직전 값 유지)"
 python _build/sync_credits.py || echo "::warning::사진·영상 정보 목록을 못 받음(받아 둔 목록 유지)"
 build_and_push "전체 다시 만들기"
@@ -51,6 +52,7 @@ while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
   python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음"
   python _build/sync_fx.py || echo "::warning::환율을 못 받음(직전 값 유지)"
   if [ -n "$(git status --porcelain -- data/sailings data/fx.json)" ]; then
+    timeout 300 python _build/sync_ports.py || echo "::warning::새 항구 위치를 못 찾음"
     build_and_push "일정 목록 갱신"; LAST=$(git rev-parse HEAD)
   fi
   # 사진·영상 저작자 표시 목록(제작 저장소)이 바뀌었으면 /credits 를 다시 만든다

@@ -32,6 +32,15 @@ def main():
             print(f"[catalog] 처음 들어온 일정 장부 갱신(처음 본 일정 {n}개)")
     except Exception as error:   # 장부가 안 돼도 목록 갱신은 한다
         print(f"[catalog] 처음 들어온 일정 장부를 못 고침: {error}")
+    # 요금 장부(가격 추이·요금 내린 크루즈)
+    try:
+        import price_log
+        log = price_log.load()
+        price_log.update(log, data)
+        if price_log.save(log):
+            print("[catalog] 요금 장부 갱신")
+    except Exception as error:
+        print(f"[catalog] 요금 장부를 못 고침: {error}")
     text = json.dumps(data, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
     if OUT.exists() and OUT.read_text(encoding="utf-8") == text:
         print(f"[catalog] 그대로 ({len(items)}편)")
