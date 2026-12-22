@@ -1,0 +1,72 @@
+{
+ "schema": 1,
+ "note": "저작자 표시가 조건인 영상 컷의 원본(원본 영상마다 한 줄). 홈페이지 /credits 가 읽는다. 원본은 각 편 정보 파일의 video.credits — kit/clipcredits.mjs build 로 다시 만든다.",
+ "clips": [
+  {
+   "title": "2019 Cruise Day 3 #1 Arriving at San Juan Port (MSC Seaside)",
+   "author": "가은이의 기록들",
+   "url": "https://www.youtube.com/watch?v=ZL9voetC5yo",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+   "changes": "구간 자르기, 세로로 자르기, 색 보정, 글자와 손그림 얹기",
+   "used_in": [
+    "harbor-pilot"
+   ]
+  },
+  {
+   "title": "Silver Dawn’s Breathtaking Trondheim Arrival — Cruise Elegance in 4K / 8K | CaptainsVoyage",
+   "author": "CaptainsVoyage by Captain Bank",
+   "url": "https://www.youtube.com/watch?v=Y8SdkzDq-hc",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+   "changes": "구간 자르기, 세로로 자르기, 색 보정, 글자와 손그림 얹기",
+   "used_in": [
+    "harbor-pilot"
+   ]
+  },
+  {
+   "title": "Celebrity Summit Sailaway Basseterre, St. Kitts",
+   "author": "Mogens Hallas",
+   "url": "https://www.youtube.com/watch?v=a0QOyEu8AZQ",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+   "changes": "구간 자르기, 세로로 자르기, 색 보정, 글자와 손그림 얹기",
+   "used_in": [
+    "harbor-pilot"
+   ]
+  },
+  {
+   "title": "Icon of the Seas: The Grove Suite Sun Deck Full Walkthrough | Day & Night Tour 4K",
+   "author": "QuietTravelers",
+   "url": "https://www.youtube.com/watch?v=aABhMeqX0PE",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+   "changes": "구간 자르기, 세로로 자르기, 색 보정, 글자와 손그림 얹기",
+   "used_in": [
+    "harbor-pilot"
+   ]
+  },
+  {
+   "title": "Independence of the Seas - Deck Walk",
+   "author": "Raging Wire",
+   "url": "https://www.youtube.com/watch?v=5RpngN-DyOo",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+   "changes": "구간 자르기, 세로로 자르기, 색 보정, 글자와 손그림 얹기",
+   "used_in": [
+    "harbor-pilot"
+   ]
+  },
+  {
+   "title": "Utopia of the Seas Departs Port Canaveral Incredible Stern Views #cruise #utopiaoftheseas",
+   "author": "Sunil Govind",
+   "url": "https://www.youtube.com/watch?v=8oxuzOyE20E",
+   "license": "CC BY 3.0",
+   "license_url": "https://creativecommons.org/licenses/by/3.0/legalcode",
+   "changes": "구간 자르기, 세로로 자르기, 색 보정, 글자와 손그림 얹기",
+   "used_in": [
+    "harbor-pilot"
+   ]
+  }
+ ]
+}
