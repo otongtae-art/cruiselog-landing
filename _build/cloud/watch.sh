@@ -34,6 +34,7 @@ git pull -q --rebase || true
 python _build/sync_episodes.py || echo "::warning::장부를 못 읽음(다음 차례에 다시)"
 python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음(다음 차례에 다시)"
 timeout 300 python _build/sync_ports.py || echo "::warning::새 항구 위치를 못 찾음(다음 차례에 다시)"
+timeout 300 python _build/check_links.py || echo "::warning::판매 주소를 확인하지 못함(다음 차례에 다시)"
 python _build/sync_fx.py --force || echo "::warning::환율을 못 받음(직전 값 유지)"
 python _build/sync_credits.py || echo "::warning::사진·영상 정보 목록을 못 받음(받아 둔 목록 유지)"
 build_and_push "전체 다시 만들기"

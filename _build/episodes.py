@@ -1395,6 +1395,7 @@ def ship_img(name, small=False, cls="", lazy=True):
 # 데이터: 편(data/episodes) 일정 + 정보수집 세션이 넣을 data/sailings/*.json(같은 모양). 빌드가 find/data.json 하나로 묶고,
 # 화면은 그 JSON 을 브라우저에서 거른다(수천 편이 되어도 HTML 이 무거워지지 않게 20개씩 그린다).
 import json as _json
+import check_links
 import price_log
 
 KOREA = ("부산", "인천", "제주", "속초", "포항", "여수", "서귀포")
@@ -1520,6 +1521,9 @@ def _track(url):
     return url + ("&" if "?" in url else "?") + "utm_source=cruise_allimi"
 
 
+DEAD_LINKS = check_links.dead()
+
+
 def _seller(x, fx, fallback_url=""):
     """판매처 한 줄. 원화 가격은 원 그대로, 달러는 환율로 원화 약값(환율 기준일은 data.fx)."""
     try:
@@ -1543,6 +1547,8 @@ def _seller(x, fx, fallback_url=""):
     kind = x.get("kind") or ""
     stype = x.get("seller_type") or ("" if kind in ("cruise_only", "package") else kind)
     url = x.get("url") or x.get("product_url") or (fallback_url if stype.startswith("cruise_line") else "")
+    if url and check_links.key(url) in DEAD_LINKS:      # 끊긴 판매 주소는 단추를 달지 않는다(4-4)
+        url = ""
     if kind in ("cruise_only", "package"):
         pkg = kind == "package"
     else:
@@ -1984,7 +1990,7 @@ def render_find(site):
     first = sorted(rows, key=lambda r: r["fares"][0]["amt"])[:20]
     main = (
         '    <section class="fd-top"><div class="container">\n'
-        '      <h1>크루즈 찾기</h1>\n'
+        '      <div class="fd-h"><h1>크루즈 찾기</h1><a class="fd-keep" href="/find/saved" hidden>찜 <b data-keep-n>0</b></a></div>\n'
         f'      {search_box(rows)}\n'
         '    </div></section>\n'
         '    <section class="fd-body"><div class="container">\n'
@@ -2019,17 +2025,20 @@ def render_find(site):
 
         '    </div></section>\n'
         '    <section class="fd-body"><div class="container">\n'
+        '      <form class="any-f" data-any onsubmit="return false" aria-label="어디든지 조건">'
+        '<label><span>출발 달</span><select name="month"><option value="">언제든지</option></select></label>'
+        '<label><span>1인 예산</span><select name="kmax"><option value="">얼마든지</option>'
+        + "".join(f'<option value="{k}">{k}만원까지</option>' for k in (30, 50, 70, 100, 150, 200, 300)) + '</select></label>'
+        '<label><span>박수</span><select name="nights"><option value="">며칠이든</option><option value="a">1~3박</option><option value="b">4~6박</option>'
+        '<option value="c">7~9박</option><option value="d">10박 이상</option></select></label></form>\n'
         f'      <div class="st-row" role="group" aria-label="여행 스타일">{pills}</div>\n'
+        '      <p class="any-n" data-any-n aria-live="polite"></p>\n'
         f'      <ul class="rc-grid rc-grid-lg" data-rc data-live-rc>{region_cards(rows)}</ul>\n'
         '      <div class="fd-dh"><h2>출발 달</h2></div>'
         f'<div class="fd-months" data-live-months>{month_cards(rows, link=True)}</div>\n'
         f'      <p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(max(r["checked"] for r in rows if r["checked"]))}</b></p>\n'
         '    </div></section>\n'
         '    <script src="/assets/find.js" defer></script>\n'
-        '    <script>document.querySelectorAll(".st").forEach(function(b){b.addEventListener("click",function(){'
-        'var on=b.getAttribute("aria-pressed")!=="true";document.querySelectorAll(".st").forEach(function(x){x.setAttribute("aria-pressed","false")});'
-        'b.setAttribute("aria-pressed",on?"true":"false");document.querySelectorAll("[data-rc] .rc").forEach(function(c){'
-        'c.hidden=on&&(" "+c.dataset.styles+" ").indexOf(" "+b.dataset.style+" ")<0})})})</script>'
     )
     # 일정 하나의 화면(4-1): 주소는 /find/trip?id=…, 내용은 find.js + trip.js 가 data.json 에서 그린다
     keep = {r["id"] for r in rows}
@@ -2042,6 +2051,11 @@ def render_find(site):
               '    <script src="/assets/find.js" defer></script>\n    <script src="/assets/trip.js" defer></script>',
               "크루즈 일정 — 요금·항로·판매처", "배와 출발일, 들르는 항구, 판매처별 1인 요금을 한 화면에서 보여 드려요",
               robots="noindex, follow", in_sitemap=False, body_class="fd-page", head_extra=css_link())
+    for path, title, desc in (("find/saved", "찜한 크루즈", "찜한 크루즈의 지금 요금과 저장한 뒤 달라진 금액을 보여 드려요"),
+                              ("find/compare", "크루즈 나란히 비교", "고른 크루즈의 요금, 박수, 들르는 곳, 판매처를 나란히 보여 드려요")):
+        site.page(path, f'    <div class="tp sv" data-sv="{path.split("/")[1]}"><div class="container"><p class="tp-wait" role="status">일정을 불러오고 있어요</p></div></div>\n'
+                  '    <script src="/assets/find.js" defer></script>\n    <script src="/assets/saved.js" defer></script>',
+                  title, desc, robots="noindex, follow", in_sitemap=False, body_class="fd-page", head_extra=css_link())
     site.page("find/anywhere", any_main, "어디든지 크루즈 — 지역마다 가장 싼 요금",
               "일본·중국·알래스카·지중해·북유럽 크루즈를 지역마다 가장 싼 1인 요금부터 보여 드려요",
               body_class="fd-page", head_extra=css_link())
