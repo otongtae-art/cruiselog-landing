@@ -12,6 +12,7 @@
 import hashlib
 import html
 import json
+from urllib.parse import quote
 import re
 from datetime import date, timedelta
 from pathlib import Path
@@ -21,7 +22,10 @@ KEEP = ["id", "kind", "format", "slug", "title", "summary", "status", "checked_a
         "line", "ship", "depart_date", "nights", "embark_port", "disembark_port", "sailings", "itinerary",
         "fares", "facts", "allimi", "tip_items", "tip_nights", "krw_basis", "compare", "ship_facts",
         # 안내(guide)·배(ship) 편: 질문·짧은 답·표·배 숫자
-        "question", "answer_short", "table", "name_ko", "name_en", "gross_tonnage", "passengers", "length_m", "crew"]
+        "question", "answer_short", "table", "name_ko", "name_en", "gross_tonnage", "passengers", "length_m", "crew",
+        # 이야기 편(2026-12-22): 맨 위 ship 칸 대신 '이 편이 가리키는 배'. 페이지가 그 배의 앞으로 떠나는 일정을 매일 자동으로 붙인다.
+        # {"ship": "MSC 벨리시마", "ship_en": "MSC Bellissima", "port": "부산", "date": "2027-02-13"} — port·date·ship_en 은 없어도 된다
+        "sail_ref"]
 
 # 제작 쪽 콘텐츠 기준(콘텐츠_기준.md 4장)과 같은 금지 문장. 하나라도 있으면 그 편 페이지를 만들지 않는다.
 BANNED = ["뺐어요", "확인이 안 돼서", "안 적혀 있어서", "예약할 때 확인", "한 번 더 확인", "직접 확인",
@@ -644,6 +648,53 @@ class Page:
                      for k, v, w in rows)
         return f'<section class="ep-sec xm"><h2>붙는 돈</h2><ul>{li}</ul>{total}</section>'
 
+    def ref_sailings(self, limit=6):
+        """sail_ref 가 가리키는 배의 앞으로 떠나는 일정(사이트가 매일 갱신하는 일정 자료에서). 지난 날짜·요금 없는 줄은 없다.
+        대본의 날짜(sail_ref.date)가 있으면 그 일정을 맨 위에. 일정이 하나도 없으면 칸을 통째로 뺀다."""
+        ref = self.data.get("sail_ref") or {}
+        names = {str(ref.get(k) or "").strip().lower() for k in ("ship", "ship_en")} - {""}
+        if not names:
+            return ""
+        # 영어 이름으로 적혀 와도 찾도록: 일정 목록의 ship_en → 한국어 이름(대소문자 무시)
+        alias = getattr(self.site, "_ship_alias", None)
+        if alias is None:
+            alias = self.site._ship_alias = {str(s.get("ship_en")).strip().lower(): str(s.get("ship")).strip().lower()
+                                             for s in getattr(self.site, "extra_sailings", []) if s.get("ship_en") and s.get("ship")}
+        names |= {alias[n] for n in list(names) if n in alias}
+        port = str(ref.get("port") or "").strip()
+        rows = getattr(self.site, "_rows", None)
+        if rows is None:
+            rows = self.site._rows = all_sailings(self.site)
+        mine = [r for r in rows if str(r["ship"]).strip().lower() in names and (not port or port in r["port"])
+                and r["date"] >= f"{self.site.today:%Y-%m-%d}" and r.get("fares")]
+        if not mine:
+            return ""
+        pin = str(ref.get("date") or "")[:10]
+        mine.sort(key=lambda r: (r["date"] != pin, r["date"], r["fares"][0]["amt"]))
+        fx = (getattr(self.site, "fx", None) or (None,))[0]
+        ship = mine[0]["ship"]
+        items = []
+        for r in mine[:limit]:
+            day = d(r["date"])
+            sel = [x for x in r.get("sel") or [] if x.get("krw")]
+            krw = min((x["krw"] for x in sel), default=None) or (r["fares"][0]["amt"] * fx if fx else None)
+            best = min(sel, key=lambda x: x["krw"]) if sel else None
+            href = (best or {}).get("u") or r.get("url") or f"/find?ship={quote(ship)}&sort=date"
+            ext = href.startswith("http") and "cruise-allimi" not in href
+            price = (f'<span class="rs-p"><b>{money_krw({"amount": krw, "currency": "KRW", "price_kind": "from"}, fx)}</b><small>1인</small></span>'
+                     if krw else "")
+            pin_cls = ' class="is-pin"' if r["date"] == pin else ""
+            items.append(
+                f'<li{pin_cls}><a href="{e(href)}"'
+                + (' target="_blank" rel="noopener noreferrer"' if ext else "") + ">"
+                f'<span class="rs-d"><b>{day.month}.{day.day}</b><small>{WEEK[day.weekday()]}</small></span>'
+                f'<span class="rs-m"><b>{e(r["port"])} 출발 · {r["nights"]}박</b>'
+                f'<small>{e(" · ".join(dict.fromkeys(r.get("route") or []))[:60])}</small></span>{price}{CHEVRON}</a></li>')
+        more = (f'<a class="ep-btn ghost" href="/find?ship={quote(ship)}' + (f'&port={quote(port)}' if port else "")
+                + f'&sort=date">{len(mine)}개 일정 모두 보기</a>' if len(mine) > limit else "")
+        head = f'{e(port) + " 출발 " if port else ""}{e(ship)} 일정'
+        return f'<section class="ep-sec rs"><h2>{head}</h2><ol class="rs-list">{"".join(items)}</ol>{more}</section>'
+
     def other_sailings(self, s):
         """같은 달·같은 항구에서 떠나는 다른 일정(다른 편)을 2~3개. 없으면 비운다."""
         me = self.data
@@ -906,6 +957,11 @@ class Page:
             parts.append(f'<p class="ep-checked">{kdate(self.data["checked_at"])} 확인한 내용이에요</p>')
             body = "\n".join(x for x in parts if x)
             return f'    <div class="ep">\n{self.top()}\n<div class="ep-wrap ep-body">\n{body}\n</div>\n    </div>'
+        elif self.data.get("sail_ref"):
+            # 이야기 편: 위 카드에 이야기의 핵심 사실, 바로 아래 그 배의 일정(DM 단추로 온 사람이 바로 본다)
+            parts.append(self.ref_sailings())
+            if len([f for f in self.data.get("facts") or [] if f.get("text")]) > 5:
+                parts.append(self.facts())
         else:
             parts.append(self.facts(open_=bool((self.data.get("table") or {}).get("rows"))))
             parts.append(self.record_link())

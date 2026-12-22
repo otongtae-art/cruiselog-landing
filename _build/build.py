@@ -1629,8 +1629,9 @@ class Site:
         for record in self.records:
             renderers[record[F.KIND]](record)
         self.render_lists()
-        EP.render_episodes(self)
+        # 일정 목록을 먼저 읽는다: 이야기 편 페이지(sail_ref)가 그 배의 앞으로 떠나는 일정을 붙인다
         self.extra_sailings = EP.load_extra_sailings(ROOT / "data" / "sailings", self.log)
+        EP.render_episodes(self)
         EP.render_find(self)
         self.render_sheets()
         self.render_static_pages()
