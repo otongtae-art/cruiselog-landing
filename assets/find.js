@@ -288,7 +288,20 @@
     document.querySelectorAll('[data-qk]').forEach(function (b) { quick(rs, j.pk, b); });
     document.querySelectorAll('[data-fd-updated]').forEach(function (p) { p.textContent = '마지막 갱신 ' + kday(j.built || j.checked) + (j.built && j.built.length > 10 ? ' ' + j.built.slice(11, 16) : '') + (function () { var cs = rs.map(function (r) { return r.checked; }).filter(Boolean).sort(); if (!cs.length) return j.checked ? ' · 요금 확인 ' + kday(j.checked) : ''; return ' · 요금 확인 ' + kday(cs[0]) + (cs[cs.length - 1] !== cs[0] ? '~' + kday(cs[cs.length - 1]).replace(/^\d+월 /, function (s) { return cs[0].slice(5, 7) === cs[cs.length - 1].slice(5, 7) ? '' : s; }) : ''); })(); });
   }
-  function live(j) { return (j.rows || []).filter(function (r) { return r.date >= TODAY && r.fares && r.fares.length; }); }
+  // data.json 압축 모양(packed)을 원래 줄 모양으로: 글자 칸의 번호 → 표 T 의 글자, 빠진 rate → 사이트 환율
+  var TOPK = ['ship', 'line', 'port', 'end', 'group', 'region', 'photo', 'pc', 'ps', 'checked'], SUBK = { sel: ['n', 'k', 'cur', 'at', 'prod', 'per', 'st'], fares: ['cabin', 'seller', 'occ', 'cabin_ko'] };
+  function unpack(j) {
+    if (!j || !j.packed || j._unpacked) return j;
+    var T = j.T || [], fx = (j.fx && j.fx.usd) || 0, s = function (v) { return typeof v === 'number' ? T[v] : v; };
+    (j.rows || []).forEach(function (r) {
+      TOPK.forEach(function (k) { if (k in r) r[k] = s(r[k]); });
+      ['route', 'styles'].forEach(function (k) { if (r[k]) r[k] = r[k].map(s); });
+      Object.keys(SUBK).forEach(function (k) { (r[k] || []).forEach(function (x) { SUBK[k].forEach(function (kk) { if (kk in x) x[kk] = s(x[kk]); }); }); });
+      if (r.rate === undefined && fx) r.rate = fx;
+    });
+    j._unpacked = 1; return j;
+  }
+  function live(j) { unpack(j); return (j.rows || []).filter(function (r) { return r.date >= TODAY && r.fares && r.fares.length; }); }
 
   // 첫 화면 지역 탑승권: 지역 이름을 누르면 그 탑승권으로, 넘기면 이름표가 따라온다
   document.querySelectorAll('[data-rail-box]').forEach(function (box) {
@@ -607,6 +620,32 @@
   }
 
   var PHSEEN = {};
+  // 0-1(2026-12-23): 한국 출발 패키지도 고른 조건(항구·지역·달·날·박수·배·선사·예산)으로 거른다. 맞는 게 없으면 칸을 숨기고,
+  // 조건을 하나라도 걸었으면 결과 목록 뒤로 보낸다(조건과 상관없는 상품이 결과보다 먼저 나오지 않게)
+  function pkOk(p) {
+    if (st.day && p.date !== st.day) return false;
+    if (st.port.length && st.port.indexOf(p.port) < 0) return false;
+    if (st.region.length && st.region.indexOf(p.region) < 0) return false;
+    if (st.month.length && st.month.indexOf(p.date.slice(0, 7)) < 0) return false;
+    if (st.ship.length && st.ship.indexOf(p.ship) < 0) return false;
+    if (st.line.length && st.line.indexOf(p.line) < 0) return false;
+    if (st.nb.length && !st.nb.map(nbObj).filter(Boolean).some(function (b) { return p.nights >= b[2] && p.nights <= b[3]; })) return false;
+    if (st.pb.length) { var usd = FX ? p.sel[0].krw / FX : null; if (usd === null || !st.pb.map(pbObj).filter(Boolean).some(function (b) { return usd >= b[2] && usd <= b[3]; })) return false; }
+    if (st.cabin.length) return false;           // 패키지는 방 종류 자료가 없어 방을 고르면 뺀다
+    return true;
+  }
+  function drawPk() {
+    var sec = document.querySelector('.fd-pk'), box = sec && sec.querySelector('[data-pk]');
+    if (!box || !data) return;
+    var ps = (data.pk || []).filter(function (p) { return p.date >= TODAY && p.sel && p.sel.length && pkOk(p); });
+    pkCards(ps, box);
+    sec.hidden = !ps.length;
+    var any = st.korea || st.day || DIMS.some(function (k) { return st[k].length; });
+    var lay = document.querySelector('.fd-layout');
+    if (any && sec.nextElementSibling === lay) lay.after(sec);
+    else if (!any && lay.nextElementSibling === sec) lay.before(sec);
+    var h = sec.querySelector('h2'); if (h) h.textContent = any ? '이 조건의 한국 출발 패키지' : '한국 출발 패키지';
+  }
   function render() {
     PHSEEN = {};
     var set = rows.filter(function (r) { return ok(r); });
@@ -620,7 +659,7 @@
     groups.slice(0, st.shown).forEach(function (g, i) {
       var r = g[0];
       list.appendChild(card(r, g));
-      if (i === 3 && data.alert) list.appendChild(alertCard());
+      // 0-2(2026-12-23): 'DM으로 알려 드려요' 카드는 실제로 보내는 기능(5-1)이 생길 때까지 내린다
     });
     document.querySelector('[data-fd-more]').hidden = groups.length <= st.shown;
     document.querySelector('[data-fd-count]').textContent = '일정 ' + groups.length + '개' + (sorted.length !== groups.length ? ' · 출발일 ' + sorted.length + '개' : '');
@@ -631,7 +670,7 @@
     drawSort(set); drawMonths(); drawPanel(); syncInputs();
     var c2 = document.querySelector('[data-fd-count2]'); if (c2) c2.textContent = sorted.length + '개';
     var c3 = document.querySelector('[data-fd-count3]'); if (c3) c3.textContent = sorted.length + '/' + rows.length;
-    drawActive(); drawStep();
+    drawActive(); drawStep(); drawPk();
     var n = DIMS.reduce(function (s, k) { return s + st[k].length; }, 0) + (st.korea ? 1 : 0) + (st.day ? 1 : 0);
     document.querySelector('[data-fd-n]').textContent = n ? n : '';
     var p = new URLSearchParams();
@@ -754,7 +793,7 @@
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && panel.classList.contains('is-open')) closeSheet(); });
 
   fetch('/find/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
-    data = j; rows = live(j); NB = nbBands(rows); PB = pbBands(rows);
+    data = unpack(j); rows = live(j); NB = nbBands(rows); PB = pbBands(rows);
     hydrate(j, rows);
     monthCards(rows, document.querySelector('.fd-months'), true);
     render();

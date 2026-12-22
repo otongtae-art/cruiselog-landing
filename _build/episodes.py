@@ -1708,6 +1708,7 @@ def package_rows(site):
         key = (name, f"{day:%Y-%m-%d}")
         row = out.setdefault(key, {"ship": name, "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""),
                                    "date": key[1], "nights": int(s.get("nights") or 0), "port": port,
+                                   "region": _region(s, route, port, s.get("disembark_port") or (route[-1] if route else "")),
                                    "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "sel": []})
         have = {(x["n"], x["u"]) for x in row["sel"]}
         row["sel"] += [x for x in sel if (x["n"], x["u"]) not in have]
@@ -1863,6 +1864,36 @@ def render_find(site):
     checked = max(r["checked"] for r in rows if r["checked"])
     from datetime import datetime, timezone, timedelta as _td
     built = datetime.now(timezone(_td(hours=9))).strftime("%Y-%m-%dT%H:%M")
+    def _pack(rs, fx):
+        """0-3(2026-12-23): 되풀이되는 글자(배·항구·지역·사진 주소·판매처 이름·확인일 등)를 표 하나에 한 번만 적고
+        줄에는 번호만 둔다. 모든 줄에 같은 환율(rate)은 빼고 fx 로 채운다. find.js 의 unpack() 이 받자마자 원래 모양으로 되돌린다."""
+        table, idx = [], {}
+        def ref(v):
+            if not isinstance(v, str):
+                return v
+            if v not in idx:
+                idx[v] = len(table)
+                table.append(v)
+            return idx[v]
+        top = ("ship", "line", "port", "end", "group", "region", "photo", "pc", "ps", "checked")
+        sub = {"sel": ("n", "k", "cur", "at", "prod", "per", "st"), "fares": ("cabin", "seller", "occ", "cabin_ko")}
+        out = []
+        for r in rs:
+            r = dict(r)
+            if fx and r.get("rate") == fx:
+                r.pop("rate")
+            for k in top:
+                if k in r:
+                    r[k] = ref(r[k])
+            for k in ("route", "styles"):
+                if isinstance(r.get(k), list):
+                    r[k] = [ref(x) for x in r[k]]
+            for k, keys in sub.items():
+                if isinstance(r.get(k), list):
+                    r[k] = [{kk: (ref(vv) if kk in keys else vv) for kk, vv in x.items()} if isinstance(x, dict) else x for x in r[k]]
+            out.append(r)
+        return {"packed": 1, "T": table, "rows": out}
+
     def _slim(o):
         """data.json 가볍게(3천 편 대비): 빈 글자·null 칸은 빼고 보낸다. find.js 는 빈 값을 없는 값으로 읽는다(목록·참거짓은 그대로)."""
         if isinstance(o, dict):
@@ -1870,7 +1901,7 @@ def render_find(site):
         if isinstance(o, list):
             return [_slim(v) for v in o]
         return o
-    site.pages["find/data.json"] = _json.dumps({"rows": _slim(rows), "alert": alert, "checked": checked, "built": built,
+    site.pages["find/data.json"] = _json.dumps({**_pack(_slim(rows), site.fx[0]), "alert": alert, "checked": checked, "built": built,
                                               "fx": {"usd": site.fx[0], "date": site.fx[1]},
                                               "sellerLinks": site.config.get("seller_links", True) is not False,
                                               "pk": package_rows(site),
