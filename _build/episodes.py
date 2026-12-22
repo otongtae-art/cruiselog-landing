@@ -25,7 +25,7 @@ KEEP = ["id", "kind", "format", "slug", "title", "summary", "status", "checked_a
         # 안내(guide)·배(ship) 편: 질문·짧은 답·표·배 숫자
         "question", "answer_short", "table", "name_ko", "name_en", "gross_tonnage", "passengers", "length_m", "crew",
         # 이야기 편(2026-12-22): 맨 위 ship 칸 대신 '이 편이 가리키는 배'. 페이지가 그 배의 앞으로 떠나는 일정을 매일 자동으로 붙인다.
-        # {"ship": "MSC 벨리시마", "ship_en": "MSC Bellissima", "port": "부산", "date": "2027-02-13"} — port·date·ship_en 은 없어도 된다
+        # {"ship": "MSC 벨리시마", "ship_en": "MSC Bellissima", "port": "부산", "date": "2027-02-13", "nights": 4} — port·date·ship_en·nights 는 없어도 된다
         "sail_ref",
         # 2026-12-23 대장: 정보 파일이 딱지를 정하면 사이트·게시글·DM 이 같은 딱지를 쓴다("가격"·"출발"·"처음")
         "alert_kind"]
@@ -693,7 +693,16 @@ class Page:
         if not mine:
             return ""
         pin = str(ref.get("date") or "")[:10]
-        mine.sort(key=lambda r: (r["date"] != pin, r["date"], r["fares"][0]["amt"]))
+        # 같은 날 같은 배가 여러 개면(크루즈투어 등) 하나만 맨 위에: sail_ref.nights 가 있으면 그 박수, 없으면 가장 짧은 것(순수 크루즈)
+        same = [r["nights"] for r in mine if r["date"] == pin]
+        try:
+            pin_n = int(ref.get("nights")) if ref.get("nights") not in (None, "") else (min(same) if same else None)
+        except (TypeError, ValueError):
+            pin_n = min(same) if same else None
+        if pin_n not in same:
+            pin_n = min(same) if same else None
+        is_pin = lambda r: r["date"] == pin and r["nights"] == pin_n
+        mine.sort(key=lambda r: (not is_pin(r), r["date"], r["nights"], r["fares"][0]["amt"]))
         ship = mine[0]["ship"]
         shown_port = mine[0]["port"] if port else ""
         items, checked = [], set()
@@ -707,7 +716,7 @@ class Page:
             amount, _, at = row_price(r)
             checked.add(at)
             price = f'<span class="rs-p"><b>{amount}</b><small>1인</small></span>'
-            pin_cls = ' class="is-pin"' if r["date"] == pin else ""
+            pin_cls = ' class="is-pin"' if is_pin(r) else ""
             items.append(
                 f'<li{pin_cls}><a href="{e(href)}"'
                 + (' target="_blank" rel="noopener noreferrer"' if ext else "") + ">"
@@ -1209,14 +1218,14 @@ def new_arrivals(site, rows):
     led = FS.load()["new"]
     if not led:
         return [], None
-    by_row = {(r["ship"], r["date"], r["port"]): r for r in rows}
+    by_row = {(r["ship"], r["date"], r["port"], r["nights"]): r for r in rows}
     hits = []
     for s in getattr(site, "extra_sailings", []):
         k = FS.key_of(s)
         seen = led.get(k) if k else None
         if not seen:
             continue
-        r = by_row.get((s.get("ship"), str(s.get("depart_date"))[:10], s.get("embark_port") or (_route(s)[0] if _route(s) else "")))
+        r = by_row.get((s.get("ship"), str(s.get("depart_date"))[:10], s.get("embark_port") or (_route(s)[0] if _route(s) else ""), int(s.get("nights") or 0)))
         if r and d(r["date"]) >= d(seen) + timedelta(days=NEW_LEAD_DAYS) and d(r["date"]) >= site.today:
             hits.append((seen, r))
     since = site.today - timedelta(days=7)      # 최근 7일. 가장 최근에 들어온 것이 위로 와서 오늘·어제 것이 먼저 보인다
@@ -1615,7 +1624,7 @@ def all_sailings(site):
             f = fare_of_sailing(x, s)
             if not f or (f.get("currency") or "USD") != "USD":
                 continue
-            key = (s.get("ship"), s.get("depart_date"), s.get("embark_port"))
+            key = (s.get("ship"), s.get("depart_date"), s.get("embark_port"), int(s.get("nights") or 0))  # 같은 날 같은 항구라도 박수가 다르면 다른 일정(12-23: 앤섬 5.14 밴쿠버 7~13박 11개가 한 줄로 뭉쳐 요금이 섞였음)
             old = seen.get(key)
             if old and not (len(sails) == 1 and old["_n"] > 1):
                 continue
@@ -1632,7 +1641,16 @@ def all_sailings(site):
             fares = _krw_cruise_fares(s, fx)
         if not day or day < site.today or not fares:
             continue
-        key = (s.get("ship"), s.get("depart_date"), s.get("embark_port"))
+        key = (s.get("ship"), s.get("depart_date"), s.get("embark_port"), int(s.get("nights") or 0))  # 같은 날 같은 항구라도 박수가 다르면 다른 일정(12-23: 앤섬 5.14 밴쿠버 7~13박 11개가 한 줄로 뭉쳐 요금이 섞였음)
+        if key in seen and seen[key].get("_cat"):
+            # 같은 배·날·항구·박수인 목록 줄이 또 있으면(크루즈투어 육상 일정만 다른 상품) 더 싼 것 하나만 남긴다
+            have = seen[key]
+            new = _row(site, s, fares, s.get("page_url") or s.get("book_url") or "", s.get("tip_per_day"),
+                       str(s.get("checked_at") or "")[:10], next((usd_rate(f) for f in fares if usd_rate(f)), None))
+            if new["fares"][0]["amt"] < have["fares"][0]["amt"]:
+                new.update({"_n": 1, "_cat": True, "out": not s.get("page_url")})
+                seen[key] = new
+            continue
         if key in seen:      # 편 페이지가 있는 일정: 주소는 편 페이지, 요금·판매처는 매일 갱신되는 목록 것을 쓴다
             have = seen[key]
             new = _row(site, s, fares, have["url"], s.get("tip_per_day") if s.get("tip_per_day") is not None else have["tip"],
@@ -1644,11 +1662,13 @@ def all_sailings(site):
         row = _row(site, s, fares, s.get("page_url") or s.get("book_url") or "", s.get("tip_per_day"),
                    str(s.get("checked_at") or "")[:10], rate)
         row["_n"] = 1
+        row["_cat"] = True
         row["out"] = not s.get("page_url")
         seen[key] = row
     rows = sorted(seen.values(), key=lambda r: (r["date"], r["fares"][0]["amt"]))
     for i, r in enumerate(rows):
         r.pop("_n", None)
+        r.pop("_cat", None)
         r["id"] = i
     return rows
 
