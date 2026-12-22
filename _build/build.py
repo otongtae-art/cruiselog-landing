@@ -489,7 +489,8 @@ def load_photos(log):
         with urllib.request.urlopen(PHOTOS_URL, timeout=15) as r:
             src = r.read().decode("utf-8")
         body = src.split("export const PHOTOS = [", 1)[1].split("\n];", 1)[0]
-        photos = [json.loads(line.strip().rstrip(",")) for line in body.splitlines() if line.strip().startswith("{")]
+        # 한 줄에 객체 하나. 줄 끝의 '// 메모'는 읽지 않는다(12-19 부터 메모 달린 줄 때문에 목록 전체를 못 받던 문제)
+        photos = [json.JSONDecoder().raw_decode(line.strip())[0] for line in body.splitlines() if line.strip().startswith("{")]
         if not photos:
             raise ValueError("사진 0장")
         new = json.dumps(photos, ensure_ascii=False, indent=1) + "\n"
@@ -502,11 +503,61 @@ def load_photos(log):
     return photos or []
 
 
+VIDEO_CLIPS = DATA_DIR / "video-clips.json"
+
+
+def _first(item, *keys):
+    for k in keys:
+        v = item.get(k)
+        if isinstance(v, str) and v.strip():
+            return v.strip()
+    return ""
+
+
+def load_video_clips(log):
+    """영상 클립 저작자 표시 목록(sync_credits.py 가 받아 둔 data/video-clips.json). 없거나 깨졌으면 빈 목록.
+    모양: [{...}] 또는 {"clips": [{...}]}. 칸 이름은 몇 가지를 받는다(제작 쪽과 맞춘 것이 첫째)."""
+    if not VIDEO_CLIPS.exists():
+        return []
+    try:
+        raw = json.loads(VIDEO_CLIPS.read_text(encoding="utf-8"))
+    except Exception as exc:
+        log.warn(f"영상 클립 목록을 읽지 못해 건너뜀({exc.__class__.__name__})")
+        return []
+    items = raw.get("clips") or raw.get("items") or [] if isinstance(raw, dict) else raw
+    out = []
+    for it in items if isinstance(items, list) else []:
+        if not isinstance(it, dict):
+            continue
+        used = it.get("used_in") or it.get("episodes") or []
+        used = [used] if isinstance(used, str) else [str(u) for u in used if isinstance(u, (str, int))] if isinstance(used, list) else []
+        clip = {
+            "title": _first(it, "title", "name"),
+            "author": _first(it, "author", "creator", "artist"),
+            "source_url": _first(it, "source_url", "source", "url", "page"),
+            "license": _first(it, "license", "license_name"),
+            "license_url": _first(it, "license_url"),
+            "changes": _first(it, "changes", "modified", "modifications"),
+            "used_in": used,
+        }
+        if not clip["source_url"].startswith(("https://", "http://")):
+            clip["source_url"] = ""
+        if not clip["license_url"].startswith(("https://", "http://")):
+            clip["license_url"] = ""
+        # 저작자 표시 조건을 채울 수 없는 줄(작가·라이선스 없음)은 싣지 않고 기록만 남긴다
+        if not (clip["author"] and clip["license"]):
+            log.warn(f"영상 클립 한 줄에 작가나 라이선스가 없어 건너뜀: {clip['title'] or clip['source_url'] or '?'}")
+            continue
+        out.append(clip)
+    return out
+
+
 class Site:
     def __init__(self, config, records, videos, today, log, episodes=()):
         self.config = config
         self.episodes = list(episodes)   # 게시된 편의 정리본 /v/<slug> (episodes.py)
         self.photos = load_photos(log)    # 사진 정보(/credits)
+        self.clips = load_video_clips(log)  # 영상 클립 저작자 표시(/credits)
         self.records = records
         self.videos = videos
         self.today = today
@@ -562,8 +613,8 @@ class Site:
             head.append("  " + self.config["analytics_head_html"])
         nav = self.nav()
         footer = nav[:-1] + ([("/v", "크루즈 알림")] if self.videos and not self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
-        if self.photos:
-            footer.append(("/credits", "사진 정보"))
+        if self.photos or self.clips:
+            footer.append(("/credits", "사진·영상 정보"))
         current = url_path.rstrip("/") or "/"
 
         def link(href, label, indent):
@@ -1550,30 +1601,59 @@ class Site:
     # 2026-12-17 대표: 영상·표지·사이트 화면에는 사진 출처를 적지 않는다. CC BY·BY-SA 조건(작가·라이선스·원본)은
     # 이 한 페이지에만 모아 밝히고, 맨 아래 푸터의 작은 '사진 정보' 링크로만 잇는다. 목록은 제작 저장소 kit/photos.mjs.
     def render_credits(self):
-        if not self.photos:
+        if not (self.photos or self.clips):
             return
-        groups = {}
-        for ph in self.photos:
-            groups.setdefault(ph.get("ship") or "그 밖의 사진", []).append(ph)
         blocks = []
-        for ship, items in groups.items():
+        if self.clips:
+            # 영상 클립: 쓴 편은 사이트에 올라간 편이면 그 편 제목으로 잇는다(slug·정보 파일 이름 어느 쪽이 와도)
+            eps = {}
+            for ep in self.episodes:
+                df = str((ep.get("_from") or {}).get("data_file") or "")
+                for key in (ep.get("slug"), df, df.rsplit("/", 1)[-1], df.rsplit("/", 1)[-1].removesuffix(".json")):
+                    if key:
+                        eps[str(key)] = ep
             rows = []
-            for ph in items:
-                lic = "퍼블릭 도메인" if ph.get("license") == "Public domain" else ph.get("license", "")
-                lic_html = f'<a href="{e(ph["license_url"])}" rel="license noopener" target="_blank">{e(lic)}</a>' if ph.get("license_url") else e(lic)
-                cut = "" if ph.get("license") in ("CC0", "Public domain") else " · 잘라서 씀"
-                rows.append(
-                    f'<li><span class="cr-file">{e(ph.get("file", ""))}</span>'
-                    f'<span>사진 {e(ph.get("author", ""))} · {lic_html}{cut}</span>'
-                    f'<a href="{e(ph.get("page", ""))}" rel="noopener" target="_blank">{e(ph.get("title") or "원본")}</a></li>')
-            blocks.append(f'<section class="cr-group"><h2>{e(ship)}</h2><ul>' + "".join(rows) + "</ul></section>")
+            for c in self.clips:
+                lic_html = (f'<a href="{e(c["license_url"])}" rel="license noopener" target="_blank">{e(c["license"])}</a>'
+                            if c["license_url"] else e(c["license"]))
+                name = e(c["title"] or "원본 영상")
+                head = (f'<a class="cr-title" href="{e(c["source_url"])}" rel="noopener" target="_blank">{name}</a>'
+                        if c["source_url"] else f'<span class="cr-title">{name}</span>')
+                meta = f'<span>영상 {e(c["author"])} · {lic_html}' + (f' · {e(c["changes"])}' if c["changes"] else "") + "</span>"
+                used, seen = [], set()
+                for u in c["used_in"]:
+                    ep = eps.get(u) or eps.get(u.rsplit("/", 1)[-1].removesuffix(".json"))
+                    if ep and ep.get("slug") not in seen:
+                        seen.add(ep.get("slug"))
+                        used.append(f'<a href="/v/{e(ep["slug"])}">{e(ep.get("title") or ep["slug"])}</a>')
+                where = f'<span class="cr-used">쓴 편 {", ".join(used)}</span>' if used else ""
+                rows.append(f"<li>{head}{meta}{where}</li>")
+            blocks.append('<section class="cr-group"><h2>영상</h2><ul>' + "".join(rows) + "</ul></section>")
+        if self.photos:
+            groups = {}
+            for ph in self.photos:
+                groups.setdefault(ph.get("ship") or "그 밖의 사진", []).append(ph)
+            subs = []
+            for ship, items in groups.items():
+                rows = []
+                for ph in items:
+                    lic = "퍼블릭 도메인" if ph.get("license") == "Public domain" else ph.get("license", "")
+                    lic_html = f'<a href="{e(ph["license_url"])}" rel="license noopener" target="_blank">{e(lic)}</a>' if ph.get("license_url") else e(lic)
+                    cut = "" if ph.get("license") in ("CC0", "Public domain") else " · 잘라서 씀"
+                    rows.append(
+                        f'<li><span class="cr-file">{e(ph.get("file", ""))}</span>'
+                        f'<span>사진 {e(ph.get("author", ""))} · {lic_html}{cut}</span>'
+                        f'<a href="{e(ph.get("page", ""))}" rel="noopener" target="_blank">{e(ph.get("title") or "원본")}</a></li>')
+                subs.append(f'<h3>{e(ship)}</h3><ul>' + "".join(rows) + "</ul>")
+            blocks.append('<section class="cr-group"><h2>사진</h2>' + "".join(subs) + "</section>")
+        kinds = "사진과 영상" if self.photos and self.clips else ("영상" if self.clips else "사진")
         main = (
             '    <section class="page-hero"><div class="container">'
-            '<h1 class="display">사진 정보</h1>'
-            '<p class="page-hero-copy">영상과 페이지에 쓴 배 사진의 작가와 이용 조건이에요. 모두 위키미디어 공용의 공개 사진이에요</p>'
+            '<h1 class="display">사진·영상 정보</h1>'
+            f'<p class="page-hero-copy">크루즈알리미 영상과 페이지에 쓴 {kinds}의 작가와 이용 조건이에요. 제목을 누르면 원본, 라이선스 이름을 누르면 이용 조건이 열려요</p>'
             '</div></section>\n'
             '    <section class="section"><div class="container credits">' + "".join(blocks) + "</div></section>")
-        self.page("credits", main, "사진 정보", "크루즈알리미 영상과 페이지에 쓴 사진의 작가와 이용 조건",
+        self.page("credits", main, "사진·영상 정보", f"크루즈알리미 영상과 페이지에 쓴 {kinds}의 작가와 이용 조건",
                   robots="noindex, follow", in_sitemap=False)
 
     # ── 그 밖의 파일 ──────────────────────────────────────────────────

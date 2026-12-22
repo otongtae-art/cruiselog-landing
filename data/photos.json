@@ -492,5 +492,216 @@
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
   "page": "https://commons.wikimedia.org/wiki/File:Carnival_Firenze_at_Puerto_Vallarta_Oct_2024.png",
   "title": "Carnival Firenze at Puerto Vallarta Oct 2024.png"
+ },
+ {
+  "file": "port-busan-terminal-01.jpg",
+  "place": [
+   "부산"
+  ],
+  "kind": "port",
+  "see": "Busan Port International Passenger Terminal building by the water",
+  "w": 2933,
+  "h": 2200,
+  "author": "Christophe95",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Busan_International_Passenger_Terminal.jpg",
+  "title": "Busan International Passenger Terminal.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Busan_International_Passenger_Terminal.jpg"
+ },
+ {
+  "file": "port-busan-terminal-02.jpg",
+  "place": [
+   "부산"
+  ],
+  "kind": "port",
+  "see": "the modern Busan Port International Passenger Terminal building",
+  "w": 2933,
+  "h": 2200,
+  "author": "Christophe95",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Busan_Port_International_Passenger_Terminal_2.jpg",
+  "title": "Busan Port International Passenger Terminal 2.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Busan_Port_International_Passenger_Terminal_2.jpg"
+ },
+ {
+  "file": "port-hakata-01.jpg",
+  "place": [
+   "후쿠오카",
+   "하카타"
+  ],
+  "kind": "port",
+  "see": "Hakata Port Tower in Fukuoka seen across the harbor water",
+  "w": 2933,
+  "h": 2200,
+  "author": "hyolee2",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Hakata_Port_Tower_in_the_day.jpg",
+  "title": "Hakata Port Tower in the day.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Hakata_Port_Tower_in_the_day.jpg"
+ },
+ {
+  "file": "port-hakata-02.jpg",
+  "place": [
+   "후쿠오카",
+   "하카타"
+  ],
+  "kind": "port",
+  "see": "Hakata port cruise terminal in Fukuoka with a ship",
+  "w": 2933,
+  "h": 2200,
+  "author": "そらみみ",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:1st_Terminal_of_Hakata_Port_20161006.jpg",
+  "title": "1st Terminal of Hakata Port 20161006.jpg",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/1st_Terminal_of_Hakata_Port_20161006.jpg"
+ },
+ {
+  "file": "port-hakata-03.jpg",
+  "place": [
+   "후쿠오카",
+   "하카타"
+  ],
+  "kind": "port",
+  "see": "the red Hakata Port Tower and terminal in Fukuoka",
+  "w": 3314,
+  "h": 2200,
+  "author": "Saigen Jiro",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "page": "https://commons.wikimedia.org/wiki/File:Hakata_port_terminal_2.jpg",
+  "title": "Hakata port terminal 2.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Hakata_port_terminal_2.jpg/3840px-Hakata_port_terminal_2.jpg"
+ },
+ {
+  "file": "port-nagasaki-01.jpg",
+  "place": [
+   "나가사키"
+  ],
+  "kind": "port",
+  "see": "Nagasaki port city view at dusk",
+  "w": 3300,
+  "h": 2200,
+  "author": "663highland",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:Nagasaki_City_view_from_Hamahira01s3.jpg",
+  "title": "Nagasaki City view from Hamahira01s3.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Nagasaki_City_view_from_Hamahira01s3.jpg/3840px-Nagasaki_City_view_from_Hamahira01s3.jpg"
+ },
+ {
+  "file": "port-nagasaki-02.jpg",
+  "place": [
+   "나가사키"
+  ],
+  "kind": "port",
+  "see": "Nagasaki port and city in daytime",
+  "w": 2933,
+  "h": 2200,
+  "author": "そらみみ (Soramimi)",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Nagasaki_Port_20151025-2.JPG",
+  "title": "Nagasaki Port 20151025-2.JPG",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Nagasaki_Port_20151025-2.JPG"
+ },
+ {
+  "file": "port-jeju-01.jpg",
+  "place": [
+   "제주"
+  ],
+  "kind": "port",
+  "see": "Seongsan Ilchulbong crater hill on Jeju island",
+  "w": 3290,
+  "h": 2200,
+  "author": "Yoo Chung",
+  "license": "CC BY-SA 3.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_road.jpg",
+  "title": "Seongsan Ilchulbong from the road.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Seongsan_Ilchulbong_from_the_road.jpg/3840px-Seongsan_Ilchulbong_from_the_road.jpg"
+ },
+ {
+  "file": "port-jeju-02.jpg",
+  "place": [
+   "제주"
+  ],
+  "kind": "port",
+  "see": "aerial view of Seongsan Ilchulbong crater on Jeju island",
+  "w": 3377,
+  "h": 2200,
+  "author": "Korea.net / Korean Culture and Information Service",
+  "license": "CC BY-SA 2.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_from_the_air.jpg",
+  "title": "Seongsan Ilchulbong from the air.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Seongsan_Ilchulbong_from_the_air.jpg/3840px-Seongsan_Ilchulbong_from_the_air.jpg"
+ },
+ {
+  "file": "port-jeju-03.jpg",
+  "place": [
+   "제주"
+  ],
+  "kind": "port",
+  "see": "Seongsan Ilchulbong cliffs by the sea on Jeju island",
+  "w": 2933,
+  "h": 2200,
+  "author": "Teemeah",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Seongsan_Ilchulbong_2017_2.jpg",
+  "title": "Seongsan Ilchulbong 2017 2.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Seongsan_Ilchulbong_2017_2.jpg/3840px-Seongsan_Ilchulbong_2017_2.jpg"
+ },
+ {
+  "file": "port-hakodate-01.jpg",
+  "place": [
+   "하코다테"
+  ],
+  "kind": "port",
+  "see": "Hakodate city night view from Mount Hakodate",
+  "w": 3300,
+  "h": 2200,
+  "author": "663highland",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "page": "https://commons.wikimedia.org/wiki/File:View_from_Mount_Hakodate_Japan02bs.jpg",
+  "title": "View from Mount Hakodate Japan02bs.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/View_from_Mount_Hakodate_Japan02bs.jpg/3840px-View_from_Mount_Hakodate_Japan02bs.jpg"
+ },
+ {
+  "file": "port-hakodate-02.jpg",
+  "place": [
+   "하코다테"
+  ],
+  "kind": "port",
+  "see": "Hakodate city and port at evening from the mountain",
+  "w": 2933,
+  "h": 2200,
+  "author": "Satellizer",
+  "license": "CC BY-SA 4.0",
+  "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Evening_view_of_Hakodate_city_from_Mount_Hakodate.jpg",
+  "title": "Evening view of Hakodate city from Mount Hakodate.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Evening_view_of_Hakodate_city_from_Mount_Hakodate.jpg/3840px-Evening_view_of_Hakodate_city_from_Mount_Hakodate.jpg"
+ },
+ {
+  "file": "port-incheon-01.jpg",
+  "place": [
+   "인천"
+  ],
+  "kind": "port",
+  "see": "Incheon Bridge over the sea at sunset",
+  "w": 3286,
+  "h": 2200,
+  "author": "YuMaNuMa",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Sunset_at_Incheon_Bridge.jpg",
+  "title": "Sunset at Incheon Bridge.jpg",
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sunset_at_Incheon_Bridge.jpg/3840px-Sunset_at_Incheon_Bridge.jpg"
  }
 ]

@@ -2170,3 +2170,8 @@ button {
 .brand-v2 .brand-name { font-family: "Pretendard Variable", Pretendard, sans-serif; font-size: 20px; font-weight: 700; letter-spacing: -.02em; line-height: 1; }
 .mobile-nav summary { min-width: 44px; width: 44px; padding: 0; border: 0; border-radius: 10px; background: transparent; }
 .mobile-nav summary:hover, .mobile-nav[open] summary { background: rgba(255, 255, 255, .1); }
+/* 2026-12-23 /credits 영상 묶음: 사진은 배별 작은 제목, 영상은 제목(원본 링크)·작가·라이선스·쓴 편 */
+.cr-group h3 { margin: 18px 0 6px; font-size: 16px; font-weight: 700; color: #29454c; }
+.cr-group .cr-title { font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
+.cr-group .cr-used { color: #5f6f73; font-size: 13px; word-break: keep-all; }
+.cr-group li a { text-underline-offset: 3px; }
