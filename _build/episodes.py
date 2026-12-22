@@ -192,7 +192,7 @@ def topic_of(data):
 def sailings_of(data):
     # 이야기 편(sail_ref 있음)의 sailings 는 제작 쪽 캡션 카드용 출발일 하나다. 사이트는 그 칸을 일정으로 쓰지 않고
     # sail_ref 로 그 배의 일정 전체를 붙인다(편 페이지 모양·알림 딱지·일정 목록이 '이야기 편'으로 같게 나오도록).
-    if data.get("sail_ref"):
+    if data.get("sail_ref") and not priced(data):
         return []
     if data.get("sailings"):
         return data["sailings"]
@@ -952,7 +952,8 @@ class Page:
             # 2026-12-18 릴스 기획안 v2: DM 뒤 짧은 시간에 결정하도록 탑승권 → 붙는 돈·합계 → 다른 일정 → 버튼 하나
             s0 = sails[0]
             parts.append(self.extra_money(s0))
-            parts.append(self.other_sailings(s0))
+            # sail_ref 가 있는 요금 편(12-27·12-28 편 등): 다른 편 카드 대신 그 배의 앞으로 떠나는 일정 전체(대본 날짜 맨 위)
+            parts.append(self.ref_sailings() if self.data.get("sail_ref") else self.other_sailings(s0))
             btn = self.book_btn(s0)
             if btn:
                 parts.append(f'<div class="ep-sec ep-book">{btn}</div>')
