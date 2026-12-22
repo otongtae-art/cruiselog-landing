@@ -190,6 +190,10 @@ def topic_of(data):
 
 
 def sailings_of(data):
+    # 이야기 편(sail_ref 있음)의 sailings 는 제작 쪽 캡션 카드용 출발일 하나다. 사이트는 그 칸을 일정으로 쓰지 않고
+    # sail_ref 로 그 배의 일정 전체를 붙인다(편 페이지 모양·알림 딱지·일정 목록이 '이야기 편'으로 같게 나오도록).
+    if data.get("sail_ref"):
+        return []
     if data.get("sailings"):
         return data["sailings"]
     if data.get("ship") and data.get("depart_date"):
