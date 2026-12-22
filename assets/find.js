@@ -229,7 +229,7 @@
     if (!pick) { a.hidden = true; return; }
     var f = pick.fares[0], d = pick.date.split('-');
     a.href = pick.url || '/find?port=' + encodeURIComponent(pick.port);
-    a.innerHTML = '<span class="hh-t-k">' + (korea ? '한국에서 다음에 떠나는 배' : '다음에 떠나는 배') + '</span><span class="hh-t-ship">' + $esc(pick.ship) + '</span>' +
+    a.innerHTML = '<span class="hh-t-k">' + (korea ? '한국 출발 크루즈' : '떠나는 배') + '</span><span class="hh-t-ship">' + $esc(pick.ship) + '</span>' +
       '<span class="hh-t-row"><b>' + (+d[1]) + '.' + (+d[2]) + '</b><span>' + $esc(pick.port) + ' 출발 · ' + pick.nights + '박</span></span><span class="hh-t-cut" aria-hidden="true"></span>' +
       '<span class="hh-t-price"><span>' + $krw(f.amt) + (f.from ? '<i>부터</i>' : '') + '</span><small>' + ['1인', cond(f)].filter(Boolean).map($esc).join(' · ') + '</small></span>';
   }

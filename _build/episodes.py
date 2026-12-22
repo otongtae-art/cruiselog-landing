@@ -670,7 +670,7 @@ class Page:
                      for k, v, w in rows)
         return f'<section class="ep-sec xm"><h2>붙는 돈</h2><ul>{li}</ul>{total}</section>'
 
-    def ref_sailings(self, limit=6):
+    def ref_sailings(self, limit=6, story=False):
         """sail_ref 가 가리키는 배의 앞으로 떠나는 일정(사이트가 매일 갱신하는 일정 자료에서). 지난 날짜·요금 없는 줄은 없다.
         대본의 날짜(sail_ref.date)가 있으면 그 일정을 맨 위에. 일정이 하나도 없으면 칸을 통째로 뺀다."""
         ref = self.data.get("sail_ref") or {}
@@ -712,10 +712,10 @@ class Page:
             best = min(sel, key=lambda x: x["krw"]) if sel else None
             href = (best or {}).get("u") or r.get("url") or f"/find?ship={quote(ship)}&sort=date"
             ext = href.startswith("http") and "cruise-allimi" not in href
-            # 요금은 자료에 적힌 통화 그대로(첫 화면과 같은 규칙), 확인일은 아래 한 줄
-            amount, _, at = row_price(r)
+            # 요금은 원화 크게, 달러는 작게(첫 화면과 같은 규칙), 확인일은 아래 한 줄
+            amount, cond, at = row_price(r)
             checked.add(at)
-            price = f'<span class="rs-p"><b>{amount}</b><small>1인</small></span>'
+            price = f'<span class="rs-p"><b>{amount}</b><small>{e(cond.split(" · ")[0])}</small></span>'
             pin_cls = ' class="is-pin"' if is_pin(r) else ""
             items.append(
                 f'<li{pin_cls}><a href="{e(href)}"'
@@ -728,6 +728,7 @@ class Page:
         head = f'{e(shown_port) + " 출발 " if shown_port else ""}{e(ship)} 일정'
         days = sorted(c for c in checked if c)
         note = f'<p class="rs-note">요금 {kspan(days[0], days[-1])} 확인 · 1인 최저가</p>' if days else ""
+        head = f"출발 알림: {head}" if story else head
         return f'<section class="ep-sec rs"><h2>{head}</h2><ol class="rs-list">{"".join(items)}</ol>{note}{more}</section>'
 
     def other_sailings(self, s):
@@ -775,7 +776,9 @@ class Page:
         rows = (self.data.get("allimi") or {}).get("rows") or []
         if rows:
             return [(plain(r.get("k", "")), plain(r.get("v", ""))) for r in rows]
-        return [(plain(f.get("label", "")), plain(f.get("text", ""))) for f in (self.data.get("facts") or [])[:5]
+        return [(plain(f.get("label", "")), plain(f.get("text", ""))) for f in [f for f in self.data.get("facts") or []
+                 # 이야기 편의 끝 출발 알림은 다른 배일 수 있다: 이야기 사실에 섞지 않고 아래 "출발 알림" 칸에만
+                 if not (self.data.get("sail_ref") and plain(f.get("label", "")) == "출발")][:5]
                 if f.get("label") and f.get("text")]
 
     def pass_info(self):
@@ -994,8 +997,8 @@ class Page:
             body = "\n".join(x for x in parts if x)
             return f'    <div class="ep">\n{self.top()}\n<div class="ep-wrap ep-body">\n{body}\n</div>\n    </div>'
         elif self.data.get("sail_ref"):
-            # 이야기 편: 위 카드에 이야기의 핵심 사실, 바로 아래 그 배의 일정(DM 단추로 온 사람이 바로 본다)
-            parts.append(self.ref_sailings())
+            # 이야기 편: 위 카드에 이야기의 핵심 사실, 바로 아래 출발 알림(이야기의 배와 다를 수 있어 따로 이름을 단다)
+            parts.append(self.ref_sailings(story=True))
             if len([f for f in self.data.get("facts") or [] if f.get("text")]) > 5:
                 parts.append(self.facts())
         else:
@@ -1132,29 +1135,36 @@ def next_sailing(site):
 
 
 # ── 첫 화면: 지역마다 다음 출발 · 새로 들어온 크루즈 (2026-12-23 대표 "왜 부산 출발만 나오냐") ─────────────
-# 지역은 '가는 곳'이다(홍콩에서 떠나 일본을 도는 배는 일본). 그래서 이름표도 '○○ 가는 다음 배'
-HERO_SLOTS = [("한국", "한국", "한국에서 다음에 떠나는 배"), ("일본", "일본", "일본 가는 다음 배"),
-              ("동남아·아시아", "동남아", "동남아 가는 다음 배"), ("알래스카", "알래스카", "알래스카 가는 다음 배"),
-              ("지중해", "지중해", "지중해 가는 다음 배"), ("카리브", "카리브", "카리브 가는 다음 배")]
+# 지역은 '가는 곳'이다(홍콩에서 떠나 일본을 도는 배는 일본). 겹치지 않게 고른 배라 '다음 배'처럼 순서를 말하지 않는다(12-23 대장)
+HERO_SLOTS = [("한국", "한국", "한국 출발 크루즈"), ("일본", "일본", "일본 가는 크루즈"),
+              ("동남아·아시아", "동남아", "동남아 가는 크루즈"), ("알래스카", "알래스카", "알래스카 가는 크루즈"),
+              ("지중해", "지중해", "지중해 가는 크루즈"), ("카리브", "카리브", "카리브 가는 크루즈")]
 HERO_LEAD_DAYS = 7
 PORT_ALIAS = {"타이베이": "지룽", "기륭": "지룽", "서울": "인천", "Singapore": "싱가포르", "Keelung": "지룽", "Vancouver": "밴쿠버",
               "Incheon": "인천", "Tokyo": "도쿄", "Busan": "부산"}      # 오늘·내일 떠나는 배는 예약할 수 없어 '다음 출발'로 보이지 않는다
 
 
 def row_price(r):
-    """일정 줄의 1인 최저 요금을 자료에 적힌 통화 그대로: (가격 html, 조건, 확인일). 패키지는 빼고 크루즈만."""
+    """일정 줄의 1인 최저 요금(패키지 빼고 크루즈만): (원화 크게, 조건, 확인일). 원화로 파는 요금은 그대로,
+    달러 요금은 환율로 바꿔 '약'을 붙이고 원래 달러를 조건 앞에 작게 적는다(한 화면에 원·달러가 섞이지 않게, 12-23 대장)."""
     sel = [x for x in r.get("sel") or [] if not x.get("pkg") and x.get("amt") not in (None, "")]
     if sel:
         x = min(sel, key=lambda x: x["krw"] if x.get("krw") is not None else 9e12)
-        f = {"amount": x["amt"], "currency": x.get("cur") or "USD", "price_kind": "from" if x.get("from") else ""}
-        if f["currency"] != "KRW":
-            f["amount"] = math.ceil(float(f["amount"]))   # 첫 화면은 달러 정수(센트는 올림: 실제보다 싸게 보이지 않게)
-        price = money_krw(f, None) if f["currency"] == "KRW" else money_short(f)
-        tax = "세금 포함" if "tax" in (x.get("inc") or []) or (x.get("tx") and f["currency"] == "KRW") else "세금 별도"
-        return price, f"1인 · {tax}", str(x.get("at") or r.get("checked") or "")[:10]
-    f0 = r["fares"][0]
-    price = money_short({"amount": math.ceil(float(f0["amt"])), "currency": "USD", "price_kind": "from" if f0.get("from") else ""})
-    return price, "1인 · " + ("세금 포함" if f0.get("tax") else "세금 별도"), str(r.get("checked") or "")[:10]
+        cur, amt, krw, frm = x.get("cur") or "USD", x["amt"], x.get("krw"), x.get("from")
+        tax = "세금 포함" if "tax" in (x.get("inc") or []) or (x.get("tx") and cur == "KRW") else "세금 별도"
+        at = str(x.get("at") or r.get("checked") or "")[:10]
+    else:
+        f0 = r["fares"][0]
+        cur, amt, frm = "USD", f0["amt"], f0.get("from")
+        krw = float(amt) * r["rate"] if r.get("rate") else None
+        tax, at = "세금 포함" if f0.get("tax") else "세금 별도", str(r.get("checked") or "")[:10]
+    kind = "from" if frm else ""
+    if cur == "KRW":
+        return money_krw({"amount": amt, "currency": "KRW", "price_kind": kind}, None), f"1인 · {tax}", at
+    own = money_short({"amount": math.ceil(float(amt)), "currency": cur})      # 센트는 올림: 실제보다 싸게 보이지 않게
+    if not krw:
+        return own + ("<i>~</i>" if frm else ""), f"1인 · {tax}", at
+    return "약 " + money_krw({"amount": krw, "currency": "KRW", "price_kind": kind}, None), f"1인 {own} · {tax}", at
 
 
 def find_link(r):
@@ -1266,9 +1276,7 @@ def new_block(site, rows):
             f'<li><a href="{e(href)}"><span class="rs-d"><b>{day.month}.{day.day}</b><small>{day.year}</small></span>'
             f'<span class="rs-m"><b>{e(r["ship"])}</b><small>{e(r["port"])} 출발 · {r["nights"]}박{more}</small><em class="nw-in">{came} 들어옴</em></span>'
             f'<span class="rs-p"><b>{price}</b><small>{e(cond.split(" · ")[0])}</small></span>{CHEVRON}</a></li>')
-    when = kspan(span[0], span[1])
-    return (f'<p class="nw-sub">{when}에 일정 자료에 처음 올라온 크루즈예요. 요금은 들어온 그대로의 통화예요</p>'
-            f'<ul class="rs-list nw-list">{"".join(lis)}</ul>')
+    return (f'<ul class="rs-list nw-list">{"".join(lis)}</ul>')
 
 
 def home_hero(site, tagline, kakao=""):
