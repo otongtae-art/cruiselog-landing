@@ -1,4 +1,26 @@
 {
+"12 Days at Sea": null,
+"2 Days at Sea": null,
+"3 Day Pre-Tour": null,
+"3 Days at Sea": null,
+"4 Day Post-Tour": null,
+"4 Day Pre-Tour": null,
+"5 Day Post-Tour": null,
+"5 Day Pre-Tour": null,
+"6 Day Post-Tour": null,
+"6 Day Pre-Tour": null,
+"7 Day Post-Tour": null,
+"7 Day Pre-Tour": null,
+"8 Day Post-Tour": null,
+"9 Days at Sea": null,
+"Beijing (Tianjin)": {
+"country": "중국",
+"ll": [
+39.9057,
+116.3913
+],
+"state": null
+},
 "Fuerte Amador": null,
 "Gdansk (Gdynia)": {
 "country": "폴란드",
@@ -13,6 +35,14 @@
 "ll": [
 64.925,
 -23.2593
+],
+"state": null
+},
+"Hanoi (Halong Bay)": {
+"country": "베트남",
+"ll": [
+21.0283,
+105.854
 ],
 "state": null
 },
