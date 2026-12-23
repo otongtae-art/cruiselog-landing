@@ -635,6 +635,20 @@ def strip_src(text):
     return text.strip(" ·,")
 
 
+# 고정 허용 시작: 크루즈 회사 공식 첫 화면 주소(출처 주소가 그룹 회사 쪽이어도 크루즈 예약 사이트로 보낸다)
+LINE_HOME = {"팬스타": "https://www.panstarcruise.com/"}
+# 고정 허용 끝
+
+
+def home_of(line, url):
+    """크루즈 회사 공식 첫 화면: 정해 둔 회사는 그 주소, 아니면 출처 주소의 첫 화면. 웹 주소가 아니면 빈 값."""
+    for name, home in LINE_HOME.items():
+        if name in str(line):
+            return home
+    m = re.match(r"https?://[^/?#\s]+", str(url or ""))
+    return m.group(0) + "/" if m else ""
+
+
 class Page:
     """편 페이지(2026-12-16 대표 "출처 적지 말고, 더 예쁘게"): 영상과 같은 탑승권·알림 카드.
     남청 띠 위에 알림 카드(제목) → 크림색 탑승권(어떤 배·언제·어디서·얼마) → 일정 → 예약 문의 → 숫자 → 다른 편.
@@ -838,6 +852,29 @@ class Page:
         note = f'<p class="rs-note">요금 {kspan(days[0], days[-1])} 확인 · 1인 최저가</p>' if days else ""
         head = f"출발 알림: {head}" if story else head
         return f'<section class="ep-sec rs"><h2>{head}</h2><ol class="rs-list" data-day-box>{"".join(items)}</ol>{note}{more}</section>'
+
+    def own_sailing(self):
+        """sail_ref 의 배가 일정 목록에 없을 때(자동 수집을 하지 않는 팬스타 등): 정보 파일 sailings 칸의 앞으로 떠나는 일정만 보여 주고
+        단추는 크루즈 회사 공식 첫 화면으로. 떠났거나 칸이 비었거나 모자라면 아무것도 그리지 않는다."""
+        rows = [s for s in self.data.get("sailings") or [] if isinstance(s, dict) and s.get("ship") and d(s.get("depart_date"))
+                and d(s["depart_date"]) >= self.site.today]
+        if not rows:
+            return ""
+        s = min(rows, key=lambda x: str(x["depart_date"]))
+        day, port, line = d(s["depart_date"]), s.get("embark_port") or "", s.get("line") or ""
+        home = home_of(line, self.book_url(s))
+        nights = f"{s['nights']}박" if s.get("nights") else ""
+        what = " · ".join(x for x in (f"{port} 출발" if port else "", nights) if x) or s["ship"]
+        way = " · ".join(dict.fromkeys(str(x) for x in s.get("route") or [] if x))
+        row = (f'<span class="rs-d"><b>{day.month}.{day.day}</b><small>{WEEK[day.weekday()]}</small></span>'
+               f'<span class="rs-m"><b>{e(what)}</b><small>{e(way)}</small></span><span class="rs-p"></span>')
+        out = f' href="{e(home)}" target="_blank" rel="noopener noreferrer"'
+        row = f"<a{out}>{row}{CHEVRON}</a>" if home else f"<a>{row}</a>"
+        btn = (f'<a class="ep-btn"{out} data-track="ep_book_click"><span class="ep-btn-t">{e(line or s["ship"])} 공식 홈페이지{ARROW_OUT}</span>'
+               "<small>크루즈 회사 첫 화면으로 이동해요</small></a>") if home else ""
+        head = f'출발 알림: {port + " 출발 " if port else ""}{s["ship"]} 일정'
+        return (f'<section class="ep-sec rs"><h2>{e(head)}</h2><ol class="rs-list" data-day-box>'
+                f'<li class="is-pin" data-day="{day:%Y-%m-%d}">{row}</li></ol>{btn}</section>')
 
     def other_sailings(self, s):
         """같은 달·같은 항구에서 떠나는 다른 일정(다른 편)을 2~3개. 없으면 비운다."""
@@ -1129,7 +1166,7 @@ class Page:
             return self.wrap_up(parts)
         elif self.data.get("sail_ref"):
             # 이야기 편: 위 카드에 이야기의 핵심 사실, 바로 아래 출발 알림(이야기의 배와 다를 수 있어 따로 이름을 단다)
-            parts.append(self.ref_sailings(story=True))
+            parts.append(self.ref_sailings(story=True) or self.own_sailing())
             if len([f for f in self.data.get("facts") or [] if f.get("text")]) > 5:
                 parts.append(self.facts())
         else:
