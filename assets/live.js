@@ -39,6 +39,31 @@
     });
   });
 
+  // 하루짜리 줄(data-day="떠나는 날"): 지난 것은 없애고, 그 때문에 빈 목록이 된 칸은 통째로 없앤다.
+  var iso = new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
+  document.querySelectorAll("[data-day]").forEach(function (el) {
+    if (el.getAttribute("data-day") >= iso) return;
+    if (el.closest(".ep.is-ended") && el.matches(".ps-list li, .sc")) return;   // 모두 떠난 편은 영상에서 말한 일정을 그대로 둔다
+    var box = el.closest("[data-day-box]");
+    el.remove();
+    if (box && !box.children.length) (box.closest(".ep-sec") || box).remove();
+  });
+
+  // 올린 날: "오늘 · 어제 · N일 전"을 여는 날 기준으로 다시 적는다
+  document.querySelectorAll("time[data-ago]").forEach(function (el) {
+    var day = String(el.getAttribute("datetime")).slice(0, 10), n = todayNumber - toDayNumber(day);
+    if (n >= 0) el.textContent = n === 0 ? "오늘" : n === 1 ? "어제" : n < 7 ? n + "일 전" : Number(day.slice(5, 7)) + "월 " + Number(day.slice(8)) + "일";
+  });
+
+  // 열어 둔 채 자정(한국 시간)이 지나면 오늘 기준으로 다시 연다. 고르는 창이 열려 있거나 글자를 치는 중이면 끝난 뒤에.
+  var renew = function () {
+    if (document.hidden || new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10) === iso) return;
+    if (document.querySelector(".sq-p, .fd-filter.is-open") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")) return;
+    location.reload();
+  };
+  document.addEventListener("visibilitychange", renew);
+  setInterval(renew, 30000);
+
   // 측정 도구가 붙으면 여기로 클릭이 모인다. 도구가 없으면 아무 일도 하지 않는다.
   var track = function (name, detail) {
     try {

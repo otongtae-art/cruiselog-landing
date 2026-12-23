@@ -418,3 +418,5 @@ html:has(.is-capture) { font-size: 20px; }
 /* 짧은 이름·값 칸은 줄을 고르게 나눠 마지막 줄에 한두 글자만 남지 않게 한다 */
 .sh-pairs dt, .sh-pairs dd, .sh-cards dd, .sh-main, .sh-faq dt { text-wrap: balance; }
 .sh-pairs.sh-money dd { text-wrap: nowrap; white-space: nowrap; }
+
+.fx-note { margin: 16px 0 0; font-size: 14px; opacity: .75; }

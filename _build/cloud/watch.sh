@@ -37,7 +37,9 @@ timeout 300 python _build/sync_ports.py || echo "::warning::새 항구 위치를
 timeout 300 python _build/check_links.py || echo "::warning::판매 주소를 확인하지 못함(다음 차례에 다시)"
 python _build/sync_fx.py --force || echo "::warning::환율을 못 받음(직전 값 유지)"
 python _build/sync_credits.py || echo "::warning::사진·영상 정보 목록을 못 받음(받아 둔 목록 유지)"
-build_and_push "전체 다시 만들기"
+kst_day() { TZ=Asia/Seoul date +%Y-%m-%d; }
+BUILT_DAY=""; TODAY="$(kst_day)"
+build_and_push "전체 다시 만들기" && BUILT_DAY="$TODAY"
 
 LAST=$(git rev-parse HEAD)
 while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
@@ -48,6 +50,13 @@ while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
   if [ "$(git rev-parse HEAD)" != "$LAST" ]; then
     # 사람이 코드·정보 파일을 push 했으면 전체를 다시 만든다
     build_and_push "새 커밋 반영"; LAST=$(git rev-parse HEAD)
+  fi
+  # 한국 날짜가 바뀌었으면 자료가 그대로여도 전체를 다시 만든다(지난 일정·D-day·추천 칸). 실패하면 다음 차례에 다시 한다
+  TODAY="$(kst_day)"
+  if [ "$TODAY" != "$BUILT_DAY" ]; then
+    python _build/sync_fx.py --force || echo "::warning::환율을 못 받음(직전 값 유지)"
+    build_and_push "날짜 바뀜 $TODAY" && BUILT_DAY="$TODAY"
+    LAST=$(git rev-parse HEAD)
   fi
   # 정보수집 세션의 일정 목록(매일 09:10 갱신)이 바뀌었으면 다시 만든다 — 요금·편수·선택지가 사람 손 없이 바뀐다
   python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음"

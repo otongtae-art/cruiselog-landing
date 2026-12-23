@@ -27,8 +27,8 @@
   "_채널": "실제 게시물이 생긴 채널만 주소를 넣는다. 비어 있으면 표시하지 않는다.",
   "channels": {
     "youtube": "",
-    "instagram": "",
-    "threads": ""
+    "instagram": "https://www.instagram.com/cruise_allimi/",
+    "threads": "https://www.threads.com/@cruise_allimi"
   },
 
   "_제휴": "false면 데이터에 추천 링크가 있어도 버튼을 만들지 않는다(2단계 전까지 false).",

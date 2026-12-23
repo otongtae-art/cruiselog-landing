@@ -65,6 +65,7 @@ RANK_FORMATS = {"month-top3", "cheap-top3"}
 COMPARE_FORMATS = {"same-money", "ship-size", "tip-compare", "tip-table"}
 
 # 지역: 쓰기 엔진이 정한 auto.region 이 먼저. 없으면 항구 이름으로 정한다.
+# 고정 허용 시작: 항구가 어느 지역인지, 선사의 한국어 이름(변하지 않는 사실)
 REGION_PORTS = {
     "한국": ["부산", "인천", "제주", "속초", "여수"],
     "일본": ["요코하마", "도쿄", "고베", "오사카", "나가사키", "가고시마", "하코다테", "니가타", "후쿠오카", "하카타",
@@ -86,6 +87,7 @@ REGION_PORTS = {
 LINE_NAME = {"carnival": "카니발 크루즈", "msc": "MSC 크루즈", "princess": "프린세스 크루즈",
              "royal": "로얄캐리비안", "royal-caribbean": "로얄캐리비안", "silversea": "실버시", "costa": "코스타 크루즈",
              "ncl": "노르웨이지안 크루즈", "celebrity": "셀러브리티 크루즈", "holland": "홀랜드 아메리카"}
+# 고정 허용 끝
 
 
 def slug_of(data, data_file=""):
@@ -157,6 +159,77 @@ def won_fine(amount):
     if not man:
         return f"약 {cheon}천 원"
     return f"약 {man:,}만" + (f" {cheon}천" if cheon else "") + " 원"
+
+
+def krw_text(usd_amt, r):
+    v = usd_amt * r
+    return won(v) if v >= 100000 else won_fine(v)
+
+
+USD_RE = re.compile(r"(?:약 )?US\$\s?([\d,]+(?:\.\d+)?)(?:\s*→\s*(?:US\$)?([\d,]+(?:\.\d+)?))?")
+USD_KRW_RE = re.compile("US\\$([\\d,.]+)\\s*\u2060?·(?:<wbr>)?\\s*(약 [\\d,]+만(?: \\d천)? 원)")
+
+
+def krw_html(text, r):
+    """글로 적힌 달러(US$564)를 원화 크게, 달러는 괄호에: '약 76만 원($564)'. 이미 원화가 옆에 있으면 자리만 바꾸고,
+    괄호 안이나 'A → B' 에서는 원화만 적는다. 금액은 자료의 달러에 환율을 곱한 것뿐이라 새로 지어낸 값이 없다."""
+    if not text or "US$" not in text or not r:
+        return text
+    num_ = lambda s: float(s.replace(",", ""))
+    text = USD_KRW_RE.sub(r"\2($\1)", text)
+
+    def node(t):
+        def one(m):
+            a = krw_text(num_(m[1]), r)
+            if m[2]:
+                return f"{a} → {krw_text(num_(m[2]), r)}"
+            before = t[:m.start()]
+            return a if before.count("(") > before.count(")") else f"{a}(${m[1]})"
+        return USD_RE.sub(one, t)
+    return "".join(x if x.startswith("<") else node(x) for x in re.split(r"(<[^>]+>)", text))
+
+
+def krw_page(main, fx):
+    """정보 페이지·정리본의 글에 적힌 달러를 오늘 환율의 원화로 바꾸고, 바꾼 페이지에는 그 환율을 한 줄 적는다."""
+    r, day = fx or (None, "")
+    out = krw_html(main, r)
+    if out == main or not r:
+        return main
+    note = f'<p class="fx-note">원화는 1달러 {rate(r)}원({kdate(day)} 환율)으로 계산했어요</p>'
+    at = out.find('<footer class="sheet-site"')
+    at = at if at > 0 else max(out.rfind("</article>"), out.rfind("</div>"))
+    return out[:at] + note + out[at:] if at > 0 else out + note
+
+
+def data_rate(data, fx):
+    """그 편의 환율: 영상에서 말한 원화와 같게 확인한 날의 환율이 먼저, 없으면 오늘 받은 환율."""
+    for f in priced(data):
+        if usd_rate(f):
+            return usd_rate(f), False
+    basis = data.get("krw_basis") or {}
+    return (float(basis["rate"]), False) if basis.get("rate") else (fx, True)
+
+
+def live_sails(data):
+    """아직 떠나지 않은 일정만(오늘 = 빌드가 적어 둔 _today)."""
+    today = data.get("_today")
+    return [s for s in sailings_of(data) if not today or not d(s.get("depart_date")) or d(s.get("depart_date")) >= today]
+
+
+def is_gone(data):
+    return bool(sailings_of(data)) and not live_sails(data)
+
+
+def last_day(sails):
+    days = [str(s["depart_date"])[:10] for s in sails if d(s.get("depart_date"))]
+    return f' data-day="{max(days)}"' if sails and len(days) == len(sails) else ""
+
+
+def live_fare(data):
+    """앞으로 떠나는 일정의 가장 싼 요금. 떠난 일정의 요금은 빼고 고른다."""
+    days = {str(s.get("depart_date"))[:10] for s in live_sails(data)}
+    fares = [f for f in priced(data) if not f.get("valid_for") or str(f["valid_for"])[:10] in days]
+    return min(fares, key=lambda f: float(f["amount"])) if fares else None
 
 
 def usd_rate(f):
@@ -367,7 +440,7 @@ def ago(day, today):
 def card(data, today=None, fx=None):
     """목록 한 줄(출발 안내판, 2026-12-19): 왼쪽 출발일 → 가운데 제목·배·조건 → 오른쪽 1인 요금.
     같은 카드를 줄세우지 않고, 공항 출발 안내판처럼 날짜 기준선에 맞춰 읽게 한다."""
-    sails = sailings_of(data)
+    sails = live_sails(data)
     days = sorted(z for z in (d(s.get("depart_date")) for s in sails) if z)
     first = days[0] if days else None
     nights = sorted({s.get("nights") for s in sails if s.get("nights")})
@@ -383,17 +456,17 @@ def card(data, today=None, fx=None):
         meta.append(f"일정 {len(sails)}개")
     if data["_region"]:
         meta.append(data["_region"])
-    fare = cheapest(data)
+    fare = live_fare(data)
     if fare:
-        right = f'<span class="eb-price"><span class="eb-amt">{money_krw(fare, fx) if fx else money_short(fare)}</span><small>{e(fare.get("per") or "1인")}{" · 가장 싼 일정" if len(sails) > 1 else ""}</small></span>'
+        right = f'<span class="eb-price"><span class="eb-amt">{price_big(fare, fx)}</span><small>{" · ".join(x for x in (e(fare.get("per") or "1인"), price_own(fare, fx)) if x)}{" · 가장 싼 일정" if len(sails) > 1 else ""}</small></span>'
         cond = f'<small class="eb-cond">{cond_html(fare_cond(fare, False))}</small>'
     else:
         rows = (data.get("allimi") or {}).get("rows") or []
         r = rows[0] if rows else None
-        right = (f'<span class="eb-fact">{e(plain(r.get("v", "")))}<small>{e(plain(r.get("k", "")))}</small></span>' if r else "")
+        right = (f'<span class="eb-fact">{krw_html(e(plain(r.get("v", ""))), data_rate(data, fx)[0])}<small>{e(plain(r.get("k", "")))}</small></span>' if r else "")
         cond = ""
     attrs = (f' data-topic="{e(data["_topic"]["key"])}" data-region="{e(data["_region"])}"'
-             f' data-line="{e("|".join(data["_lines"]))}" data-month="{e("|".join(data["_months"]))}"')
+             f' data-line="{e("|".join(data["_lines"]))}" data-month="{e("|".join(sorted({f"{z:%Y-%m}" for z in days})))}"' + last_day(sails))
     ph = next((ship_img(n, small=True) for n in ship_names(data) if ship_photo(n)), "")
     photo = f'<span class="eb-ph">{ph}</span>' if ph else f'<span class="eb-ph eb-ph-none" aria-hidden="true">{SHIP_ICON}</span>'
     cls = ""
@@ -406,14 +479,15 @@ def card(data, today=None, fx=None):
     return (f'<li class="ep-card{cls}"{attrs}><a href="{data["_url"]}">{photo}{when}'
             f'<span class="eb-main">'
             + (f'<span class="eb-k"><i class="k-{alert_kind(data)}">{ALERT_KINDS[alert_kind(data)]}</i>'
-               f'<time datetime="{posted_day(data)}">{ago(posted_day(data), today)}</time></span>' if today else "")
+               f'<time datetime="{posted_day(data)}" data-ago>{ago(posted_day(data), today)}</time></span>' if today else "")
             + f'<b class="eb-title">{wrap(data["title"])}</b>'
             + (f'<small class="eb-meta">{e(" · ".join(meta))}</small>' if meta else "")
             + cond + f"</span>{right}{CHEVRON}</a></li>")
 
 
 def cards(items, today=None, fx=None):
-    return f'<ul class="ep-cards ep-board{" ep-inbox" if today else ""}">' + "".join(card(x, today, fx) for x in items) + "</ul>"
+    """떠난 일정만 있는 편은 목록에서 뺀다(편 주소는 그대로 열린다)."""
+    return f'<ul class="ep-cards ep-board{" ep-inbox" if today else ""}" data-day-box>' + "".join(card(x, today, fx) for x in items if not is_gone(x)) + "</ul>"
 
 
 def chips(site, current=""):
@@ -443,7 +517,7 @@ def filter_box(items, with_topic=False):
     topics = [t["key"] for t in TOPICS if any(x["_topic"]["key"] == t["key"] for x in items)]
     regions = sorted({x["_region"] for x in items if x["_region"]})
     lines_ = sorted({ln for x in items for ln in x["_lines"]})
-    months = sorted({m for x in items for m in x["_months"]})
+    months = sorted({f"{d(s['depart_date']):%Y-%m}" for x in items for s in live_sails(x) if d(s.get("depart_date"))})
     parts = (options("topic", "주제", topics, lambda k: TOPIC_BY_KEY[k]["name"]) if with_topic else "")
     parts += options("region", "지역", regions) + options("line", "선사", lines_) + options("month", "출발 월", months, month_label)
     if not parts:
@@ -491,6 +565,18 @@ def money_short(f):
     return f"{head}{text}{tail}" + ("<i>~</i>" if f.get("price_kind") == "from" else "")
 
 
+def price_big(f, fx):
+    """큰 글자는 원화. 달러 요금은 그 편을 확인한 날의 환율(없으면 오늘 환율)로 바꿔 '약'을 붙인다."""
+    if f.get("currency", "USD") == "USD" and (usd_rate(f) or fx):
+        return "약 " + money_krw(f, usd_rate(f) or fx)
+    return money_short(f)
+
+
+def price_own(f, fx):
+    """원화 옆에 작게 적는 원래 달러 요금. 원화로 파는 요금이면 비운다."""
+    return money_short(f) if f.get("currency", "USD") == "USD" and (usd_rate(f) or fx) else ""
+
+
 def fare_cond(f, cabin=True):
     """요금 조건(광고 규정상 필요한 조건만): 2인 1실 · 객실 · 세금·팁 포함/별도."""
     tax, tip = bool(f.get("tax_included")), bool(f.get("tip_included"))
@@ -525,12 +611,14 @@ def promo_line(f):
     return f'<p class="ps-promo">혜택 · {e(plain(f["promo"]))} <span class="nw">({e(when)} 확인)</span></p>'
 
 
-def won_text(f):
-    krw = (f or {}).get("krw_approx") or {}
-    if not (krw.get("amount") and krw.get("rate")):
+def won_text(f, fx=None):
+    """큰 원화 아래 한 줄: 원래 달러 요금과 바꾼 환율."""
+    krw, own = (f or {}).get("krw_approx") or {}, price_own(f, fx)
+    if not own:
         return ""
-    return (f'{e(won(krw["amount"]))}<small class="ps-rate">1달러 {e(rate(krw["rate"]))}원 · '
-            f'{e(kdate(krw.get("rate_date")))} 환율</small>')
+    if not krw.get("rate"):
+        return own
+    return f'{own}<small class="ps-rate">1달러 {e(rate(krw["rate"]))}원 · {e(kdate(krw.get("rate_date")))} 환율</small>'
 
 
 def no_basis(text):
@@ -556,7 +644,12 @@ class Page:
         self.site, self.data = site, data
         self.src = {s.get("id"): s for s in data.get("sources") or []}
         self.template = template_of(data)
-        self.sails = sailings_of(data)
+        data["_today"] = site.today
+        self.gone = is_gone(data)
+        self.sails = live_sails(data) or sailings_of(data)      # 모두 떠났으면 영상에서 말한 일정을 그대로 두고 '떠났어요'를 붙인다
+        self.count = len(sailings_of(data))
+        self.fx = (getattr(site, "fx", None) or (None,))[0]
+        self.rate, self.rate_today = data_rate(data, self.fx)
 
     def fare_for(self, s, count):
         for f in priced(self.data):
@@ -596,7 +689,7 @@ class Page:
         if not url:
             return ""
         return (f'<a class="ep-btn{" ghost" if ghost else ""}" href="{e(url)}" target="_blank" rel="noopener noreferrer" '
-                f'data-track="ep_book_click"><span class="ep-btn-t">예약 문의하기{ARROW_OUT}</span><small>크루즈 회사 예약 페이지로 이동해요</small></a>')
+                f'data-hide-when-ended data-track="ep_book_click"><span class="ep-btn-t">예약 문의하기{ARROW_OUT}</span><small>크루즈 회사 예약 페이지로 이동해요</small></a>')
 
     # ── 맨 위: 알림 카드 + 탑승권 ──
     def notice(self):
@@ -624,9 +717,9 @@ class Page:
         dl = "".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in row if v)
         stub = ""
         if f:
-            wt = won_text(f)
+            wt = won_text(f, self.fx)
             stub = (f'<div class="ps-stub"><p class="ps-lb">{e(f.get("per") or "1인")} 요금</p>'
-                    f'<p class="ps-price">{money_short(f)}</p>'
+                    f'<p class="ps-price">{price_big(f, self.fx)}</p>'
                     + (f'<p class="ps-won">{wt}</p>' if wt else "")
                     + self.night_line(f, s)
                     + f'<p class="ps-cond">{cond_html(fare_cond(f))}</p>'
@@ -652,8 +745,8 @@ class Page:
         rows = []
         if tip and not f.get("tip_included"):
             tip_sum = tip * int(n) if n else None
-            rows.append(("팁", f"1인 하루 US${tip:g}" + (f" × {int(n)}박 = US${tip_sum:,.0f}" if tip_sum else ""),
-                         won(tip_sum * rate) if (tip_sum and rate) else ""))
+            rows.append(("팁", *((won(tip_sum * rate), f"${tip_sum:,.0f} · 1인 하루 ${tip:g} × {int(n)}박") if (tip_sum and rate)
+                                else (f"1인 하루 ${tip:g}" + (f" × {int(n)}박 = ${tip_sum:,.0f}" if tip_sum else ""), ""))))
         elif f.get("tip_included"):
             rows.append(("팁", "요금에 포함", ""))
         if "tax_included" in f:
@@ -665,15 +758,30 @@ class Page:
             usd = float(f["amount"]) + tip * int(n)
             note = "요금 + 팁" + ("" if f.get("tax_included") else ", 세금·항구 이용료 빼고")
             total = (f'<div class="xm-total"><span>1인 합계 예상</span><b>{won(usd * rate)}</b>'
-                     f'<small>US${usd:,.0f} · {note}</small></div>')
+                     f'<small>${usd:,.0f} · {note}</small></div>')
         li = "".join(f'<li><span>{k}</span><b>{e(v)}</b>' + (f"<small>{e(w)}</small>" if w else "") + "</li>"
                      for k, v, w in rows)
         return f'<section class="ep-sec xm"><h2>붙는 돈</h2><ul>{li}</ul>{total}</section>'
 
-    def ref_sailings(self, limit=6, story=False):
+    def gone_line(self):
+        """떠난 뒤에 열어도 맞는 말: 오늘 기준으로 빌드가, 자정이 지나면 live.js 가 보여 준다."""
+        days = sorted(x for x in (d(s.get("depart_date")) for s in self.sails) if x)
+        if not days:
+            return ""
+        return (f'<p class="ps-gone" data-show-when-ended{"" if self.gone else " hidden"}>{kdate(days[-1].isoformat())}에 떠난 배예요. '
+                f'{"아래에서 " + e(self.sails[0].get("ship", "")) + "의 다음 일정을 보세요" if self.gone and self.next_block() else "비슷한 크루즈를 찾아보세요"}</p>')
+
+    def next_block(self):
+        """떠난 편에 붙이는 같은 배의 앞으로 일정(없으면 빈 글)."""
+        if self.data.get("sail_ref"):
+            return self.ref_sailings()
+        ship = self.sails[0].get("ship") if self.sails else ""
+        return self.ref_sailings(ref={"ship": ship}) if ship else ""
+
+    def ref_sailings(self, limit=6, story=False, ref=None):
         """sail_ref 가 가리키는 배의 앞으로 떠나는 일정(사이트가 매일 갱신하는 일정 자료에서). 지난 날짜·요금 없는 줄은 없다.
         대본의 날짜(sail_ref.date)가 있으면 그 일정을 맨 위에. 일정이 하나도 없으면 칸을 통째로 뺀다."""
-        ref = self.data.get("sail_ref") or {}
+        ref = ref or self.data.get("sail_ref") or {}
         names = {str(ref.get(k) or "").strip().lower() for k in ("ship", "ship_en")} - {""}
         if not names:
             return ""
@@ -716,7 +824,7 @@ class Page:
             amount, cond, at = row_price(r)
             checked.add(at)
             price = f'<span class="rs-p"><b>{amount}</b><small>{e(cond.split(" · ")[0])}</small></span>'
-            pin_cls = ' class="is-pin"' if is_pin(r) else ""
+            pin_cls = (' class="is-pin"' if is_pin(r) else "") + f' data-day="{r["date"]}"'
             items.append(
                 f'<li{pin_cls}><a href="{e(href)}"'
                 + (' target="_blank" rel="noopener noreferrer"' if ext else "") + ">"
@@ -729,7 +837,7 @@ class Page:
         days = sorted(c for c in checked if c)
         note = f'<p class="rs-note">요금 {kspan(days[0], days[-1])} 확인 · 1인 최저가</p>' if days else ""
         head = f"출발 알림: {head}" if story else head
-        return f'<section class="ep-sec rs"><h2>{head}</h2><ol class="rs-list">{"".join(items)}</ol>{note}{more}</section>'
+        return f'<section class="ep-sec rs"><h2>{head}</h2><ol class="rs-list" data-day-box>{"".join(items)}</ol>{note}{more}</section>'
 
     def other_sailings(self, s):
         """같은 달·같은 항구에서 떠나는 다른 일정(다른 편)을 2~3개. 없으면 비운다."""
@@ -741,7 +849,7 @@ class Page:
         for x in self.site.episodes:
             if x is me or not priced(x):
                 continue
-            for o in sailings_of(x):
+            for o in live_sails(x):
                 od = d(o.get("depart_date"))
                 if (o.get("ship"), o.get("depart_date")) == key or not od:
                     continue
@@ -750,7 +858,7 @@ class Page:
                     break
         if not picks:
             return ""
-        return f'<section class="ep-sec"><h2>같은 달·같은 항구 다른 일정</h2>{cards(picks[:3])}</section>'
+        return f'<section class="ep-sec"><h2>같은 달·같은 항구 다른 일정</h2>{cards(picks[:3], fx=self.fx)}</section>'
 
     def pass_list(self):
         sails, rank = self.sails, self.template == "rank"
@@ -758,13 +866,13 @@ class Page:
         for i, s in enumerate(sails, 1):
             f = self.fare_for(s, len(sails))
             items.append(
-                f'<li><a href="#s{i}"><span class="ps-no">{f"{i}위" if rank else i}</span>'
+                f'<li{last_day([s]) if not self.gone else ""}><a href="#s{i}"><span class="ps-no">{f"{i}위" if rank else i}</span>'
                 f'<span class="ps-li"><b>{e(s.get("ship", ""))}</b>'
                 f'<span>{e(self.day1(s))} · {e(s.get("embark_port", ""))} 출발 · {e(s.get("nights", ""))}박</span></span>'
-                + (f'<span class="ps-lp">{money_short(f)}</span>' if f else "") + "</a></li>")
+                + (f'<span class="ps-lp">{price_big(f, self.fx)}<small>{price_own(f, self.fx)}</small></span>' if f else "") + "</a></li>")
         f0 = self.fare_for(sails[0], len(sails))
         cond = f'<div class="ps-cut" aria-hidden="true"></div><p class="ps-cond">1인 요금 · {cond_html(fare_cond(f0, False))}</p>' if f0 else ""
-        head = "TOP3" if rank else f"일정 {len(sails)}개"
+        head = "TOP3" if rank and len(sails) == self.count else f"일정 {len(sails)}개"
         return (f'<article class="ps" aria-label="탑승권 요약"><p class="ps-head"><span>{head}</span>'
                 f'<b>{e(self.data["_topic"]["name"])}</b><em>BOARDING PASS</em></p>'
                 f'<ol class="ps-list">{"".join(items)}</ol>{cond}</article>')
@@ -832,7 +940,7 @@ class Page:
                 for s in ships) + "</tr>")
             fares = [self.fare_for(sails[s], len(self.sails)) for s in ships]
             if all(fares):
-                body.append('<tr class="pc-price"><th scope="row">1인</th>' + "".join(f"<td>{money_short(f)}</td>" for f in fares) + "</tr>")
+                body.append('<tr class="pc-price"><th scope="row">1인</th>' + "".join(f"<td>{price_big(f, self.fx)}<small>{price_own(f, self.fx)}</small></td>" for f in fares) + "</tr>")
         cond = ""
         f0 = self.fare_for(sails[ships[0]], len(self.sails)) if ships[0] in sails else None
         if f0:
@@ -871,7 +979,7 @@ class Page:
         if shots:
             photo = (f'<div class="ep-photo{" ep-photo-2" if len(shots) == 2 else ""}">'
                      + "".join(f'<figure>{ship_img(n, lazy=False)}<figcaption>{e(n)}</figcaption></figure>' for n in shots) + "</div>")
-        return f'<section class="ep-top"><div class="ep-wrap">{crumb}{self.notice()}{photo}{card}</div></section>'
+        return f'<section class="ep-top"><div class="ep-wrap">{crumb}{self.notice()}{self.gone_line()}{photo}{card}</div></section>'
 
     # ── 아래 ──
     def days(self):
@@ -905,12 +1013,12 @@ class Page:
         dl = "".join(f"<div><dt>{k}</dt><dd>{wrap(v)}</dd></div>" for k, v in rows if v)
         price = ""
         if f:
-            wt = won_text(f)
-            price = (f'<div class="sc-price"><p class="ps-price">{money_short(f)}</p>'
+            wt = won_text(f, self.fx)
+            price = (f'<div class="sc-price"><p class="ps-price">{price_big(f, self.fx)}</p>'
                      f'<p class="ps-cond">{e(f.get("per") or "1인")} · {cond_html(fare_cond(f))}</p>'
                      + (f'<p class="ps-won">{wt}</p>' if wt else "") + "</div>")
-        return (f'<article class="sc" id="s{i}"><h3>{rank}<span>{e(s.get("ship", ""))}</span></h3>'
-                f'<dl>{dl}</dl>{price}{self.book_btn(s, ghost=True)}</article>')
+        return (f'<article class="sc" id="s{i}"{last_day([s]) if not self.gone else ""}><h3>{rank}<span>{e(s.get("ship", ""))}</span></h3>'
+                f'<dl>{dl}</dl>{price}{"" if self.gone else self.book_btn(s, ghost=True)}</article>')
 
     def tips_cards(self):
         rows = (self.data.get("allimi") or {}).get("rows") or []
@@ -944,6 +1052,27 @@ class Page:
         return (f'<section class="ep-sec"><details class="ep-more"><summary>숫자로 더 보기 <span>{len(items)}</span></summary>'
                 f'<ul class="ep-facts">{"".join(items)}</ul></details></section>')
 
+    def find_similar(self):
+        """맨 아래 단추: 이 편의 배·지역·달로 조건을 채운 찾기 결과. 결과가 있는 조건만 쓴다(0개로 가지 않게)."""
+        rows = getattr(self.site, "_rows", None)
+        if rows is None:
+            rows = self.site._rows = all_sailings(self.site)
+        ref = self.data.get("sail_ref") or {}
+        ships = {s.get("ship") for s in self.sails if s.get("ship")} | ({ref["ship"]} if ref.get("ship") else set())
+        mine = [r for r in rows if r["ship"] in ships]
+        region = self.data["_region"] or (mine[0]["region"] if mine else "")
+        months = [m for m in self.data["_months"] if any(r["date"][:7] == m for r in rows)]
+        names = {r["region"] for r in rows}
+        tries = [([("region", region)] if region else []) + ([("month", months[0])] if months else []),
+                 [("region", region)] if region else [], [("ship", mine[0]["ship"])] if mine else []]
+        for q in tries:
+            n = sum(all(v in regs(r, names) if k == "region" else (r["date"][:7] if k == "month" else r[k]) == v for k, v in q) for r in rows) if q else 0
+            if n:
+                what = " ".join(f"{int(v[5:])}월" if k == "month" else v for k, v in reversed(q))
+                return (f'<nav class="ep-sec ep-find"><a class="ep-btn" href="/find?{"&amp;".join(f"{k}={quote(v)}" for k, v in q)}">'
+                        f'<span class="ep-btn-t">비슷한 크루즈 찾기</span><small>{e(what)} · {n:,}개</small></a></nav>')
+        return ('<nav class="ep-sec ep-find"><a class="ep-btn" href="/find"><span class="ep-btn-t">비슷한 크루즈 찾기</span></a></nav>' if rows else "")
+
     def record_link(self):
         slug = self.data.get("slug")
         for rows in self.site.by_kind.values():
@@ -955,7 +1084,7 @@ class Page:
 
     def related(self):
         me = self.data
-        others = [x for x in self.site.episodes if x is not me]
+        others = [x for x in self.site.episodes if x is not me and not is_gone(x)]
         same = [x for x in others if x["_topic"]["key"] == me["_topic"]["key"]][:3]
 
         def score(x):
@@ -964,9 +1093,9 @@ class Page:
         similar = sorted((x for x in others if x not in same and score(x) > 0), key=score, reverse=True)[:3]
         out = []
         if same:
-            out.append(f'<section class="ep-sec"><h2>같은 주제 다른 편</h2>{cards(same)}</section>')
+            out.append(f'<section class="ep-sec"><h2>같은 주제 다른 편</h2>{cards(same, fx=self.fx)}</section>')
         if similar:
-            out.append(f'<section class="ep-sec"><h2>비슷한 일정</h2>{cards(similar)}</section>')
+            out.append(f'<section class="ep-sec"><h2>비슷한 일정</h2>{cards(similar, fx=self.fx)}</section>')
         topic = me["_topic"]
         out.append(f'<nav class="ep-sec ep-nav"><a class="ep-btn ghost" href="/topic/{topic["key"]}">{e(topic["name"])} 더 보기</a>'
                    '<a class="ep-btn ghost" href="/v">크루즈 알림 전체</a></nav>')
@@ -979,23 +1108,25 @@ class Page:
             parts.append(self.tips_cards())
             parts.append(self.facts())
         elif len(sails) > 1:
+            if self.gone:
+                parts.append(self.next_block())
             parts.append('<section class="ep-sec"><h2>일정 하나씩 보기</h2>'
                          + "".join(self.sailing_card(i + 1, s, len(sails)) for i, s in enumerate(sails)) + "</section>")
             parts.append(self.facts())
         elif sails:
             # 2026-12-18 릴스 기획안 v2: DM 뒤 짧은 시간에 결정하도록 탑승권 → 붙는 돈·합계 → 다른 일정 → 버튼 하나
             s0 = sails[0]
-            parts.append(self.extra_money(s0))
+            parts.append(self.next_block() if self.gone else self.extra_money(s0))
             # sail_ref 가 있는 요금 편(12-27·12-28 편 등): 다른 편 카드 대신 그 배의 앞으로 떠나는 일정 전체(대본 날짜 맨 위)
-            parts.append(self.ref_sailings() if self.data.get("sail_ref") else self.other_sailings(s0))
-            btn = self.book_btn(s0)
+            parts.append("" if self.gone and self.data.get("sail_ref") else self.ref_sailings() if self.data.get("sail_ref") else self.other_sailings(s0))
+            btn = "" if self.gone else self.book_btn(s0)
             if btn:
                 parts.append(f'<div class="ep-sec ep-book">{btn}</div>')
             parts.append(self.days())
             parts.append(self.facts())
+            parts.append(self.find_similar())
             parts.append(f'<p class="ep-checked">{kdate(self.data["checked_at"])} 확인한 내용이에요</p>')
-            body = "\n".join(x for x in parts if x)
-            return f'    <div class="ep">\n{self.top()}\n<div class="ep-wrap ep-body">\n{body}\n</div>\n    </div>'
+            return self.wrap_up(parts)
         elif self.data.get("sail_ref"):
             # 이야기 편: 위 카드에 이야기의 핵심 사실, 바로 아래 출발 알림(이야기의 배와 다를 수 있어 따로 이름을 단다)
             parts.append(self.ref_sailings(story=True))
@@ -1005,9 +1136,19 @@ class Page:
             parts.append(self.facts(open_=bool((self.data.get("table") or {}).get("rows"))))
             parts.append(self.record_link())
         parts += self.related()
+        parts.append(self.find_similar())
         parts.append(f'<p class="ep-checked">{kdate(self.data["checked_at"])} 확인한 내용이에요</p>')
-        body = "\n".join(p for p in parts if p)
-        return f'    <div class="ep">\n{self.top()}\n<div class="ep-wrap ep-body">\n{body}\n</div>\n    </div>'
+        return self.wrap_up(parts)
+
+    def wrap_up(self, parts):
+        body = "\n".join(x for x in parts if x)
+        days = ",".join(str(s["depart_date"])[:10] for s in self.sails if d(s.get("depart_date")))
+        mark = f' data-depart="{days}"' if days else ""
+        out = krw_html(f'    <div class="ep"{mark}>\n{self.top()}\n<div class="ep-wrap ep-body">\n{body}\n</div>\n    </div>', self.rate)
+        if self.rate_today and self.rate and "US$" in self.top() + body:      # 오늘 환율로 바꾼 편은 그 환율을 적는다
+            day = kdate((getattr(self.site, "fx", None) or (None, ""))[1])
+            out = out.replace("확인한 내용이에요</p>", f"확인한 내용이에요. 원화는 1달러 {rate(self.rate)}원({day} 환율)으로 계산했어요</p>")
+        return out
 
 
 def css_link():
@@ -1017,9 +1158,17 @@ def css_link():
     return f'  <link rel="stylesheet" href="/assets/ep.css?v={tag}">'
 
 
+def find_css():
+    """찾기 화면(첫 화면·결과·어디든지) 전용 스타일(assets/search.css)을 ep.css 다음에."""
+    path = Path(__file__).resolve().parent.parent / "assets" / "search.css"
+    return css_link() + f'\n  <link rel="stylesheet" href="/assets/search.css?v={hashlib.sha1(path.read_bytes()).hexdigest()[:8]}">'
+
+
 def render_episodes(site):
     """편 페이지 /v/<slug>, 주제 목록 /topic/<key>. 금지 문장이 섞인 편은 만들지 않는다."""
     made = []
+    for data in site.episodes:
+        data["_today"] = site.today
     for data in site.episodes:
         main = Page(site, data).html()
         hit = [p for p in BANNED if p in re.sub(r"<[^>]+>", " ", main)]
@@ -1032,7 +1181,7 @@ def render_episodes(site):
     for data, _ in made:
         main = Page(site, data).html()
         title = plain(data["title"])
-        site.page(data["_url"].lstrip("/"), main, f"{title} — 크루즈 알림", no_basis(data.get("summary") or title)[:150],
+        site.page(data["_url"].lstrip("/"), main, f"{title} — 크루즈 알림", krw_html(no_basis(data.get("summary") or title), data_rate(data, site.fx[0])[0])[:150],
                   lastmod=str(data["checked_at"])[:10], body_class="ep-page", head_extra=css_link())
     for t in TOPICS:
         items = [x for x in site.episodes if x["_topic"]["key"] == t["key"]]
@@ -1044,67 +1193,39 @@ def render_episodes(site):
             f'          <p class="page-hero-copy">{e(t["desc"])}</p>\n'
             "      </div>\n    </section>\n"
             '    <section class="section section-paper info-section">\n      <div class="info-body">\n'
-            f"        <section>{chips(site, '/topic/' + t['key'])}{filter_box(items)}{cards(items)}</section>\n"
+            f"        <section>{chips(site, '/topic/' + t['key'])}{topic_list(site, items)}</section>\n"
             "      </div>\n    </section>"
         )
         site.page(f"topic/{t['key']}", main, f"{t['name']} — 크루즈 알림", t["desc"],
                   lastmod=max(str(x["checked_at"])[:10] for x in items), body_class="ep-list", head_extra=css_link())
 
 
+def topic_list(site, items):
+    """주제 목록. 이 주제의 일정이 모두 떠났으면 빈 목록 대신 지금 떠나는 크루즈를 지역마다 보여 준다."""
+    now = [x for x in items if not is_gone(x)]
+    if now:
+        return filter_box(now) + cards(now, fx=site.fx[0])
+    return f'<h2>지금 떠나는 크루즈</h2><ul class="rc-grid">{region_cards(all_sailings(site))}</ul>'
+
+
 def list_main(site, old_rows):
     """/v: 크루즈 일정 정리 전체(주제·지역·선사·출발 월로 거르기) + 예전 영상 자료(#번호)."""
     parts = []
     if site.episodes:
-        parts.append(f"        <section>{chips(site, '/v')}{filter_box(site.episodes, with_topic=True)}{cards(site.episodes, site.today, (getattr(site, 'fx', None) or (None,))[0])}</section>")
+        parts.append(f"        <section>{chips(site, '/v')}{filter_box([x for x in site.episodes if not is_gone(x)], with_topic=True)}{cards(site.episodes, site.today, (getattr(site, 'fx', None) or (None,))[0])}</section>")
     if old_rows:
         parts.append('        <section>\n          <h2>영상 자료 한 장 요약</h2>\n          <ul class="link-rows">'
                      + "".join(old_rows) + "</ul>\n        </section>")
     return (
         '    <section class="page-hero">\n      <div class="narrow">\n'
         '          <h1 class="display">크루즈 알림</h1>\n'
-        f'          <p class="ak-row">{alert_counts(site.episodes)}</p>\n'
+        f'          <p class="ak-row">{alert_counts([x for x in site.episodes if not is_gone(x)])}</p>\n'
         '          <p class="recheck-banner" id="v-missing" hidden>찾는 주소의 페이지가 없어 전체 목록을 보여 드려요</p>\n'
         "      </div>\n    </section>\n"
         '    <section class="section section-paper info-section">\n      <div class="info-body">\n'
         + "\n".join(parts) + "\n      </div>\n    </section>\n"
         "    <script>if(location.pathname.replace(/\\/+$/,'')!=='/v'){document.getElementById('v-missing').hidden=false}</script>"
     )
-
-
-def mixed_upcoming(site, shown=frozenset(), limit=6):
-    """다가오는 출발(첫 화면): 같은 배나 같은 출발 항구가 되풀이되지 않게. 첫 화면 위 표에 이미 나온 배·항구 짝도 뺀다.
-    배가 없는 편(순위·비교)은 그대로 둔다. 자리가 남으면 빠졌던 편으로 채우지 않는다(되풀이가 더 나쁘다)."""
-    ships, ports, out = set(), set(), []
-    for x in upcoming(site):
-        s = min((s for s in sailings_of(x) if d(s.get("depart_date")) and d(s["depart_date"]) >= site.today),
-                key=lambda s: s["depart_date"], default=None)
-        ship, port = (s or {}).get("ship"), (s or {}).get("embark_port")
-        if len(sailings_of(x)) == 1 and ship:
-            if ship in ships or (port and port in ports) or (ship, port) in shown:
-                continue
-            ships.add(ship)
-            if port:
-                ports.add(port)
-        out.append(x)
-        if len(out) >= limit:
-            break
-    return out
-
-
-def upcoming(site):
-    """앞으로 떠나는 요금 있는 편을 가장 가까운 출발일 순서로."""
-    rows = []
-    for x in site.episodes:
-        if not priced(x):
-            continue
-        days = [d(s.get("depart_date")) for s in sailings_of(x)]
-        days = [z for z in days if z and z >= site.today]
-        if days:
-            rows.append((min(days), x))
-    return [x for _, x in sorted(rows, key=lambda r: r[0])]
-
-
-KOREA_PORTS = ("부산", "인천", "제주", "속초", "포항", "여수", "서귀포")
 
 
 def fare_of_sailing(x, s):
@@ -1116,32 +1237,12 @@ def fare_of_sailing(x, s):
     return cheapest(x) if len(sails) == 1 else None
 
 
-def next_sailing(site):
-    """첫 화면 표: 한국 항구에서 떠나는 가장 가까운 일정(없으면 어디든 가장 가까운 일정). 요금이 그 일정의 것일 때만."""
-    found = []
-    for x in site.episodes:
-        for s in sailings_of(x):
-            day = d(s.get("depart_date"))
-            f = fare_of_sailing(x, s) if day and day >= site.today else None
-            if f:
-                korea = any(k in (s.get("embark_port") or "") for k in KOREA_PORTS)
-                found.append((not korea, day, x, s, f, korea))
-    if not found:
-        return None
-    found.sort(key=lambda r: (r[0], r[1]))
-    _, _, x, s, f, korea = found[0]
-    return x, s, f, korea
-
-
-
 # ── 첫 화면: 지역마다 다음 출발 · 새로 들어온 크루즈 (2026-12-23 대표 "왜 부산 출발만 나오냐") ─────────────
 # 지역은 '가는 곳'이다(홍콩에서 떠나 일본을 도는 배는 일본). 겹치지 않게 고른 배라 '다음 배'처럼 순서를 말하지 않는다(12-23 대장)
-HERO_SLOTS = [("한국", "한국", "한국 출발 크루즈"), ("일본", "일본", "일본 가는 크루즈"),
-              ("동남아·아시아", "동남아", "동남아 가는 크루즈"), ("알래스카", "알래스카", "알래스카 가는 크루즈"),
-              ("지중해", "지중해", "지중해 가는 크루즈"), ("카리브", "카리브", "카리브 가는 크루즈")]
-HERO_LEAD_DAYS = 7
+# 고정 허용 시작: 같은 항구의 다른 이름
 PORT_ALIAS = {"타이베이": "지룽", "기륭": "지룽", "서울": "인천", "Singapore": "싱가포르", "Keelung": "지룽", "Vancouver": "밴쿠버",
-              "Incheon": "인천", "Tokyo": "도쿄", "Busan": "부산"}      # 오늘·내일 떠나는 배는 예약할 수 없어 '다음 출발'로 보이지 않는다
+              "Incheon": "인천", "Tokyo": "도쿄", "Busan": "부산"}
+# 고정 허용 끝
 
 
 def row_price(r):
@@ -1171,167 +1272,25 @@ def find_link(r):
     return f'/find?ship={quote(r["ship"])}&port={quote(r["port"])}&sort=date'
 
 
-def hero_picks(site, rows):
-    """지역마다 가장 가까운(오늘+7일 이후) 출발 하나. 같은 배·같은 항구는 첫 화면에 한 번만:
-    아래 '새로 들어온 크루즈'에 나온 배·항구도 피하고, 그 지역에 다른 게 없을 때만 항구는 겹쳐도 된다(배는 안 겹친다)."""
-    if getattr(site, "_picks", None) is not None:
-        return site._picks
-    soon = site.today + timedelta(days=HERO_LEAD_DAYS)
-    items, _ = new_cached(site, rows)
-    new_ships, new_ports = {z[1]["ship"] for z in items}, {z[1]["port"] for z in items}
-    ships, ports, out = set(), set(), []
-    for reg, short, label in HERO_SLOTS:
-        cand = [r for r in rows if d(r["date"]) and d(r["date"]) >= soon and r["ship"] and r["port"]
-                and (r["korea"] if reg == "한국" else (r["region"] == reg and not r["korea"]))]
-        cand.sort(key=lambda r: (r["date"], r["fares"][0]["amt"]))
-        pick = (next((r for r in cand if r["ship"] not in ships | new_ships and r["port"] not in ports | new_ports), None)
-                or next((r for r in cand if r["ship"] not in ships | new_ships and r["port"] not in ports), None))
-        if pick:
-            ships.add(pick["ship"]); ports.add(pick["port"])
-            out.append((short, label, pick))
-    site._picks = out
-    return out
-
-
-def hero_ticket(label, r):
-    day = d(r["date"])
-    price, cond, at = row_price(r)
-    href = r["url"] if str(r.get("url") or "").startswith("/v/") else find_link(r)
-    return (f'<a class="hh-ticket" href="{e(href)}"><span class="hh-t-k">{e(label)}</span>'
-            f'<span class="hh-t-ship">{e(r["ship"])}</span>'
-            f'<span class="hh-t-row"><b>{day.month}.{day.day}</b><span>{e(r["port"])} 출발 · {r["nights"]}박</span></span>'
-            '<span class="hh-t-cut" aria-hidden="true"></span>'
-            f'<span class="hh-t-price"><span>{price}</span><small>{e(cond)}' + (f' · {e(kdate(at))} 확인' if at else "") + '</small></span></a>')
-
-
-def hero_rail(site, rows):
-    picks = hero_picks(site, rows)
-    if not picks:
-        return ""
-    regs = "".join(f'<button type="button" data-rail="{i}"' + (' aria-current="true"' if i == 0 else "") + f'>{e(sh)}</button>'
-                   for i, (sh, _, _) in enumerate(picks))
-    return (f'<div class="hh-rail" data-rail-box><div class="hh-rail-k" role="group" aria-label="지역">{regs}</div>'
-            '<div class="hh-rail-in">' + "".join(hero_ticket(lb, r) for _, lb, r in picks) + "</div></div>")
-
-
-NEW_MAX = 6
-NEW_LEAD_DAYS = 14      # 들어온 날로부터 2주 안에 떠나는 일정은 막판 재고가 잠깐 보인 것이라 '새 크루즈'로 치지 않는다
-
-
-def new_arrivals(site, rows):
-    """새로 들어온 크루즈: 장부(first_seen.json)에서 처음 본 날이 최근인 일정. 오늘·어제 것이 적으면 최근 7일까지.
-    같은 배·같은 항구는 한 줄로 묶고 일정 수를 적는다. 들어온 날은 장부의 날짜 그대로."""
-    try:
-        import first_seen as FS
-    except ImportError:
-        return [], None
-    led = FS.load()["new"]
-    if not led:
-        return [], None
-    by_row = {(r["ship"], r["date"], r["port"], r["nights"]): r for r in rows}
-    hits = []
-    for s in getattr(site, "extra_sailings", []):
-        k = FS.key_of(s)
-        seen = led.get(k) if k else None
-        if not seen:
-            continue
-        r = by_row.get((s.get("ship"), str(s.get("depart_date"))[:10], s.get("embark_port") or (_route(s)[0] if _route(s) else ""), int(s.get("nights") or 0)))
-        if r and d(r["date"]) >= d(seen) + timedelta(days=NEW_LEAD_DAYS) and d(r["date"]) >= site.today:
-            hits.append((seen, r))
-    since = site.today - timedelta(days=7)      # 최근 7일. 가장 최근에 들어온 것이 위로 와서 오늘·어제 것이 먼저 보인다
-    groups = {}
-    for sn, r in hits:
-        if d(sn) >= since:
-            groups.setdefault(r["port"], []).append((sn, r))   # 출발 항구마다 한 줄(같은 항구가 되풀이되지 않게)
-    out = []
-    for port, xs in groups.items():
-        newest = max(sn for sn, _ in xs)
-        # 그 항구에서 가장 최근에 들어온 것 가운데 가장 가까운 출발을 대표로(배 이름·날짜·요금은 그 일정 것)
-        lead = sorted((z for z in xs if z[0] == newest), key=lambda z: z[1]["date"])[0][1]
-        out.append((newest, lead, len(xs), min(sn for sn, _ in xs), len({z[1]["ship"] for z in xs})))
-    out.sort(key=lambda z: (-int(z[0].replace("-", "")), -z[2], z[1]["date"]))
-    out = out[:NEW_MAX]
-    return out, (min(z[3] for z in out), max(z[0] for z in out)) if out else None
-
-
-def new_cached(site, rows):
-    if getattr(site, "_new", None) is None:
-        site._new = new_arrivals(site, rows)
-    return site._new
-
-
-def new_block(site, rows):
-    items, span = new_cached(site, rows)
-    if not items:
-        return ""
-    lis = []
-    for seen, r, n, first, ships in items:
-        day = d(r["date"])
-        price, cond, at = row_price(r)
-        sn, s0 = d(seen), d(first)
-        more = f" 외 일정 {n - 1}개" if n > 1 else ""
-        came = kspan(first, seen)
-        href = find_link(r) if ships == 1 else f'/find?port={quote(r["port"])}&sort=date'
-        lis.append(
-            f'<li><a href="{e(href)}"><span class="rs-d"><b>{day.month}.{day.day}</b><small>{day.year}</small></span>'
-            f'<span class="rs-m"><b>{e(r["ship"])}</b><small>{e(r["port"])} 출발 · {r["nights"]}박{more}</small><em class="nw-in">{came} 들어옴</em></span>'
-            f'<span class="rs-p"><b>{price}</b><small>{e(cond.split(" · ")[0])}</small></span>{CHEVRON}</a></li>')
-    return (f'<ul class="rs-list nw-list">{"".join(lis)}</ul>')
-
-
 def home_hero(site, tagline, kakao=""):
-    """첫 화면(2026-12-19 homepage-build): 바다 사진 위에 한 줄 소개 + 다음에 떠나는 배 한 장(사실 하나) + 단추 하나."""
+    """첫 화면(7장, 2026-12-23): 찾는 상자가 주인공. 휴대폰에서도 네 칸과 단추가 한 화면에 다 보인다."""
     rows = all_sailings(site)
-    ticket = hero_rail(site, rows)
-    pick = None if ticket else next_sailing(site)
-    if pick:
-        x, s, f, korea = pick
-        day = d(s["depart_date"])
-        label = "한국에서 다음에 떠나는 배" if korea else "다음에 떠나는 배"
-        ticket = (f'<a class="hh-ticket" data-live-ticket href="{x["_url"]}"><span class="hh-t-k">{label}</span>'
-                  f'<span class="hh-t-ship">{e(s.get("ship", ""))}</span>'
-                  f'<span class="hh-t-row"><b>{day.month}.{day.day}</b><span>{e(s.get("embark_port", ""))} 출발 · {e(s.get("nights", ""))}박</span></span>'
-                  '<span class="hh-t-cut" aria-hidden="true"></span>'
-                  f'<span class="hh-t-price"><span>{money_short(f)}</span><small>1인 · {cond_html(fare_cond(f, False))}</small></span></a>')
-    return (
-        '      <section class="home-hero">\n'
-        '        <picture class="hh-bg"><img src="/assets/media/hero-cruise-poster.webp" alt="" width="1600" height="900" fetchpriority="high"></picture>\n'
-        '        <div class="hh-in container">\n'
-        f'          <div class="hh-copy"><h1>{tagline}</h1>\n'
-
-        f'          {search_box(rows)}'
-        f'<nav class="qk" data-qk aria-label="바로 찾기"></nav>{kakao}<p class="hh-upd" data-fd-updated></p></div>\n'
-        f'          {ticket}\n'
-        '        </div>\n'
-        '      </section>'
-    )
+    return ('      <section class="sq-hero"><div class="container">\n'
+            f'        <h1>{tagline}</h1>\n'
+            f'        {search_box(rows)}{kakao}\n'
+            '      </div></section>')
 
 
 def home_blocks(site, hub_block):
-    """첫 화면 아래: 다가오는 출발(안내판) → 주제로 찾기(목록)."""
-    if not site.episodes:
+    """첫 화면 아래: 바로 찾아보기 → 최근 찾은 것 → 새로 들어온 크루즈 → 어디든지. 모든 칸이 찾기 결과나 일정으로 간다."""
+    rows = all_sailings(site) if site.episodes else []
+    if not rows:
         return []
-    out = []
-    rows = all_sailings(site)
-    nb = new_block(site, rows) if rows else ""
-    if nb:
-        out.append(hub_block("새로 들어온 크루즈", nb, "/find?sort=date", "모든 일정"))
-    db = drop_block(site, rows) if rows else ""
-    if db:
-        out.append(hub_block("요금 내린 크루즈", db, "/find?drop=1", "모두 보기"))
-    if rows:
-        out.append(hub_block("출발 달", f'<div class="fd-months" data-live-months>{month_cards(rows, link=True)}</div>', "/find", "크루즈 찾기"))
-        if package_rows(site):
-            out.append(hub_block("한국 출발 패키지", package_block(True, 4, more=False), "/find#pk", "패키지 모두 보기"))
-        out.append(hub_block("어디든지 크루즈", f'<ul class="rc-grid" data-live-rc>{region_cards(rows)}</ul>', "/find/anywhere", "지역 모두 보기"))
-    nxt = mixed_upcoming(site, {(r["ship"], r["port"]) for _, _, r in hero_picks(site, rows)} if rows else set())
-    if nxt:
-        out.append(hub_block("다가오는 출발", cards(nxt[:6]), "/v", "전체 보기"))
-    used = [tp for tp in TOPICS if any(x["_topic"]["key"] == tp["key"] for x in site.episodes)]
-    rows = "".join(
-        f'<li><a href="/topic/{tp["key"]}" title="{e(tp["desc"])}"><b>{e(tp["name"])}</b>'
-        f'<em>{sum(1 for x in site.episodes if x["_topic"]["key"] == tp["key"])}편</em>{CHEVRON}</a></li>' for tp in used)
-    out.append(hub_block("주제로 찾기", f'<ul class="topic-index">{rows}</ul>'))
+    out = [hub_block("바로 찾아보기", '<nav class="qk" data-qk aria-label="바로 찾아보기"></nav>'),
+           hub_block("최근 찾은 것", '<nav class="qk" data-rc-home aria-label="최근 찾은 것"></nav>').replace("<section ", "<section hidden ", 1)]
+    # 새로 들어온 크루즈: 정보수집이 is_new 로 적은 일정만(줄의 nw = 처음 본 날). 고르는 일은 find.js newCards 가 여는 날 기준으로 한다
+    out.append(hub_block("새로 들어온 크루즈", '<ul class="rs-list nw-list" data-nw></ul>', "/find?sort=date", "모든 일정 보기").replace("<section ", "<section hidden ", 1))
+    out.append(hub_block("어디든지", f'<ul class="rc-grid" data-live-rc>{region_cards(rows)}</ul>{PHOTO_LINE}', "/find/anywhere", "예산으로 고르기"))
     return out
 
 
@@ -1349,6 +1308,7 @@ def check_episodes(site, log):
 
 # ── 배 사진(2026-12-19 대표 승인: 영상용 위키미디어 사진, 라이선스는 /credits 에만) ──
 # 파일 제목에 배 이름이 있고 눈으로 같은 배인지 확인한 한 장씩만 쓴다. 없는 배는 사진 없이 둔다.
+# 고정 허용 시작: 눈으로 같은 배인지 확인한 사진 파일(일정에 나오는 배일 때만 쓰임)
 SHIP_PHOTOS = {
     "MSC 벨리시마": "msc-bellissima-06",
     "다이아몬드 프린세스": "diamond-princess-04",
@@ -1358,6 +1318,7 @@ SHIP_PHOTOS = {
     "카니발 루미노사": "carnival-luminosa-01",
     "카니발 피렌체": "carnival-firenze-01",
 }
+# 고정 허용 끝
 
 
 SHIP_ICON = ('<svg viewBox="0 0 48 32" width="40" height="27"><path d="M6 20h36l-5 8H11z M12 20v-6h22v6 M17 14v-4h12v4 M22 10V6" '
@@ -1373,7 +1334,7 @@ def ship_photo(name, small=False):
 
 def cat_photo(s, small=True):
     """사진 하나 고르기: 우리 배 사진 사전 먼저, 없으면 카탈로그 photo(글자 주소 또는 {url, license, author, kind, subject}).
-    카탈로그 사진은 사진 밑에 라이선스 한 줄(출처 금지 규칙의 예외)을 단다. 돌려주는 값: (주소, 라이선스 줄, 항구 사진이면 항구 이름)."""
+    카탈로그 사진의 작가·라이선스는 일정 화면 사진 밑과 /credits#ships 에 적고, 목록 맨 아래에서 그리로 잇는다. 돌려주는 값: (주소, 라이선스 줄, 항구 사진이면 항구 이름)."""
     own = ship_photo(s.get("ship"), small)
     if own:
         return own, "", ""
@@ -1387,6 +1348,21 @@ def cat_photo(s, small=True):
         subj = str(ph.get("subject") or "") if ph.get("kind") == "port" else ""
         return ph["url"], credit, subj
     return "", "", ""
+
+
+def catalog_photos(site):
+    """찾기 화면에 쓰는 카탈로그 배 사진 전부(/credits 용): 사진마다 한 줄, 배 이름 순."""
+    out = {}
+    for s in getattr(site, "extra_sailings", []):
+        ph = s.get("photo")
+        if isinstance(ph, dict) and ph.get("url") and cat_photo(s)[0] == ph["url"]:
+            out.setdefault(ph["url"], {"ship": ph.get("subject") if ph.get("kind") == "port" else s.get("ship") or ph.get("subject") or "배",
+                                       "author": " ".join(str(ph.get("author") or "작가 이름 없음").split()), "lic": ph.get("license") or "",
+                                       "lic_url": ph.get("license_url") or "", "page": ph.get("page_url") or ph.get("original_url") or ph["url"]})
+    return sorted(out.values(), key=lambda p: p["ship"])
+
+
+PHOTO_LINE = '<p class="ph-line"><a href="/credits#ships">배 사진 작가와 이용 조건</a></p>'
 
 
 def ship_img(name, small=False, cls="", lazy=True):
@@ -1406,6 +1382,7 @@ import json as _json
 import check_links
 import price_log
 
+# 고정 허용 시작: 항구가 어느 나라 묶음인지(변하지 않는 사실). 일정이 없는 묶음은 화면에 안 나온다
 KOREA = ("부산", "인천", "제주", "속초", "포항", "여수", "서귀포")
 PORT_GROUPS = [
     ("한국 출발", KOREA),
@@ -1418,8 +1395,7 @@ PORT_GROUPS = [
     ("유럽 출발", ("도버", "사우샘프턴", "바르셀로나", "로마", "치비타베키아", "리스본", "베네치아", "코펜하겐", "암스테르담",
                 "피레우스", "아테네", "제노바", "마르세유", "킬", "함부르크", "스톡홀름", "이스탄불", "라벤나", "트리에스테")),
 ]
-NIGHT_BANDS = [("short", "5박 이하", 0, 5), ("mid", "6~9박", 6, 9), ("long", "10박 이상", 10, 999)]
-PRICE_BANDS = [("p1", "$500 아래", 0, 499.99), ("p2", "$500~$999", 500, 999.99), ("p3", "$1,000~$1,999", 1000, 1999.99), ("p4", "$2,000 이상", 2000, 1e9)]
+# 고정 허용 끝
 CABIN_KEYS = [("inside", "안쪽 방(창 없음)", ("인테리어", "안쪽", "창 없는", "interior", "inside")),
               ("ocean", "창 있는 방", ("오션뷰", "창 있는", "oceanview", "ocean view", "outside")),
               ("balcony", "발코니", ("발코니", "balcony", "veranda")),
@@ -1427,7 +1403,15 @@ CABIN_KEYS = [("inside", "안쪽 방(창 없음)", ("인테리어", "안쪽", "�
 WEEK = "월화수목금토일"
 
 
+def is_korea(p):
+    """한국 항구인지: 위치 장부(ports_geo.json)의 나라가 먼저, 아직 위치를 모르는 새 항구만 이름으로."""
+    g = ports_geo().get(p or "")
+    return g.get("country") == "대한민국" if g else any(k in (p or "") for k in KOREA)  # 고정 허용: 나라 이름으로 한국 항구를 가림
+
+
 def port_group(p):
+    if is_korea(p):
+        return "한국 출발"
     for name, ports in PORT_GROUPS:
         if any(k in (p or "") for k in ports):
             return name
@@ -1480,7 +1464,7 @@ def _fare_json(f, seller=""):
             "seller": seller or f.get("seller") or f.get("source") or ""}
 
 
-LINE_KO = {"MSC": "MSC 크루즈", "PONANT": "포낭", "로열캐리비안": "로얄캐리비안", "셀러브리티": "셀러브리티 크루즈"}
+LINE_KO = {"MSC": "MSC 크루즈", "PONANT": "포낭", "로열캐리비안": "로얄캐리비안", "셀러브리티": "셀러브리티 크루즈"}  # 고정 허용: 선사의 한국어 이름
 
 
 def _tip(v):
@@ -1582,10 +1566,10 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     fj = sorted((_fare_json(f, names[0] if len(names) == 1 else "") for f in fares), key=lambda f: f["amt"])
     return {
         "ship": s.get("ship") or "", "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""), "date": f"{day:%Y-%m-%d}", "nights": n,
-        "port": port, "end": known_end, "route": route, "group": port_group(port), "se": s.get("ship_en") or "",
+        "port": port, "end": known_end, "route": route, "group": port_group(port), "sd": s.get("sea_days") or None, "se": s.get("ship_en") or "",
         "cty": sorted({g["country"] for g in map(ports_geo().get, route_places(route, n)) if g.get("country")}),
         "region": _region(s, route, port, end),
-        "korea": any(k in port for k in KOREA), "url": url, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "ps": cat_photo(s)[2],
+        "korea": is_korea(port), "nw": str(s.get("first_seen") or "")[:10] if s.get("is_new") is True else None, "url": url, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "ps": cat_photo(s)[2],
         "fares": fj, "tip": _tip(tip), "checked": checked, "rate": getattr(site, "fx", (None, ""))[0] or rate,
         "sellers": s.get("seller_count") or (len(names) if names else len({f["seller"] for f in fj if f["seller"]})),
         "sel": sorted((x for x in (_seller(v, getattr(site, "fx", (None, ""))[0], s.get("src_url") or s.get("book_url") or "")
@@ -1677,6 +1661,9 @@ def _krw_cruise_fares(s, fx):
     return sorted(out, key=lambda f: f["amount"])[:1]
 
 
+SAME_PORT = {"인천(서울)": "인천", "치비타베키아(로마)": "로마(치비타베키아)", "라벤나(베네치아)": "라벤나", "호놀룰루(오아후)": "호놀룰루"}  # 고정 허용: 같은 항구의 다른 이름
+
+
 def all_sailings(site):
     """화면에 쓸 일정 줄. 오늘 이후 출발 + 그 일정의 USD 요금이 있는 것만. 같은 일정은 한 줄(정리 페이지 하나짜리 편을 먼저)."""
     seen = {}
@@ -1732,6 +1719,11 @@ def all_sailings(site):
         row["out"] = not s.get("page_url")
         seen[key] = row
     rows = sorted(seen.values(), key=lambda r: (r["date"], r["fares"][0]["amt"]))
+    # 지역 이름이 나라 이름과 같으면(일본·멕시코) 나라와 지역이 같은 일정을 세게 맞춘다: 그 지역 일정은 그 나라에도 넣는다(반대쪽은 regs)
+    lands = {c for r in rows for c in r["cty"]}
+    for r in rows:
+        if r["region"] in lands and r["region"] not in r["cty"]:
+            r["cty"] = sorted(r["cty"] + [r["region"]])
     if not hasattr(site, "price_log"):
         site.price_log = price_log.load()
     log, site.hist = site.price_log, {}
@@ -1745,30 +1737,10 @@ def all_sailings(site):
         fell = price_log.dropped(log, r["id"], h, x, site.fx[0] or 0) if h else None
         if fell:
             r["dr"] = fell
+        # 자료마다 다르게 적힌 같은 항구를 한 이름으로(찾기에서 '인천'을 고르면 '인천(서울)' 일정도 나오게). 주소(id)는 바꾸지 않는다
+        r["port"], r["end"] = SAME_PORT.get(r["port"], r["port"]), SAME_PORT.get(r["end"], r["end"])
+        r["route"] = [SAME_PORT.get(p, p) for p in r["route"]]
     return rows
-
-
-def drop_block(site, rows):
-    """'요금 내린 크루즈': 그동안 본 모든 판매처 요금보다 3% 이상 싸진 일정. 많이 내린 순, 배마다 하나."""
-    lead = site.today + timedelta(days=7)
-    xs = [r for r in rows if r.get("dr") and d(r["date"]) >= lead]
-    xs.sort(key=lambda r: r["sel"][0]["krw"] / r["dr"][1])
-    used, lis = set(), []
-    for r in xs:
-        if r["ship"] in used:
-            continue
-        used.add(r["ship"])
-        day, x = d(r["date"]), r["sel"][0]
-        cut = money_krw({"currency": "KRW", "amount": r["dr"][1] - x["krw"]}, 0)
-        price, _, _ = row_price(r)
-        lis.append(
-            f'<li><a href="/find/trip?id={r["id"]}"><span class="rs-d"><b>{day.month}.{day.day}</b><small>{day.year}</small></span>'
-            f'<span class="rs-m"><b>{e(r["ship"])}</b><small>{e(r["port"])} 출발 · {r["nights"]}박</small>'
-            f'<em class="nw-in">지난 최저보다 {cut} 내림</em></span>'
-            f'<span class="rs-p"><b>{price}</b><small>1인 · {e(x["n"])}</small></span>{CHEVRON}</a></li>')
-        if len(lis) == 6:
-            break
-    return f'<ul class="rs-list nw-list dr-list">{"".join(lis)}</ul>' if len(lis) > 1 else ""
 
 
 def _pkg_name(s):
@@ -1794,7 +1766,7 @@ def package_rows(site):
             continue
         route = _route(s)
         port = s.get("embark_port") or (route[0] if route else "")
-        if not (s.get("korea_departure") or any(k in port for k in KOREA)):
+        if not (s.get("korea_departure") or is_korea(port)):
             continue
         sel = [x for x in (_seller(v, fx) for v in (s.get("sellers") or []) if isinstance(v, dict))
                if x and x["n"] and x["pkg"] and x["cur"] == "KRW" and x["krw"] and x["u"]]
@@ -1852,45 +1824,31 @@ def _usd(a):
     return f"${a:,.0f}" if a == int(a) else f"${a:,.2f}"
 
 
+def low_amt(r):
+    """그 일정의 1인 최저 요금(달러로 견줌): 달러 요금과 원화로 파는 곳(패키지 빼고) 중 싼 것. find.js 의 r.lo 와 같다."""
+    won = [x["krw"] / r["rate"] for x in r.get("sel") or [] if not x.get("pkg") and x.get("cur") == "KRW" and x.get("krw")] if r.get("rate") else []
+    return min([r["fares"][0]["amt"]] + won)
+
+
+def krw_from(r):
+    """그 일정의 1인 최저 요금을 원화로(환율을 모르면 달러)."""
+    amt = low_amt(r)
+    return money_krw({"amount": amt, "currency": "USD"}, r["rate"]) if r.get("rate") else _usd(amt)
+
+
 def _low(rows, pred=lambda r: True):
-    xs = [r["fares"][0]["amt"] for r in rows if pred(r)]
+    xs = [low_amt(r) for r in rows if pred(r)]
     return min(xs) if xs else None
 
 
-def _field(name, label, options, any_label, value=""):
-    opts = "".join(f'<option value="{e(v)}"{" selected" if v == value else ""}>{e(lb)}</option>' for v, lb in options)
-    return (f'<label class="sb-f sb-{name}"><span>{label}</span><select name="{name}" data-fd="{name}">'
-            f'<option value="">{any_label}</option>{opts}</select></label>')
+SQ_FIELDS = (("to", "어디로 가요", "어디든"), ("from", "어디서 타요", "어디서든"), ("when", "언제, 며칠", "언제든"), ("pax", "몇 명", "2명"))
 
 
 def search_box(rows, action="/find"):
-    """첫 화면·찾기 화면 공통 검색 상자: 출발 항구 · 가는 지역 · 출발 달 · 박수 · 인원·방."""
-    groups = {}
-    for r in rows:
-        groups.setdefault(r["group"], [])
-        if r["port"] not in groups[r["group"]]:
-            groups[r["group"]].append(r["port"])
-    order = [g for g, _ in PORT_GROUPS] + ["그 밖의 출발"]
-    port_html = "".join(
-        f'<optgroup label="{e(g)}">' + "".join(f'<option value="{e(p)}">{e(p)}</option>' for p in groups[g]) + "</optgroup>"
-        for g in order if g in groups)
-    regions = sorted({r["region"] for r in rows}, key=lambda x: (_low(rows, lambda r: r["region"] == x) or 0))
-    months = sorted({r["date"][:7] for r in rows})
-    cabins = [(k, lb) for k, lb, _ in CABIN_KEYS if any(f["cabin"] == k for r in rows for f in r["fares"])]
-    return (
-        f'<form class="sb" action="{action}" method="get" role="search" aria-label="크루즈 찾기">'
-        f'<label class="sb-f sb-port"><span>출발 항구</span><select name="port" data-fd="port"><option value="">어디서든</option>{port_html}</select></label>'
-        + _field("region", "가는 지역", [(x, x) for x in regions], "어디든")
-        + _field("month", "출발 달", [(m, month_label(m)) for m in months], "언제든")
-        + _field("nb", "박수", [(k, lb) for k, lb, _, _ in NIGHT_BANDS], "몇 박이든")
-        + '<label class="sb-f sb-pax"><span>인원·방</span><select name="pax" data-fd-pax>'
-          + "".join(f'<option value="{n}"{" selected" if n == 2 else ""}>{n}명</option>' for n in (1, 2, 3, 4)) + "</select>"
-          + '<select name="cabin" data-fd="cabin" aria-label="방 종류"><option value="">방 아무거나</option>'
-          + "".join(f'<option value="{k}">{e(lb)}</option>' for k, lb in cabins) + "</select></label>"
-        + '<label class="sb-chk"><input type="checkbox" name="korea" value="1" data-fd-korea> 비행기 없이 한국에서 타기</label>'
-        '<button class="sb-go" type="submit"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">'
-        '<circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/>'
-        '<path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>크루즈 찾기</button></form>')
+    """첫 화면·결과 화면 공통 찾는 상자(7-8 칸 순서). 누르면 find.js 가 고르는 창을 연다. 자바스크립트가 꺼져 있어도 단추는 /find 로 간다."""
+    cells = "".join(f'<button type="button" class="sq-c" data-sq="{k}" aria-haspopup="dialog"><small>{lb}</small><b>{v}</b></button>' for k, lb, v in SQ_FIELDS)
+    return (f'<form class="sq" action="{action}" method="get" role="search" aria-label="크루즈 찾기">{cells}'
+            f'<button class="sq-go" type="submit"><span>크루즈 {len(rows):,}개 보기</span></button></form>')
 
 
 def month_cards(rows, link=False):
@@ -1908,54 +1866,47 @@ def month_cards(rows, link=False):
     return "".join(out)
 
 
-def region_cards(rows):
+def regs(r, names):
+    """이 일정이 들어가는 지역들: 가는 지역 하나 + 들르는 나라 중 지역 이름과 같은 것. find.js 의 r.rg 와 같다."""
+    return [r["region"]] + [c for c in r["cty"] if c != r["region"] and c in names]
+
+
+def region_cards(rows, fx=None):
     """어디든지 크루즈: 가는 지역마다 사진 + 최저가 + 일정 수. 사진은 그 지역 최저가 일정의 배 사진(배 이름을 같이 적는다)."""
     out, used = [], set()
-    regions = {}
+    regions, names = {}, {r["region"] for r in rows}
     for r in rows:
-        regions.setdefault(r["region"], []).append(r)
-    for reg, rs in sorted(regions.items(), key=lambda kv: (kv[0] == "그 밖의 지역", min(x["fares"][0]["amt"] for x in kv[1]))):
-        rs.sort(key=lambda x: x["fares"][0]["amt"])
+        for g in regs(r, names):
+            regions.setdefault(g, []).append(r)
+    for reg, rs in sorted(regions.items(), key=lambda kv: (kv[0] == "그 밖의 지역", min(low_amt(x) for x in kv[1]))):
+        rs.sort(key=low_amt)
         # 같은 사진이 이웃 카드에 되풀이되지 않게, 아직 안 쓴 배 사진을 먼저 고른다(모두 그 지역 실제 일정의 배)
         shot = next((x for x in rs if x["photo"] and x["photo"] not in used), None) or next((x for x in rs if x["photo"]), None)
         if shot:
             used.add(shot["photo"])
         img = (f'<img src="{shot["photo"].replace("-s.webp", ".webp")}" alt="" width="1200" height="800" loading="eager" decoding="async">'
                if shot else f'<span class="rc-none" aria-hidden="true">{SHIP_ICON}</span>')
-        styles = sorted({st for x in rs for st in row_styles(x)})
         out.append(
-            f'<li class="rc" data-styles="{" ".join(styles)}"><a href="/find?region={e(reg)}">'
+            f'<li class="rc"><a href="/find?region={e(reg)}">'
             f'<span class="rc-ph">{img}' + (f'<small>{e(shot["ship"])}</small>' if shot else "") + '</span>'
             f'<span class="rc-t"><b>{e(reg)}</b><span>일정 {len(rs)}개 · {", ".join(e(p) for p in sorted({x["port"] for x in rs})[:3])} 출발</span></span>'
-            f'<span class="rc-p"><small>최저</small><b>{_usd(rs[0]["fares"][0]["amt"])}부터</b></span></a></li>')
+            f'<span class="rc-p"><small>최저</small><b>{krw_from(rs[0])}부터</b></span></a></li>')
     return "".join(out)
 
 
-STYLES = [("noflight", "비행기 없이(한국 출발)"), ("short", "짧게 5박 이하"), ("japan", "일본 들르는"),
-          ("long", "길게 10박 이상"), ("cheapnight", "하룻밤 $120 아래")]
-
-
-def row_styles(r):
-    out = []
-    if r["korea"]:
-        out.append("noflight")
-    if r["nights"] and r["nights"] <= 5:
-        out.append("short")
-    if r["nights"] >= 10:
-        out.append("long")
-    if any(any(n in p for n in REGION_PORTS["일본"]) for p in r["route"]):
-        out.append("japan")
-    if r["nights"] and r["fares"][0]["amt"] / r["nights"] < 120:
-        out.append("cheapnight")
-    return out
+def top_regions(rows, n=5):
+    """검색 설명 글에 적는 지역: 앞으로 떠나는 일정이 많은 순서."""
+    c = {}
+    for r in rows:
+        c[r["region"]] = c.get(r["region"], 0) + 1
+    c.pop("그 밖의 지역", None)
+    return ", ".join(sorted(c, key=lambda k: (-c[k], k))[:n])
 
 
 def render_find(site):
     rows = all_sailings(site)
     if not rows:
         return
-    for r in rows:
-        r["styles"] = row_styles(r)
     alert = site.config.get("price_alert_url") or ""
     insta = (site.config.get("channels") or {}).get("instagram") or ""
     if not alert and insta:
@@ -1985,7 +1936,7 @@ def render_find(site):
             for k in top:
                 if k in r:
                     r[k] = ref(r[k])
-            for k in ("route", "styles", "cty"):
+            for k in ("route", "cty"):
                 if isinstance(r.get(k), list):
                     r[k] = [ref(x) for x in r[k]]
             for k, keys in sub.items():
@@ -2010,38 +1961,34 @@ def render_find(site):
                                                          for p, g in ports_geo().items() if p in {q for r in rows for q in r["route"]}},
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},
                                                 ensure_ascii=False, separators=(",", ":"))
-    first = sorted(rows, key=lambda r: r["fares"][0]["amt"])[:20]
+    first = sorted(rows, key=low_amt)[:20]
     main = (
         '    <section class="fd-top"><div class="container">\n'
-        '      <div class="fd-h"><h1>크루즈 찾기</h1><a class="fd-keep" href="/find/saved" hidden>찜 <b data-keep-n>0</b></a></div>\n'
+        '      <h1 class="sr">크루즈 찾기</h1>\n'
+        '      <button type="button" class="sq-sum" aria-label="찾는 조건 바꾸기"><span>' + "".join(f"<em>{v}</em>" for _, _, v in SQ_FIELDS) + '</span></button>\n'
         f'      {search_box(rows)}\n'
         '    </div></section>\n'
         '    <section class="fd-body"><div class="container">\n'
-        '      <div class="fd-dates"><div class="fd-dh"><h2>출발 달</h2></div>'
-        f'<div class="fd-months" role="group" aria-label="출발 달">{month_cards(rows)}</div>'
-        '<div class="fd-cal" data-fd-cal hidden></div></div>\n'
-      f'      <section class="fd-pk" id="pk"{"" if package_rows(site) else " hidden"} data-pk-wrap><div class="fd-dh"><h2>한국 출발 패키지</h2></div>{package_block(True, 4)}</section>\n'
-        '      <div class="fd-layout"><aside class="fd-filter" id="fd-filter" aria-label="필터"></aside><div class="fd-res">\n'
-        f'        <p class="fd-sum" aria-live="polite"><b data-fd-count>{len(rows)}개</b> <span data-fd-min>{_usd(first[0]["fares"][0]["amt"])}부터</span></p>\n'
-        '        <div class="fd-bar"><div class="fd-sort" role="tablist" aria-label="정렬"></div>'
+        '      <div class="fd-layout"><aside class="fd-filter" id="fd-filter" aria-label="거르기"></aside><div class="fd-res">\n'
+        f'        <div class="fd-sum"><p aria-live="polite"><b data-fd-count>크루즈 {len(rows):,}개</b> <span data-fd-min></span></p></div>\n'
+        '        <div class="fd-bar"><label class="fd-ss"><span class="sr">정렬</span><select data-fd-sortsel></select></label><div class="fd-sort" role="tablist" aria-label="정렬"></div>'
         '<button type="button" class="fd-open" data-fd-open aria-controls="fd-filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
-        '<path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>필터<em data-fd-n></em></button></div>\n'
-        f'        <ol class="fd-list" data-fd-list>{"".join(find_row(r) for r in first)}</ol>\n'
+        '<path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>거르기<em data-fd-n></em></button></div>\n'
+        f'        <ol class="rw-l" data-fd-list>{"".join(find_row(r) for r in first)}</ol>\n'
         '        <button type="button" class="ep-btn ghost fd-more" data-fd-more hidden><span class="ep-btn-t">일정 더 보기</span></button>\n'
-        '        <div class="fd-none" hidden><p>고른 조건에 맞는 일정이 없어요.</p><button type="button" class="ep-btn" data-fd-reset><span class="ep-btn-t">조건 지우고 모두 보기</span></button></div>\n'
-        f'        <p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(checked)}</b></p>\n'
+        '        <div class="fd-none" hidden></div>\n'
+        f'        <section class="fd-pk" id="pk" hidden data-pk-wrap><h2>한국 출발 패키지</h2>{package_block(True, 4)}</section>\n'
+        f'        <p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(checked)}</b></p>{PHOTO_LINE}\n'
         '      </div></div>\n'
-        '      <section class="fd-any"><div class="fd-dh"><h2>어디든지 크루즈</h2><a href="/find/anywhere">지역 모두 보기</a></div>'
+        '      <section class="fd-any"><div class="fd-dh"><h2>어디든지</h2><a href="/find/anywhere">예산으로 고르기</a></div>'
         f'<ul class="rc-grid" data-live-rc>{region_cards(rows)}</ul></section>\n'
         '    </div></section>\n'
         '    <div class="fd-scrim" data-fd-close hidden></div>\n'
         '    <script src="/assets/find.js" defer></script>'
     )
-    site.page("find", main, "크루즈 찾기 — 출발 항구·지역·달·박수로 요금 비교",
-              "한국·일본·동남아·알래스카·지중해·카리브까지 크루즈를 가는 지역, 출발 항구, 출발 달, 박수로 골라 1인 요금과 하룻밤 요금으로 비교해요",
-              body_class="fd-page", head_extra=css_link())
-    pills = "".join(f'<button type="button" class="st" data-style="{k}" aria-pressed="false">{lb}</button>' for k, lb in STYLES
-                    if any(k in r["styles"] for r in rows))
+    site.page("find", main, "크루즈 찾기 — 가는 곳·타는 곳·날짜로 요금 비교",
+              f"{top_regions(rows)}까지 크루즈를 가는 지역, 출발 항구, 출발 달, 박수로 골라 1인 요금과 하룻밤 요금으로 비교해요",
+              body_class="fd-page", head_extra=find_css())
     any_main = (
         '    <section class="fd-top"><div class="container">\n'
         '      <h1>어디든지 크루즈</h1>\n'
@@ -2051,15 +1998,14 @@ def render_find(site):
         '      <form class="any-f" data-any onsubmit="return false" aria-label="어디든지 조건">'
         '<label><span>출발 달</span><select name="month"><option value="">언제든지</option></select></label>'
         '<label><span>1인 예산</span><select name="kmax"><option value="">얼마든지</option>'
-        + "".join(f'<option value="{k}">{k}만원까지</option>' for k in (30, 50, 70, 100, 150, 200, 300)) + '</select></label>'
-        '<label><span>박수</span><select name="nights"><option value="">며칠이든</option><option value="a">1~3박</option><option value="b">4~6박</option>'
-        '<option value="c">7~9박</option><option value="d">10박 이상</option></select></label></form>\n'
-        f'      <div class="st-row" role="group" aria-label="여행 스타일">{pills}</div>\n'
+        + '</select></label>'
+        '<label><span>박수</span><select name="nights"><option value="">며칠이든</option></select></label></form>\n'
+        '      <div class="st-row" role="group" aria-label="여행 스타일" data-st></div>\n'
         '      <p class="any-n" data-any-n aria-live="polite"></p>\n'
         f'      <ul class="rc-grid rc-grid-lg" data-rc data-live-rc>{region_cards(rows)}</ul>\n'
         '      <div class="fd-dh"><h2>출발 달</h2></div>'
         f'<div class="fd-months" data-live-months>{month_cards(rows, link=True)}</div>\n'
-        f'      <p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(max(r["checked"] for r in rows if r["checked"]))}</b></p>\n'
+        f'      {PHOTO_LINE}<p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(max(r["checked"] for r in rows if r["checked"]))}</b></p>\n'
         '    </div></section>\n'
         '    <script src="/assets/find.js" defer></script>\n'
     )
@@ -2077,27 +2023,21 @@ def render_find(site):
     for path, title, desc in (("find/saved", "찜한 크루즈", "찜한 크루즈의 지금 요금과 저장한 뒤 달라진 금액을 보여 드려요"),
                               ("find/compare", "크루즈 나란히 비교", "고른 크루즈의 요금, 박수, 들르는 곳, 판매처를 나란히 보여 드려요")):
         site.page(path, f'    <div class="tp sv" data-sv="{path.split("/")[1]}"><div class="container"><p class="tp-wait" role="status">일정을 불러오고 있어요</p></div></div>\n'
-                  '    <script src="/assets/find.js" defer></script>\n    <script src="/assets/saved.js" defer></script>',
-                  title, desc, robots="noindex, follow", in_sitemap=False, body_class="fd-page", head_extra=css_link())
+                  + ('    <section class="container sv-rc" hidden><h2>최근 찾은 것</h2><nav class="qk" data-rc-home aria-label="최근 찾은 것"></nav></section>\n' if path == "find/saved" else "")
+                  + '    <script src="/assets/find.js" defer></script>\n    <script src="/assets/saved.js" defer></script>',
+                  title, desc, robots="noindex, follow", in_sitemap=False, body_class="fd-page", head_extra=find_css())
     site.page("find/anywhere", any_main, "어디든지 크루즈 — 지역마다 가장 싼 요금",
-              "일본·중국·알래스카·지중해·북유럽 크루즈를 지역마다 가장 싼 1인 요금부터 보여 드려요",
-              body_class="fd-page", head_extra=css_link())
+              f"{top_regions(rows)} 크루즈를 지역마다 가장 싼 1인 요금부터 보여 드려요",
+              body_class="fd-page", head_extra=find_css())
 
 
 def find_row(r):
     """서버에서 먼저 그리는 결과 카드(자바스크립트가 켜지면 같은 모양으로 다시 그린다)."""
-    day = d(r["date"])
-    f = r["fares"][0]
-    per_night = f["amt"] / r["nights"] if r["nights"] else f["amt"]
-    ph = ship_img(r["ship"], small=True)
-    photo = (f'<span class="fd-ph">{ph}</span>' if ph else f'<span class="fd-ph fd-ph-none" aria-hidden="true">{SHIP_ICON}</span>')
-    route = '<span class="fd-ar" aria-hidden="true"> → </span>'.join(e(p) for p in r["route"])
-    total = f["amt"] + (r["tip"] or 0) * r["nights"]
-    return (f'<li class="fd-row"><a href="/find/trip?id={r["id"]}">{photo}'
-            f'<span class="fd-m"><b class="fd-ship">{e(r["ship"])}</b><small class="fd-line">{e(r["line"])}</small>'
-            f'<span class="fd-when"><b>{day.month}.{day.day} ({WEEK[day.weekday()]})</b> {e(r["port"])} 출발 · {r["nights"]}박</span>'
-            f'<span class="fd-route">{route}</span></span>'
-            f'<span class="fd-p"><span class="fd-pn"><b>{_usd(round(per_night))}</b><small>하룻밤</small></span>'
-            f'<span class="fd-pt">1인 {_usd(f["amt"])}{"~" if f["from"] else ""} · {r["nights"]}박</span>'
-            + (f'<span class="fd-pt">팁 포함 약 {_usd(round(total))}</span>' if r["tip"] else "")
-            + f'<span class="fd-go">자세히{CHEVRON}</span></span></a></li>')
+    day, f = d(r["date"]), r["fares"][0]
+    won = low_amt(r) < f["amt"]      # 원화로 파는 곳이 더 싸면 그 값 그대로
+    photo = f'<img src="{e(r["photo"])}" alt="" width="480" height="320" loading="lazy" decoding="async">' if r["photo"] else f'<span class="rw-no">{SHIP_ICON}</span>'
+    mid = [p for p in dict.fromkeys(r["route"][1:]) if p not in (r["port"], r["end"])]
+    return (f'<li class="rw" data-day="{r["date"]}"><a class="rw-a" href="/find/trip?id={r["id"]}"><span class="rw-ph">{photo}</span>'
+            f'<span class="rw-m"><b class="rw-ship">{e(r["ship"])}</b><span class="rw-when">{day.month}월 {day.day}일 ({WEEK[day.weekday()]}) · {r["nights"]}박</span>'
+            f'<span class="rw-way">{e(r["port"])}에서 타요</span><span class="rw-via">{e(" · ".join(mid[:4]))}</span></span>'
+            f'<span class="rw-p"><b>{"약 " if r.get("rate") and not won else ""}{krw_from(r)}</b><small>1인{"" if won else " · " + _usd(math.ceil(f["amt"]))}</small></span></a></li>')

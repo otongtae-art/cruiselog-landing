@@ -1034,11 +1034,13 @@ button {
 
 .footer-minimal nav {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 28px;
+  gap: 12px 28px;
 }
 
 .footer-minimal a {
+  white-space: nowrap;
   color: rgba(255, 255, 255, 0.86);
   font-size: 14px;
   text-decoration: none;

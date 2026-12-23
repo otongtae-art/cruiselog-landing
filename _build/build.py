@@ -31,6 +31,7 @@ from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fields as F  # noqa: E402
 import episodes as EP  # noqa: E402
+import check_fixed  # noqa: E402
 
 BUILD_DIR = Path(__file__).resolve().parent
 ROOT = BUILD_DIR.parent
@@ -279,7 +280,7 @@ def check_record(record, config):
 
     # 출처와 확인일
     if not empty(record.get(F.CHECKED_AT)) and not parse_date(record.get(F.CHECKED_AT)):
-        problems.append(f"확인일({F.CHECKED_AT}) 날짜 형식이 아님(예: 2026-12-01)")
+        problems.append(f"확인일({F.CHECKED_AT}) 날짜 형식이 아님(예: 2026-12-01)")  # 고정 허용: 화면이 아니라 도움말의 날짜 예시
     allowed = [d.lower() for d in config.get("allowed_source_domains", [])]
     sources = record.get(F.SOURCES) or []
     if not isinstance(sources, list):
@@ -579,7 +580,14 @@ class Site:
         links = [(f"/{k}", F.KIND_LABEL[k]) for k in F.KINDS if self.by_kind[k]]
         # 인스타 DM·바이오 링크로 들어온 사람이 먼저 찾는 곳(게시된 편 모음)을 맨 앞에 둔다
         first = [("/find", "크루즈 찾기"), ("/v", "크루즈 알림")] if self.episodes else []
-        return first + links + [("/about", "소개")]
+        if first:       # 7장: 머리줄은 찾기·찜·알림만. 가이드·배·선사·일정은 맨 아래 메뉴로
+            return [("/find", "크루즈 찾기"), ("/find/saved", "찜"), ("/v", "크루즈 알림")]
+        return links + [("/about", "소개")]
+
+    def channels(self):
+        """config.json 에 주소를 적은 채널만."""
+        names = {"youtube": "유튜브", "instagram": "인스타그램", "threads": "스레드"}
+        return [(names[k], v) for k, v in (self.config.get("channels") or {}).items() if k in names and is_web_url(v)]
 
     def kakao_button(self, place, note=True):
         if not self.kakao:
@@ -599,6 +607,8 @@ class Site:
     def page(self, path, main, title, description, *, robots="index, follow, max-image-preview:large",
              canonical=None, body_class="", body_attrs="", head_extra="", in_sitemap=True, lastmod=None):
         """공통 틀에 본문을 끼워 한 페이지를 만든다. path 예: 'schedule/abc' 또는 ''(첫 화면)."""
+        fx = getattr(self, "fx", None) or (None, "")
+        main, description = EP.krw_page(main, fx), EP.krw_html(description, fx[0])      # 글로 적힌 달러는 오늘 환율의 원화로
         url_path = "/" + path if path else "/"
         canonical_url = self.site_url + (canonical or url_path)
         verification = []
@@ -612,13 +622,13 @@ class Site:
         if self.config.get("analytics_head_html"):
             head.append("  " + self.config["analytics_head_html"])
         nav = self.nav()
-        footer = nav[:-1] + ([("/v", "크루즈 알림")] if self.videos and not self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
+        footer = (nav + [(f"/{k}", F.KIND_LABEL[k]) for k in F.KINDS if self.by_kind[k]] if self.episodes else nav[:-1]) + ([("/v", "크루즈 알림")] if self.videos and not self.episodes else []) + [("/about", "소개"), ("/privacy", "개인정보처리방침")]
         if self.photos or self.clips:
             footer.append(("/credits", "사진·영상 정보"))
         current = url_path.rstrip("/") or "/"
 
         def link(href, label, indent):
-            mark = ' aria-current="page"' if current == href or current.startswith(href + "/") else ""
+            mark = ' aria-current="page"' if current == href or (current.startswith(href + "/") and current != "/find/saved") else ""
             small = ' class="footer-small"' if href == "/credits" else ""
             return f'{" " * indent}<a href="{href}"{mark}{small}>{e(label)}</a>'
 
@@ -640,7 +650,8 @@ class Site:
             "body_class": body_class,
             "body_attrs": body_attrs,
             "nav_links": "\n".join(link(h, l, 8) for h, l in nav),
-            "footer_links": "\n".join(link(h, l, 8) for h, l in footer),
+            "footer_links": "\n".join([link(h, l, 8) for h, l in footer] + [
+                f'        <a href="{e(u)}" target="_blank" rel="noopener" data-track="channel_click" data-place="footer">{e(n)} ↗</a>' for n, u in self.channels()]),
             "main": main,
             "sticky_cta": sticky,
             "year": str(self.today.year),
@@ -1211,7 +1222,7 @@ class Site:
         blocks = []
         kakao = f'\n        <div class="kakao-cta">\n          {self.kakao_button("home_top")}\n        </div>' if self.kakao else ""
         if self.episodes:
-            blocks.append(EP.home_hero(self, e(cfg["site_tagline"]).replace(", ", ",<br>", 1), kakao))
+            blocks.append(EP.home_hero(self, e(cfg["site_tagline"]), kakao))
         else:
             blocks.append(
                 '      <section class="hub-intro">\n'
@@ -1235,18 +1246,13 @@ class Site:
             title = "한국 출발 일정" if all(r.get(F.KOREA_DEPARTURE) for r in ordered[: len(cards)]) else "다가오는 일정"
             blocks.append(self.hub_block(title, '<ul class="sched-cards">\n' + lines(cards, 10) + "\n        </ul>", "/schedule", "일정 전체 보기"))
         guides = self.by_kind[F.KIND_GUIDE] + self.by_kind[F.KIND_PREP] + self.by_kind[F.KIND_LINE] + self.by_kind[F.KIND_SHIP]
-        if guides:
+        if guides and not self.episodes:      # 7장: 첫 화면은 찾기만. 가이드는 맨 아래 메뉴에
             rows = [self.link_row(r["_url"], F.KIND_LABEL[r[F.KIND]], r.get(F.QUESTION) or r[F.TITLE])
                     for r in guides[: cfg.get("home_guide_count", 6)]]
             more = "/guide" if self.by_kind[F.KIND_GUIDE] else ""
             blocks.append(self.hub_block("처음이라면", '<ul class="link-rows">\n' + lines(rows, 10) + "\n        </ul>", more, "가이드 전체 보기" if more else ""))
-        if self.episodes:   # 맨 아래도 행동 하나로 끝낸다
-            blocks.append(self.hub_block("어느 배가 언제 떠나는지 한곳에",
-                '<div class="home-close">'
-                '<a class="ep-btn" href="/v"><span class="ep-btn-t">크루즈 일정 보기</span></a></div>'))
-        names = {"youtube": "유튜브", "instagram": "인스타그램", "threads": "스레드"}
-        channels = [(names[k], v) for k, v in (cfg.get("channels") or {}).items() if k in names and is_web_url(v)]
-        if channels:
+        channels = self.channels()
+        if channels and not self.episodes:
             inner = '<div class="channel-links">' + "".join(
                 f'<a href="{e(u)}" target="_blank" rel="noopener" data-track="channel_click" data-place="{e(n)}">{e(n)} ↗</a>' for n, u in channels) + "</div>"
             blocks.append(self.hub_block("채널", inner))
@@ -1265,7 +1271,7 @@ class Site:
             main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
         self.page("", main, f"{cfg['site_name']} — {cfg['site_tagline']}",
                   "한국에서 떠나는 크루즈의 일정과 배, 드는 돈, 준비할 것을 확인한 날짜와 같이 정리했어요",
-                  body_class="hub-page", head_extra=EP.css_link() + f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>')
+                  body_class="hub-page", head_extra=(EP.find_css() if self.episodes else EP.css_link()) + f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>')
 
     # ── 영상별 짧은 주소 ──────────────────────────────────────────────
     # ── 정리본(/v/번호) ────────────────────────────────────────────────
@@ -1574,7 +1580,7 @@ class Site:
                 attrs = f' data-no="{number}"' + (f' data-from="{suffix}"' if suffix else "")
                 self.pages[path + "/index.html"] = self.sheet_doc(
                     title=f"{title} — 크루즈알리미", description=description, robots=robots, canonical=canonical,
-                    og_image=og, body_attrs=attrs, main=main)
+                    og_image=og, body_attrs=attrs, main=EP.krw_page(main, self.fx))
             self.sitemap.append((canonical, str(info.get(F.UPDATED_AT) or info[F.CHECKED_AT])[:10]))
 
         # ③ 크루즈 일정 정리 /v (없는 주소도 여기로 온다: vercel.json rewrites). 게시된 편 + 예전 영상 자료
@@ -1601,7 +1607,8 @@ class Site:
     # 2026-12-17 대표: 영상·표지·사이트 화면에는 사진 출처를 적지 않는다. CC BY·BY-SA 조건(작가·라이선스·원본)은
     # 이 한 페이지에만 모아 밝히고, 맨 아래 푸터의 작은 '사진 정보' 링크로만 잇는다. 목록은 제작 저장소 kit/photos.mjs.
     def render_credits(self):
-        if not (self.photos or self.clips):
+        catalog = EP.catalog_photos(self)
+        if not (self.photos or self.clips or catalog):
             return
         blocks = []
         if self.clips:
@@ -1646,7 +1653,14 @@ class Site:
                         f'<a href="{e(ph.get("page", ""))}" rel="noopener" target="_blank">{e(ph.get("title") or "원본")}</a></li>')
                 subs.append(f'<h3>{e(ship)}</h3><ul>' + "".join(rows) + "</ul>")
             blocks.append('<section class="cr-group"><h2>사진</h2>' + "".join(subs) + "</section>")
-        kinds = "사진과 영상" if self.photos and self.clips else ("영상" if self.clips else "사진")
+        if catalog:         # 크루즈 찾기 카드의 배 사진: 카드에는 글자를 얹지 않고 여기에 모두 적는다
+            rows = "".join(
+                f'<li><a class="cr-title" href="{e(p["page"])}" rel="noopener" target="_blank">{e(p["ship"])}</a>'
+                f'<span>사진 {e(p["author"])} · '
+                + (f'<a href="{e(p["lic_url"])}" rel="license noopener" target="_blank">{e(p["lic"])}</a>' if p["lic_url"] else e(p["lic"]))
+                + ' · 크기를 줄이고 잘라서 보여 줌</span></li>' for p in catalog)
+            blocks.append(f'<section class="cr-group" id="ships"><h2>크루즈 찾기의 배 사진</h2><ul>{rows}</ul></section>')
+        kinds = "사진과 영상" if (self.photos or catalog) and self.clips else ("영상" if self.clips else "사진")
         main = (
             '    <section class="page-hero"><div class="container">'
             '<h1 class="display">사진·영상 정보</h1>'
@@ -1706,6 +1720,7 @@ class Site:
             F.KIND_SCHEDULE: self.render_schedule, F.KIND_SHIP: self.render_ship, F.KIND_LINE: self.render_line,
             F.KIND_GUIDE: self.render_guide, F.KIND_PREP: self.render_prep,
         }
+        self.fx = EP.site_fx(self)      # 오늘 받은 환율. 모든 페이지가 같은 값을 쓴다
         for record in self.records:
             renderers[record[F.KIND]](record)
         self.render_lists()
@@ -1864,6 +1879,11 @@ def resolve(out_dir, path):
 
 
 def check_site(site, out_dir, config, log):
+    # 0) 코드에 박힌 여행지·배·날짜·금액이 없는지(2026-12-23 대표 "고정값은 없어야해")
+    for problem in check_fixed.find_fixed(ROOT):
+        # 클라우드에서는 자료(새 항구 이름)만 바뀌므로 알림만 남긴다. 새 이름이 우연히 코드의 낱말과 겹쳐 사이트가 멈추지 않게
+        (log.warn if os.environ.get("GITHUB_ACTIONS") else log.fail)(problem)
+
     # 1) 꼭 있어야 하는 파일
     for required in ["index.html", "about/index.html", "privacy/index.html", "partners/index.html",
                      "partners/en/index.html", "404.html", "sitemap.xml", "robots.txt", "vercel.json",
@@ -1985,7 +2005,7 @@ def apply_to_root(site, out_dir, count, log):
 def main():
     parser = argparse.ArgumentParser(description="크루즈알리미 사이트 생성기")
     parser.add_argument("--samples", action="store_true", help="견본 데이터도 함께 넣는다(미리보기용)")
-    parser.add_argument("--today", help="오늘 날짜를 바꿔서 시험한다(예: 2027-01-05)")
+    parser.add_argument("--today", help="오늘 날짜를 바꿔서 시험한다(예: 2027-01-05)")  # 고정 허용: 화면이 아니라 도움말의 날짜 예시
     parser.add_argument("--from", dest="extra", action="append", default=[],
                         help="정보 파일 폴더를 더한다(시험용, 반영하지 않음). 폴더 안에 schedule/ ship/ … 이 있어야 한다")
     parser.add_argument("--out", help="결과를 만들 폴더(기본: _build/_out/site)")
