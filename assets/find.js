@@ -20,8 +20,13 @@
   // 여러 명이 한 방을 채울 때의 요금이면 그 조건(r.cd: '8인실·세금 별도'). 요금을 적는 곳마다 함께 적는다. 좁은 칸은 별표와 아래 설명
   function minRow(rs) { var m = null; rs.forEach(function (r) { if (!m || r.lo < m.lo) m = r; }); return m; }
   function cdOf(x) { return x && x.on > 2 ? x.on + '인실' + (x.nt ? '·세금 별도' : '') : ''; }
+  // 판매처 요금의 세금 조건. 자료에 없으면 빈 글자(지어내지 않는다)
+  function taxOf(x) { return !x ? '' : (x.inc || []).indexOf('tax') > -1 || x.tx ? '세금 포함' : x.nt || x.tx === false ? '세금 별도' : ''; }
+  // 요금이 정말 움직였나: 3%와 1만원을 모두 넘을 때만(1 내림, -1 오름, 0 거의 같음). 환율만으로도 1% 안팎 움직인다. price_log.py 의 '요금 내림'과 같은 기준
+  function shift(a0, a1, won) { var d = a0 - a1; return Math.abs(d) >= a0 * .03 && Math.abs(d) * won >= 1e4 ? (d > 0 ? 1 : -1) : 0; }
   function roomFor(r, n) { var b = null; (r.fares || []).forEach(function (f) { if (f.won && f.on === n && (!b || f.won < b.won)) b = f; }); return b; }
-  function cdMin(rs) { var m = minRow(rs); return m && m.cd || ''; }
+  function cdLow(r) { return r && (r.cd || (r.tl === '세금 별도' ? r.tl : '')) || ''; }      // 최저 요금 옆에 적는 조건
+  function cdMin(rs) { return cdLow(minRow(rs)); }
   function $big(u) { return String(u || '').replace('-s.webp', '.webp').replace('/500px-', '/960px-'); }   // 작은 사진 주소 → 큰 사진 주소
   function cdTag(c) { return c ? '<small class="cd">' + $esc(c) + '</small>' : ''; }
   var STAR = '<p class="cd-note">* 여러 명이 한 방을 채울 때의 1인 요금, 세금 별도</p>';
@@ -78,7 +83,7 @@
         var w = where(p); add(m, 'via', p, w.join(' · '), w);
         if (w.length > 1) { var g = stg[w[0]] = stg[w[0]] || {}; g[p] = (g[p] || 0) + 1; }
       });
-      add(m, 'region', r.region, '지역'); (r.cty || []).forEach(function (c) { add(m, 'cty', c, '나라'); });
+      if (!r.rx) add(m, 'region', r.region, '지역'); (r.cty || []).forEach(function (c) { add(m, 'cty', c, '나라'); });
       add(m, 'ship', r.ship, '배 · ' + r.line, [r.se]); add(m, 'line', r.line, '선사');
     });
     // 지방 이름 하나로 여러 항구: '오키나와현' = 나하·이시가키·미야코지마
@@ -133,7 +138,7 @@
     // 똑같은 이름이 있으면 그것만(나가사키 → 나가사키현의 사세보는 넣지 않는다)
     (same.length ? same : xs).forEach(function (x) { x.vs.forEach(function (v) { o[x.k][v] = 1; }); o.any = 1; }); return (QC[s] = o);
   }
-  function qHit(r, s) { var o = qSets(s); return !!(o.any && (o.region[r.region] || o.ship[r.ship] || o.line[r.line] || goPorts(r).some(function (p) { return o.via[p]; }) || (r.cty || []).some(function (c) { return o.cty[c]; }))); }
+  function qHit(r, s) { var o = qSets(s); return !!(o.any && ((r.rg || [r.region]).some(function (g) { return o.region[g]; }) || o.ship[r.ship] || o.line[r.line] || goPorts(r).some(function (p) { return o.via[p]; }) || (r.cty || []).some(function (c) { return o.cty[c]; }))); }
   function toHit(r, k, v) { return k === 'via' ? goPorts(r).indexOf(v) > -1 : k === 'cty' ? (r.cty || []).indexOf(v) > -1 : k === 'region' ? r.rg.indexOf(v) > -1 : r[k] === v; }
   function dayNo(s) { return Math.round(Date.parse(s.slice(0, 10) + 'T00:00:00Z') / 864e5); }
   function fresh() { return { via: [], cty: [], region: [], ship: [], line: [], q: '', korea: false, port: [], near: false, month: [], day: '', flex: 0, nb: [], nmin: null, nmax: null, pax: 2 }; }
@@ -445,7 +450,7 @@
     var nights = rs.map(function (r) { return r.lo * FX / 1e4 / (r.nights || 1); }).sort(function (a, b) { return a - b; }), low = Math.max(1, Math.round(nights[Math.floor(nights.length / 4)] || 0));
     var land = topPlaces(rs, 9).filter(function (c) { return c.k === 'cty'; })[0], ALLB = nbBands(rs), b0 = ALLB[0], b1 = ALLB[ALLB.length - 1];
     var ST = {
-      noflight: ['비행기 없이(한국 출발)', function (r) { return r.korea; }, function (u) { u.set('korea', '1'); }],
+      noflight: ['비행기 없이(한국 왕복)', function (r) { return r.korea && r.end === r.port; }, function (u) { u.set('korea', '1'); u.set('trip', 'round'); }],
       short: b0 && ['짧게 ' + b0[3] + '박 이하', function (r) { return r.nights <= b0[3]; }, function (u) { u.set('nmax', Math.min(b0[3], +(u.get('nmax') || b0[3]))); }],
       cty: land && [land.v + ' 들르는', function (r) { return toHit(r, 'cty', land.v); }, function (u) { u.set('cty', land.v); }],
       long: b1 && b1 !== b0 && ['길게 ' + b1[2] + '박 이상', function (r) { return r.nights >= b1[2]; }, function (u) { u.set('nmin', Math.max(b1[2], +(u.get('nmin') || b1[2]))); }],
@@ -487,7 +492,7 @@
       var ports = uniq(xs, function (x) { return x.port; }).sort().slice(0, 3).map($esc).join(', ');
       return '<li class="rc"><a href="/find?region=' + encodeURIComponent(reg) + ANYQ + '"><span class="rc-ph">' +
         (shot ? '<img src="' + ('rest' in box.dataset ? shot.photo : $big(shot.photo)) + '" alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ps || shot.ship) + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
-        '</span><span class="rc-t"><b>' + $esc(reg) + '</b><span>일정 ' + xs.length + '개' + (top.length ? '' : ' · ' + ports + ' 출발') + '</span></span><span class="rc-p"><small>최저</small><b>' + $krw(xs[0].lo) + '부터</b>' + cdTag(xs[0].cd) + '</span></a></li>';
+        '</span><span class="rc-t"><b>' + $esc(reg) + '</b><span>일정 ' + xs.length + '개' + (top.length ? '' : ' · ' + ports + ' 출발') + '</span></span><span class="rc-p"><small>최저</small><b>' + $krw(xs[0].lo) + '부터</b>' + cdTag(cdLow(xs[0])) + '</span></a></li>';
     }).join('');
   }
   var IC = {
@@ -675,12 +680,14 @@
   // 줄마다 두 가지를 미리 정해 어디서나 같은 값을 쓴다.
   // r.lo = 그 일정의 1인 최저 요금(달러로 견줌): 달러 요금과, 원화로 파는 곳(패키지 빼고) 중 싼 것
   // r.rg = 들어가는 지역들: 가는 지역 + 들르는 나라 중 지역 이름과 같은 것(일본·멕시코). 같은 이름이면 어디서 봐도 같은 개수가 된다
+  // 타는 곳과 내리는 곳을 짧게: '부산 왕복', '포트 클랑 → 싱가포르 · 편도'. 내리는 곳을 모르면 타는 곳만
+  function way(r) { var cut = function (p) { return String(p).replace(/\(.*?\)/g, '').trim(); }, a = cut(r.port); return !r.end ? a + ' 출발' : r.end === r.port ? a + ' 왕복' : a + ' → ' + cut(r.end) + ' · 편도'; }
   function dress(j) {
     var names = {}, fx = (j.fx && j.fx.usd) || 0; (j.rows || []).forEach(function (r) { names[r.region] = 1; });
     (j.rows || []).forEach(function (r) {
-      r.rg = [r.region].concat((r.cty || []).filter(function (c) { return c !== r.region && names[c]; }));
-      if (!r.fares || !r.fares.length) return; r.lo = r.fares[0].amt;
-      if (fx) (r.sel || []).forEach(function (x) { if (!x.pkg && x.cur === 'KRW' && x.krw != null && x.krw / fx < r.lo + .01) { r.lo = x.krw / fx; r.cd = cdOf(x); } });
+      r.rg = (r.rx ? [] : [r.region]).concat((r.cty || []).filter(function (c) { return c !== r.region && names[c]; }));
+      if (!r.fares || !r.fares.length) return; r.lo = r.fares[0].amt; r.tl = r.fares[0].tax === true ? '세금 포함' : r.fares[0].tax === false ? '세금 별도' : '';
+      if (fx) (r.sel || []).forEach(function (x) { if (!x.pkg && x.cur === 'KRW' && x.krw != null && x.krw / fx < r.lo + .01) { r.lo = x.krw / fx; r.cd = cdOf(x); r.tl = taxOf(x); } });
       r.fares.forEach(function (f) { f.cd = cdOf(f); });
     });
     return j;
@@ -735,7 +742,7 @@
   });
   tray();
   // 일정 상세(trip.js)가 같이 쓰는 도구
-  window.CF = { roomFor: roomFor, cdOf: cdOf, unpack: function (j) { unpack(j); dress(j); FX = (j.fx && j.fx.usd) || 0; return j; }, ic: ic, won: $won, krw: $krw, man: $man, esc: $esc, kday: kday, cond: cond, big: $big, today: TODAY, scenic: SCENIC, best: bestOf, heart: heart, cmp: cmpBtn, know: function (rs) { rs.forEach(function (r) { KROWS[r.id] = r; }); }, keep: function (v) { return v ? (lsSet(KKEY, v), keepCount()) : lsGet(KKEY, {}); } };
+  window.CF = { tax: taxOf, shift: shift, way: way, roomFor: roomFor, cdOf: cdOf, unpack: function (j) { unpack(j); dress(j); FX = (j.fx && j.fx.usd) || 0; return j; }, ic: ic, won: $won, krw: $krw, man: $man, esc: $esc, kday: kday, cond: cond, big: $big, today: TODAY, scenic: SCENIC, best: bestOf, heart: heart, cmp: cmpBtn, know: function (rs) { rs.forEach(function (r) { KROWS[r.id] = r; }); }, keep: function (v) { return v ? (lsSet(KKEY, v), keepCount()) : lsGet(KKEY, {}); } };
   document.querySelectorAll('[data-rc-home]').forEach(recentHome);
   var list = document.querySelector('[data-fd-list]');
   if (!list) {
@@ -1038,38 +1045,38 @@
   sortBox.addEventListener('click', function (ev) { var b = ev.target.closest('[data-sort]'); if (b) { st.sort = b.dataset.sort; st.shown = PAGE; render(); } });
 
   // ── 결과 카드(7-4): 배와 날짜 → 들르는 길 → 요금과 판매처 수. 사진은 왼쪽에 작게 ──
-  function ro(s) { var u = String(s).replace(/\(.*?\)/g, '').trim().slice(-1).charCodeAt(0) - 44032, b = u >= 0 && u <= 11171 ? u % 28 : 0; return b && b !== 8 ? '으로' : '로'; }
   function short(p) { return String(p).replace(/\(.*?\)/g, '').trim(); }
-  function ends(r) { var a = short(r.port); return !r.end ? a + '에서 타요' : r.end === r.port ? a + '에서 타서 ' + a + ro(a) + ' 돌아와요' : a + '에서 타서 ' + short(r.end) + '에서 내려요'; }
   function tripUrl(r) { return '/find/trip?id=' + r.id + (st.pax !== 2 ? '&pax=' + st.pax : ''); }
   // 화면에 적는 1인 요금: 원화로 파는 곳이 더 싸면 그 값 그대로, 아니면 달러를 바꿔 '약'을 붙이고 원래 달러를 작게
   function priceOf(r) {
     var f = fare(r) || r.fares[0], n = r.nights || 1, rate = FX || r.rate || 0, b = r.sel && r.sel.length ? cheapest(r) : null, picked = st.inc.length || st.kind.length;
     if (b && b.cur === 'KRW' && !st.cabin.length && (picked || (!b.pkg && b.krw <= f.amt * rate + rate * .01 + 1)))
-      return { v: b.krw, big: $man(b.krw) + '원', own: '', from: isFrom(r, b), rm: b.on > 2 ? (b.rm || '') + ' ' + b.on + '인실' : '', tax: (b.inc || []).indexOf('tax') > -1 || b.tx ? '세금 포함' : b.nt ? '세금 별도' : '', night: $man(b.krw / n) + '원', b: b };
+      return { v: b.krw, big: $man(b.krw) + '원', own: '', from: isFrom(r, b), rm: b.on > 2 ? (b.rm || '') + ' ' + b.on + '인실' : '', tax: taxOf(b), night: $man(b.krw / n) + '원', b: b };
     if (f.won) return { v: f.won, big: $man(f.won) + '원', own: '', from: f.from, rm: f.on ? (f.cabin_ko || '') + ' ' + f.on + '인실' : '', on: f.on, tax: f.tax === true ? '세금 포함' : f.tax === false ? '세금 별도' : '', night: $man(f.won / n) + '원', b: b };
     return { v: f.amt * rate, big: rate ? '약 ' + $man(f.amt * rate) + '원' : usd(f.amt), own: rate ? usd(Math.ceil(f.amt)) : '', from: f.from, tax: f.tax === true ? '세금 포함' : f.tax === false ? '세금 별도' : '', night: rate ? $man(f.amt * rate / n) + '원' : usd(f.amt / n), b: b };
   }
   // 여러 명이 채우는 방 요금에 사람 수를 곱하면 틀린 합계가 된다. 고른 사람 수에 맞는 방이 있으면 그 방의 요금을 적는다
   function roomTxt(r, n) { var f = roomFor(r, n); return f ? n + '인실은 1인 ' + $man(f.won) + '원' : ''; }
   function dayName(r) { var d = new Date(r.date + 'T00:00:00'); return mName(r.date.slice(0, 7)) + ' ' + d.getDate() + '일 (' + WEEK[(d.getDay() + 6) % 7] + ')'; }
+  // 조각마다 한 덩어리로 두어 좁은 화면에서는 조각 사이에서만 줄이 바뀐다(글자가 잘리지 않게)
+  function bits(xs) { return xs.filter(Boolean).map(function (x, i, a) { return '<span>' + x + (i < a.length - 1 ? ' ·' : '') + '</span>'; }).join(' '); }
   function card(r, g) {
-    var li = el('li', 'rw'), p = priceOf(r), mid = goPorts(r).filter(function (x) { return x !== r.end || r.end === r.port; }), nsel = r.sel ? r.sel.length : 0;
+    var li = el('li', 'rw'), p = priceOf(r), mid = goPorts(r).filter(function (x) { return x !== r.end || r.end === r.port; }), nsel = r.sel ? r.sel.length : 0, who = nsel > 1 ? '판매처 ' + nsel + '곳' : p.b ? esc(p.b.n) : esc(r.line);
     var fell = r.dr && p.b && !st.inc.length && !st.kind.length && !st.cabin.length ? '<span class="rw-dr">지난 최저보다 ' + $man(r.dr[1] - p.b.krw) + '원 내림</span>' : '';
     li.innerHTML = '<a class="rw-a" href="' + tripUrl(r) + '">' +
       '<span class="rw-ph">' + (r.photo ? '<img src="' + r.photo + '" alt="" width="480" height="320"' + (PHN++ < 3 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' : '<span class="rw-no">' + SHIP() + '</span>') + '</span>' +
       '<span class="rw-m"><b class="rw-ship">' + esc(r.ship) + '</b><span class="rw-when">' + dayName(r) + ' · ' + r.nights + '박</span>' +
-      '<span class="rw-way">' + esc(ends(r)) + '</span>' + (mid.length ? '<span class="rw-via">' + esc(mid.slice(0, 4).map(short).join(' · ')) + (mid.length > 4 ? ' 외 ' + (mid.length - 4) + '곳' : '') + '</span>' : r.pn ? '<span class="rw-via">' + esc(r.pn) + '</span>' : '') + fell + (st.sort === 'best' ? why(r) : '') + '</span>' +
-      '<span class="rw-p"><b>' + p.big + (p.from ? '<i>부터</i>' : '') + '</b><small' + (p.rm ? ' class="rw-c"' : '') + '>' + ['1인', p.own, p.rm ? esc(p.rm.trim()) : '', p.tax].filter(Boolean).join(' · ') + '</small><small>' + (p.rm ? roomTxt(r, st.pax) || '1박 ' + p.night : '1박 ' + p.night) + (st.pax > 1 && FX && !p.rm ? ' · ' + st.pax + '명 ' + $man(p.v * st.pax) + '원' : '') + '</small><small class="rw-n">' + (nsel > 1 ? '판매처 ' + nsel + '곳' : p.b ? esc(p.b.n) : esc(r.line)) + '</small></span></a>' +
-      '<div class="rw-act">' + heart(r) + cmpBtn(r) + '</div>';
-    if (g && g.length > 1) li.appendChild(dateList(r, g));
+      '<span class="rw-way">' + esc(way(r)) + '</span>' + (mid.length ? '<span class="rw-via">' + esc(mid.slice(0, 4).map(short).join(' · ')) + (mid.length > 4 ? ' 외 ' + (mid.length - 4) + '곳' : '') + '</span>' : r.pn ? '<span class="rw-via">' + esc(r.pn) + '</span>' : '') + fell + (st.sort === 'best' ? why(r) : '') + '</span>' +
+      '<span class="rw-p"><b>' + p.big + (p.from ? '<i>부터</i>' : '') + '</b><small class="rw-tax">' + bits(['1인', p.rm ? esc(p.rm.trim()) : '', p.tax, p.own]) + '</small><small>' + bits([p.rm ? roomTxt(r, st.pax) || '1박 ' + p.night : '1박 ' + p.night, st.pax > 1 && FX && !p.rm ? st.pax + '명 ' + $man(p.v * st.pax) + '원' + (p.tax === '세금 별도' ? ', 세금 별도' : '') : '']) + '</small></span></a>' +
+      '<div class="rw-act">' + heart(r) + cmpBtn(r) + '<span class="rw-n">' + (g && g.length > 1 ? '' : who) + '</span></div>';
+    if (g && g.length > 1) li.appendChild(dateList(r, g, who));
     return li;
   }
   // 같은 배·같은 길·같은 박수: 카드 하나에 '출발일 N개'. 많으면 요금 달력, 적으면 날짜 줄
-  function dateList(r0, g) {
+  function dateList(r0, g, who) {
     var box = el('details', 'rw-dt'), xs = g.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; }), ms = uniq(xs, function (r) { return r.date.slice(0, 7); });
     var lo = Math.min.apply(null, xs.map(function (r) { return priceOf(r).v; }));
-    box.innerHTML = '<summary>출발일 ' + xs.length + '개</summary><div></div>';
+    box.innerHTML = '<summary>출발일 ' + xs.length + '개<span class="rw-n">' + who + '</span></summary><div></div>';
     var out = box.lastChild;
     function draw(m) {
       if (xs.length < 8) { out.innerHTML = '<ul>' + xs.map(function (r) { var p = priceOf(r); return '<li><a href="' + tripUrl(r) + '"><span>' + dayName(r) + '</span><b' + (p.v === lo ? ' class="is-low"' : '') + '>' + p.big + '</b></a></li>'; }).join('') + '</ul>'; return; }
@@ -1134,7 +1141,7 @@
   function lenOf(n) { return n <= 5 ? 0 : n <= 9 ? 1 : 2; }
   function scoreAll() {
     var g = {}, now = DAY(TODAY);
-    rows.forEach(function (r) { var k = r.region + '|' + lenOf(r.nights); (g[k] = g[k] || []).push(r); r._pn = r.lo / (r.nights || 1); });   // 여러 명 방 요금(r.cd)은 2인 1실 요금과 견주지 않는다
+    rows.forEach(function (r) { var k = (r.rx ? '|' : '') + r.region + '|' + lenOf(r.nights); (g[k] = g[k] || []).push(r); r._pn = r.lo / (r.nights || 1); });   // 여러 명 방 요금(r.cd)은 2인 1실 요금과 견주지 않는다
     Object.keys(g).forEach(function (k) {
       var xs = g[k].filter(function (r) { return !r.cd; }).map(function (r) { return r._pn; }).sort(function (a, b) { return a - b; }), n = xs.length;
       g[k].forEach(function (r) {
@@ -1146,7 +1153,7 @@
     });
   }
   function why(r) {
-    var w = []; if (r._pc !== null && r._pc < .5) w.push(r.region + ' ' + ['5박 이하', '6~9박', '10박 이상'][lenOf(r.nights)] + ' ' + r._gn + '개 중 1박 요금 ' + (r._pc < .1 ? '가장 싼 10%' : '싼 쪽 ' + Math.ceil(r._pc * 10) * 10 + '%'));
+    var w = []; if (r._pc !== null && r._pc < .5 && !r.rx) w.push(r.region + ' ' + ['5박 이하', '6~9박', '10박 이상'][lenOf(r.nights)] + ' ' + r._gn + '개 중 1박 요금 ' + (r._pc < .1 ? '가장 싼 10%' : '싼 쪽 ' + Math.ceil(r._pc * 10) * 10 + '%'));
     if (r._ns > 0) w.push(r._ns + '곳 들름');
     if (r._age <= 1) w.push('요금 ' + (r._age ? '어제' : '오늘') + ' 확인');
     return w.length ? '<span class="fd-why">' + w.map(function (x) { return '<i>' + esc(x) + '</i>'; }).join('') + '</span>' : '';
@@ -1228,6 +1235,7 @@
     document.querySelector('[data-fd-count]').textContent = '크루즈 ' + num(sorted.length) + '개';
     document.querySelector('[data-fd-min]').textContent = groups.length && groups.length !== sorted.length ? '같은 길은 묶어 ' + num(groups.length) + '줄' : '';
     drawNone(!sorted.length);
+    AIR.hidden = !sorted.length || sorted.every(function (r) { return r.korea && r.end === r.port; }) || (st.inc.indexOf('flight') > -1);
     document.querySelector('.fd-bar').classList.toggle('is-none', !sorted.length);
     drawSort(set); if (panelOn()) drawPanel(); SQ.paint(st, sorted.length);
     NOW = sorted.length; counts();
@@ -1256,6 +1264,9 @@
     rcBox.innerHTML = '<span>최근 찾은 조건</span><div>' + a.map(function (x) { return '<a href="/find?' + esc(x.q) + '">' + esc(x.t) + '</a>'; }).join('') + '<button type="button" data-rc-x>지우기</button></div>';
   }
 
+  // 비행기 값은 목록 위에 한 번만(한국에서 타고 한국으로 돌아오는 일정만 있으면 필요 없는 말이라 숨긴다)
+  var AIR = el('p', 'fd-air', '비행기 값은 요금에 들어 있지 않아요');
+  AIR.hidden = true; document.querySelector('.fd-sum').after(AIR);
   function chipName(k, v) {
     if (k === 'month') return (+v.slice(5)) + '월';
     if (k === 'nb') { var nb = nbObj(v); return nb ? nb[1] : v; }

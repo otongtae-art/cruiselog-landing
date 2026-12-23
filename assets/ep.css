@@ -827,7 +827,8 @@ body.fd-lock { overflow: hidden; }
 .sb-go:hover { background: #9c2f1c; }
 .fd-bar .fd-open em { color: #c4402a; }
 @media (max-width: 380px) {
-  .ep-board .ep-card a { grid-template-columns: 44px minmax(0, 1fr) 14px; column-gap: 10px; }
+  .ep-board .ep-card a { grid-template-columns: 56px minmax(0, 1fr) 14px; column-gap: 10px; }
+  .ep-board .eb-ph { width: 56px; height: 42px; }
   .ep-board .eb-title { font-size: 16px; }
   .ep-board .eb-price { grid-row: 3; }
 }
@@ -1090,6 +1091,7 @@ body.fd-lock { overflow: hidden; }
 .tp-price > b { display: block; margin: 2px 0; color: #c8402a; font-size: clamp(32px, 9vw, 42px); line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .tp-price b i, .tp-sel-p i { font-style: normal; font-weight: 500; }
 .tp-price small, .tp-total small { color: var(--ep-mute); font-size: 14px; }
+.tp-price .tp-air { display: block; margin-top: 4px; }
 .tp-pax { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 16px 0 12px; }
 .tp-pax button { min-height: 44px; border: 1px solid var(--ep-line); border-radius: 12px; background: #fff; color: var(--ep-ink); font: 700 15px/1 var(--ep-font); cursor: pointer; }
 .tp-pax button[aria-pressed="true"] { border-color: var(--ep-navy); background: var(--ep-navy); color: #f6f1e7; }

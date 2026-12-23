@@ -20,7 +20,7 @@ async (page) => {
     const nw = await txt('[data-nw] li'); ck(name + ' 새로 들어온 칸을 채우지 않음', nw.length <= 4 && nw.filter((t) => t.includes(X.ship)).length <= 1, nw.length + '줄');
     await p.goto(B + '/find/anywhere/'); await p.waitForFunction(() => (document.querySelector('[data-any-n]') || {}).textContent); await p.waitForTimeout(300);
     const rc = await p.evaluate(async () => { const j = CF.unpack(await (await fetch('/find/data.json')).json()), by = {}; j.rows.filter((r) => r.date >= CF.today).forEach((r) => r.rg.forEach((g) => { if (!by[g] || r.lo < by[g].lo) by[g] = r; }));
-      return [...document.querySelectorAll('.rc')].map((e) => { const g = e.querySelector('.rc-t b').innerText, c = e.querySelector('.cd'); return { g, want: (by[g] || {}).cd || '', got: c && c.offsetHeight > 0 ? c.innerText : '' }; }); });
+      return [...document.querySelectorAll('.rc')].map((e) => { const g = e.querySelector('.rc-t b').innerText, c = e.querySelector('.cd'); return { g, want: ((r) => r.cd || (r.tl === '세금 별도' ? r.tl : ''))(by[g] || {}), got: c && c.offsetHeight > 0 ? c.innerText : '' }; }); });
     ck(name + ' 지역 카드에 조건이 보임', rc.length > 0 && rc.every((x) => x.want === x.got), rc.filter((x) => x.want || x.got).map((x) => x.g + ' ' + x.got).join(', '));
     await find('?port=' + E(X.port)); const cards = await txt('.rw'), mine = cards.filter((t) => t.startsWith(X.ship));
     ck(name + ' 카드마다 방과 세금', mine.length > 0 && mine.every((t) => /\d+인실 · 세금 (별도|포함)/.test(t)), mine[0]);

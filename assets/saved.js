@@ -5,16 +5,16 @@
   function own(a, cur) { return cur === 'KRW' ? C.won(a) : cur === 'USD' ? '$' + Math.ceil(a).toLocaleString('en-US') : cur + ' ' + Math.ceil(a).toLocaleString('en-US'); }
   // 큰 글자는 원화, 원래 달러는 작게
   function big(b, r) { return b ? (b.cur === 'KRW' ? C.man(b.amt) + '원' : b.krw ? '약 ' + C.man(b.krw) + '원' : own(b.amt, b.cur)) : C.krw(r.fares[0].amt); }
-  function cd(b) { var c = C.cdOf(b); return c ? '<small class="cd">' + esc(c) + '</small>' : ''; }
+  function cd(b) { var c = C.cdOf(b) || (C.tax(b) === '세금 별도' ? '세금 별도' : ''); return c ? '<small class="cd">' + esc(c) + '</small>' : ''; }
   function when(s, n) { var d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + (n || 0)); return d.getUTCFullYear() + '.' + (d.getUTCMonth() + 1) + '.' + d.getUTCDate() + ' ' + WEEK[d.getUTCDay()]; }
   function alive(r) { return r && r.date >= C.today; }
   function empty(h, p) { box.innerHTML = '<div class="tp-gone"><h1>' + h + '</h1><p>' + p + '</p></div><a class="ep-btn tp-all" href="/find"><span class="ep-btn-t">크루즈 찾기</span></a>'; }
-  // 저장한 뒤 달라진 금액: 저장할 때와 같은 돈(통화)끼리 견준다. 환율만 움직인 1% 미만은 '그대로'로 본다
+  // 저장한 뒤 달라진 금액: 저장할 때와 같은 돈(통화)끼리 견준다. 3%와 1만원을 모두 넘게 움직였을 때만 내림·오름이라고 한다(가격 추이와 같은 기준)
   function moved(k, r) {
     var b = C.best(r); if (!b || k.amt == null) return '';
     var same = b.cur === k.cur, a0 = same ? k.amt : k.krw, a1 = same ? b.amt : b.krw; if (!a0 || !a1) return '';
-    var df = a0 - a1; if (Math.abs(df) / a0 < .01) return '<span class="sv-mv">저장한 ' + C.kday(k.at) + ' 요금 그대로</span>';
-    return '<span class="sv-mv ' + (df > 0 ? 'is-down' : 'is-up') + '">저장한 뒤 ' + own(Math.abs(df), same ? b.cur : 'KRW') + (df > 0 ? ' 내림' : ' 오름') + '</span>';
+    var df = a0 - a1, cur = same ? b.cur : 'KRW'; if (!C.shift(a0, a1, cur === 'KRW' ? 1 : b.krw / b.amt)) return '<span class="sv-mv">저장한 ' + C.kday(k.at) + ' 요금과 거의 같아요</span>';
+    return '<span class="sv-mv ' + (df > 0 ? 'is-down' : 'is-up') + '">저장한 뒤 ' + own(Math.abs(df), cur) + (df > 0 ? ' 내림' : ' 오름') + '</span>';
   }
   function saved() {
     var k = C.keep(), ids = Object.keys(k).sort(function (a, b) { return k[a].date < k[b].date ? -1 : 1; });
@@ -32,7 +32,7 @@
     if (rs.length < 2) { empty('크루즈 나란히 비교', ids.length > 1 ? '판매가 끝난 일정이 있어 비교할 일정이 모자라요. 크루즈 찾기에서 다른 일정을 담아 주세요.' : '크루즈 찾기에서 두세 개를 ‘비교하기’로 담으면 나란히 볼 수 있어요.'); return; }
     var B = rs.map(C.best), FX = (data.fx && data.fx.usd) || 0;
     var krw = rs.map(function (r, i) { return B[i] ? B[i].krw : r.fares[0].amt * FX; }), night = rs.map(function (r, i) { return krw[i] / (r.nights || 1); });
-    var fair = B.every(function (b) { return C.cdOf(b) === C.cdOf(B[0]); });      // 방 조건이 다르면 어느 쪽이 싸다고 칠하지 않는다
+    var fair = B.every(function (b) { return C.cdOf(b) === C.cdOf(B[0]) && C.tax(b) && C.tax(b) === C.tax(B[0]); });      // 방이나 세금 조건이 다르거나 자료에 없으면 어느 쪽이 싸다고 칠하지 않는다
     var stops = rs.map(function (r) { return (r.route || []).slice(1, -1).filter(function (p, i, a) { return p !== r.port && p !== r.end && a.indexOf(p) === i; }); });
     function least(a) { var m = Math.min.apply(0, a), n = a.filter(function (x) { return x === m; }).length; return a.map(function (v) { return v === m && n === 1; }); }
     function most(a) { return least(a.map(function (v) { return -v; })); }

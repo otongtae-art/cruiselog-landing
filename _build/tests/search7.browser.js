@@ -53,7 +53,7 @@ async (page) => {
     ok(name + ' 7-7 아직 없어요 문장', /인천에서 타고 나가사키에 들르는 2027년 2월 크루즈는 아직 없어요/.test(t0.replace(/\n/g, ' ')) && /가장 가까운 일정은/.test(t0) && (await count()) === 0);
     const n0 = +(await page.locator('.fd-none [data-near]').first().innerText()).replace(/.*에 /, '').replace(/\D/g, ''); await page.locator('.fd-none [data-near]').first().click(); await wait(600); ok(name + ' 가까운 일정 누르면 그 개수', (await count()) === n0, n0);
     // 타는 곳: 부산만
-    await open('/find/?port=' + E('부산')); const ways = await page.locator('.rw-way').allInnerTexts(); ok(name + ' 부산에서만 탐', ways.length > 0 && ways.every((x) => /^부산에서 타/.test(x)), ways[0]);
+    await open('/find/?port=' + E('부산')); const ways = await page.locator('.rw-way').allInnerTexts(); ok(name + ' 부산에서만 탐', ways.length > 0 && ways.every((x) => /^부산( 왕복| 출발| →)/.test(x)), ways[0]);
     // 예전 주소
     await open('/find/?port=' + E('부산') + '&region=' + E('일본') + '&nb=m&sort=date'); ok(name + ' 예전 /find 주소', (await count()) >= 0 && page.url().includes('region='), await count());
     await open('/find/?korea=1&sort=night'); ok(name + ' 한국 출발 주소', (await count()) === all.filter((r) => r.korea).length, await count());

@@ -168,20 +168,28 @@ form.sq { display: grid; gap: 4px; margin: 0; padding: 4px; border-radius: 16px;
 .rw-m { display: grid; min-width: 0; align-content: start; padding-right: 40px; }
 .rw-ship { overflow: hidden; font-size: 16px; font-weight: 700; line-height: 24px; text-overflow: ellipsis; white-space: nowrap; }
 .rw-when { font-size: 14px; line-height: 20px; }
-.rw-way, .rw-via { overflow: hidden; margin-right: -40px; color: var(--s-mute); font-size: 14px; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.rw-way, .rw-via { margin-right: -40px; color: var(--s-mute); font-size: 14px; line-height: 20px; word-break: keep-all; }
+.rw-via { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rw-dr { justify-self: start; margin-top: 4px; padding: 0 8px; border-radius: 4px; background: var(--s-lowbg); color: var(--s-low); font-size: 12px; font-weight: 700; line-height: 20px; }
 .rw .fd-why { margin: 4px -40px 0 0; }
-.rw-p { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 8px; margin-top: 4px; }
-.rw-p b { grid-column: 1 / -1; font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.rw-p { display: grid; align-items: end; margin-top: 4px; }
+.rw-p b { font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
 .rw-p b i { margin-left: 4px; font-size: 14px; font-style: normal; font-weight: 400; letter-spacing: 0; }
-.rw-p small { overflow: hidden; color: var(--s-mute); font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.rw-p small:nth-of-type(2) { grid-column: 1 / -1; grid-row: 3; }
-.rw-p .rw-n { max-width: 112px; color: var(--s-ink); font-weight: 700; }
+.rw-p small { color: var(--s-mute); font-size: 12px; line-height: 16px; font-variant-numeric: tabular-nums; }
+.rw-p small span { white-space: nowrap; }
+.rw-p .rw-tax { color: var(--s-ink); font-size: 14px; line-height: 20px; }
+/* 판매처 이름은 '비교하기' 옆 빈칸에 */
+.rw-n { overflow: hidden; color: var(--s-ink); font-size: 14px; font-weight: 700; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.rw-act .rw-n { display: block; padding: 12px 104px 12px 12px; }
+.rw-act .rw-n:empty { display: none; }
+.rw-dt summary .rw-n { min-width: 0; margin-left: 8px; color: var(--s-mute); font-weight: 400; }
+.fd-air { margin: 0 0 12px; color: var(--s-mute); font-size: 14px; line-height: 20px; }
+.fd-air[hidden] { display: none; }
 .rw-act .hrt { position: absolute; top: 4px; right: 4px; left: auto; bottom: auto; width: 44px; height: 44px; margin: 0; border: 0; background: none; box-shadow: none; }
 .rw-act .cmpb { position: absolute; right: 8px; bottom: auto; left: auto; }
 .rw:not(:has(.rw-dt)) .rw-act { height: 44px; border-top: 1px solid var(--s-line); }
 .rw-dt { border-top: 1px solid var(--s-line); }
-.rw-dt summary { display: flex; min-height: 44px; align-items: center; padding: 0 12px; font-size: 14px; font-weight: 700; line-height: 20px; cursor: pointer; }
+.rw-dt summary { display: flex; min-height: 44px; align-items: center; padding: 0 104px 0 12px; font-size: 14px; font-weight: 700; line-height: 20px; white-space: nowrap; cursor: pointer; }
 .rw-dt > div { padding: 0 12px 12px; }
 .rw-dt ul { margin: 0; padding: 0; list-style: none; }
 .rw-dt li a { display: flex; min-height: 44px; align-items: center; justify-content: space-between; color: var(--s-ink); font-size: 14px; line-height: 20px; text-decoration: none; }
@@ -229,11 +237,11 @@ body.has-cmpt main { padding-bottom: 104px; }
   .rw-m { align-content: center; gap: 4px; }
   .rw-ship { font-size: 20px; line-height: 28px; }
   .rw-way, .rw-via, .rw .fd-why { margin-right: 0; }
-  .rw-p { grid-template-columns: 1fr; align-content: end; margin: 0; padding-left: 20px; border-left: 1px solid var(--s-line); }
-  .rw-p small:nth-of-type(2) { grid-row: auto; }
+  .rw-p { align-content: end; margin: 0; padding-left: 20px; border-left: 1px solid var(--s-line); }
   .rw-p b { font-size: 24px; line-height: 32px; }
   .rw-p small { font-size: 14px; line-height: 20px; }
-  .rw-p .rw-n { max-width: none; }
+  .rw-act .rw-n { padding-left: 16px; }
+  .rw-dt summary { padding-left: 16px; }
 }
 @media (prefers-reduced-motion: reduce) { .sq-p { animation: none; } .sq-go:active { transform: none; } }
 .sv-rc { padding-bottom: 48px; }
@@ -246,6 +254,4 @@ body.has-cmpt main { padding-bottom: 104px; }
 /* 여러 명이 한 방을 채울 때의 요금 조건: 요금 옆에 늘 함께 */
 .cd { display: block; color: var(--s-mute, #5f6f73); font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; }
 .cd-note { margin: 8px 0 0; color: var(--s-mute, #5f6f73); font-size: 12px; line-height: 16px; text-align: left; }
-.rw-p small.rw-c { grid-column: 1 / -1; overflow: visible; white-space: normal; word-break: keep-all; }
-.rw-p .rw-c + small:nth-of-type(2) { grid-column: 1; grid-row: auto; }
 .rc-p small.cd { display: block; position: static; margin-top: 2px; text-align: right; }
