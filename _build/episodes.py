@@ -829,8 +829,20 @@ class Page:
         told = {(str(s.get("depart_date"))[:10], s.get("nights")): [str(x) for x in s.get("route") or [] if x]
                 for s in self.data.get("sailings") or [] if isinstance(s, dict) and str(s.get("ship") or "").strip().lower() in names}
         way_of = lambda r: told.get((r["date"], r["nights"])) or r.get("route") or [] if len(set(r.get("route") or [])) < 2 else r["route"]
+        # 보이는 항구 이름은 영상과 같게: 정보 파일이 '후쿠오카(하카타항)'이면 목록의 '하카타'를 그 이름으로 적는다(찾는 값은 그대로)
+        said = [str(s.get(k) or "") for s in self.data.get("sailings") or [] if isinstance(s, dict) for k in ("embark_port", "disembark_port")]
+        name = lambda x: next((y for y in said if x and f"({x}" in y), x)
+
+        def via(r):
+            """들르는 곳 한 줄. 외국에서 타서 한국에 들르는 일정은 한국이 타는 곳처럼 읽히지 않게 말로 쓴다."""
+            way = list(dict.fromkeys(way_of(r)))
+            mid = [x for x in way if x not in (r["port"], r.get("end"), name(r["port"]))]
+            if not r.get("korea") and any(port_group(x) == "한국 출발" for x in mid):
+                back = r.get("end") in (None, "", r["port"])
+                return " · ".join(mid) + ("에 들렀다 돌아와요" if back else f'에 들러 {name(r["end"])}에서 내려요')
+            return " · ".join(dict.fromkeys(name(x) for x in way))[:60]
         ship = mine[0]["ship"]
-        shown_port = mine[0]["port"] if port else ""
+        shown_port = name(mine[0]["port"]) if port else ""
         items, checked = [], set()
         for r in mine[:limit]:
             day = d(r["date"])
@@ -847,8 +859,8 @@ class Page:
                 f'<li{pin_cls}><a href="{e(href)}"'
                 + (' target="_blank" rel="noopener noreferrer"' if ext else "") + ">"
                 f'<span class="rs-d"><b>{day.month}.{day.day}</b><small>{WEEK[day.weekday()]}</small></span>'
-                f'<span class="rs-m"><b>{e(r["port"])} 출발 · {r["nights"]}박</b>'
-                f'<small>{e(" · ".join(dict.fromkeys(way_of(r)))[:60])}</small></span>{price}{CHEVRON}</a></li>')
+                f'<span class="rs-m"><b>{e(name(r["port"]))} 출발 · {r["nights"]}박</b>'
+                f'<small>{e(via(r))}</small></span>{price}{CHEVRON}</a></li>')
         more = (f'<a class="ep-btn ghost" href="/find?ship={quote(ship)}' + (f'&port={quote(port)}' if port else "")
                 + f'&sort=date">{len(mine)}개 일정 모두 보기</a>' if len(mine) > limit else "")
         head = f'{e(shown_port) + " 출발 " if shown_port else ""}{e(ship)} 일정'
