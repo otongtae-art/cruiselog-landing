@@ -837,7 +837,7 @@ class Page:
             # 요금은 원화 크게, 달러는 작게(첫 화면과 같은 규칙), 확인일은 아래 한 줄
             amount, cond, at = row_price(r)
             checked.add(at)
-            price = f'<span class="rs-p"><b>{amount}</b><small>{e(cond.split(" · ")[0])}</small></span>'
+            price = f'<span class="rs-p"><b>{amount}</b><small>{e(cond.split(" · ")[0])}</small>{cond_small(r)}</span>'
             pin_cls = (' class="is-pin"' if is_pin(r) else "") + f' data-day="{r["date"]}"'
             items.append(
                 f'<li{pin_cls}><a href="{e(href)}"'
@@ -849,7 +849,7 @@ class Page:
                 + f'&sort=date">{len(mine)}개 일정 모두 보기</a>' if len(mine) > limit else "")
         head = f'{e(shown_port) + " 출발 " if shown_port else ""}{e(ship)} 일정'
         days = sorted(c for c in checked if c)
-        note = f'<p class="rs-note">요금 {kspan(days[0], days[-1])} 확인 · 1인 최저가</p>' if days else ""
+        note = f'<p class="rs-note">요금 {kspan(days[0], days[-1])} 확인 · 1인 {"요금" if any(low_cond(r) for r in mine[:limit]) else "최저가"}</p>' if days else ""
         head = f"출발 알림: {head}" if story else head
         return f'<section class="ep-sec rs"><h2>{head}</h2><ol class="rs-list" data-day-box>{"".join(items)}</ol>{note}{more}</section>'
 
@@ -1100,12 +1100,13 @@ class Page:
         region = self.data["_region"] or (mine[0]["region"] if mine else "")
         months = [m for m in self.data["_months"] if any(r["date"][:7] == m for r in rows)]
         names = {r["region"] for r in rows}
-        tries = [([("region", region)] if region else []) + ([("month", months[0])] if months else []),
-                 [("region", region)] if region else [], [("ship", mine[0]["ship"])] if mine else []]
+        # 한국 항구만 도는 편은 '한국 지역'이 아니라 한국에서 타는 배 전체로(그 지역에는 1박짜리 한 배만 있을 수 있다)
+        goes = [("korea", "1")] if region == "한국" else [("region", region)] if region else []
+        tries = [goes + ([("month", months[0])] if months else []), goes, [("ship", mine[0]["ship"])] if mine else []]
         for q in tries:
-            n = sum(all(v in regs(r, names) if k == "region" else (r["date"][:7] if k == "month" else r[k]) == v for k, v in q) for r in rows) if q else 0
+            n = sum(all(v in regs(r, names) if k == "region" else r["korea"] if k == "korea" else (r["date"][:7] if k == "month" else r[k]) == v for k, v in q) for r in rows) if q else 0
             if n:
-                what = " ".join(f"{int(v[5:])}월" if k == "month" else v for k, v in reversed(q))
+                what = " ".join(f"{int(v[5:])}월" if k == "month" else "한국 출발" if k == "korea" else v for k, v in reversed(q))
                 return (f'<nav class="ep-sec ep-find"><a class="ep-btn" href="/find?{"&amp;".join(f"{k}={quote(v)}" for k, v in q)}">'
                         f'<span class="ep-btn-t">비슷한 크루즈 찾기</span><small>{e(what)} · {n:,}개</small></a></nav>')
         return ('<nav class="ep-sec ep-find"><a class="ep-btn" href="/find"><span class="ep-btn-t">비슷한 크루즈 찾기</span></a></nav>' if rows else "")
@@ -1298,7 +1299,8 @@ def row_price(r):
         tax, at = "세금 포함" if f0.get("tax") else "세금 별도", str(r.get("checked") or "")[:10]
     kind = "from" if frm else ""
     if cur == "KRW":
-        return money_krw({"amount": amt, "currency": "KRW", "price_kind": kind}, None), f"1인 · {tax}", at
+        room = f"{x['on']}인실 · " if sel and (x.get("on") or 0) > 2 else ""
+        return money_krw({"amount": amt, "currency": "KRW", "price_kind": kind}, None), f"1인 · {room}{tax}", at
     own = money_short({"amount": math.ceil(float(amt)), "currency": cur})      # 센트는 올림: 실제보다 싸게 보이지 않게
     if not krw:
         return own + ("<i>~</i>" if frm else ""), f"1인 · {tax}", at
@@ -1498,7 +1500,8 @@ def _fare_json(f, seller=""):
             "amt": round(float(f["amount"]), 2), "from": (f.get("price_kind") or f.get("kind")) == "from",
             "tax": None if unknown else bool(tax), "occ": "" if unknown else (f.get("occupancy") or "2인 1실"),
             "tipin": bool(f.get("tip_included")),
-            "seller": seller or f.get("seller") or f.get("source") or ""}
+            "seller": seller or f.get("seller") or f.get("source") or "",
+            **({"won": f["won"]} if f.get("won") else {}), **({"on": room_n(f), "nt": tax is False} if f.get("won") and room_n(f) else {})}
 
 
 LINE_KO = {"MSC": "MSC 크루즈", "PONANT": "포낭", "로열캐리비안": "로얄캐리비안", "셀러브리티": "셀러브리티 크루즈"}  # 고정 허용: 선사의 한국어 이름
@@ -1601,7 +1604,7 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     n = int(s.get("nights") or 0)
     names = [x.get("name") for x in (s.get("sellers") or []) if isinstance(x, dict) and x.get("name")]
     fj = sorted((_fare_json(f, names[0] if len(names) == 1 else "") for f in fares), key=lambda f: f["amt"])
-    return {
+    row = {
         "ship": s.get("ship") or "", "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""), "date": f"{day:%Y-%m-%d}", "nights": n,
         "port": port, "end": known_end, "route": route, "group": port_group(port), "sd": s.get("sea_days") or None, "se": s.get("ship_en") or "",
         "cty": sorted({g["country"] for g in map(ports_geo().get, route_places(route, n)) if g.get("country")}),
@@ -1614,6 +1617,19 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
                                    if isinstance(v, dict)) if x and x["n"]),
                       key=lambda x: (x["pkg"], x["krw"] if x["krw"] is not None else 9e12)),
     }
+    # 판매처 요금이 어느 방을 몇 명이 쓸 때인지: 같은 금액의 방 요금에서 옮긴다
+    for x in row["sel"]:
+        room = next((f for f in fj if f.get("on") and f["won"] == x["amt"] and x["cur"] == "KRW" and not x["pkg"]), None)
+        if room:
+            x.update({"on": room["on"], "rm": room["cabin_ko"], "nt": room["nt"]})
+    # 같은 배·같은 길이라도 상품이 다르면(원나잇·면세) 이름과 시간, 따로 내는 돈을 함께 싣는다
+    if s.get("product_name"):
+        row.update({"pn": str(s["product_name"]), "tm": [str(s.get("depart_time") or ""), str(s.get("arrive_time") or "")]})
+    fee = s.get("extra_fees")
+    if isinstance(fee, dict) and fee.get("text"):
+        row["xf"] = {"text": str(fee["text"]), "items": [[str(i["name"]), i["amount"], i.get("currency") or "KRW"] for i in fee.get("items") or []
+                                                          if isinstance(i, dict) and i.get("name") and i.get("amount")]}
+    return row
 
 
 _GEO = None
@@ -1683,6 +1699,7 @@ def _krw_cruise_fares(s, fx):
     """달러 요금이 없고 원화 '배만'(cruise_only) 판매처만 있는 일정(한국 출발 트립닷컴 등): 원화를 환율로 나눈 값을 비교용 요금으로.
     화면에는 원화로 다시 보이고, 판매처 줄에는 원래 원화 값이 그대로 나간다. 패키지(항공·숙박 포함) 값은 섞지 않는다."""
     out = []
+    rooms = [f for f in s.get("fares") or [] if (f.get("currency") or "") == "KRW" and f.get("amount") and room_n(f)]
     for x in s.get("sellers") or []:
         if not isinstance(x, dict) or x.get("kind") == "package" or x.get("package"):
             continue
@@ -1694,10 +1711,31 @@ def _krw_cruise_fares(s, fx):
             continue
         out.append({"cabin": x.get("cabin"), "amount": round(amt / fx, 2), "currency": "USD", "per": x.get("per") or "1인",
                     "occupancy": x.get("occupancy"), "tax_included": x.get("tax_included"), "tip_included": x.get("tip_included"),
-                    "kind": x.get("price_kind") or "from", "price_kind": x.get("price_kind") or "from", "checked_at": x.get("checked_at")})
+                    "kind": x.get("price_kind") or "from", "price_kind": x.get("price_kind") or "from", "checked_at": x.get("checked_at"), "won": amt})
+    if out and rooms:       # 선사가 방마다 원화 요금과 인원을 적어 둔 일정: 방별 요금을 모두 쓴다
+        return [{**f, "amount": round(float(f["amount"]) / fx, 2), "currency": "USD", "won": float(f["amount"])} for f in rooms]
     return sorted(out, key=lambda f: f["amount"])[:1]
 
 
+def room_n(f):
+    """한 방을 몇 명이 쓸 때의 1인 요금인지: '8인 1실' → 8. 적혀 있지 않으면 0."""
+    m = re.match(r"\s*(\d+)\s*인\s*1실", str(f.get("occupancy") or ""))
+    return int(m.group(1)) if m else 0
+
+
+def room_cond(x):
+    """여러 명이 한 방을 채울 때의 요금이면 '8인실·세금 별도'. 2인 1실(보통 조건)이면 빈 글자. find.js 의 cdOf 와 같다."""
+    return f"{x['on']}인실" + ("·세금 별도" if x.get("nt") else "") if (x.get("on") or 0) > 2 else ""
+
+
+def low_cond(r):
+    """그 일정의 최저 요금(low_amt)에 붙는 방 조건."""
+    won = [x for x in r.get("sel") or [] if not x.get("pkg") and x.get("cur") == "KRW" and x.get("krw")]
+    x = min(won, key=lambda x: x["krw"]) if won and r.get("rate") else None
+    return room_cond(x) if x and x["krw"] / r["rate"] <= r["fares"][0]["amt"] + .01 else ""
+
+
+SAME_SHIP = {"팬스타 크루즈 미라클": "팬스타 미라클"}  # 고정 허용: 여행사가 다르게 적는 같은 배의 이름
 SAME_PORT = {"인천(서울)": "인천", "치비타베키아(로마)": "로마(치비타베키아)", "라벤나(베네치아)": "라벤나", "호놀룰루(오아후)": "호놀룰루"}  # 고정 허용: 같은 항구의 다른 이름
 
 
@@ -1851,6 +1889,8 @@ def load_extra_sailings(folder, log):
         for s in items or []:
             if isinstance(s, dict) and s.get("depart_date") and (s.get("fares") or s.get("sellers")) and (
                     s.get("ship") or any(isinstance(v, dict) and (v.get("kind") == "package" or v.get("package")) for v in s.get("sellers") or [])):
+                if s.get("ship") in SAME_SHIP:
+                    s["ship"] = SAME_SHIP[s["ship"]]
                 out.append(s)
                 n += 1
         print(f"  일정 목록 {path.name}: {n}편")
@@ -1865,6 +1905,10 @@ def low_amt(r):
     """그 일정의 1인 최저 요금(달러로 견줌): 달러 요금과 원화로 파는 곳(패키지 빼고) 중 싼 것. find.js 의 r.lo 와 같다."""
     won = [x["krw"] / r["rate"] for x in r.get("sel") or [] if not x.get("pkg") and x.get("cur") == "KRW" and x.get("krw")] if r.get("rate") else []
     return min([r["fares"][0]["amt"]] + won)
+
+
+def cond_small(r):
+    return f'<small class="cd">{e(low_cond(r))}</small>' if low_cond(r) else ""
 
 
 def krw_from(r):
@@ -1927,7 +1971,7 @@ def region_cards(rows, fx=None):
             f'<li class="rc"><a href="/find?region={e(reg)}">'
             f'<span class="rc-ph">{img}' + (f'<small>{e(shot["ship"])}</small>' if shot else "") + '</span>'
             f'<span class="rc-t"><b>{e(reg)}</b><span>일정 {len(rs)}개 · {", ".join(e(p) for p in sorted({x["port"] for x in rs})[:3])} 출발</span></span>'
-            f'<span class="rc-p"><small>최저</small><b>{krw_from(rs[0])}부터</b></span></a></li>')
+            f'<span class="rc-p"><small>최저</small><b>{krw_from(rs[0])}부터</b>{cond_small(rs[0])}</span></a></li>')
     return "".join(out)
 
 
@@ -1963,8 +2007,8 @@ def render_find(site):
                 idx[v] = len(table)
                 table.append(v)
             return idx[v]
-        top = ("ship", "line", "port", "end", "group", "region", "photo", "pc", "ps", "checked", "se")
-        sub = {"sel": ("n", "k", "cur", "at", "prod", "per", "st"), "fares": ("cabin", "seller", "occ", "cabin_ko")}
+        top = ("ship", "line", "port", "end", "group", "region", "photo", "pc", "ps", "checked", "se", "pn")
+        sub = {"sel": ("n", "k", "cur", "at", "prod", "per", "st", "rm"), "fares": ("cabin", "seller", "occ", "cabin_ko")}
         out = []
         for r in rs:
             r = dict(r)
@@ -2071,10 +2115,10 @@ def render_find(site):
 def find_row(r):
     """서버에서 먼저 그리는 결과 카드(자바스크립트가 켜지면 같은 모양으로 다시 그린다)."""
     day, f = d(r["date"]), r["fares"][0]
-    won = low_amt(r) < f["amt"]      # 원화로 파는 곳이 더 싸면 그 값 그대로
+    won = low_amt(r) < f["amt"] or f.get("won")      # 원화로 파는 곳이 더 싸면 그 값 그대로
     photo = f'<img src="{e(r["photo"])}" alt="" width="480" height="320" loading="lazy" decoding="async">' if r["photo"] else f'<span class="rw-no">{SHIP_ICON}</span>'
     mid = [p for p in dict.fromkeys(r["route"][1:]) if p not in (r["port"], r["end"])]
     return (f'<li class="rw" data-day="{r["date"]}"><a class="rw-a" href="/find/trip?id={r["id"]}"><span class="rw-ph">{photo}</span>'
             f'<span class="rw-m"><b class="rw-ship">{e(r["ship"])}</b><span class="rw-when">{day.month}월 {day.day}일 ({WEEK[day.weekday()]}) · {r["nights"]}박</span>'
             f'<span class="rw-way">{e(r["port"])}에서 타요</span><span class="rw-via">{e(" · ".join(mid[:4]))}</span></span>'
-            f'<span class="rw-p"><b>{"약 " if r.get("rate") and not won else ""}{krw_from(r)}</b><small>1인{"" if won else " · " + _usd(math.ceil(f["amt"]))}</small></span></a></li>')
+            f'<span class="rw-p"><b>{"약 " if r.get("rate") and not won else ""}{krw_from(r)}</b><small>1인{"" if won else " · " + _usd(math.ceil(f["amt"]))}{" · " + low_cond(r) if low_cond(r) else ""}</small></span></a></li>')

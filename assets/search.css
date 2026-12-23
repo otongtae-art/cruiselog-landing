@@ -201,3 +201,10 @@ body.has-cmpt main { padding-bottom: 104px; }
 .fd-page .fd-filter .fd-apply { border-color: var(--s-go); background: var(--s-go); box-shadow: 0 32px 0 24px #f6f1e7; }
 .ph-line { margin: 8px 0 0; }
 .ph-line a { display: inline-flex; min-height: 44px; align-items: center; color: var(--s-mute); font: 400 12px/16px var(--ep-font); text-underline-offset: 4px; }
+
+/* 여러 명이 한 방을 채울 때의 요금 조건: 요금 옆에 늘 함께 */
+.cd { display: block; color: var(--s-mute, #5f6f73); font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; }
+.cd-note { margin: 8px 0 0; color: var(--s-mute, #5f6f73); font-size: 12px; line-height: 16px; text-align: left; }
+.rw-p small.rw-c { grid-column: 1 / -1; overflow: visible; white-space: normal; word-break: keep-all; }
+.rw-p .rw-c + small:nth-of-type(2) { grid-column: 1; grid-row: auto; }
+.rc-p small.cd { display: block; position: static; margin-top: 2px; text-align: right; }

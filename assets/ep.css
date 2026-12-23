@@ -989,11 +989,11 @@ body.fd-lock { overflow: hidden; }
 /* 이야기 편: 가리키는 배의 앞으로 떠나는 일정(맨 위 = 대본의 날짜) */
 .rs-list { margin: 0 0 12px; padding: 0; list-style: none; border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgba(22, 22, 22, .1); overflow: hidden; }
 .rs-list li + li { border-top: 1px solid var(--ep-line); }
-.rs-list a { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto 20px; align-items: center; gap: 12px; min-height: 64px; padding: 12px 12px 12px 16px; color: var(--ep-ink); text-decoration: none; transition: background-color 150ms ease-out; }
+.rs-list a { display: grid; grid-template-columns: 54px minmax(0, 1fr) auto 20px; align-items: center; gap: 12px; min-height: 64px; padding: 12px 12px 12px 16px; color: var(--ep-ink); text-decoration: none; transition: background-color 150ms ease-out; }
 .rs-list a:hover { background: #fbf8f1; }
 .rs-list a:active { background: #efe8da; }
-.rs-d { display: grid; justify-items: start; }
-.rs-d b { font-size: 20px; font-weight: 700; line-height: 24px; font-variant-numeric: tabular-nums; }
+.rs-d { display: grid; justify-items: start; white-space: nowrap; }
+.rs-d b { font-size: 18px; font-weight: 700; line-height: 24px; font-variant-numeric: tabular-nums; }
 .rs-d small, .rs-m small, .rs-p small { color: var(--ep-mute); font-size: 12px; font-weight: 400; line-height: 16px; }
 .rs-m { display: grid; gap: 2px; min-width: 0; }
 .rs-m b { font-size: 16px; font-weight: 700; line-height: 24px; }
@@ -1006,7 +1006,7 @@ body.fd-lock { overflow: hidden; }
 .rs .ep-btn { width: 100%; }
 .rs-list .eb-go { grid-column: 4; grid-row: auto; }
 .rs-list .rs-d, .rs-list .rs-m, .rs-list .rs-p { grid-row: auto; }
-@media (max-width: 380px) { .rs-list a { grid-template-columns: 44px minmax(0, 1fr) auto 16px; gap: 8px; padding-left: 12px; } }
+@media (max-width: 380px) { .rs-list a { grid-template-columns: 52px minmax(0, 1fr) auto 16px; gap: 8px; padding-left: 12px; } }
 
 /* 2026-12-23 첫 화면: 지역마다 다음 출발(가로로 넘기는 탑승권) · 새로 들어온 크루즈 */
 .hh-rail { display: grid; gap: 10px; min-width: 0; }
@@ -1234,3 +1234,4 @@ body.fd-lock { overflow: hidden; }
 .ps-gone { margin: 14px 0; padding: 12px 16px; border-radius: 12px; background: #fff; color: var(--ep-ink, #0d2229); font-size: 16px; line-height: 1.5; }
 .ps-gone[hidden] { display: none; }
 .fx-note { margin: 20px 0 0; font-size: 14px; opacity: .75; }
+.rs-p .cd, .sv-p .cd, .cmp .cd { display: block; color: var(--ep-mute); font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; }
