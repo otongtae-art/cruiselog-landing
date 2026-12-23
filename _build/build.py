@@ -660,7 +660,7 @@ class Site:
         for key, value in values.items():
             out = out.replace("{{" + key + "}}", value)
         # 바뀐 스타일·스크립트를 방문자 브라우저가 바로 받도록 파일 내용으로 만든 꼬리표를 붙인다.
-        for asset in ("assets/site.css", "assets/hub.css", "assets/site.js", "assets/live.js", "assets/sheet.js", "assets/find.js", "assets/trip.js", "assets/saved.js"):
+        for asset in ("assets/from.js", "assets/site.css", "assets/hub.css", "assets/site.js", "assets/live.js", "assets/sheet.js", "assets/find.js", "assets/trip.js", "assets/saved.js"):
             out = out.replace(f'"/{asset}"', f'"/{asset}?v={asset_version(asset)}"')
         out = re.sub(r"\n{3,}", "\n\n", out)
         self.pages[(path + "/index.html") if path else "index.html"] = out
@@ -1526,6 +1526,7 @@ class Site:
             f'  <meta property="og:image" content="{e(self.site_url + image)}">\n'
             f'  <meta property="og:image:width" content="{width}">\n  <meta property="og:image:height" content="{height}">\n'
             '  <meta name="twitter:card" content="summary_large_image">\n'
+            f'  <script src="/assets/from.js?v={asset_version("assets/from.js")}"></script>\n'
             '  <link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
             f'  <link rel="stylesheet" href="{css}">\n'
             + "".join(f"  {h}\n" for h in head) +

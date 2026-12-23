@@ -1129,7 +1129,9 @@ body.fd-lock { overflow: hidden; }
 .tp-rt li.is-end::before { background: var(--ep-navy); }
 .tp-rt li:not(:last-child)::after { content: ""; position: absolute; left: 8px; top: 14px; bottom: -8px; width: 2px; background: rgba(13, 34, 41, .22); }
 .tp-rt small { color: var(--ep-mute); font-size: 14px; }
-.tp-tr-w { margin: 0 0 6px; } .tp-tr-w b { display: block; font-size: 17px; word-break: keep-all; } .tp-tr-w small { color: var(--ep-mute); font-size: 13px; }
+.tp-tr-w { margin: 0 0 6px; } .tp-tr-w b { display: flex; flex-wrap: wrap; overflow: hidden; font-size: 17px; }
+/* 두 마디 사이에서만 줄이 바뀌고, 바뀌면 가운뎃점은 왼쪽으로 잘려 보이지 않는다 */
+.tp-tr-w b span { position: relative; margin-right: 18px; white-space: nowrap; } .tp-tr-w b span + span::before { content: "·"; position: absolute; left: -12px; } .tp-tr-w small { display: inline-block; color: var(--ep-mute); font-size: 13px; }
 .tp-tr-w.is-down b { color: #1f7a52; }
 .tp-tr { display: block; width: 100%; height: auto; border-radius: 18px; background: #fff; }
 .tp-tr path { fill: none; stroke: var(--ep-navy); stroke-width: 3; stroke-linejoin: round; } .tp-tr circle { fill: #c8402a; }

@@ -95,10 +95,10 @@
     var mv = C.shift(first, now, won), wide = Math.max(hi - lo, hi * .1), mid = (hi + lo) / 2, flat = lo === hi;      // 세로 폭은 적어도 요금의 10%: 작은 움직임이 폭락처럼 보이지 않게
     var W = 640, H = 200, X = function (t) { return 14 + (t - t0) / (t1 - t0) * (W - 28); }, Y = function (a) { return H / 2 - (a - mid) / wide * (H - 80); };
     var d = '', y = 0; p.forEach(function (a, i) { var px = X(T(a[0])); y = Y(a[1]); d += i ? 'H' + px.toFixed(1) + 'V' + y.toFixed(1) : 'M' + px.toFixed(1) + ' ' + y.toFixed(1); }); d += 'H' + X(t1).toFixed(1);
-    var diff = first - now, word = '처음 확인한 ' + C.kday(p[0][0]) + (mv ? '보다 ' + own(Math.abs(diff), x.cur) + (mv > 0 ? ' 내렸어요' : ' 올랐어요') : Math.abs(diff) < 1 ? '과 같은 요금이에요' : '과 거의 같은 요금이에요');
+    var diff = first - now, say = [C.kday(p[0][0]) + '부터 지켜봤어요', mv ? big(Math.abs(diff), x.cur) + (mv > 0 ? ' 내렸어요' : ' 올랐어요') : Math.abs(diff) < 1 ? '같은 요금이에요' : '거의 같은 요금이에요'];
     var over = C.shift(now, lo, won) > 0 ? '가장 쌌을 때보다 ' + own(now - lo, x.cur) + ' 비싸요' : '';
-    return '<p class="tp-tr-w' + (mv > 0 ? ' is-down' : '') + '"><b>' + word + '</b>' + (over ? '<small>' + over + '</small> ' : '') + '<small>' + esc(x.n) + ' 1인 요금 · ' + h.d + '일 확인</small></p>' +
-      '<svg class="tp-tr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(word) + '"><path d="' + d + '"/><circle cx="' + X(t1).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6"/></svg>' +
+    return '<p class="tp-tr-w' + (mv > 0 ? ' is-down' : '') + '"><b><span>' + say[0] + '</span><span>' + say[1] + '</span></b>' + (over ? '<small>' + over + '</small> ' : '') + '<small>' + esc(x.n) + ' 1인 요금 · ' + h.d + '일 확인</small></p>' +
+      '<svg class="tp-tr" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(say.join(' · ')) + '"><path d="' + d + '"/><circle cx="' + X(t1).toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6"/></svg>' +
       '<p class="tp-tr-x"><span>' + C.kday(p[0][0]) + '<b>' + own(first, x.cur) + '</b></span>' + (flat ? '' : '<span>가장 쌌을 때<b>' + own(lo, x.cur) + '</b></span>') + '<span>' + C.kday(h.l) + '<b>' + own(now, x.cur) + '</b></span></p>';
   }
   function rows(xs, cur, ship) {
@@ -148,7 +148,7 @@
     var u = new URL(location.href); if (pax === 2) u.searchParams.delete('pax'); else u.searchParams.set('pax', pax); history.replaceState(history.state, '', u.pathname + u.search);
   }
   function share(r, btn) {
-    var u = location.origin + '/find/trip?id=' + r.id, t = r.ship + ' ' + (r.port ? r.port + ' 출발 ' : '') + r.nights + '박, ' + md(day(r.date)), say = btn.querySelector('span');
+    var u = location.origin + '/find/trip?id=' + r.id + '&src=share', t = r.ship + ' ' + (r.port ? r.port + ' 출발 ' : '') + r.nights + '박, ' + md(day(r.date)), say = btn.querySelector('span');
     var done = function (m) { say.textContent = m; setTimeout(function () { say.textContent = '공유'; }, 2200); };
     var copy = function () { return navigator.clipboard.writeText(u).then(function () { done('주소 복사됨'); }, function () { window.prompt('주소를 길게 눌러 복사하세요', u); }); };
     if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: t, text: t, url: u }).catch(function (e) { if (e.name !== 'AbortError') copy(); }); else copy();
