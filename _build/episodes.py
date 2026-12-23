@@ -1354,7 +1354,7 @@ def home_blocks(site, hub_block):
     # 새로 들어온 크루즈: 정보수집이 is_new 로 적은 일정만(줄의 nw = 처음 본 날). 고르는 일은 find.js newCards 가 여는 날 기준으로 한다
     out.append(hub_block("새로 들어온 크루즈", '<ul class="rs-list nw-list" data-nw></ul>', "/find?sort=date", "모든 일정 보기").replace("<section ", "<section hidden ", 1))
     # 위 칸에 나온 여행지는 여기서 뺀다(find.js regionCards 의 data-rest): 두 칸이 같은 곳을 되풀이하지 않게
-    out.append(hub_block("다른 여행지", f'<ul class="rc-grid" data-live-rc data-rest>{region_cards(rows)}</ul>{PHOTO_LINE.replace("#ships", "").replace("배 사진", "사진")}', "/find/anywhere", "예산으로 고르기"))
+    out.append(hub_block("다른 여행지", f'<ul class="rc-grid" data-live-rc data-rest>{region_cards(rows, home=True)}</ul>{PHOTO_LINE.replace("#ships", "").replace("배 사진", "사진")}', "/find/anywhere", "예산으로 고르기"))
     return out
 
 
@@ -1993,7 +1993,7 @@ def big_photo(src):
     return src.replace("-s.webp", ".webp").replace("/500px-", "/960px-")
 
 
-def region_cards(rows, fx=None):
+def region_cards(rows, fx=None, home=False):
     """어디든지 크루즈: 가는 지역마다 사진 + 최저가 + 일정 수. 사진은 그 지역 최저가 일정의 배 사진(배 이름을 같이 적는다)."""
     out, used = [], set()
     regions, names = {}, {r["region"] for r in rows}
@@ -2006,7 +2006,9 @@ def region_cards(rows, fx=None):
         shot = next((x for x in rs if x["photo"] and x["photo"] not in used), None) or next((x for x in rs if x["photo"]), None)
         if shot:
             used.add(shot["photo"])
-        img = (f'<img src="{big_photo(shot["photo"])}" alt="" width="1200" height="800" loading="eager" decoding="async">'
+        # 첫 화면은 작은 사진을 보일 때만 부른다(화면이 열리면 find.js 가 위에 나온 곳을 빼고 다시 그린다)
+        src, when = (shot["photo"], "lazy") if home and shot else (big_photo(shot["photo"]) if shot else "", "eager")
+        img = (f'<img src="{src}" alt="" width="1200" height="800" loading="{when}" decoding="async">'
                if shot else f'<span class="rc-none" aria-hidden="true">{SHIP_ICON}</span>')
         out.append(
             f'<li class="rc"><a href="/find?region={e(reg)}">'

@@ -23,6 +23,7 @@ async (page) => {
     ck(name + ' 칸마다 좌우 여백 같음', m.xs.length >= 4 && m.xs.every((x) => x[1] >= 16 && x[2] >= 16 && x[1] === m.xs[0][1] && x[2] === m.xs[0][2]), JSON.stringify(m.xs)); ck(name + ' 최근 찾은 것·새로 들어온 칸이 실제로 보임', m.seen === m.xs.length, m.seen + '칸');
     const v = await look(p); ck(name + ' 큰 칸 하나와 같은 너비의 작은 칸', v.big === 1 && v.n === 7 && v.w === 1, v.names.join(', ')); ck(name + ' 딱지는 칸마다 하나까지', v.tags.every((n) => n < 2) && v.tags.filter(Boolean).length <= 3, v.tags.join());
     ck(name + ' 넘침·잘림·빈 사진 칸 없음', v.x <= 0 && !v.cut && !v.empty, [v.x, v.cut, v.empty].join()); ck(name + ' 다른 여행지 칸과 사진이 안 겹침', !v.same.length, v.same.join());
+    ck(name + ' 다른 여행지 사진은 작고 보일 때만', await p.evaluate(() => { const a = [...document.querySelectorAll('[data-rest] img')]; return a.length > 0 && a.every((i) => i.loading === 'lazy' && !/\/(960|1280)px-/.test(i.src)); }));
     ck(name + ' 사진이 열림', await p.evaluate(() => [...document.querySelectorAll('.qp img')].every((i) => i.complete && i.naturalWidth > 0)), await p.evaluate(() => document.querySelectorAll('.qp img').length + '장')); await p.context().close();
   }
   // 이유가 자료와 맞는지: 누른 일정의 기록에서 다시 센다

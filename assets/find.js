@@ -486,7 +486,7 @@
       if (shot) used[shot.photo] = 1;
       var ports = uniq(xs, function (x) { return x.port; }).sort().slice(0, 3).map($esc).join(', ');
       return '<li class="rc"><a href="/find?region=' + encodeURIComponent(reg) + ANYQ + '"><span class="rc-ph">' +
-        (shot ? '<img src="' + $big(shot.photo) + '" alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ps || shot.ship) + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
+        (shot ? '<img src="' + ('rest' in box.dataset ? shot.photo : $big(shot.photo)) + '" alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ps || shot.ship) + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
         '</span><span class="rc-t"><b>' + $esc(reg) + '</b><span>일정 ' + xs.length + '개' + (top.length ? '' : ' · ' + ports + ' 출발') + '</span></span><span class="rc-p"><small>최저</small><b>' + $krw(xs[0].lo) + '부터</b>' + cdTag(xs[0].cd) + '</span></a></li>';
     }).join('');
   }
