@@ -38,12 +38,12 @@
 "count": 4622,
 "fails": [],
 "first_seen_since": "2026-12-19",
-"generated_at": "2026-12-23T01:48:37.621Z",
+"generated_at": "2026-12-23T05:52:50.661Z",
 "kind": "catalog",
 "korea_departures": 120,
 "notes": [
-"rci: 사이트맵 1786, 이번에 연 것 0, 읽은 일정 0, 오류 0",
 "cel: 사이트맵 1040, 이번에 연 것 0, 읽은 일정 0, 오류 0",
+"rci: 사이트맵 1786, 이번에 연 것 0, 읽은 일정 0, 오류 0",
 "참좋은여행: 상품 34, 오늘 요청 7, 오늘 받은 출발 0, 저장된 출발 558",
 "하나투어: 출발일 있는 카드 5",
 "교원투어: 상품 1, 출발 3",
@@ -56,11 +56,11 @@
 "배 이름 맞춤 1193편: Sapphire Princess → 사파이어 프린세스(43), Grand Princess → 그랜드 프린세스(4), Coral Princess → 코럴 프린세스(3), Diamond Princess → 다이아몬드 프린세스(78), Msc Bellissima → MSC 벨리시마(44), Le Soléal → 르 솔레알(14), Silver Muse → 실버 뮤즈(36), Navigator of the Seas → 네비게이터 오브 더 시즈(23), Quantum of the Seas → 퀀텀 오브 더 시즈(14), Spectrum of the Seas → 스펙트럼 오브 더 시즈(8), Celebrity Millennium → 셀러브리티 밀레니엄(2), Voyager of the Seas → 보이저 오브 더 시즈(1), Disney Adventure → 디즈니 어드벤처(107), Genting Dream → 겐팅 드림(231), Adora Magic City → 아도라 매직 시티(90), Norwegian Jade → 노르웨이지안 제이드(27), Mediterranea → 아도라 메디테라니아(42), Seabourn Encore → 시본 앙코르(35), Adora Flora City → 아도라 플로라 시티(75), Star Navigator → 스타 내비게이터(85), Star Voyager → 스타 보이저(29), Century Legend → 센추리 레전드(10), Silver Dawn → 실버 던(1), Mitsui Ocean Sakura → 미쓰이 오션 사쿠라(61), Silver Moon → 실버 문(21), MITSUI OCEAN FUJI  → 미쓰이 오션 후지(7), Azamara Quest → 아자마라 퀘스트(2), Westerdam → 웨스터담(2), Silver Cloud → 실버 클라우드(2), Noordam → 누르담(27), EXPLORA III → 익스플로라 III(45), Volendam → 볼렌담(1), PAUL GAUGUIN → 폴 고갱(1), Norwegian Spirit → 노르웨이지안 스피릿(1), MSC Orchestra → MSC 오케스트라(17), LE JACQUES CARTIER → 르 자크 카르티에(4)",
 "항구 표기 맞춤 722곳",
 "같은 일정 합침 0개(판매처로 붙임)",
-"처음 본 일정(오늘) 49개",
-"트립닷컴 가격 기록: 일정 1622개, 새 줄 3",
+"처음 본 일정(오늘) 0개",
+"트립닷컴 가격 기록: 일정 1622개, 새 줄 0",
 "한글 표에 없는 항구 22개(원문 그대로): Honningsvag (For North Cape), Wrangell, Grundarfjordur, Prince Rupert, British Columbia, Klaipeda, Gdansk (Gdynia), Runavik, Kauai (Nawiliwili), Santa Barbara, Fuerte Amador, Panama Canal Full Transit Historic Locks, Puerto Chiapas, Panama Canal Partial Transit New Locks, Limon, Manzanillo, Saguenay, Quebec, Sept Iles, Havre-Saint-Pierre, Iles De La Madeleine (Cap-Aux-Meules), Ronne, Prins Christian Sund",
 "한국 출발인데 배 사진이 없는 배(항구 사진으로 대신, 자유 라이선스 사진 없음): 팬스타 크루즈 미라클, (배 이름 없음)",
-"사진: 오늘 찾아본 것 2(배 새로 1, 항구 새로 0), 사진 있는 일정 3838/4622",
+"사진: 오늘 찾아본 것 0(배 새로 0, 항구 새로 0), 사진 있는 일정 3838/4622",
 "로열캐리비안 대비: 공식 1772편(32척) 중 트립닷컴에도 있는 것 238편, 트립닷컴에만 46편(21척)",
 "셀러브리티 대비: 공식 1037편(22척) 중 트립닷컴에도 있는 것 140편, 트립닷컴에만 2편(10척)"
 ],
@@ -11380,7 +11380,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -16854,7 +16854,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -22063,7 +22063,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -27192,7 +27192,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -31776,7 +31776,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -36412,7 +36412,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -40825,7 +40825,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -45561,7 +45561,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -51317,7 +51317,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -56058,7 +56058,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -60653,7 +60653,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -73392,7 +73392,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -81578,7 +81578,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -86721,7 +86721,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
@@ -94944,7 +94944,7 @@
 "includes": {
 "flight": null,
 "from_title_only": true,
-"guide": null,
+"guide": true,
 "hotel": null,
 "tax": null,
 "tips": null
