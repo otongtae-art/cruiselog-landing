@@ -18,7 +18,10 @@
   function $esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function kday(s) { if (!s) return ''; var p = s.slice(0, 10).split('-'); return (+p[1]) + '월 ' + (+p[2]) + '일'; }
   // 여러 명이 한 방을 채울 때의 요금이면 그 조건(r.cd: '8인실·세금 별도'). 요금을 적는 곳마다 함께 적는다. 좁은 칸은 별표와 아래 설명
-  function minRow(rs) { var m = null; rs.forEach(function (r) { if (!m || r.lo < m.lo) m = r; }); return m; }
+  // r.hd = 요금이 어제보다 갑자기 절반 아래나 두 배 위로 뛴 일정(catalog_guard.py). 목록에는 그대로 두고 최저가·추천 자리에서만 하루 뺀다
+  function calm(rs) { var a = rs.filter(function (r) { return !r.hd; }); return a.length ? a : rs; }
+  function byLo(a, b) { return (a.hd || 0) - (b.hd || 0) || a.lo - b.lo; }
+  function minRow(rs) { var m = null; rs.forEach(function (r) { if (!m || byLo(r, m) < 0) m = r; }); return m; }
   function cdOf(x) { return x && x.on > 2 ? x.on + '인실' + (x.nt ? '·세금 별도' : '') : ''; }
   // 판매처 요금의 세금 조건. 자료에 없으면 빈 글자(지어내지 않는다)
   function taxOf(x) { return !x ? '' : (x.inc || []).indexOf('tax') > -1 || x.tx ? '세금 포함' : x.nt || x.tx === false ? '세금 별도' : ''; }
@@ -31,7 +34,7 @@
   function cdTag(c) { return c ? '<small class="cd">' + $esc(c) + '</small>' : ''; }
   var STAR = '<p class="cd-note">* 여러 명이 한 방을 채울 때의 1인 요금, 세금 별도</p>';
   function starred(h) { return h.indexOf('*</') > -1 ? h + STAR : h; }
-  function minAmt(rs) { var m = null; rs.forEach(function (r) { if (m === null || r.lo < m) m = r.lo; }); return m; }
+  function minAmt(rs) { var m = minRow(rs); return m ? m.lo : null; }
   function uniq(rs, f) { var o = []; rs.forEach(function (r) { var v = f(r); if (v && o.indexOf(v) < 0) o.push(v); }); return o; }
   function opt(v, lb, cur) { return '<option value="' + $esc(v) + '"' + (v === cur ? ' selected' : '') + '>' + $esc(lb) + '</option>'; }
   function SHIP() { return '<svg viewBox="0 0 48 32" width="40" height="27"><path d="M6 20h36l-5 8H11z M12 20v-6h22v6 M17 14v-4h12v4 M22 10V6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>'; }
@@ -197,7 +200,7 @@
   // '가장 싼 날·달' 표시는 조건이 같은 것끼리만: 2인 1실 요금이 있으면 그 안에서, 모두 여러 명 방이면 그대로
   function fairLow(rs) { var a = rs.filter(function (r) { return !r.cd; }); return minAmt(a.length ? a : rs); }
   function calHtml(m, items, cur, link) {
-    var by = {}, lo = null; items.forEach(function (r) { if (r.date.slice(0, 7) !== m) return; var v = r.lo; if (!by[r.date] || v < by[r.date].v) by[r.date] = { v: v, r: r }; });
+    var by = {}, lo = null; items.forEach(function (r) { if (r.date.slice(0, 7) !== m) return; if (!by[r.date] || byLo(r, by[r.date].r) < 0) by[r.date] = { v: r.lo, r: r }; });
     lo = fairLow(Object.keys(by).map(function (k) { return by[k].r; }));
     var y = +m.slice(0, 4), mo = +m.slice(5), pad = (new Date(y, mo - 1, 1).getDay() + 6) % 7, n = new Date(y, mo, 0).getDate(), h = '<div class="dc">';
     '월화수목금토일'.split('').forEach(function (w) { h += '<span class="dc-w">' + w + '</span>'; });
@@ -253,7 +256,7 @@
       var names = lookup(IDX, s).slice(0, 6).map(function (x) { return rowOf(x, xs); });
       if (names.length) {
         var all = xs.filter(function (r) { return qHit(r, s); }), seen = {};
-        var sh = all.slice().sort(function (a, b) { return a.lo - b.lo; }).filter(function (r) { return !seen[r.ship] && (seen[r.ship] = 1); }).slice(0, 3);
+        var sh = all.slice().sort(byLo).filter(function (r) { return !seen[r.ship] && (seen[r.ship] = 1); }).slice(0, 3);
         if (!all.length) h = none(eun(s) + ' 지금 고른 조건으로는 아직 없어요', '날짜나 타는 곳을 바꾸면 나올 수 있어요');
         h += group('이름', names.map(row)) + group('지금 있는 일정', sh.map(sail));
         if (all.length) h += row({ q: s, t: '‘' + s + '’ 모두 보기', n: all.length, p: minAmt(all), cd: cdMin(all) });
@@ -266,8 +269,8 @@
       var xs = base.filter(function (r) { return hitD(r, D, 'from'); }), s = typed.trim(), h, by = {};
       xs.forEach(function (r) {
         var o = by[r.port], a = r.lo;
-        if (!o) o = by[r.port] = { x: { k: 'port', v: r.port, vs: [r.port] }, t: r.port, s: (PLACES[r.port] || []).filter(function (p) { return p !== r.port; }).join(' · '), n: 0, p: a, cd: r.cd, g: r.group, on: D.port.indexOf(r.port) > -1 };
-        o.n++; if (a < o.p) { o.p = a; o.cd = r.cd; }
+        if (!o) o = by[r.port] = { x: { k: 'port', v: r.port, vs: [r.port] }, t: r.port, s: (PLACES[r.port] || []).filter(function (p) { return p !== r.port; }).join(' · '), n: 0, p: a, r: r, cd: r.cd, g: r.group, on: D.port.indexOf(r.port) > -1 };
+        o.n++; if (byLo(r, o.r) < 0) { o.r = r; o.p = a; o.cd = r.cd; }
       });
       var mine = function (l) { return l.map(function (x) { return by[x.v]; }).filter(Boolean); };
       if (norm(s)) {
@@ -284,8 +287,8 @@
     }
     function chip(attr, on, label, n, off) { return '<button type="button" ' + attr + (off ? ' disabled' : '') + ' aria-pressed="' + on + '">' + label + (n === undefined ? '' : ' <small>' + num(n) + '개</small>') + '</button>'; }
     function drawWhen() {
-      var xs = base.filter(function (r) { return hitD(r, D, 'when'); }), by = {}, lo = fairLow(xs), y = '', star = {};
-      xs.forEach(function (r) { var m = r.date.slice(0, 7), a = r.lo, o = by[m]; if (!o || a < o) { by[m] = a; star[m] = r.cd ? '*' : ''; } });
+      var xs = base.filter(function (r) { return hitD(r, D, 'when'); }), by = {}, low = {}, lo = fairLow(xs), y = '', star = {};
+      xs.forEach(function (r) { var m = r.date.slice(0, 7), o = low[m]; if (!o || byLo(r, o) < 0) { low[m] = r; by[m] = r.lo; star[m] = r.cd ? '*' : ''; } });
       var m0 = D.day ? D.day.slice(0, 7) : D.month.length === 1 ? D.month[0] : '', ns = base.filter(function (r) { return hitD(r, D, 'nights'); });
       var h = '<h3>며칠</h3><div class="sq-chips">' + chip('data-n=""', !nName(D), '며칠이든', ns.length) +
         NBD.map(function (b) { var c = ns.filter(function (r) { return r.nights >= b[2] && r.nights <= b[3]; }).length; return chip('data-n="' + b[0] + '"', D.nb.indexOf(b[0]) > -1, b[1], c, !c); }).join('') + '</div>' +
@@ -390,8 +393,8 @@
     barNav(box);
   }
   function paintBars(box, rs, keep) {
-    var lows = {}, cnt = {}, vis = [];
-    rs.forEach(function (r) { var m = r.date.slice(0, 7); cnt[m] = (cnt[m] || 0) + 1; var v = r.lo; if (r._amt !== undefined) v = r._amt; if (lows[m] === undefined || v < lows[m]) lows[m] = v; });
+    var lows = {}, hs = {}, cnt = {}, vis = [];
+    rs.forEach(function (r) { var m = r.date.slice(0, 7); cnt[m] = (cnt[m] || 0) + 1; var v = r.lo, h = r.hd || 0; if (r._amt !== undefined) v = r._amt; if (lows[m] === undefined || h < hs[m] || (h === hs[m] && v < lows[m])) { lows[m] = v; hs[m] = h; } });
     var cards = [].slice.call(box.querySelectorAll('.mc'));
     cards.forEach(function (b) { var m = b.dataset.m, on = keep && keep.indexOf(m) > -1; b.hidden = !cnt[m] && !on; if (!b.hidden) vis.push(b); });
     var vals = vis.map(function (b) { return lows[b.dataset.m]; }).filter(function (v) { return v !== undefined; }).sort(function (a, b) { return a - b; });
@@ -486,7 +489,7 @@
     if (Object.keys(by).length > top.length) top.forEach(function (v) { delete by[v]; });
     var used = {}, regs = Object.keys(by).sort(function (a, b) { return (a === '그 밖의 지역') - (b === '그 밖의 지역') || minAmt(by[a]) - minAmt(by[b]); });
     box.innerHTML = regs.map(function (reg) {
-      var xs = by[reg].slice().sort(function (a, b) { return a.lo - b.lo; });
+      var xs = by[reg].slice().sort(byLo);
       var shot = xs.filter(function (x) { return x.photo && !used[x.photo]; })[0] || xs.filter(function (x) { return x.photo; })[0];
       if (shot) used[shot.photo] = 1;
       var ports = uniq(xs, function (x) { return x.port; }).sort().slice(0, 3).map($esc).join(', ');
@@ -521,7 +524,7 @@
     var wrap = box.closest('[data-pk-wrap]');
     if (wrap) wrap.hidden = !ps.length;
     if (!ps.length) return;
-    ps.sort(function (a, b) { return a.sel[0].krw - b.sel[0].krw || (a.date < b.date ? -1 : 1); });
+    ps.sort(function (a, b) { return (a.hd || 0) - (b.hd || 0) || a.sel[0].krw - b.sel[0].krw || (a.date < b.date ? -1 : 1); });
     var byShip = {}, grp = [];
     ps.forEach(function (p) { var k = p.ship + '|' + p.nights + '|' + (p.to || []).join(); if (!byShip[k]) { byShip[k] = []; grp.push(byShip[k]); } byShip[k].push(p); });   // 1박과 2박, 가는 곳이 다른 상품이 한 줄에 섞이지 않게
     var max = +(box.dataset.pk || 0), more = max && grp.length > max, seen = {};
@@ -914,10 +917,10 @@
     for (var i = 0; i < f.length; i++) if (f[i] !== skip && f[i] !== ALSO[skip]) return false;
     return true;
   }
-  function lowCd(set) { var b = null, c = ''; set.forEach(function (r) { var f = fare(r) || r.fares[0]; if (b === null || f.amt < b) { b = f.amt; c = f.cd; } }); return c; }
+  function lowCd(set) { var b = null, c = ''; calm(set).forEach(function (r) { var f = fare(r) || r.fares[0]; if (b === null || f.amt < b) { b = f.amt; c = f.cd; } }); return c; }
   function low(set, by) {
     var best = null;
-    set.forEach(function (r) { var f = fare(r) || r.fares[0], v = by === 'night' ? f.amt / (r.nights || 1) : f.amt; if (best === null || v < best) best = v; });
+    calm(set).forEach(function (r) { var f = fare(r) || r.fares[0], v = by === 'night' ? f.amt / (r.nights || 1) : f.amt; if (best === null || v < best) best = v; });
     return best;
   }
   function el(tag, cls, html) { var x = document.createElement(tag); if (cls) x.className = cls; if (html != null) x.innerHTML = html; return x; }
@@ -926,11 +929,11 @@
   // ── 필터 판(항목마다 "$X부터") ──
   var panel = document.getElementById('fd-filter');
   function tally(k, base) {
-    var o = {};
+    var o = {}, first = function (x, r, a) { var h = r.hd || 0; return x[1] === null || h < x[3] || (h === x[3] && a < x[1]); };
     base.forEach(function (r) {
-      if (k === 'cabin') { r.fares.forEach(function (f) { var x = o[f.cabin] || (o[f.cabin] = [0, null]); x[0]++; if (x[1] === null || f.amt < x[1]) { x[1] = f.amt; x[2] = f.cd; } }); return; }
+      if (k === 'cabin') { r.fares.forEach(function (f) { var x = o[f.cabin] || (o[f.cabin] = [0, null]); x[0]++; if (first(x, r, f.amt)) { x[1] = f.amt; x[2] = f.cd; x[3] = r.hd || 0; } }); return; }
       var f = fare(r), a = f ? f.amt : null;
-      val(r, k).forEach(function (v) { var x = o[v] || (o[v] = [0, null]); x[0]++; if (a !== null && (x[1] === null || a < x[1])) { x[1] = a; x[2] = f.cd; } });
+      val(r, k).forEach(function (v) { var x = o[v] || (o[v] = [0, null]); x[0]++; if (a !== null && first(x, r, a)) { x[1] = a; x[2] = f.cd; x[3] = r.hd || 0; } });
     });
     return o;
   }
@@ -965,7 +968,7 @@
     var cnt = {};
     rows.forEach(function (r) { val(r, k).forEach(function (v) { if (v) cnt[v] = (cnt[v] || 0) + 1; }); });
     var mid = median(rows), lowp = {};
-    if (k === 'port') rows.forEach(function (r) { var a = r.lo; if (lowp[r.port] === undefined || a < lowp[r.port]) lowp[r.port] = a; });
+    if (k === 'port') calm(rows).forEach(function (r) { var a = r.lo; if (lowp[r.port] === undefined || a < lowp[r.port]) lowp[r.port] = a; });
     var kr = function (v) { return k === 'port' && rows.some(function (r) { return r.korea && r.port === v; }) && lowp[v] <= mid ? 0 : 1; };
     // 지금 조건에서 남는 것을 먼저(0개는 뒤로), 그다음 일정 많은 순
     var live = t || {};
@@ -1156,10 +1159,10 @@
     var g = {}, now = DAY(TODAY);
     rows.forEach(function (r) { var k = (r.rx ? '|' : '') + r.region + '|' + lenOf(r.nights); (g[k] = g[k] || []).push(r); r._pn = r.lo / (r.nights || 1); });   // 여러 명 방 요금(r.cd)은 2인 1실 요금과 견주지 않는다
     Object.keys(g).forEach(function (k) {
-      var xs = g[k].filter(function (r) { return !r.cd; }).map(function (r) { return r._pn; }).sort(function (a, b) { return a - b; }), n = xs.length;
+      var xs = g[k].filter(function (r) { return !r.cd && !r.hd; }).map(function (r) { return r._pn; }).sort(function (a, b) { return a - b; }), n = xs.length;
       g[k].forEach(function (r) {
         var lo = 0, hi = n; while (lo < hi) { var m = (lo + hi) >> 1; if (xs[m] < r._pn) lo = m + 1; else hi = m; }
-        r._pc = n >= 5 && !r.cd ? lo / n : null; r._gn = n;
+        r._pc = n >= 5 && !r.cd && !r.hd ? lo / n : null; r._gn = n;
         var b = bestOf(r), age = Math.max(0, now - DAY((b && b.at) || r.checked || TODAY)), stops = Math.max(0, r._ns) / Math.max(1, r.nights);
         r._age = age; r._sc = 60 * (1 - (r._pc === null ? .5 : r._pc)) + 25 * Math.min(1, stops / .7) + 15 * Math.max(0, 1 - age / 7);
       });
@@ -1174,9 +1177,10 @@
   function sortRows(set, k) {
     var key = k || st.sort;
     return set.sort(function (a, b) {
-      var fa = fare(a) || a.fares[0], fb = fare(b) || b.fares[0];
+      var fa = fare(a) || a.fares[0], fb = fare(b) || b.fares[0], h = (a.hd || 0) - (b.hd || 0);
+      if (h && key !== 'date' && key !== 'short') return h;
       if (key === 'best') return b._sc - a._sc || fa.amt - fb.amt;
-      if (key === 'short') return (a.nights || 0) - (b.nights || 0) || fa.amt - fb.amt;
+      if (key === 'short') return (a.nights || 0) - (b.nights || 0) || h || fa.amt - fb.amt;
       if (key === 'date') return a.date < b.date ? -1 : a.date > b.date ? 1 : fa.amt - fb.amt;
       if (key === 'night') return fa.amt / (a.nights || 1) - fb.amt / (b.nights || 1);
       return fa.amt - fb.amt;
@@ -1227,7 +1231,7 @@
     pkCards(ps, box);
     sec.hidden = !ps.length || !nFilters();
     // 한국에서 타는 조건이면 목록 위에 한 줄로 알린다(패키지 칸은 배 일정 아래에 있다)
-    var lo = ps.reduce(function (a, p) { return !a || p.sel[0].krw < a.krw ? p.sel[0] : a; }, null);
+    var lo = calm(ps).reduce(function (a, p) { return !a || p.sel[0].krw < a.krw ? p.sel[0] : a; }, null);
     PKL.hidden = sec.hidden || !(st.korea || st.port.length);
     if (!PKL.hidden) PKL.innerHTML = '<span>여행사 패키지도 있어요</span><b>' + $man(lo.krw) + '원부터' + (lo.rn ? '<small>' + lo.rn + '인 1실</small>' : '') + '</b>' + ic('go', 16);
   }

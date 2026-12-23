@@ -1,0 +1,23 @@
+# 멈춤 알림(2026-12-23 대장 지시). 자료가 30시간 넘게 묵었거나 감시 반복이 멈췄으면 이 작업이 실패하고,
+# 깃허브가 저장소 주인에게 실패 메일을 보낸다. 읽기 권한만 쓴다. 비밀값·새 계정 없음. 실제 사이트는 부르지 않는다.
+name: site-health
+
+on:
+  schedule:
+    - cron: "23 1,10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 자료 나이와 감시 반복 확인
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 _build/health.py

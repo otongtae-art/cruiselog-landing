@@ -23,6 +23,19 @@ def main():
     if not isinstance(items, list) or not items:
         print("[catalog] 일정이 비어 있어 그대로 둠")
         return 1
+    # 직전 목록과 견줘 갑자기 크게 줄었으면 이번에는 쓰지 않는다. 아래 장부들도 받아들인 목록으로만 적는다
+    try:
+        import catalog_guard
+        guard = catalog_guard.load()
+        before = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
+        good, why = catalog_guard.check(before, data, guard)
+        if catalog_guard.save(guard):
+            print(f"[catalog] 견주기 장부 갱신(뛴 요금 {len(guard['jump'])}개)")
+        if not good:
+            print("::warning::새 일정 목록이 갑자기 달라져 직전 목록을 그대로 씀: " + ", ".join(f"{k} {a}→{b}" for k, a, b in why))
+            return 0
+    except Exception as error:   # 견주기가 안 돼도 목록 갱신은 한다
+        print(f"[catalog] 직전 목록과 견주지 못함: {error}")
     # 처음 들어온 날 장부(첫 화면 '새로 들어온 크루즈'): 목록이 그대로여도 부르면 아무것도 안 바뀐다
     try:
         import first_seen

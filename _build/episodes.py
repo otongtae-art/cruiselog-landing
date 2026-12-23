@@ -1122,7 +1122,7 @@ class Page:
         한국에서 타는 일정이 먼저, 그다음 빨리 떠나는 순서. 배가 여럿이면 번갈아. 맞는 배가 없으면 '한국에서 타는 크루즈' 단추만."""
         ships, rows = self.told_ships()
         now = f"{self.site.today:%Y-%m-%d}"
-        by = [sorted((r for r in rows if r["ship"] == s and r["date"] >= now), key=lambda r: (not r["korea"], r["date"], low_amt(r))) for s in ships]
+        by = [sorted((r for r in rows if r["ship"] == s and r["date"] >= now), key=lambda r: (r.get("hd") or 0, not r["korea"], r["date"], low_amt(r))) for s in ships]
         picks = [xs[i] for i in range(limit) for xs in by if i < len(xs)][:limit]
         if not picks:
             n = sum(r["korea"] and r["date"] >= now for r in rows)
@@ -1498,6 +1498,7 @@ def ship_img(name, small=False, cls="", lazy=True):
 # 데이터: 편(data/episodes) 일정 + 정보수집 세션이 넣을 data/sailings/*.json(같은 모양). 빌드가 find/data.json 하나로 묶고,
 # 화면은 그 JSON 을 브라우저에서 거른다(수천 편이 되어도 HTML 이 무거워지지 않게 20개씩 그린다).
 import json as _json
+import catalog_guard
 import check_links
 import price_log
 import photo_copies
@@ -1719,6 +1720,8 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
                                    if isinstance(v, dict)) if x and x["n"]),
                       key=lambda x: (x["pkg"], x["krw"] if x["krw"] is not None else 9e12)),
     }
+    if any(not pkg for _, pkg in s.get("_hd") or []):
+        row["hd"] = 1
     # 판매처 요금이 어느 방을 몇 명이 쓸 때인지: 같은 금액의 방 요금에서 옮긴다
     for x in row["sel"]:
         room = next((f for f in fj if f.get("on") and f["won"] == x["amt"] and x["cur"] == "KRW" and not x["pkg"]), None)
@@ -1887,6 +1890,8 @@ def all_sailings(site):
                        str(s.get("checked_at") or have["checked"])[:10], have["rate"])
             for k in ("fares", "tip", "checked", "sellers", "sel"):
                 have[k] = new[k]
+            if new.get("hd"):
+                have["hd"] = 1
             continue
         rate = next((usd_rate(f) for f in fares if usd_rate(f)), None)
         row = _row(site, s, fares, s.get("page_url") or s.get("book_url") or "", s.get("tip_per_day"),
@@ -1914,7 +1919,7 @@ def all_sailings(site):
         x = r["sel"][0] if r["sel"] else None
         h = price_log.history(log, r["id"], {**x, "raw": x["n"]}) if x else None
         site.hist[r["id"]] = h
-        fell = price_log.dropped(log, r["id"], h, x, site.fx[0] or 0) if h else None
+        fell = price_log.dropped(log, r["id"], h, x, site.fx[0] or 0) if h and not r.get("hd") else None
         if fell:
             r["dr"] = fell
         # 자료마다 다르게 적힌 같은 항구를 한 이름으로(찾기에서 '인천'을 고르면 '인천(서울)' 일정도 나오게). 주소(id)는 바꾸지 않는다
@@ -1986,6 +1991,8 @@ def package_rows(site):
                                    "region": _region(s, route if len(route) > 1 else [port, *to], port, s.get("disembark_port") or (route[-1] if route else "")),
                                    "to": to, "cty": cty, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "sel": []})
         have = {(x["n"], x["u"]) for x in row["sel"]}
+        if any(pkg for _, pkg in s.get("_hd") or []):
+            row["hd"] = 1
         row["to"], row["cty"] = row["to"] or to, row["cty"] or cty
         row["sel"] += [x for x in sel if (x["n"], x["u"]) not in have]
     rows = list(out.values())
@@ -1994,7 +2001,7 @@ def package_rows(site):
         for x in sorted(r["sel"], key=lambda x: x["krw"]):
             best.setdefault(x["n"], x)          # 여행사마다 가장 싼 상품 하나
         r["sel"] = sorted(best.values(), key=lambda x: x["krw"])
-    return sorted(rows, key=lambda r: (r["sel"][0]["krw"], r["date"]))
+    return sorted(rows, key=lambda r: (r.get("hd") or 0, r["sel"][0]["krw"], r["date"]))
 
 
 def package_block(pk, limit=6, more=True):
@@ -2006,9 +2013,9 @@ def package_block(pk, limit=6, more=True):
 
 def load_extra_sailings(folder, log):
     """정보수집 세션이 넣는 일정 파일(data/sailings/*.json). 한 파일에 {"sailings": [...]} 또는 목록."""
-    out = []
+    out, guard = [], catalog_guard.load()
     for path in sorted(Path(folder).glob("*.json")):
-        if path.name in ("first_seen.json", "price_log.json", "region_out.json"):      # 장부는 일정 목록이 아니다
+        if path.name in ("first_seen.json", "price_log.json", "region_out.json", "guard.json"):      # 장부는 일정 목록이 아니다
             continue
         try:
             raw = _json.loads(path.read_text(encoding="utf-8"))
@@ -2020,6 +2027,8 @@ def load_extra_sailings(folder, log):
         for s in items or []:
             if isinstance(s, dict) and s.get("depart_date") and (s.get("fares") or s.get("sellers")) and (
                     s.get("ship") or any(isinstance(v, dict) and (v.get("kind") == "package" or v.get("package")) for v in s.get("sellers") or [])):
+                if guard["jump"]:
+                    s["_hd"] = catalog_guard.held(s, guard)      # 요금이 갑자기 뛴 판매처(최저가·추천 자리에서만 하루 뺀다)
                 if s.get("ship") in SAME_SHIP:
                     s["ship"] = SAME_SHIP[s["ship"]]
                 out.append(s)
@@ -2059,8 +2068,13 @@ def krw_from(r):
     return money_krw({"amount": amt, "currency": "USD"}, r["rate"]) if r.get("rate") else _usd(amt)
 
 
+def steady_rows(rows):
+    """요금이 갑자기 뛴 일정(hd)을 뺀 것. 모두 그러면 그대로. 최저가·추천 자리에만 쓴다. find.js 의 calm 과 같다."""
+    return [r for r in rows if not r.get("hd")] or list(rows)
+
+
 def _low(rows, pred=lambda r: True):
-    xs = [low_amt(r) for r in rows if pred(r)]
+    xs = [low_amt(r) for r in steady_rows([r for r in rows if pred(r)])]
     return min(xs) if xs else None
 
 
@@ -2109,8 +2123,8 @@ def region_cards(rows, fx=None, home=False):
     for r in rows:
         for g in regs(r, names):
             regions.setdefault(g, []).append(r)
-    for reg, rs in sorted(regions.items(), key=lambda kv: (kv[0] == "그 밖의 지역", min(low_amt(x) for x in kv[1]))):
-        rs.sort(key=low_amt)
+    for reg, rs in sorted(regions.items(), key=lambda kv: (kv[0] == "그 밖의 지역", _low(kv[1]))):
+        rs.sort(key=lambda r: (r.get("hd") or 0, low_amt(r)))
         # 같은 사진이 이웃 카드에 되풀이되지 않게, 아직 안 쓴 배 사진을 먼저 고른다(모두 그 지역 실제 일정의 배)
         shot = next((x for x in rs if x["photo"] and x["photo"] not in used), None) or next((x for x in rs if x["photo"]), None)
         if shot:
@@ -2196,7 +2210,7 @@ def render_find(site):
                                                          for p, g in ports_geo().items() if p in {q for r in rows for q in r["route"]}},
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},
                                                 ensure_ascii=False, separators=(",", ":"))
-    first = sorted(rows, key=low_amt)[:20]
+    first = sorted(rows, key=lambda r: (r.get("hd") or 0, low_amt(r)))[:20]
     main = (
         '    <section class="fd-top"><div class="container">\n'
         '      <h1 class="sr">크루즈 찾기</h1>\n'

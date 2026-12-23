@@ -11,7 +11,7 @@ async (page) => {
     await p.setViewportSize({ width, height }); await p.goto(B + '/'); await p.waitForSelector('.qp-a');
     const X = await p.evaluate(async () => {
       const j = CF.unpack(await (await fetch('/find/data.json')).json()), rs = j.rows.filter((r) => r.date >= CF.today), c = rs.filter((r) => r.cd), k = rs.filter((r) => r.korea);
-      if (!c.length) return null; const lo = k.slice().sort((a, b) => a.lo - b.lo)[0];
+      if (!c.length) return null; const lo = k.slice().sort((a, b) => (a.hd || 0) - (b.hd || 0) || a.lo - b.lo)[0];
       return { n: c.length, ship: c[0].ship, port: c[0].port, cd: c[0].cd, koreaCd: lo.cd || '', koreaN: k.length, stop: (c.find((r) => (r.cty || []).length > 1) || { cty: [] }).cty,
         ids: c.filter((r, i) => c.findIndex((x) => x.pn === r.pn) === i).map((r) => r.id), two: c.filter((r) => CF.roomFor(r, 2)).map((r) => r.id)[0], tax: (c.find((r) => r.sel.length > 1 && r.sel.some((x) => x.tx)) || {}).id };
     });
@@ -19,7 +19,7 @@ async (page) => {
     const q0 = (await txt('[data-qk] li:not(.qp-all) .qp-a')).find((x) => x.includes('한국에서')) || ''; ck(name + ' 첫 화면 한국 칸에 조건', !X.koreaCd || q0.includes(X.koreaCd), q0);
     const nw = await txt('[data-nw] li'); ck(name + ' 새로 들어온 칸을 채우지 않음', nw.length <= 4 && nw.filter((t) => t.includes(X.ship)).length <= 1, nw.length + '줄');
     await p.goto(B + '/find/anywhere/'); await p.waitForFunction(() => (document.querySelector('[data-any-n]') || {}).textContent); await p.waitForTimeout(300);
-    const rc = await p.evaluate(async () => { const j = CF.unpack(await (await fetch('/find/data.json')).json()), by = {}; j.rows.filter((r) => r.date >= CF.today).forEach((r) => r.rg.forEach((g) => { if (!by[g] || r.lo < by[g].lo) by[g] = r; }));
+    const rc = await p.evaluate(async () => { const j = CF.unpack(await (await fetch('/find/data.json')).json()), by = {}; j.rows.filter((r) => r.date >= CF.today).forEach((r) => r.rg.forEach((g) => { const o = by[g]; if (!o || (r.hd || 0) < (o.hd || 0) || ((r.hd || 0) === (o.hd || 0) && r.lo < o.lo)) by[g] = r; }));
       return [...document.querySelectorAll('.rc')].map((e) => { const g = e.querySelector('.rc-t b').innerText, c = e.querySelector('.cd'); return { g, want: ((r) => r.cd || (r.tl === '세금 별도' ? r.tl : ''))(by[g] || {}), got: c && c.offsetHeight > 0 ? c.innerText : '' }; }); });
     ck(name + ' 지역 카드에 조건이 보임', rc.length > 0 && rc.every((x) => x.want === x.got), rc.filter((x) => x.want || x.got).map((x) => x.g + ' ' + x.got).join(', '));
     await find('?port=' + E(X.port)); const cards = await txt('.rw'), mine = cards.filter((t) => t.startsWith(X.ship));

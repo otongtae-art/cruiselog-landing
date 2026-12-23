@@ -10,24 +10,40 @@ export PYTHONIOENCODING=utf-8
 LIMIT_SEC="${WATCH_SECONDS:-19800}"     # 5시간 30분 뒤 끝내고 워크플로가 자기 자신을 다시 부른다
 START=$(date +%s)
 
+undo() { git reset -q; git checkout -- . ; git clean -fdq -- v data/episodes data/sailings; }
+# 만들기·올리기가 실패하면 PENDING 에 까닭을 남겨 다음 차례에 다시 한다. 세 번 이어서 실패하면 30분에 한 번만 다시 한다
+PENDING=""; FAILS=0; NEXT_TRY=0
 build_and_push() {
+  if try_build "$1"; then PENDING=""; FAILS=0; NEXT_TRY=0; return 0; fi
+  PENDING="$1"; FAILS=$((FAILS + 1))
+  if [ $FAILS -ge 3 ]; then NEXT_TRY=$(( $(date +%s) + 1800 )); else NEXT_TRY=0; fi
+  echo "::warning::'$1' 실패 ${FAILS}번째 — 다시 할 예정"; return 1
+}
+
+try_build() {
   local why="$1"
   sed -i 's/"mode": "practice"/"mode": "live"/' _build/config.json
   python _build/build.py --apply
   local rc=$?
   git checkout -- _build/config.json
-  if [ $rc -ne 0 ]; then echo "::warning::사이트 검사 실패 — 반영하지 않음"; git checkout -- . ; git clean -fdq -- v data/episodes data/sailings; return 1; fi
+  if [ $rc -ne 0 ]; then echo "::warning::사이트 검사 실패 — 반영하지 않음"; undo; return 1; fi
+  # 올리기 전 짧은 화면 시험(안 열림·넘침·잘림·겹침). 문제가 있으면 올리지 않는다 → 지금 사이트가 그대로 남는다
+  if ! python _build/screen_check.py; then
+    echo "::warning::화면 시험 실패 — 올리지 않음"; undo; return 1
+  fi
   # ':!_build/...' 는 git 이 '_' 를 짧은 매직으로 읽어 실패한다(12-15~16 새 편이 안 올라간 원인). 긴 형식으로 쓴다
   if ! git add -A -- . ':(exclude)_build/config.json'; then
-    echo "::warning::git add 실패 — 되돌림"; git checkout -- . ; git clean -fdq -- v data/episodes data/sailings; return 1
+    echo "::warning::git add 실패 — 되돌림"; undo; return 1
   fi
   if git diff --cached --quiet; then echo "[watch] 바뀐 것 없음"; return 0; fi
   git commit -q -m "정리본 자동 생성: $why [$(TZ=Asia/Seoul date +%Y-%m-%d\ %H:%M)]"
   for i in 1 2 3; do
     if git push -q; then echo "[watch] push 함: $why"; return 0; fi
-    git pull -q --rebase || { git rebase --abort; return 1; }
+    git pull -q --rebase || { git rebase --abort; break; }
+    sleep $((i * 5))
   done
-  echo "::warning::push 실패"; return 1
+  # 못 올린 커밋을 남겨 두면 다음 pull 이 계속 막힌다. 자동으로 만든 커밋이라 버리고 다음 차례에 새로 만든다
+  echo "::warning::push 실패"; git fetch -q && git reset -q --hard '@{u}'; return 1
 }
 
 git pull -q --rebase || true
@@ -51,6 +67,18 @@ while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
   # 반영 못 한 빌드 찌꺼기가 남아 있으면 pull 이 매번 막히므로 먼저 치운다
   git checkout -- . ; git clean -fdq -- v data/episodes data/sailings
   git pull -q --rebase || { echo "::warning::pull 실패"; continue; }
+  NOW=$(date +%s)
+  if [ -n "$PENDING" ]; then
+    # 지난번에 실패한 것부터 다시(밀린 자료는 아래에서 새로 받아 함께 만든다)
+    [ "$NOW" -ge "$NEXT_TRY" ] || [ "$(git rev-parse HEAD)" != "$LAST" ] || continue
+    LAST=$(git rev-parse HEAD)
+    python _build/sync_catalog.py || echo "::warning::일정 목록을 못 받음"
+    python _build/sync_fx.py || echo "::warning::환율을 못 받음(직전 값 유지)"
+    python _build/sync_episodes.py || echo "::warning::장부를 못 읽음"
+    TODAY="$(kst_day)"
+    build_and_push "$PENDING" || continue
+    BUILT_DAY="$TODAY"; LAST=$(git rev-parse HEAD)
+  fi
   if [ "$(git rev-parse HEAD)" != "$LAST" ]; then
     # 사람이 코드·정보 파일을 push 했으면 전체를 다시 만든다
     build_and_push "새 커밋 반영"; LAST=$(git rev-parse HEAD)

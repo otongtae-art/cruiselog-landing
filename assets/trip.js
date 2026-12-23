@@ -24,7 +24,7 @@
     var xs = (r.sel || []).slice().sort(function (a, b) { return a.pkg - b.pkg || (a.krw == null) - (b.krw == null) || a.krw - b.krw; });
     // '가장 싼 곳'은 세금 조건이 같은 요금끼리만: 하나라도 다르거나 자료에 없으면 붙이지 않는다. 여러 명 방 요금도 마찬가지
     var ship = xs.filter(function (x) { return !x.pkg && x.krw != null; });
-    var low = ship.length > 1 && !C.cdOf(ship[0]) && ship.every(function (x) { return C.tax(x) && C.tax(x) === C.tax(ship[0]); });
+    var low = !r.hd && ship.length > 1 && !C.cdOf(ship[0]) && ship.every(function (x) { return C.tax(x) && C.tax(x) === C.tax(ship[0]); });
     return '<ul class="tp-sel">' + xs.map(function (x, i) {
       var inc = (x.inc || []).map(function (k) { return INCN[k]; }).filter(Boolean);
       return '<li' + (low && i === 0 ? ' class="is-low"' : '') + '><span class="tp-sel-m"><b>' + esc(x.n) + '</b>' + (low && i === 0 ? '<i>가장 싼 곳</i>' : '') +
@@ -126,7 +126,7 @@
   // 비슷한 일정: 같은 지역, 앞뒤 45일, 박수 차이 3박 안. 배마다 하나
   function similar(r) {
     if (r.rx) return '';
-    var t = Date.parse(r.date), seen = {}, xs = data.rows.filter(function (x) { return x.date >= C.today && x.region === r.region && !x.rx && x.ship !== r.ship && Math.abs(Date.parse(x.date) - t) <= 45 * 864e5 && Math.abs(x.nights - r.nights) <= 3; });
+    var t = Date.parse(r.date), seen = {}, xs = data.rows.filter(function (x) { return x.date >= C.today && x.region === r.region && !x.rx && !x.hd && x.ship !== r.ship && Math.abs(Date.parse(x.date) - t) <= 45 * 864e5 && Math.abs(x.nights - r.nights) <= 3; });
     xs.sort(function (a, b) { return (b.port === r.port) - (a.port === r.port) || priceKrw(a) - priceKrw(b); });
     xs = xs.filter(function (x) { return !seen[x.ship] && (seen[x.ship] = 1); }).slice(0, 4);
     return xs.length ? rows(xs, '', 1) + '<a class="ep-btn ghost tp-all" href="/find?region=' + encodeURIComponent(r.region) + '&month=' + r.date.slice(0, 7) + '"><span class="ep-btn-t">비슷한 크루즈 찾기</span></a>' : '';
@@ -173,7 +173,7 @@
     var bk = box.querySelector('[data-tp-back]'); if (/^\/find\/?(\?|$)/.test(document.referrer.replace(location.origin, '')) && history.length > 1) bk.addEventListener('click', function (e) { e.preventDefault(); history.back(); });
   }
   function gone() {
-    var xs = data.rows.filter(function (r) { return r.date >= C.today; }).sort(function (a, b) { return a.lo - b.lo; }), seen = {};
+    var xs = data.rows.filter(function (r) { return r.date >= C.today; }).sort(function (a, b) { return (a.hd || 0) - (b.hd || 0) || a.lo - b.lo; }), seen = {};
     xs = xs.filter(function (r) { return !seen[r.ship] && (seen[r.ship] = 1); }).slice(0, 6);
     box.innerHTML = '<div class="tp-gone"><h1>판매가 끝난 일정이에요</h1><p>지금 살 수 있는 크루즈 중 가장 싼 배부터 보여 드려요.</p></div>' + rows(xs, '', 1) + '<a class="ep-btn tp-all" href="/find"><span class="ep-btn-t">크루즈 찾기</span></a>';
   }
