@@ -1237,3 +1237,22 @@ body.fd-lock { overflow: hidden; }
 .ps-gone[hidden] { display: none; }
 .fx-note { margin: 20px 0 0; font-size: 14px; opacity: .75; }
 .rs-p .cd, .sv-p .cd, .cmp .cd { display: block; color: var(--ep-mute); font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; }
+
+/* 일정을 못 불러왔을 때(첫 화면·찾기·일정·찜 공통)와 기다리는 동안의 빈 카드 */
+.tp-gone h2 { margin: 0 0 8px; font: 700 24px/32px var(--ep-font); word-break: keep-all; }
+.tp-gone .ep-btn { width: 100%; max-width: 360px; margin-top: 16px; }
+.sq-fail { max-width: 720px; margin: 16px auto 0; padding: 0 16px; border-radius: 16px; background: #fff; color: var(--ep-ink); }
+.sq-fail .tp-gone { padding: 20px 0; }
+.fd-wait .fd-bar, .fd-wait .fd-sum > :not(p) { visibility: hidden; }
+.fd-wait [data-fd-list] .rw { height: 224px; pointer-events: none; }
+.fd-wait [data-fd-list] .rw > * { visibility: hidden; }
+.fd-wait [data-fd-list] .rw-ph { visibility: visible; background: #e6ebe9; }
+.fd-wait [data-fd-list] .rw-ph > * { visibility: hidden; }
+/* 빨간 단추, 그 옆 안내, 릴스 편의 일정 칸 */
+.ep-btn.ep-red { border-color: #b93a24; background: #b93a24; color: #fff; }
+.ep-btn.ep-red:hover { border-color: #9c2f1c; background: #9c2f1c; }
+.rs-told .ep-btn { margin-top: 16px; }
+.tp-by { margin: 8px 0 0; color: var(--ep-mute); font-size: 14px; line-height: 20px; word-break: keep-all; }
+.tp-calc { margin: 0 0 12px; }
+.tp-calc[hidden] { display: none; }
+.tp-gd { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; color: var(--ep-ink); font-size: 14px; font-weight: 700; }

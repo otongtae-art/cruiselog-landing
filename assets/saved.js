@@ -51,12 +51,12 @@
       row('판매처', rs.map(function (r, i) { var n = (r.sel || []).length; return B[i] ? esc(B[i].n) + (n > 1 ? '<small>모두 ' + n + '곳에서 판매</small>' : '') : esc(r.line); })) +
       '</tbody><tfoot><tr>' + rs.map(function (r) { return '<td><a class="ep-btn" href="/find/trip?id=' + r.id + '"><span class="ep-btn-t">자세히</span></a>' + C.heart(r, 1) + '</td>'; }).join('') + '</tr></tfoot></table>';
   }
-  fetch('/find/data.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (j) {
+  C.load().then(function (j) {
     data = C.unpack(j); C.know(data.rows); data.rows.forEach(function (r) { byId[r.id] = r; });
     (mode === 'saved' ? saved : compare)();
     if (mode === 'saved') {
       document.addEventListener('keep-change', saved);
       box.addEventListener('click', function (ev) { var b = ev.target.closest('[data-drop]'); if (!b) return; var k = C.keep(); delete k[b.dataset.drop]; C.keep(k); saved(); });
     }
-  }).catch(function () { empty('일정을 불러오지 못했어요', '인터넷 연결을 보고 다시 열어 주세요.'); });
+  }).catch(function () { box.innerHTML = C.failed(); });
 })();

@@ -255,3 +255,10 @@ body.has-cmpt main { padding-bottom: 104px; }
 .cd { display: block; color: var(--s-mute, #5f6f73); font-size: 12px; font-weight: 400; line-height: 16px; white-space: nowrap; }
 .cd-note { margin: 8px 0 0; color: var(--s-mute, #5f6f73); font-size: 12px; line-height: 16px; text-align: left; }
 .rc-p small.cd { display: block; position: static; margin-top: 2px; text-align: right; }
+
+/* 한국에서 탈 때 목록 위 한 줄: 여행사 패키지로 */
+.fd-pkl { display: flex; min-height: 48px; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 12px 8px 16px; border: 1px solid var(--s-line); border-radius: 12px; background: var(--s-face); color: var(--s-ink); font-size: 14px; line-height: 20px; text-decoration: none; }
+.fd-pkl[hidden] { display: none; }
+.fd-pkl b { margin-left: auto; text-align: right; white-space: nowrap; }
+.fd-pkl small { display: block; color: var(--s-mute); font-size: 12px; font-weight: 400; line-height: 16px; }
+.fd-pk { scroll-margin-top: 140px; }

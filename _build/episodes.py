@@ -1105,6 +1105,41 @@ class Page:
         return (f'<section class="ep-sec"><details class="ep-more"><summary>숫자로 더 보기 <span>{len(items)}</span></summary>'
                 f'<ul class="ep-facts">{"".join(items)}</ul></details></section>')
 
+    def told_ships(self):
+        """이 편에 나온 배 가운데 지금 일정이 있는 배. 제목에 있으면 그 배만, 없으면 내용 전체에서 찾는다."""
+        rows = getattr(self.site, "_rows", None)
+        if rows is None:
+            rows = self.site._rows = all_sailings(self.site)
+        have = {r["ship"] for r in rows if r["date"] >= f"{self.site.today:%Y-%m-%d}"}
+        for text in (str(self.data.get("title") or ""), _json.dumps({k: v for k, v in self.data.items() if not k.startswith("_")}, ensure_ascii=False, default=str)):
+            got = sorted((n for n in have if n in text), key=text.index)
+            if got:
+                return got, rows
+        return [], rows
+
+    def told_sailings(self, limit=3):
+        """요금 이야기가 아닌 편(방 종류·배 소개·비교)의 첫 답 카드 아래: 그 편에 나온 배의 실제 일정 3개까지와 빨간 단추 하나.
+        한국에서 타는 일정이 먼저, 그다음 빨리 떠나는 순서. 배가 여럿이면 번갈아. 맞는 배가 없으면 '한국에서 타는 크루즈' 단추만."""
+        ships, rows = self.told_ships()
+        now = f"{self.site.today:%Y-%m-%d}"
+        by = [sorted((r for r in rows if r["ship"] == s and r["date"] >= now), key=lambda r: (not r["korea"], r["date"], low_amt(r))) for s in ships]
+        picks = [xs[i] for i in range(limit) for xs in by if i < len(xs)][:limit]
+        if not picks:
+            n = sum(r["korea"] and r["date"] >= now for r in rows)
+            return (f'<nav class="ep-sec ep-find"><a class="ep-btn ep-red" href="/find?korea=1"><span class="ep-btn-t">한국에서 타는 크루즈</span><small>{n:,}개</small></a></nav>' if n else "")
+        items = []
+        for r in sorted(picks, key=lambda r: r["date"]):
+            day = d(r["date"])
+            name = f'{r["ship"]} · ' if len(ships) > 1 else ""
+            items.append(f'<li data-day="{r["date"]}"><a href="/find/trip?id={r["id"]}"><span class="rs-d"><b>{day.month}.{day.day}</b><small>{day.year}</small></span>'
+                         f'<span class="rs-m"><b>{e(name)}{r["nights"]}박</b><small>{e(way_word(r))}</small></span>'
+                         f'<span class="rs-p"><b>{krw_from(r)}</b><small>1인</small>{cond_small(r)}</span>{CHEVRON}</a></li>')
+        days = sorted(x for x in (str(r.get("checked") or "")[:10] for r in picks) if x)
+        note = f'<p class="rs-note">요금 {kspan(days[0], days[-1])} 확인</p>' if days else ""
+        n = sum(len(xs) for xs in by)
+        return (f'<section class="ep-sec rs rs-told"><h2>{e(" · ".join(ships[:2]))} 타는 날</h2><ol class="rs-list" data-day-box>{"".join(items)}</ol>{note}'
+                f'<a class="ep-btn ep-red" href="/find?{"&amp;".join("ship=" + quote(s) for s in ships)}&amp;sort=date"><span class="ep-btn-t">날짜와 요금 모두 보기</span><small>{n:,}개</small></a></section>')
+
     def find_similar(self):
         """맨 아래 단추: 이 편의 배·지역·달로 조건을 채운 찾기 결과. 결과가 있는 조건만 쓴다(0개로 가지 않게)."""
         rows = getattr(self.site, "_rows", None)
@@ -1162,9 +1197,10 @@ class Page:
 
     def html(self):
         sails = self.sails
-        parts = []
+        parts, told = [], ""
         if self.template == "tips" or (self.template == "compare" and not sails):
-            parts.append(self.tips_cards())
+            told = self.told_sailings()
+            parts += [told, self.tips_cards()]
             parts.append(self.facts())
         elif len(sails) > 1:
             if self.gone:
@@ -1193,10 +1229,12 @@ class Page:
             if len([f for f in self.data.get("facts") or [] if f.get("text") and plain(f.get("label", "")) != "출발"]) > 5:
                 parts.append(self.facts())
         else:
+            told = self.told_sailings()
+            parts.append(told)
             parts.append(self.facts(open_=bool((self.data.get("table") or {}).get("rows"))))
             parts.append(self.record_link())
         parts += self.related()
-        parts.append(self.find_similar())
+        parts.append("" if told else self.find_similar())      # 빨간 단추는 한 쪽에 하나만
         parts.append(f'<p class="ep-checked">{kdate(self.data["checked_at"])} 확인한 내용이에요</p>')
         return self.wrap_up(parts)
 
@@ -1600,6 +1638,22 @@ def _track(url):
 DEAD_LINKS = check_links.dead()
 
 
+SOLD_OUT = re.compile(r"(판매|예약|모집)\s*마감|매진|품절")      # '마감임박'은 아직 파는 중이라 걸리지 않는다
+
+
+def has_flight(x):
+    """포함 글이 있으면 그 글에 항공이 정말 적혀 있는지로 정한다('왕복 선박요금'을 항공으로 읽지 않게)."""
+    text = x["includes"].get("included_text") if isinstance(x.get("includes"), dict) else ""
+    return not text or bool(re.search(r"항공|비행기|air", str(text), re.I))
+
+
+def room_of(x):
+    """패키지 요금이 몇 명이 한 방을 쓸 때인지(3명 이상일 때만). 포함 글의 '4인 1실'에서 읽는다."""
+    text = x["includes"].get("included_text") if isinstance(x.get("includes"), dict) else ""
+    m = re.search(r"([3-9])\s*인\s*1\s*실", f'{x.get("product_name") or ""} {text or ""}')
+    return int(m.group(1)) if m else None
+
+
 def _seller(x, fx, fallback_url=""):
     """판매처 한 줄. 원화 가격은 원 그대로, 달러는 환율로 원화 약값(환율 기준일은 data.fx)."""
     try:
@@ -1607,6 +1661,8 @@ def _seller(x, fx, fallback_url=""):
     except (TypeError, ValueError):
         return None
     cur = (x.get("currency") or "USD").upper()
+    if SOLD_OUT.search(f'{x.get("product_name") or x.get("product") or x.get("title") or ""} {x.get("status") or ""}'):
+        return None      # 판매가 끝난 상품은 판매처로 세지 않는다
     ka = x.get("krw_approx")
     krw = x.get("krw") or (ka.get("amount") if isinstance(ka, dict) else ka if isinstance(ka, (int, float)) else None)
     if cur == "KRW":
@@ -1614,6 +1670,8 @@ def _seller(x, fx, fallback_url=""):
     if not krw:
         krw = amt if cur == "KRW" else (amt * fx if cur == "USD" and fx else None)
     inc = _inc(x.get("includes") or x.get("included") or x.get("inclusions"))
+    if "flight" in inc and not has_flight(x):
+        inc.remove("flight")
     if x.get("tax_included") and "tax" not in inc:
         inc.append("tax")
     if x.get("tip_included") and "tip" not in inc:
@@ -1877,6 +1935,26 @@ def _pkg_name(s):
     return ""
 
 
+def pkg_dest(s, route, port):
+    """패키지가 가는 곳 (항구들, 나라들). 목록에 적힌 dest_ports·dest_countries 가 먼저, 없으면 항로, 그것도 없으면 상품 이름에서 아는 항구를 찾는다."""
+    geo, end = ports_geo(), s.get("disembark_port") or ""
+    abroad = lambda p: p and p != port and not is_korea(p)
+    ports = [p for p in s.get("dest_ports") or [] if abroad(p)] or [p for p in dict.fromkeys([*route, end]) if abroad(p) and p != "바다 위"]
+    if not ports:
+        text = " ".join(str(v.get("product_name") or "") for v in s.get("sellers") or [] if isinstance(v, dict)).replace("상해", "상하이")      # 고정 허용: 같은 도시의 두 표기
+        found = {}
+        for p in geo:
+            for word in re.split(r"[()]", p):
+                if len(word.strip()) > 1 and abroad(p) and word.strip() in text and geo[p].get("country") in PKG_LANDS:
+                    found.setdefault(text.index(word.strip()), p)
+        ports = [found[i] for i in sorted(found)]
+    lands = s.get("dest_countries") or [(geo.get(p) or {}).get("country") for p in ports]
+    return list(dict.fromkeys(ports)), sorted({c for c in lands if c})
+
+
+PKG_LANDS = ("일본", "중국", "대만", "홍콩", "러시아", "베트남", "필리핀", "싱가포르")      # 고정 허용: 한국에서 배로 가는 나라. 상품 이름의 다른 낱말을 먼 나라 항구로 읽지 않게
+
+
 def package_rows(site):
     """한국 출발 패키지(원화). 여행사 단독 일정과 선사 일정에 붙은 여행사 줄 모두. 같은 배·같은 날은 한 줄,
     그 안에서 원화 최저 여행사를 맨 앞에. 달러 선사 요금과는 섞지 않는다."""
@@ -1897,12 +1975,18 @@ def package_rows(site):
         name = s.get("ship") or _pkg_name(s)
         if not name:
             continue
+        for v in s.get("sellers") or []:
+            for x in sel:
+                if isinstance(v, dict) and x["n"] == (v.get("name") or v.get("seller")) and x["prod"] == (v.get("product_name") or ""):
+                    x["rn"] = room_of(v)
+        to, cty = pkg_dest(s, route, port)
         key = (name, f"{day:%Y-%m-%d}")
         row = out.setdefault(key, {"ship": name, "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""),
                                    "date": key[1], "nights": int(s.get("nights") or 0), "port": port,
-                                   "region": _region(s, route, port, s.get("disembark_port") or (route[-1] if route else "")),
-                                   "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "sel": []})
+                                   "region": _region(s, route if len(route) > 1 else [port, *to], port, s.get("disembark_port") or (route[-1] if route else "")),
+                                   "to": to, "cty": cty, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "sel": []})
         have = {(x["n"], x["u"]) for x in row["sel"]}
+        row["to"], row["cty"] = row["to"] or to, row["cty"] or cty
         row["sel"] += [x for x in sel if (x["n"], x["u"]) not in have]
     rows = list(out.values())
     for r in rows:
@@ -1980,6 +2064,9 @@ def _low(rows, pred=lambda r: True):
     return min(xs) if xs else None
 
 
+# 조건이 걸린 주소로 들어오면 전체 목록이 먼저 보이지 않게, 일정을 받을 때까지 '찾고 있어요'와 빈 카드를 보인다(find.js 가 다 그리면 지운다)
+WAIT_JS = ("<script>if(/[?&](?!sort=|utm_|fbclid=|igsh=)[a-z]+=./.test(location.search)){document.documentElement.classList.add('fd-wait');"
+           "document.querySelector('[data-fd-count]').textContent='찾고 있어요'}</script>")
 SQ_FIELDS = (("to", "어디로 가요", "어디든"), ("from", "어디서 타요", "어디서든"), ("when", "언제, 며칠", "언제든"), ("pax", "몇 명", "2명"))
 
 
@@ -2104,7 +2191,7 @@ def render_find(site):
                                               "fx": {"usd": site.fx[0], "date": site.fx[1]},
                                               "sellerLinks": site.config.get("seller_links", True) is not False,
                                               "pk": package_rows(site),
-                                              "near": near_ports(rows), "pp": place_photos(),
+                                              "gd": next((f'/v/{x["slug"]}' for x in site.episodes if x.get("slug") == "whats-included"), ""), "near": near_ports(rows), "pp": place_photos(),
                                               "places": {p: [x for x in (g.get("state"), g.get("country")) if x]
                                                          for p, g in ports_geo().items() if p in {q for r in rows for q in r["route"]}},
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},
@@ -2118,7 +2205,7 @@ def render_find(site):
         '    </div></section>\n'
         '    <section class="fd-body"><div class="container">\n'
         '      <div class="fd-layout"><aside class="fd-filter" id="fd-filter" aria-label="거르기"></aside><div class="fd-res">\n'
-        f'        <div class="fd-sum"><p aria-live="polite"><b data-fd-count>크루즈 {len(rows):,}개</b> <span data-fd-min></span></p></div>\n'
+        f'        <div class="fd-sum"><p aria-live="polite"><b data-fd-count>크루즈 {len(rows):,}개</b> <span data-fd-min></span></p></div>{WAIT_JS}\n'
         '        <div class="fd-bar"><label class="fd-ss"><span class="sr">정렬</span><select data-fd-sortsel></select></label><div class="fd-sort" role="tablist" aria-label="정렬"></div>'
         '<button type="button" class="fd-open" data-fd-open aria-controls="fd-filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
         '<path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>거르기<em data-fd-n></em></button></div>\n'
