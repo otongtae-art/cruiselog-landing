@@ -1265,7 +1265,7 @@ class Site:
         }, ensure_ascii=False, indent=2)
         hero = blocks.pop(0) if self.episodes else ""
         if self.episodes:   # 첫 화면 다음 블록도 <main> 바로 아래 섹션으로, 머리줄과 같은 가장자리(.container)에 맞춘다
-            main = hero + "\n" + "\n".join(x.replace('<section class="hub-block">', '<section class="hub-block container">', 1) for x in blocks)
+            main = hero + "\n" + "\n".join(x.replace(' class="hub-block">', ' class="hub-block container">', 1) for x in blocks)
             main += '\n    <script src="/assets/find.js" defer></script>'
         else:
             main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
@@ -1653,13 +1653,17 @@ class Site:
                         f'<a href="{e(ph.get("page", ""))}" rel="noopener" target="_blank">{e(ph.get("title") or "원본")}</a></li>')
                 subs.append(f'<h3>{e(ship)}</h3><ul>' + "".join(rows) + "</ul>")
             blocks.append('<section class="cr-group"><h2>사진</h2>' + "".join(subs) + "</section>")
-        if catalog:         # 크루즈 찾기 카드의 배 사진: 카드에는 글자를 얹지 않고 여기에 모두 적는다
-            rows = "".join(
+        def shots(items):
+            return "".join(
                 f'<li><a class="cr-title" href="{e(p["page"])}" rel="noopener" target="_blank">{e(p["ship"])}</a>'
                 f'<span>사진 {e(p["author"])} · '
                 + (f'<a href="{e(p["lic_url"])}" rel="license noopener" target="_blank">{e(p["lic"])}</a>' if p["lic_url"] else e(p["lic"]))
-                + ' · 크기를 줄이고 잘라서 보여 줌</span></li>' for p in catalog)
-            blocks.append(f'<section class="cr-group" id="ships"><h2>크루즈 찾기의 배 사진</h2><ul>{rows}</ul></section>')
+                + ' · 크기를 줄이고 잘라서 보여 줌' + (' · 줄인 사본도 같은 조건' if p["own"] and "-SA" in p["lic"] else "") + '</span></li>' for p in items)
+        places = EP.place_credits()
+        if places:
+            blocks.append(f'<section class="cr-group" id="places"><h2>여행지 사진</h2><ul>{shots(places)}</ul></section>')
+        if catalog:         # 크루즈 찾기 카드의 배 사진: 카드에는 글자를 얹지 않고 여기에 모두 적는다
+            blocks.append(f'<section class="cr-group" id="ships"><h2>크루즈 찾기의 배 사진</h2><ul>{shots(catalog)}</ul></section>')
         kinds = "사진과 영상" if (self.photos or catalog) and self.clips else ("영상" if self.clips else "사진")
         main = (
             '    <section class="page-hero"><div class="container">'

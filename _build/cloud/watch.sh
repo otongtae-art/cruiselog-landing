@@ -37,6 +37,10 @@ timeout 300 python _build/sync_ports.py || echo "::warning::새 항구 위치를
 timeout 300 python _build/check_links.py || echo "::warning::판매 주소를 확인하지 못함(다음 차례에 다시)"
 python _build/sync_fx.py --force || echo "::warning::환율을 못 받음(직전 값 유지)"
 python _build/sync_credits.py || echo "::warning::사진·영상 정보 목록을 못 받음(받아 둔 목록 유지)"
+# 새 배·여행지 사진의 작은 사본(assets/photos). 못 만들면 위키미디어의 작은 주소를 그대로 쓴다(화면은 안 깨진다)
+copies() { timeout 600 python _build/photo_copies.py || echo "::warning::사진 사본을 못 만듦(다음 차례에 다시)"; }
+python -m pip install -q Pillow || true
+copies
 kst_day() { TZ=Asia/Seoul date +%Y-%m-%d; }
 BUILT_DAY=""; TODAY="$(kst_day)"
 build_and_push "전체 다시 만들기" && BUILT_DAY="$TODAY"
@@ -63,6 +67,7 @@ while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
   python _build/sync_fx.py || echo "::warning::환율을 못 받음(직전 값 유지)"
   if [ -n "$(git status --porcelain -- data/sailings data/fx.json)" ]; then
     timeout 300 python _build/sync_ports.py || echo "::warning::새 항구 위치를 못 찾음"
+    copies
     build_and_push "일정 목록 갱신"; LAST=$(git rev-parse HEAD)
   fi
   # 사진·영상 저작자 표시 목록(제작 저장소)이 바뀌었으면 /credits 를 다시 만든다

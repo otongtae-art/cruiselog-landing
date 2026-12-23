@@ -6,7 +6,7 @@ async (page) => {
   const ok = (n, c, x) => out.push((c ? 'PASS ' : 'FAIL ') + n + (x === undefined ? '' : ' | ' + x));
   const E = encodeURIComponent, wait = (ms) => page.waitForTimeout(ms);
   const text = (s) => page.locator(s).first().innerText().catch(() => '');
-  const open = async (u) => { await page.goto(BASE + u); await page.waitForFunction(() => { const c = document.querySelector('[data-fd-count],.qk a'); return c && document.querySelector('.qk a, .rw .hrt, .fd-none h2'); }); await wait(700); };
+  const open = async (u) => { await page.goto(BASE + u); await page.waitForFunction(() => { const c = document.querySelector('[data-fd-count],.qp-a'); return c && document.querySelector('.qp-a, .rw .hrt, .fd-none h2'); }); await wait(700); };
   const go = async () => { await page.click('.sq-p .sq-go'); await wait(900); };
   const pick = async (name) => { await page.locator('.sq-p [data-o]').filter({ has: page.locator('b', { hasText: new RegExp('^' + name + '$') }) }).first().click(); await wait(250); };
   const month = async (m) => { await page.click('.sq-p [data-m="' + m + '"]'); await wait(150); };
@@ -88,13 +88,13 @@ async (page) => {
     // 어디든지 카드 = 누른 결과 = 바로 찾아보기 = 창의 같은 이름(이름이 같으면 개수·최저 요금도 같다)
     await open('/'); const nums = (s) => { const m = s.replace(/약 /g, '').match(/([\d,]+)개/), p = s.match(/([\d,.]+만원)/); return m[1].replace(/,/g, '') + '|' + p[1]; };
     const rcs = await page.locator('.rc a').evaluateAll((a) => a.map((x) => ({ h: x.getAttribute('href'), n: x.querySelector('.rc-t b').textContent, s: x.querySelector('.rc-t span').textContent + ' ' + x.querySelector('.rc-p').textContent })));
-    const qks = await page.locator('[data-qk] a').evaluateAll((a) => a.map((x) => ({ n: x.querySelector('b').textContent, s: x.querySelector('small').textContent }))), diff = [];
+    const qks = await page.locator('[data-qk] li:not(.qp-all) .qp-a').evaluateAll((a) => a.map((x) => ({ n: x.querySelector('b').textContent, s: x.querySelector('small').textContent + ' ' + x.querySelector('.qp-t > span').textContent }))), diff = [];
     await page.locator('[data-sq="to"]').first().click(); await wait(300); const sq = await page.locator('.sq-p [data-o]').evaluateAll((a) => a.map((x) => ({ n: x.querySelector('b').textContent, s: x.innerText }))); await page.keyboard.press('Escape'); await wait(300);
     for (const c of rcs) {
       for (const o of qks.concat(sq).filter((o) => o.n === c.n)) if (nums(o.s) !== nums(c.s)) diff.push(c.n + ' ' + nums(c.s) + ' ≠ ' + nums(o.s));
       await open(c.h.replace('/find?', '/find/?')); const r = (await count()) + '|' + ((await text('.rw')).match(/([\d,.]+만원)\s*부터/) || [])[1]; if (r !== nums(c.s)) diff.push(c.n + ' ' + nums(c.s) + ' ≠ 결과 ' + r);
     }
-    ok(name + ' 같은 이름은 같은 개수·요금', rcs.length > 5 && !diff.length, rcs.length + '곳 ' + diff.join(' ; '));
+    ok(name + ' 같은 이름은 같은 개수·요금', rcs.length > 5 && !diff.length && !rcs.some((c) => qks.some((o) => o.n === c.n)), rcs.length + '곳 ' + diff.join(' ; '));
     ok(name + ' 맨 아래 메뉴 낱말 안 끊김', await page.locator('.footer-minimal nav a').evaluateAll((a) => a.every((x) => { const r = document.createRange(); r.selectNodeContents(x); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size === 1; })));
     // 넘침·작은 단추
     for (const u of ['/', '/find/?cty=' + E('일본'), '/find/?q=zzz', '/find/anywhere/', '/v/busan-msc-bellissima-2027-01-26/', '/v/pick-diamond-princess-japan-9n/', '/v/1/', '/credits/']) {
@@ -107,14 +107,14 @@ async (page) => {
   for (const T of ['', '2027-05-01', '2027-08-01', '2027-10-15']) {
     const p = await page.context().newPage(); await p.route('**/*', (r) => r.continue());
     if (T) await p.addInitScript((t) => { const R = Date, b = R.parse(t + 'T09:00:00'); window.Date = class extends R { constructor(...a) { if (a.length) super(...a); else super(b); } static now() { return b; } }; }, T);
-    await p.goto(BASE + '/'); await p.waitForSelector('.qk a'); await p.waitForTimeout(300);
-    const chips = await p.locator('[data-qk] a').evaluateAll((x) => x.map((a) => ({ h: a.getAttribute('href'), n: a.querySelector('b').textContent, s: a.querySelector('small').textContent }))), bad = [];
+    await p.goto(BASE + '/'); await p.waitForSelector('.qp-a'); await p.waitForTimeout(300);
+    const chips = await p.locator('[data-qk] li:not(.qp-all) .qp-a').evaluateAll((x) => x.map((a) => ({ h: a.getAttribute('href'), n: a.querySelector('b').textContent, s: a.querySelector('small').textContent.match(/[\d,]+개/)[0] + ' · ' + a.querySelector('.qp-t > span').textContent }))), bad = [];
     for (const c of chips) {
-      await p.goto(BASE + c.h.replace('/find?', '/find/?')); await p.waitForSelector('.rw'); await p.waitForTimeout(300);
+      await p.goto(BASE + c.h.replace('/find?', '/find/?')); await p.waitForFunction(() => /만원\s*부터/.test((document.querySelector('.rw') || {}).innerText || '')); await p.waitForTimeout(300);
       const n = (await p.locator('[data-fd-count]').first().innerText()).replace(/\D/g, ''), pr = ((await p.locator('.rw').first().innerText()).match(/([\d.,]+만원)\s*부터/) || [])[1], m = c.s.match(/([\d,]+)개 · (?:약 )?([\d.,]+만원)/);
       if (!m || m[1].replace(/,/g, '') !== n || m[2] !== pr) bad.push(c.n + ' ' + c.s + ' ≠ ' + n + '개 ' + pr);
     }
-    seen[T || '오늘'] = chips.slice(1).map((c) => c.n).join(', ');
+    seen[T || '오늘'] = chips.map((c) => c.n).join(', ');
     ok('바로 찾아보기 ' + (T || '오늘') + ' 개수·요금 같음', chips.length === 6 && new Set(chips.map((c) => c.n)).size === 6 && !bad.length, seen[T || '오늘'] + (bad.length ? ' / ' + bad.join(' ; ') : '')); await p.close();
   }
   ok('바로 찾아보기 날짜 따라 바뀜', new Set(Object.values(seen)).size > 1, new Set(Object.values(seen)).size + '가지'); await page.bringToFront(); await page.unroute('**/*');

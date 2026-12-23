@@ -825,6 +825,10 @@ class Page:
             pin_n = min(same) if same else None
         is_pin = lambda r: r["date"] == pin and r["nights"] == pin_n
         mine.sort(key=lambda r: (not is_pin(r), r["date"], r["nights"], r["fares"][0]["amt"]))
+        # 일정 목록에 들르는 곳이 아직 없으면(타는 곳뿐) 정보 파일에 적힌 같은 배·날짜·박수의 들르는 곳을 쓴다
+        told = {(str(s.get("depart_date"))[:10], s.get("nights")): [str(x) for x in s.get("route") or [] if x]
+                for s in self.data.get("sailings") or [] if isinstance(s, dict) and str(s.get("ship") or "").strip().lower() in names}
+        way_of = lambda r: told.get((r["date"], r["nights"])) or r.get("route") or [] if len(set(r.get("route") or [])) < 2 else r["route"]
         ship = mine[0]["ship"]
         shown_port = mine[0]["port"] if port else ""
         items, checked = [], set()
@@ -844,7 +848,7 @@ class Page:
                 + (' target="_blank" rel="noopener noreferrer"' if ext else "") + ">"
                 f'<span class="rs-d"><b>{day.month}.{day.day}</b><small>{WEEK[day.weekday()]}</small></span>'
                 f'<span class="rs-m"><b>{e(r["port"])} 출발 · {r["nights"]}박</b>'
-                f'<small>{e(" · ".join(dict.fromkeys(r.get("route") or []))[:60])}</small></span>{price}{CHEVRON}</a></li>')
+                f'<small>{e(" · ".join(dict.fromkeys(way_of(r)))[:60])}</small></span>{price}{CHEVRON}</a></li>')
         more = (f'<a class="ep-btn ghost" href="/find?ship={quote(ship)}' + (f'&port={quote(port)}' if port else "")
                 + f'&sort=date">{len(mine)}개 일정 모두 보기</a>' if len(mine) > limit else "")
         head = f'{e(shown_port) + " 출발 " if shown_port else ""}{e(ship)} 일정'
@@ -1097,7 +1101,12 @@ class Page:
         ref = self.data.get("sail_ref") or {}
         ships = {s.get("ship") for s in self.sails if s.get("ship")} | ({ref["ship"]} if ref.get("ship") else set())
         mine = [r for r in rows if r["ship"] in ships]
-        region = self.data["_region"] or (mine[0]["region"] if mine else "")
+        region = self.data["_region"]
+        if not region and mine:
+            # 영상이 말한 그 일정의 지역 가운데 가장 좁은 곳(요코하마 출발이면 '동남아·아시아'보다 '일본')
+            say = [r for r in mine if r["date"] == str(ref.get("date"))[:10] and r["nights"] == ref.get("nights")] or mine
+            kinds = {r["region"] for r in rows}
+            region = min(regs(say[0], kinds), key=lambda g: sum(g in regs(r, kinds) for r in rows))
         months = [m for m in self.data["_months"] if any(r["date"][:7] == m for r in rows)]
         names = {r["region"] for r in rows}
         # 한국 항구만 도는 편은 '한국 지역'이 아니라 한국에서 타는 배 전체로(그 지역에는 1박짜리 한 배만 있을 수 있다)
@@ -1168,7 +1177,8 @@ class Page:
         elif self.data.get("sail_ref"):
             # 이야기 편: 위 카드에 이야기의 핵심 사실, 바로 아래 출발 알림(이야기의 배와 다를 수 있어 따로 이름을 단다)
             parts.append(self.ref_sailings(story=True) or self.own_sailing())
-            if len([f for f in self.data.get("facts") or [] if f.get("text")]) > 5:
+            # 위 카드가 사실을 다섯 개까지 보여 준다. '출발' 줄은 바로 위 일정 칸이 대신하므로 세지 않는다
+            if len([f for f in self.data.get("facts") or [] if f.get("text") and plain(f.get("label", "")) != "출발"]) > 5:
                 parts.append(self.facts())
         else:
             parts.append(self.facts(open_=bool((self.data.get("table") or {}).get("rows"))))
@@ -1325,11 +1335,14 @@ def home_blocks(site, hub_block):
     rows = all_sailings(site) if site.episodes else []
     if not rows:
         return []
-    out = [hub_block("바로 찾아보기", '<nav class="qk" data-qk aria-label="바로 찾아보기"></nav>'),
+    # 바로 찾아보기: 큰 칸 하나(오늘의 추천)와 작은 칸들. 고르는 일은 find.js quick 이 여는 날 기준으로 하고, 그 전에는 같은 크기의 빈 칸이 자리를 지킨다
+    wait = '<li class="qp-big qp-wait"></li>' + '<li class="qp-wait"></li>' * 6
+    out = [hub_block("바로 찾아보기", f'<ul class="qp" data-qk aria-label="바로 찾아보기">{wait}</ul>'),
            hub_block("최근 찾은 것", '<nav class="qk" data-rc-home aria-label="최근 찾은 것"></nav>').replace("<section ", "<section hidden ", 1)]
     # 새로 들어온 크루즈: 정보수집이 is_new 로 적은 일정만(줄의 nw = 처음 본 날). 고르는 일은 find.js newCards 가 여는 날 기준으로 한다
     out.append(hub_block("새로 들어온 크루즈", '<ul class="rs-list nw-list" data-nw></ul>', "/find?sort=date", "모든 일정 보기").replace("<section ", "<section hidden ", 1))
-    out.append(hub_block("어디든지", f'<ul class="rc-grid" data-live-rc>{region_cards(rows)}</ul>{PHOTO_LINE}', "/find/anywhere", "예산으로 고르기"))
+    # 위 칸에 나온 여행지는 여기서 뺀다(find.js regionCards 의 data-rest): 두 칸이 같은 곳을 되풀이하지 않게
+    out.append(hub_block("다른 여행지", f'<ul class="rc-grid" data-live-rc data-rest>{region_cards(rows)}</ul>{PHOTO_LINE.replace("#ships", "").replace("배 사진", "사진")}', "/find/anywhere", "예산으로 고르기"))
     return out
 
 
@@ -1385,7 +1398,7 @@ def cat_photo(s, small=True):
         lic = str(ph.get("license") or "").strip()
         credit = "사진: " + " · ".join(x for x in (who, lic) if x) if (who or lic) else ""
         subj = str(ph.get("subject") or "") if ph.get("kind") == "port" else ""
-        return ph["url"], credit, subj
+        return photo_copies.pick(ph), credit, subj
     return "", "", ""
 
 
@@ -1394,11 +1407,21 @@ def catalog_photos(site):
     out = {}
     for s in getattr(site, "extra_sailings", []):
         ph = s.get("photo")
-        if isinstance(ph, dict) and ph.get("url") and cat_photo(s)[0] == ph["url"]:
+        if isinstance(ph, dict) and ph.get("url") and cat_photo(s)[0] == photo_copies.pick(ph):
             out.setdefault(ph["url"], {"ship": ph.get("subject") if ph.get("kind") == "port" else s.get("ship") or ph.get("subject") or "배",
                                        "author": " ".join(str(ph.get("author") or "작가 이름 없음").split()), "lic": ph.get("license") or "",
-                                       "lic_url": ph.get("license_url") or "", "page": ph.get("page_url") or ph.get("original_url") or ph["url"]})
+                                       "lic_url": ph.get("license_url") or "", "own": photo_copies.pick(ph).startswith("/"), "page": ph.get("page_url") or ph.get("original_url") or ph["url"]})
     return sorted(out.values(), key=lambda p: p["ship"])
+
+
+def place_photos():
+    """여행지 사진(data/place_photos.json): {여행지: [작은 사진 주소, …]}. 쓸 수 있는 라이선스만."""
+    return {k: [photo_copies.pick(p) for p in v if photo_copies.allowed(p)] for k, v in photo_copies.places().items()}
+
+
+def place_credits():
+    return [{"ship": p.get("subject") or k, "author": p.get("author") or "작가 이름 없음", "lic": p.get("license") or "", "lic_url": p.get("license_url") or "",
+             "own": photo_copies.pick(p).startswith("/"), "page": p.get("page_url") or p["url"]} for k, v in photo_copies.places().items() for p in v if photo_copies.allowed(p)]
 
 
 PHOTO_LINE = '<p class="ph-line"><a href="/credits#ships">배 사진 작가와 이용 조건</a></p>'
@@ -1420,6 +1443,7 @@ def ship_img(name, small=False, cls="", lazy=True):
 import json as _json
 import check_links
 import price_log
+import photo_copies
 
 # 고정 허용 시작: 항구가 어느 나라 묶음인지(변하지 않는 사실). 일정이 없는 묶음은 화면에 안 나온다
 KOREA = ("부산", "인천", "제주", "속초", "포항", "여수", "서귀포")
@@ -1952,6 +1976,11 @@ def regs(r, names):
     return [r["region"]] + [c for c in r["cty"] if c != r["region"] and c in names]
 
 
+def big_photo(src):
+    """작은 사진 주소 → 큰 사진 주소(find.js 의 $big 과 같다)."""
+    return src.replace("-s.webp", ".webp").replace("/500px-", "/960px-")
+
+
 def region_cards(rows, fx=None):
     """어디든지 크루즈: 가는 지역마다 사진 + 최저가 + 일정 수. 사진은 그 지역 최저가 일정의 배 사진(배 이름을 같이 적는다)."""
     out, used = [], set()
@@ -1965,7 +1994,7 @@ def region_cards(rows, fx=None):
         shot = next((x for x in rs if x["photo"] and x["photo"] not in used), None) or next((x for x in rs if x["photo"]), None)
         if shot:
             used.add(shot["photo"])
-        img = (f'<img src="{shot["photo"].replace("-s.webp", ".webp")}" alt="" width="1200" height="800" loading="eager" decoding="async">'
+        img = (f'<img src="{big_photo(shot["photo"])}" alt="" width="1200" height="800" loading="eager" decoding="async">'
                if shot else f'<span class="rc-none" aria-hidden="true">{SHIP_ICON}</span>')
         out.append(
             f'<li class="rc"><a href="/find?region={e(reg)}">'
@@ -2037,7 +2066,7 @@ def render_find(site):
                                               "fx": {"usd": site.fx[0], "date": site.fx[1]},
                                               "sellerLinks": site.config.get("seller_links", True) is not False,
                                               "pk": package_rows(site),
-                                              "near": near_ports(rows),
+                                              "near": near_ports(rows), "pp": place_photos(),
                                               "places": {p: [x for x in (g.get("state"), g.get("country")) if x]
                                                          for p, g in ports_geo().items() if p in {q for r in rows for q in r["route"]}},
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},

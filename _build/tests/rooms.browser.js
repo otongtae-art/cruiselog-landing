@@ -8,7 +8,7 @@ async (page) => {
   const txt = (s) => p.evaluate((s) => [...document.querySelectorAll(s)].map((e) => e.innerText.replace(/\s+/g, ' ')), s);
   const find = async (q) => { await p.goto(B + '/find/' + q); await p.waitForSelector('.rw .hrt, .fd-none h2'); await p.waitForTimeout(400); };
   for (const [name, width, height] of [['휴대폰', 390, 844], ['컴퓨터', 1440, 900]]) {
-    await p.setViewportSize({ width, height }); await p.goto(B + '/'); await p.waitForSelector('.qk a');
+    await p.setViewportSize({ width, height }); await p.goto(B + '/'); await p.waitForSelector('.qp-a');
     const X = await p.evaluate(async () => {
       const j = CF.unpack(await (await fetch('/find/data.json')).json()), rs = j.rows.filter((r) => r.date >= CF.today), c = rs.filter((r) => r.cd), k = rs.filter((r) => r.korea);
       if (!c.length) return null; const lo = k.slice().sort((a, b) => a.lo - b.lo)[0];
@@ -16,7 +16,7 @@ async (page) => {
         ids: c.filter((r, i) => c.findIndex((x) => x.pn === r.pn) === i).map((r) => r.id), two: c.filter((r) => CF.roomFor(r, 2)).map((r) => r.id)[0], tax: (c.find((r) => r.sel.length > 1 && r.sel.some((x) => x.tx)) || {}).id };
     });
     if (!X) { ck(name + ' 여러 명 방 요금 일정 없음(건너뜀)', true); continue; }
-    const q0 = (await txt('[data-qk] a'))[0]; ck(name + ' 첫 화면 한국 칸에 조건', !X.koreaCd || q0.includes(X.koreaCd), q0);
+    const q0 = (await txt('[data-qk] li:not(.qp-all) .qp-a')).find((x) => x.includes('한국에서')) || ''; ck(name + ' 첫 화면 한국 칸에 조건', !X.koreaCd || q0.includes(X.koreaCd), q0);
     const nw = await txt('[data-nw] li'); ck(name + ' 새로 들어온 칸을 채우지 않음', nw.length <= 4 && nw.filter((t) => t.includes(X.ship)).length <= 1, nw.length + '줄');
     await p.goto(B + '/find/anywhere/'); await p.waitForFunction(() => (document.querySelector('[data-any-n]') || {}).textContent); await p.waitForTimeout(300);
     const rc = await p.evaluate(async () => { const j = CF.unpack(await (await fetch('/find/data.json')).json()), by = {}; j.rows.filter((r) => r.date >= CF.today).forEach((r) => r.rg.forEach((g) => { if (!by[g] || r.lo < by[g].lo) by[g] = r; }));

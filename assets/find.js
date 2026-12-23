@@ -22,6 +22,7 @@
   function cdOf(x) { return x && x.on > 2 ? x.on + '인실' + (x.nt ? '·세금 별도' : '') : ''; }
   function roomFor(r, n) { var b = null; (r.fares || []).forEach(function (f) { if (f.won && f.on === n && (!b || f.won < b.won)) b = f; }); return b; }
   function cdMin(rs) { var m = minRow(rs); return m && m.cd || ''; }
+  function $big(u) { return String(u || '').replace('-s.webp', '.webp').replace('/500px-', '/960px-'); }   // 작은 사진 주소 → 큰 사진 주소
   function cdTag(c) { return c ? '<small class="cd">' + $esc(c) + '</small>' : ''; }
   var STAR = '<p class="cd-note">* 여러 명이 한 방을 채울 때의 1인 요금, 세금 별도</p>';
   function starred(h) { return h.indexOf('*</') > -1 ? h + STAR : h; }
@@ -474,7 +475,10 @@
     draw();
   }
   function regionCards(rs, box) {
+    var top = 'rest' in box.dataset ? topPlaces(rs).map(function (c) { return c.v; }) : [];   // 첫 화면: 바로 찾아보기에 나온 곳은 뺀다
     var by = {}; rs.forEach(function (r) { r.rg.forEach(function (g) { (by[g] = by[g] || []).push(r); }); });
+    if (top.length) delete by['그 밖의 지역'];      // 여행지 이름이 아니라서 첫 화면에는 두지 않는다
+    if (Object.keys(by).length > top.length) top.forEach(function (v) { delete by[v]; });
     var used = {}, regs = Object.keys(by).sort(function (a, b) { return (a === '그 밖의 지역') - (b === '그 밖의 지역') || minAmt(by[a]) - minAmt(by[b]); });
     box.innerHTML = regs.map(function (reg) {
       var xs = by[reg].slice().sort(function (a, b) { return a.lo - b.lo; });
@@ -482,8 +486,8 @@
       if (shot) used[shot.photo] = 1;
       var ports = uniq(xs, function (x) { return x.port; }).sort().slice(0, 3).map($esc).join(', ');
       return '<li class="rc"><a href="/find?region=' + encodeURIComponent(reg) + ANYQ + '"><span class="rc-ph">' +
-        (shot ? '<img src="' + shot.photo.replace('-s.webp', '.webp') + '" alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ps || shot.ship) + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
-        '</span><span class="rc-t"><b>' + $esc(reg) + '</b><span>일정 ' + xs.length + '개 · ' + ports + ' 출발</span></span><span class="rc-p"><small>최저</small><b>' + $krw(xs[0].lo) + '부터</b>' + cdTag(xs[0].cd) + '</span></a></li>';
+        (shot ? '<img src="' + $big(shot.photo) + '" alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ps || shot.ship) + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
+        '</span><span class="rc-t"><b>' + $esc(reg) + '</b><span>일정 ' + xs.length + '개' + (top.length ? '' : ' · ' + ports + ' 출발') + '</span></span><span class="rc-p"><small>최저</small><b>' + $krw(xs[0].lo) + '부터</b>' + cdTag(xs[0].cd) + '</span></a></li>';
     }).join('');
   }
   var IC = {
@@ -552,9 +556,9 @@
   // 기준: 오늘부터 120일 안에 떠나는 일정이 많은 지역부터. 다섯 칸이 안 차면 180일, 365일로 넓힌다.
   // 10개가 안 되는 곳은 빼고, 이미 고른 곳과 3분의 2 넘게 겹치면 같은 곳으로 보고 뺀다(예: 멕시코 일정은 대부분 카리브 일정).
   var QK_N = 5, QK_MIN = 10, QK_SAME = 2 / 3, QK_DAYS = [120, 180, 365], QK_NOT = /^(한국 출발|기타|그 밖의 지역)$/;
-  function topPlaces(rs, max) {
+  function topPlaces(rs, max, day) {
     max = max || QK_N;
-    var ctys = {}, out = [], t0 = dayNo(TODAY); rs.forEach(function (r) { (r.cty || []).forEach(function (c) { ctys[c] = 1; }); });
+    var ctys = {}, out = [], t0 = day || dayNo(TODAY); rs.forEach(function (r) { (r.cty || []).forEach(function (c) { ctys[c] = 1; }); });
     // 지역 이름이 나라 이름이면(일본) 검색창과 똑같이 그 나라에 들르는 일정을 모두 센다
     var cand = uniq(rs, function (r) { return r.region; }).filter(function (v) { return v && !QK_NOT.test(v); }).map(function (v) { return { k: ctys[v] ? 'cty' : 'region', v: v }; });
     QK_DAYS.forEach(function (days) {
@@ -569,11 +573,62 @@
     });
     return out;
   }
+  // 오늘의 추천: 여행지마다 '소식'을 자료로 세고 요금 내림 → 새로 들어옴 → 곧 출발 순서로 고른다. 소식이 없으면 가장 많이 떠나는 달.
+  // 여행지를 세 조로 나눠 날마다 한 조에서만 고른다: 같은 곳이 이틀 이어지지 않고, 저장하는 것도 없다. 여행지 목록이 바뀌는 날을 위해 어제 고른 곳도 한 번 더 뺀다.
+  var PAST = [], PP = {}, NEWS = 7, SOON = 14, SPAN = ['', '하루', '이틀', '사흘', '나흘', '닷새', '엿새', '이레'], TAG = { drop: '요금 내림', fresh: '새로 들어옴', soon: '곧 출발' };
+  function news(xs, t0) {
+    var o = {}, dr = xs.filter(function (r) {
+      var x = r.sel && r.sel[0]; if (!r.dr || !x || !x.krw || cdOf(x) || dayNo(r.date) < t0 + NEWS) return false;
+      var a = dayNo(r.dr[0]), z = dayNo(x.at || r.checked), cut = 1 - x.krw / r.dr[1];
+      return z > a && z <= t0 && t0 - a <= NEWS && cut <= .3;      // 3분의 1 가까이 뛰면 방 종류가 바뀐 것일 수 있어 큰 글씨로 말하지 않는다
+    }).sort(function (a, b) { return a.sel[0].krw / a.dr[1] - b.sel[0].krw / b.dr[1]; });
+    if (dr.length) o.drop = { w: 1 - dr[0].sel[0].krw / dr[0].dr[1], r: dr[0] };
+    var nw = xs.filter(function (r) { if (!r.nw) return false; var n = dayNo(r.nw); return n <= t0 && t0 - n <= NEWS && dayNo(r.date) >= n + SOON; });
+    if (nw.length > 2) o.fresh = { w: nw.length, d: nw.map(function (r) { return r.nw; }).sort() };
+    var go = xs.filter(function (r) { var n = dayNo(r.date) - t0; return n >= 0 && n <= SOON; }).length;
+    if (go > 2) o.soon = { w: go };
+    return o;
+  }
+  function dayPick(ps, t, not) {
+    var n = Math.min(3, ps.length), one = null; ps = ps.slice().sort(function (a, b) { return a.v < b.v ? -1 : 1; });
+    ps.forEach(function (p) { p.nx = news(p.xs, t); });
+    var c = ps.filter(function (p, i) { return i % n === t % n && p.v !== not; }); if (!c.length) c = ps.filter(function (p) { return p.v !== not; }); if (!c.length) c = ps;
+    ['drop', 'fresh'].forEach(function (k) { var x = !one && c.filter(function (p) { return p.nx[k]; }).sort(function (a, b) { return b.nx[k].w - a.nx[k].w; })[0]; if (x) one = { p: x, k: k }; });
+    if (one) return one;
+    var x = c[Math.floor(t / n) % c.length]; return { p: x, k: x.nx.soon ? 'soon' : '' };      // 큰 소식이 없는 날은 조 안에서 번갈아
+  }
+  function placesOn(rs, t) {
+    if (t !== dayNo(TODAY)) rs = PAST.filter(function (r) { return dayNo(r.date) >= t; });      // 지난날은 그날 보이던 목록으로 센다
+    var ko = { v: '한국 출발', t: '한국에서 타요', q: 'korea=1', xs: rs.filter(function (r) { return r.korea; }) };
+    return topPlaces(rs, 0, t).map(function (c) { return { v: c.v, t: c.v, q: c.k + '=' + encodeURIComponent(c.v), xs: rs.filter(function (r) { return toHit(r, c.k, c.v); }) }; }).concat(ko.xs.length ? [ko] : []);
+  }
+  function whyOf(h) {
+    var n = h.p.nx[h.k], q = h.p.q, r;
+    if (h.k === 'drop') {
+      r = n.r; var x = r.sel[0], days = dayNo(x.at || r.checked) - dayNo(r.dr[0]);
+      return ['/find/trip?id=' + r.id, r.ship + ' ' + kday(r.date) + ' 출발, ' + (SPAN[days] || days + '일') + ' 사이 1인 ' + (x.cur === 'KRW' ? '' : '약 ') + $man(r.dr[1] - x.krw) + '원 내렸어요'];
+    }
+    if (h.k === 'fresh') return ['/find?' + q, (n.d[0] === n.d[n.d.length - 1] ? kday(n.d[0]) : kday(n.d[0]) + '부터 ' + kday(n.d[n.d.length - 1]) + '까지') + ' 새 일정 ' + num(n.w) + '개가 들어왔어요'];
+    if (h.k === 'soon') return ['/find?' + q + '&sort=date', '앞으로 2주 안에 ' + num(n.w) + '개가 떠나요'];
+    var by = {}; h.p.xs.forEach(function (o) { var m = o.date.slice(0, 7); by[m] = (by[m] || 0) + 1; });
+    var m = Object.keys(by).sort(function (a, b) { return by[b] - by[a] || (a < b ? -1 : 1); })[0];
+    return ['/find?' + q + '&month=' + m, mName(m) + '에 가장 많이 떠나요, ' + num(by[m]) + '개'];
+  }
+  function pickOn(rs, t, back) { return dayPick(placesOn(rs, t), t, back ? pickOn(rs, t - 1, back - 1).p.v : ''); }
   function quick(rs, box) {
-    var out = [], put = function (q, t, f) { var xs = rs.filter(f); if (xs.length) out.push('<a href="/find?' + q + '"><b>' + $esc(t) + '</b><small>' + num(xs.length) + '개 · ' + $krw(minAmt(xs)) + '부터</small>' + cdTag(cdMin(xs)) + '</a>'); };
-    put('korea=1', '한국에서 타요', function (r) { return r.korea; });
-    topPlaces(rs).forEach(function (c) { put(c.k + '=' + encodeURIComponent(c.v), c.v, function (r) { return toHit(r, c.k, c.v); }); });
-    box.innerHTML = out.join(''); box.closest('section').hidden = !out.length;
+    var t = dayNo(TODAY), ps = placesOn(rs, t);
+    box.closest('section').hidden = !ps.length; if (!ps.length) return;
+    var h = dayPick(ps, t, pickOn(rs, t - 1, 3).p.v), left = ps.filter(function (p) { return p !== h.p; }).sort(function (a, b) { return b.xs.length - a.xs.length; });
+    // 딱지: 종류마다 가장 두드러진 한 곳에만, 칸마다 하나. 큰 칸의 이유와 같은 종류는 다시 붙이지 않는다
+    Object.keys(TAG).forEach(function (k) { if (k === h.k) return; var c = left.filter(function (p) { return p.nx[k] && !p.tag; }).sort(function (a, b) { return b.nx[k].w - a.nx[k].w; })[0]; if (c) c.tag = k; });
+    var pic = function (p, big) { var a = PP[p.v] || [], u = a.length ? a[dayNo(TODAY) % a.length] : ''; return '<span class="qp-ph">' + (u ? '<img src="' + (big ? $big(u) : u) + '" alt="" width="' + (big ? 960 : 480) + '" height="' + (big ? 640 : 320) + '" decoding="async">' : SHIP()) + '</span>'; };
+    var tag = function (k) { return k ? '<em class="qp-tag t-' + k + '">' + TAG[k] + '</em>' : ''; };
+    var txt = function (p) { return '<b>' + $esc(p.t) + '</b><span>' + $krw(minAmt(p.xs)) + '부터</span><small>일정 ' + num(p.xs.length) + '개' + (cdMin(p.xs) ? ' · ' + cdMin(p.xs) : '') + '</small>'; };
+    var why = whyOf(h), all = uniq(rs, function (r) { return r.region; }).length;
+    box.innerHTML = '<li class="qp-big"><a class="qp-a" href="/find?' + h.p.q + '">' + pic(h.p, 1) + '<span class="qp-t"><i>오늘의 추천' + tag(h.k) + '</i>' + txt(h.p) + '</span></a>' +
+      '<a class="qp-why" href="' + $esc(why[0]) + '"><span>' + $esc(why[1]) + '</span>' + ic('go', 18) + '</a></li>' +
+      left.map(function (p) { return '<li><a class="qp-a" href="/find?' + p.q + '">' + pic(p) + '<span class="qp-t">' + txt(p) + tag(p.tag) + '</span></a></li>'; }).join('') +
+      '<li class="qp-all"><a class="qp-a" href="/find/anywhere"><b>예산으로 고르기</b><small>여행지 ' + num(all) + '곳</small>' + ic('go', 20) + '</a></li>';
   }
   // 새로 들어온 크루즈: nw(처음 본 날)가 오늘부터 7일 안. 들어온 지 2주 안에 떠나는 막판 재고는 뺀다. 출발 항구마다 한 줄, 최근에 들어온 것부터 4줄
   function newCards(rs, box) {
@@ -596,7 +651,7 @@
     box.innerHTML = a.map(function (x) { return '<a href="/find?' + $esc(x.q) + '"><b>' + $esc(x.t) + '</b></a>'; }).join('');
   }
   function hydrate(j, rs) {
-    FX = (j.fx && j.fx.usd) || 0; ALL = rs; NEARM = j.near || {}; buildIndex(rs, j.places);
+    FX = (j.fx && j.fx.usd) || 0; ALL = rs; PP = j.pp || {}; NEARM = j.near || {}; buildIndex(rs, j.places);
     document.querySelectorAll('[data-live-months]').forEach(function (b) { monthCards(rs, b, false); });
     if (document.querySelector('[data-any]')) anywhere(rs); else document.querySelectorAll('[data-live-rc]').forEach(function (b) { regionCards(rs, b); });
     document.querySelectorAll('[data-pk]').forEach(function (b) { pkCards(j.pk, b); });
@@ -632,7 +687,8 @@
   }
   function live(j) {
     unpack(j); dress(j);
-    return (j.rows || []).filter(function (r) { return r.date >= TODAY && r.fares && r.fares.length; });
+    if (!PAST.length) PAST = (j.rows || []).filter(function (r) { return r.fares && r.fares.length; });
+    return (j.rows || []).filter(function (r) { return r.fares && r.fares.length; }).filter(function (r) { return r.date >= TODAY; });
   }
 
   // ── 찜(5-2): 이 기기에만 저장. 저장할 때의 요금을 같이 적어 두고, 다시 왔을 때 견준다 ──
@@ -644,7 +700,7 @@
     var on = !!lsGet(KKEY, {})[r.id];
     return '<button type="button" class="hrt' + (big ? ' hrt-b' : '') + '" data-heart="' + r.id + '" aria-pressed="' + on + '" aria-label="' + $esc(r.ship) + ' ' + kday(r.date) + ' 찜"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg>' + (big ? '<span>' + (on ? '찜함' : '찜') + '</span>' : '') + '</button>';
   }
-  var KROWS = {};
+  var KROWS = {}, PHN = 0;
   function keepCount() { var n = Object.keys(lsGet(KKEY, {})).length; document.querySelectorAll('[data-keep-n]').forEach(function (e) { e.textContent = n; e.closest('a').hidden = !n; }); }
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-heart]'); if (!b) return;
@@ -655,6 +711,7 @@
     document.querySelectorAll('[data-heart="' + id + '"]').forEach(function (e) { e.setAttribute('aria-pressed', !!k[id]); var s = e.querySelector('span'); if (s) s.textContent = k[id] ? '찜함' : '찜'; });
     keepCount(); document.dispatchEvent(new CustomEvent('keep-change'));
   });
+  document.addEventListener('error', function (ev) { var i = ev.target; if (i && i.tagName === 'IMG' && i.closest('.rw-ph, .rc-ph, .qp-ph')) { var s = document.createElement('span'); s.className = 'rw-no'; s.innerHTML = SHIP(); i.replaceWith(s); } }, true);
   keepCount();
   // ── 나란히 비교(2-7): 2~3개를 담아 /find/compare?ids=… 로. 주소로 공유된다 ──
   var CKEY = 'cruise-cmp';
@@ -678,7 +735,7 @@
   });
   tray();
   // 일정 상세(trip.js)가 같이 쓰는 도구
-  window.CF = { roomFor: roomFor, cdOf: cdOf, unpack: function (j) { unpack(j); dress(j); FX = (j.fx && j.fx.usd) || 0; return j; }, ic: ic, won: $won, krw: $krw, man: $man, esc: $esc, kday: kday, cond: cond, today: TODAY, scenic: SCENIC, best: bestOf, heart: heart, cmp: cmpBtn, know: function (rs) { rs.forEach(function (r) { KROWS[r.id] = r; }); }, keep: function (v) { return v ? (lsSet(KKEY, v), keepCount()) : lsGet(KKEY, {}); } };
+  window.CF = { roomFor: roomFor, cdOf: cdOf, unpack: function (j) { unpack(j); dress(j); FX = (j.fx && j.fx.usd) || 0; return j; }, ic: ic, won: $won, krw: $krw, man: $man, esc: $esc, kday: kday, cond: cond, big: $big, today: TODAY, scenic: SCENIC, best: bestOf, heart: heart, cmp: cmpBtn, know: function (rs) { rs.forEach(function (r) { KROWS[r.id] = r; }); }, keep: function (v) { return v ? (lsSet(KKEY, v), keepCount()) : lsGet(KKEY, {}); } };
   document.querySelectorAll('[data-rc-home]').forEach(recentHome);
   var list = document.querySelector('[data-fd-list]');
   if (!list) {
@@ -1000,7 +1057,7 @@
     var li = el('li', 'rw'), p = priceOf(r), mid = goPorts(r).filter(function (x) { return x !== r.end || r.end === r.port; }), nsel = r.sel ? r.sel.length : 0;
     var fell = r.dr && p.b && !st.inc.length && !st.kind.length && !st.cabin.length ? '<span class="rw-dr">지난 최저보다 ' + $man(r.dr[1] - p.b.krw) + '원 내림</span>' : '';
     li.innerHTML = '<a class="rw-a" href="' + tripUrl(r) + '">' +
-      '<span class="rw-ph">' + (r.photo ? '<img src="' + r.photo + '" alt="" width="480" height="320" loading="lazy" decoding="async">' : '<span class="rw-no">' + SHIP() + '</span>') + '</span>' +
+      '<span class="rw-ph">' + (r.photo ? '<img src="' + r.photo + '" alt="" width="480" height="320"' + (PHN++ < 3 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' : '<span class="rw-no">' + SHIP() + '</span>') + '</span>' +
       '<span class="rw-m"><b class="rw-ship">' + esc(r.ship) + '</b><span class="rw-when">' + dayName(r) + ' · ' + r.nights + '박</span>' +
       '<span class="rw-way">' + esc(ends(r)) + '</span>' + (mid.length ? '<span class="rw-via">' + esc(mid.slice(0, 4).map(short).join(' · ')) + (mid.length > 4 ? ' 외 ' + (mid.length - 4) + '곳' : '') + '</span>' : r.pn ? '<span class="rw-via">' + esc(r.pn) + '</span>' : '') + fell + (st.sort === 'best' ? why(r) : '') + '</span>' +
       '<span class="rw-p"><b>' + p.big + (p.from ? '<i>부터</i>' : '') + '</b><small' + (p.rm ? ' class="rw-c"' : '') + '>' + ['1인', p.own, p.rm ? esc(p.rm.trim()) : '', p.tax].filter(Boolean).join(' · ') + '</small><small>' + (p.rm ? roomTxt(r, st.pax) || '1박 ' + p.night : '1박 ' + p.night) + (st.pax > 1 && FX && !p.rm ? ' · ' + st.pax + '명 ' + $man(p.v * st.pax) + '원' : '') + '</small><small class="rw-n">' + (nsel > 1 ? '판매처 ' + nsel + '곳' : p.b ? esc(p.b.n) : esc(r.line)) + '</small></span></a>' +
