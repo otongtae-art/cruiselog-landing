@@ -30,7 +30,7 @@
       return '<li' + (low && i === 0 ? ' class="is-low"' : '') + '><span class="tp-sel-m"><b>' + esc(x.n) + '</b>' + (low && i === 0 ? '<i>가장 싼 곳</i>' : '') +
         '<small>' + [x.pkg ? '패키지' : '배 요금', x.on ? (x.rm + ' ' + x.on + '인실').trim() : '', C.tax(x) === '세금 별도' ? '세금 별도' : '', inc.length ? inc.join('·') + ' 포함' : '', x.at ? C.kday(x.at) + ' 확인' : ''].filter(Boolean).map(esc).join(' · ') + '</small></span>' +
         '<span class="tp-sel-p"><b>' + big(x.amt, x.cur, x.krw) + (x.from ? '<i>~</i>' : '') + '</b><small>' + small(x.amt, x.cur, x.krw) + '</small></span>' +
-        (x.u && data.sellerLinks !== false ? '<a class="tp-go" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(x.n) + ' 예약 화면으로">선택' + C.ic('go', 14) + '</a>' : '') + '</li>';
+        (x.u && data.sellerLinks !== false ? '<a class="tp-go" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer"' + C.sold(x.n) + ' aria-label="' + esc(x.n) + ' 예약 화면으로">선택' + C.ic('go', 14) + '</a>' : '') + '</li>';
     }).join('') + '</ul>';
   }
   // ── 방별 요금: 방 이름이 적힌 요금이 있을 때만 ──
@@ -158,7 +158,7 @@
     if (hasRoom && paxs.length && paxs.indexOf(pax) < 0) pax = paxs[0];
     var b = best(r), a = day(r.date), z = day(r.date, r.nights), one = b ? b.amt : r.fares[0].amt, cur = b ? b.cur : 'USD';
     document.title = r.ship + ' ' + r.port + ' 출발 ' + r.nights + '박, ' + md(a) + ' — 크루즈알리미';
-    var go = b && b.u && data.sellerLinks !== false ? '<a class="ep-btn tp-cta" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer"><span class="ep-btn-t">' + esc(b.n) + '에서 보기</span></a><p class="tp-by">예약과 결제는 ' + esc(b.n) + '에서 해요</p>' : '';
+    var go = b && b.u && data.sellerLinks !== false ? '<a class="ep-btn tp-cta" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer"' + C.sold(b.n) + '><span class="ep-btn-t">' + esc(b.n) + '에서 보기</span></a><p class="tp-by">예약과 결제는 ' + esc(b.n) + '에서 해요</p>' : '';
     var m = map(r, geo, land), rt = route(r);
     box.innerHTML = '<nav class="tp-nav"><a href="/find" data-tp-back>' + '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>크루즈 찾기</a><span class="tp-acts">' + C.cmp(r) + C.heart(r, 1) + '<button type="button" data-tp-share><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4 M8 7.5 12 3.5l4 4 M5 12v8h14v-8"/></svg><span aria-live="polite">공유</span></button></span></nav>' +
       '<div class="tp-top"><div class="tp-info"><h1>' + esc(r.ship) + '</h1><p class="tp-line1">' + esc(C.way(r)) + ' · ' + r.nights + '박 · ' + esc(r.line) + '</p>' + (r.pn ? '<p class="tp-line1">' + esc(r.pn) + (r.tm && r.tm[0] && r.tm[1] ? ' · ' + esc(r.tm[0]) + ' 출발, ' + esc(r.tm[1]) + ' 도착' : '') + '</p>' : '') + '<p class="tp-dates"><b>' + ymd(a) + '</b><i aria-hidden="true"></i><b>' + (a.getUTCFullYear() === z.getUTCFullYear() ? md(z) : ymd(z)) + '</b></p>' + (r.sd ? '<p class="tp-line1">항구에 서지 않고 바다에서 보내는 날 ' + r.sd + '일</p>' : '') +

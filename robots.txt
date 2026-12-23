@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cruiselog-landing.vercel.app/sitemap.xml
+Sitemap: https://cruise-allimi.vercel.app/sitemap.xml

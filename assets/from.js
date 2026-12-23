@@ -10,7 +10,7 @@
       if (k !== 'src' && k !== 'campaign') { if (kv) keep.push(kv); return; }      // 나머지 조건은 글자 하나 바꾸지 않고 그대로 둔다
       try { v = decodeURIComponent(v); } catch (e) { v = ''; }
       if (k === 'src' && !tagged) { tagged = true; src = KNOWN.indexOf(v) > -1 ? v : 'unknown'; by = 'label'; }
-      if (k === 'campaign' && !campaign && /^[a-z0-9][a-z0-9-]{0,79}$/.test(v)) campaign = v;
+      if (k === 'campaign' && !campaign && /^[a-z0-9][a-z0-9-]{0,119}$/.test(v)) campaign = v;
       cut = true;
     });
     if (cut) history.replaceState(history.state, '', location.pathname + (keep.length ? '?' + keep.join('&') : '') + location.hash);

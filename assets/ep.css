@@ -1258,3 +1258,5 @@ body.fd-lock { overflow: hidden; }
 .tp-calc { margin: 0 0 12px; }
 .tp-calc[hidden] { display: none; }
 .tp-gd { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; color: var(--ep-ink); font-size: 14px; font-weight: 700; }
+/* 떠난 편: 안내 바로 아래 빨간 단추 */
+.ep-top .ep-find { margin-top: 14px; }

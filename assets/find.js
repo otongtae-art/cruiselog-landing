@@ -16,6 +16,7 @@
   function $krw(a) { return FX ? $man(a * FX) + '원' : $usd(a); }
   function $won(v) { return '₩' + (Math.round(v / 100) * 100).toLocaleString('ko-KR'); }
   function $esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sold(n) { return ' data-track="seller" data-seller="' + $esc(n) + '"'; }      // 판매처로 나가는 단추에 판매처 이름을 붙인다(live.js 가 읽는다)
   function kday(s) { if (!s) return ''; var p = s.slice(0, 10).split('-'); return (+p[1]) + '월 ' + (+p[2]) + '일'; }
   // 여러 명이 한 방을 채울 때의 요금이면 그 조건(r.cd: '8인실·세금 별도'). 요금을 적는 곳마다 함께 적는다. 좁은 칸은 별표와 아래 설명
   // r.hd = 요금이 어제보다 갑자기 절반 아래나 두 배 위로 뛴 일정(catalog_guard.py). 목록에는 그대로 두고 최저가·추천 자리에서만 하루 뺀다
@@ -538,16 +539,16 @@
         var dq = new Date(q.date + 'T00:00:00'), x = q.sel[0];
         return '<li' + (q === p ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + (dq.getMonth() + 1) + '.' + dq.getDate() + ' ' + PKW[(dq.getDay() + 6) % 7] + '</b><span>' + $esc(x.n) + '</span></span>' +
           '<span class="fd-opt-p"><b>' + $man(x.krw) + '원' + (x.from ? '~' : '') + '</b></span>' +
-          (x.u ? '<a class="fd-opt-b" href="' + $esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택</a>' : '') + '</li>';
+          (x.u ? '<a class="fd-opt-b" href="' + $esc(x.u) + '" target="_blank" rel="noopener noreferrer"' + sold(x.n) + '>선택</a>' : '') + '</li>';
       }).join('') + '</ul></details>' : '';
       var others = p.sel.length > 1 ? '<details class="fd-opt"><summary>여행사 ' + p.sel.length + '곳</summary><ul>' + p.sel.map(function (x, i) {
         return '<li' + (i === 0 ? ' class="is-low"' : '') + '><span class="fd-opt-s"><b>' + $esc(x.n) + '</b>' +
           (x.st && x.st !== '예약가능' ? '<em class="fd-opt-st">' + $esc(x.st) + '</em>' : '') +
           '<span class="fd-opt-i">' + x.inc.map(function (k) { return '<i title="' + (PKINC[k] || k) + '">' + ic(k, 14) + '<span>' + (PKINC[k] || k) + '</span></i>'; }).join('') + '</span></span>' +
           '<span class="fd-opt-p"><b>' + Math.round(x.krw).toLocaleString('ko-KR') + '원' + (x.from ? '~' : '') + '</b></span>' +
-          (x.u ? '<a class="fd-opt-b" href="' + $esc(x.u) + '" target="_blank" rel="noopener noreferrer">선택</a>' : '') + '</li>';
+          (x.u ? '<a class="fd-opt-b" href="' + $esc(x.u) + '" target="_blank" rel="noopener noreferrer"' + sold(x.n) + '>선택</a>' : '') + '</li>';
       }).join('') + '</ul></details>' : '';
-      return '<li class="fd-row pk-row' + (src ? '' : ' no-ph') + '"><a class="fd-card" href="' + $esc(b.u) + '" target="_blank" rel="noopener noreferrer">' +
+      return '<li class="fd-row pk-row' + (src ? '' : ' no-ph') + '"><a class="fd-card" href="' + $esc(b.u) + '" target="_blank" rel="noopener noreferrer"' + sold(b.n) + '>' +
         '<span class="fd-ph">' + photo + '<span class="fd-tag"><b>' + $man(b.krw) + '</b><small>원' + (b.from ? '~' : '') + '</small><span>1인 · 패키지</span></span>' +
         (p.sel.length > 1 ? '<span class="fd-cnt">' + p.sel.length + '곳 비교</span>' : '') + '</span>' +
                 '<span class="fd-m"><b class="fd-ship">' + $esc(p.ship) + '</b>' +
@@ -755,7 +756,7 @@
   });
   tray();
   // 일정 상세(trip.js)가 같이 쓰는 도구
-  window.CF = { load: load, failed: failed, tax: taxOf, shift: shift, way: way, roomFor: roomFor, cdOf: cdOf, unpack: function (j) { unpack(j); dress(j); FX = (j.fx && j.fx.usd) || 0; return j; }, ic: ic, won: $won, krw: $krw, man: $man, esc: $esc, kday: kday, cond: cond, big: $big, today: TODAY, scenic: SCENIC, best: bestOf, heart: heart, cmp: cmpBtn, know: function (rs) { rs.forEach(function (r) { KROWS[r.id] = r; }); }, keep: function (v) { return v ? (lsSet(KKEY, v), keepCount()) : lsGet(KKEY, {}); } };
+  window.CF = { load: load, sold: sold, failed: failed, tax: taxOf, shift: shift, way: way, roomFor: roomFor, cdOf: cdOf, unpack: function (j) { unpack(j); dress(j); FX = (j.fx && j.fx.usd) || 0; return j; }, ic: ic, won: $won, krw: $krw, man: $man, esc: $esc, kday: kday, cond: cond, big: $big, today: TODAY, scenic: SCENIC, best: bestOf, heart: heart, cmp: cmpBtn, know: function (rs) { rs.forEach(function (r) { KROWS[r.id] = r; }); }, keep: function (v) { return v ? (lsSet(KKEY, v), keepCount()) : lsGet(KKEY, {}); } };
   document.querySelectorAll('[data-rc-home]').forEach(recentHome);
   var list = document.querySelector('[data-fd-list]');
   if (!list) {

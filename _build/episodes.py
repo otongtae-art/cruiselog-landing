@@ -640,6 +640,11 @@ LINE_HOME = {"팬스타": "https://www.panstarcruise.com/"}
 # 고정 허용 끝
 
 
+def sold(name):
+    """판매처·선사로 나가는 단추에 붙이는 이름(live.js 가 읽는다. 지금은 아무 데도 보내지 않는다)."""
+    return f' data-track="seller" data-seller="{e(name or "")}"'
+
+
 def home_of(line, url):
     """크루즈 회사 공식 첫 화면: 정해 둔 회사는 그 주소, 아니면 출처 주소의 첫 화면. 웹 주소가 아니면 빈 값."""
     for name, home in LINE_HOME.items():
@@ -703,7 +708,7 @@ class Page:
         if not url:
             return ""
         return (f'<a class="ep-btn{" ghost" if ghost else ""}" href="{e(url)}" target="_blank" rel="noopener noreferrer" '
-                f'data-hide-when-ended data-track="ep_book_click"><span class="ep-btn-t">예약 문의하기{ARROW_OUT}</span><small>크루즈 회사 예약 페이지로 이동해요</small></a>')
+                f'data-hide-when-ended{sold(s.get("line") or s.get("ship"))}><span class="ep-btn-t">예약 문의하기{ARROW_OUT}</span><small>크루즈 회사 예약 페이지로 이동해요</small></a>')
 
     # ── 맨 위: 알림 카드 + 탑승권 ──
     def notice(self):
@@ -785,6 +790,12 @@ class Page:
         return (f'<p class="ps-gone" data-show-when-ended{"" if self.gone else " hidden"}>{kdate(days[-1].isoformat())}에 떠난 배예요. '
                 f'{"아래에서 " + e(self.sails[0].get("ship", "")) + "의 다음 일정을 보세요" if self.gone and self.next_block() else "비슷한 크루즈를 찾아보세요"}</p>')
 
+    def gone_find(self):
+        """떠난 편의 빨간 단추: 맨 위 안내 바로 아래. 빌드 뒤 자정이 지나 떠난 날이 되면 live.js 가 이것을 보이고 아래 것을 숨긴다."""
+        if not self.sails:
+            return ""
+        return self.find_similar(red=True, attr=' data-show-when-ended' + ("" if self.gone else " hidden"))
+
     def next_block(self):
         """떠난 편에 붙이는 같은 배의 앞으로 일정(없으면 빈 글)."""
         if self.data.get("sail_ref"):
@@ -857,7 +868,7 @@ class Page:
             pin_cls = (' class="is-pin"' if is_pin(r) else "") + f' data-day="{r["date"]}"'
             items.append(
                 f'<li{pin_cls}><a href="{e(href)}"'
-                + (' target="_blank" rel="noopener noreferrer"' if ext else "") + ">"
+                + (f' target="_blank" rel="noopener noreferrer"{sold((best or {}).get("n") or r.get("line") or ship)}' if ext else "") + ">"
                 f'<span class="rs-d"><b>{day.month}.{day.day}</b><small>{WEEK[day.weekday()]}</small></span>'
                 f'<span class="rs-m"><b>{e(name(r["port"]))} 출발 · {r["nights"]}박</b>'
                 f'<small>{e(via(r))}</small></span>{price}{CHEVRON}</a></li>')
@@ -884,9 +895,9 @@ class Page:
         way = " · ".join(dict.fromkeys(str(x) for x in s.get("route") or [] if x))
         row = (f'<span class="rs-d"><b>{day.month}.{day.day}</b><small>{WEEK[day.weekday()]}</small></span>'
                f'<span class="rs-m"><b>{e(what)}</b><small>{e(way)}</small></span><span class="rs-p"></span>')
-        out = f' href="{e(home)}" target="_blank" rel="noopener noreferrer"'
+        out = f' href="{e(home)}" target="_blank" rel="noopener noreferrer"{sold(line or s["ship"])}'
         row = f"<a{out}>{row}{CHEVRON}</a>" if home else f"<a>{row}</a>"
-        btn = (f'<a class="ep-btn"{out} data-track="ep_book_click"><span class="ep-btn-t">{e(line or s["ship"])} 공식 홈페이지{ARROW_OUT}</span>'
+        btn = (f'<a class="ep-btn"{out}><span class="ep-btn-t">{e(line or s["ship"])} 공식 홈페이지{ARROW_OUT}</span>'
                "<small>크루즈 회사 첫 화면으로 이동해요</small></a>") if home else ""
         head = f'출발 알림: {port + " 출발 " if port else ""}{s["ship"]} 일정'
         return (f'<section class="ep-sec rs"><h2>{e(head)}</h2><ol class="rs-list" data-day-box>'
@@ -1032,7 +1043,7 @@ class Page:
         if shots:
             photo = (f'<div class="ep-photo{" ep-photo-2" if len(shots) == 2 else ""}">'
                      + "".join(f'<figure>{ship_img(n, lazy=False)}<figcaption>{e(n)}</figcaption></figure>' for n in shots) + "</div>")
-        return f'<section class="ep-top"><div class="ep-wrap">{crumb}{self.notice()}{self.gone_line()}{photo}{card}</div></section>'
+        return f'<section class="ep-top"><div class="ep-wrap">{crumb}{self.notice()}{self.gone_line()}{self.gone_find()}{photo}{card}</div></section>'
 
     # ── 아래 ──
     def days(self):
@@ -1140,7 +1151,7 @@ class Page:
         return (f'<section class="ep-sec rs rs-told"><h2>{e(" · ".join(ships[:2]))} 타는 날</h2><ol class="rs-list" data-day-box>{"".join(items)}</ol>{note}'
                 f'<a class="ep-btn ep-red" href="/find?{"&amp;".join("ship=" + quote(s) for s in ships)}&amp;sort=date"><span class="ep-btn-t">날짜와 요금 모두 보기</span><small>{n:,}개</small></a></section>')
 
-    def find_similar(self):
+    def find_similar(self, red=False, attr=""):
         """맨 아래 단추: 이 편의 배·지역·달로 조건을 채운 찾기 결과. 결과가 있는 조건만 쓴다(0개로 가지 않게)."""
         rows = getattr(self.site, "_rows", None)
         if rows is None:
@@ -1163,9 +1174,9 @@ class Page:
             n = sum(all(v in regs(r, names) if k == "region" else r["korea"] if k == "korea" else (r["date"][:7] if k == "month" else r[k]) == v for k, v in q) for r in rows) if q else 0
             if n:
                 what = " ".join(f"{int(v[5:])}월" if k == "month" else "한국 출발" if k == "korea" else v for k, v in reversed(q))
-                return (f'<nav class="ep-sec ep-find"><a class="ep-btn" href="/find?{"&amp;".join(f"{k}={quote(v)}" for k, v in q)}">'
+                return (f'<nav class="ep-sec ep-find"{attr}><a class="ep-btn{" ep-red" if red else ""}" href="/find?{"&amp;".join(f"{k}={quote(v)}" for k, v in q)}">'
                         f'<span class="ep-btn-t">비슷한 크루즈 찾기</span><small>{e(what)} · {n:,}개</small></a></nav>')
-        return ('<nav class="ep-sec ep-find"><a class="ep-btn" href="/find"><span class="ep-btn-t">비슷한 크루즈 찾기</span></a></nav>' if rows else "")
+        return (f'<nav class="ep-sec ep-find"{attr}><a class="ep-btn{" ep-red" if red else ""}" href="/find"><span class="ep-btn-t">비슷한 크루즈 찾기</span></a></nav>' if rows else "")
 
     def record_link(self):
         slug = self.data.get("slug")
@@ -1207,6 +1218,8 @@ class Page:
                 parts.append(self.next_block())
             parts.append('<section class="ep-sec"><h2>일정 하나씩 보기</h2>'
                          + "".join(self.sailing_card(i + 1, s, len(sails)) for i, s in enumerate(sails)) + "</section>")
+            if not self.gone:
+                parts.append(self.find_similar(red=True, attr=" data-hide-when-ended"))
             parts.append(self.facts())
         elif sails:
             # 2026-12-18 릴스 기획안 v2: DM 뒤 짧은 시간에 결정하도록 탑승권 → 붙는 돈·합계 → 다른 일정 → 버튼 하나
@@ -1219,12 +1232,13 @@ class Page:
                 parts.append(f'<div class="ep-sec ep-book">{btn}</div>')
             parts.append(self.days())
             parts.append(self.facts())
-            parts.append(self.find_similar())
+            parts.append("" if self.gone else self.find_similar(red=not btn, attr=" data-hide-when-ended"))
             parts.append(f'<p class="ep-checked">{kdate(self.data["checked_at"])} 확인한 내용이에요</p>')
             return self.wrap_up(parts)
         elif self.data.get("sail_ref"):
             # 이야기 편: 위 카드에 이야기의 핵심 사실, 바로 아래 출발 알림(이야기의 배와 다를 수 있어 따로 이름을 단다)
             parts.append(self.ref_sailings(story=True) or self.own_sailing())
+            parts.append(self.find_similar(red=True))
             # 위 카드가 사실을 다섯 개까지 보여 준다. '출발' 줄은 바로 위 일정 칸이 대신하므로 세지 않는다
             if len([f for f in self.data.get("facts") or [] if f.get("text") and plain(f.get("label", "")) != "출발"]) > 5:
                 parts.append(self.facts())
@@ -1234,7 +1248,8 @@ class Page:
             parts.append(self.facts(open_=bool((self.data.get("table") or {}).get("rows"))))
             parts.append(self.record_link())
         parts += self.related()
-        parts.append("" if told else self.find_similar())      # 빨간 단추는 한 쪽에 하나만
+        if not told and not any("비슷한 크루즈 찾기" in x for x in parts) and not self.gone:      # 빨간 단추는 한 쪽에 하나만
+            parts.append(self.find_similar(red=True))
         parts.append(f'<p class="ep-checked">{kdate(self.data["checked_at"])} 확인한 내용이에요</p>')
         return self.wrap_up(parts)
 
@@ -1322,7 +1337,7 @@ def list_main(site, old_rows):
         "      </div>\n    </section>\n"
         '    <section class="section section-paper info-section">\n      <div class="info-body">\n'
         + "\n".join(parts) + "\n      </div>\n    </section>\n"
-        "    <script>if(location.pathname.replace(/\\/+$/,'')!=='/v'){document.getElementById('v-missing').hidden=false}</script>"
+        "    <script>if(location.pathname.replace(/\\/+$/,'')!=='/v'&&!(window.CAFrom&&CAFrom.by==='label')){document.getElementById('v-missing').hidden=false}</script>"
     )
 
 

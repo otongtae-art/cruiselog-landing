@@ -79,6 +79,7 @@
     track(link.getAttribute("data-track"), {
       page: location.pathname,
       place: link.getAttribute("data-place") || "",
+      seller: link.getAttribute("data-seller") || "",
       from: document.body.getAttribute("data-from") || ""
     });
   });
