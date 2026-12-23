@@ -1,4 +1,5 @@
 {
+"Fuerte Amador": null,
 "Gdansk (Gdynia)": {
 "country": "폴란드",
 "ll": [
@@ -7,6 +8,15 @@
 ],
 "state": "포모제주"
 },
+"Grundarfjordur": {
+"country": "아이슬란드",
+"ll": [
+64.925,
+-23.2593
+],
+"state": null
+},
+"Havre-Saint-Pierre": null,
 "Honningsvag (For North Cape)": {
 "country": "노르웨이",
 "ll": [
@@ -14,6 +24,15 @@
 25.9778
 ],
 "state": null
+},
+"Iles De La Madeleine (Cap-Aux-Meules)": null,
+"Kauai (Nawiliwili)": {
+"country": "미국",
+"ll": [
+22.0504,
+-159.5589
+],
+"state": "하와이"
 },
 "Klaipeda": {
 "country": "리투아니아",
@@ -23,7 +42,34 @@
 ],
 "state": "클라이페다 주"
 },
+"Limon": {
+"country": "코스타리카",
+"ll": [
+10.0999,
+-83.3432
+],
+"state": "리몬 주"
+},
+"Panama Canal Full Transit Historic Locks": null,
+"Panama Canal Partial Transit New Locks": null,
+"Prince Rupert, British Columbia": {
+"country": "캐나다",
+"ll": [
+54.3127,
+-130.3255
+],
+"state": "브리티시컬럼비아주"
+},
 "Prins Christian Sund": null,
+"Puerto Chiapas": {
+"country": "멕시코",
+"ll": [
+14.7158,
+-92.4184
+],
+"state": "Chiapas"
+},
+"Quebec": null,
 "Ronne": {
 "country": "덴마크",
 "ll": [
@@ -31,6 +77,32 @@
 14.7061
 ],
 "state": "덴마크 수도 지역"
+},
+"Runavik": {
+"country": "페로 제도",
+"ll": [
+62.1084,
+-6.7217
+],
+"state": null
+},
+"Saguenay": null,
+"Santa Barbara": {
+"country": "미국",
+"ll": [
+34.7137,
+-119.9858
+],
+"state": "캘리포니아"
+},
+"Sept Iles": null,
+"Wrangell": {
+"country": "미국",
+"ll": [
+56.4706,
+-132.3829
+],
+"state": "알래스카"
 },
 "가고시마": {
 "country": "일본",
@@ -72,6 +144,14 @@
 -94.7933
 ],
 "state": "텍사스"
+},
+"건지섬": {
+"country": "건지 섬",
+"ll": [
+49.4566,
+-2.5822
+],
+"state": null
 },
 "고마쓰시마 시": null,
 "고베": {
@@ -145,6 +225,14 @@
 132.5652
 ],
 "state": "히로시마현"
+},
+"구마노": {
+"country": "일본",
+"ll": [
+33.8885,
+136.1004
+],
+"state": "미에현"
 },
 "구마모토": {
 "country": "일본",
@@ -608,6 +696,14 @@
 6.7763
 ],
 "state": "노르트라인베스트팔렌"
+},
+"드라부니섬": {
+"country": "피지",
+"ll": [
+-18.7622,
+178.5222
+],
+"state": "Eastern"
 },
 "드래곤 힐(갈라파고스)": null,
 "라굴레트(튀니스)": {
@@ -1984,6 +2080,14 @@
 ],
 "state": "Normandie"
 },
+"셰틀랜드": {
+"country": "영국",
+"ll": [
+56.7861,
+-4.1141
+],
+"state": "스코틀랜드"
+},
 "속초": {
 "country": "대한민국",
 "ll": [
@@ -2359,6 +2463,14 @@
 ],
 "state": "Antwerpen"
 },
+"알게로(사르데냐)": {
+"country": "이탈리아",
+"ll": [
+40.0913,
+9.0306
+],
+"state": "사르데냐"
+},
 "알로타우": {
 "country": "파푸아 뉴기니",
 "ll": [
@@ -2664,6 +2776,14 @@
 149.9035
 ],
 "state": "New South Wales"
+},
+"이라클리오(크레타)": {
+"country": "그리스",
+"ll": [
+35.3391,
+25.1333
+],
+"state": "Περιφέρεια Κρήτης"
 },
 "이라클리온(크레타)": {
 "country": "그리스",
@@ -3353,6 +3473,14 @@
 ],
 "state": "와카야마현"
 },
+"타란토": {
+"country": "이탈리아",
+"ll": [
+40.5488,
+17.0806
+],
+"state": "아풀리아"
+},
 "타마노": null,
 "타우랑가": {
 "country": "뉴질랜드",
@@ -3505,6 +3633,14 @@
 18.9559
 ],
 "state": null
+},
+"트리에스테(베네치아)": {
+"country": "이탈리아",
+"ll": [
+45.6496,
+13.7773
+],
+"state": "프리울리베네치아줄리아"
 },
 "파고파고": {
 "country": "미국",
@@ -4145,6 +4281,14 @@
 134.6855
 ],
 "state": "효고현"
+},
+"히타치나카": {
+"country": "일본",
+"ll": [
+36.3961,
+140.5353
+],
+"state": "이바라키현"
 },
 "히혼": {
 "country": "스페인",
