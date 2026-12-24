@@ -2176,6 +2176,12 @@ def big_photo(src):
     return src.replace("-s.webp", ".webp").replace("/500px-", "/960px-")
 
 
+def photo_set(src):
+    """휴대폰에는 작은 사진, 넓은 화면에는 큰 사진(find.js 의 $set 과 같다)."""
+    big = big_photo(src)
+    return "" if big == src else f' srcset="{e(src)} 480w, {e(big)} 960w" sizes="(max-width: 700px) 160px, 320px"'
+
+
 def region_cards(rows, fx=None, home=False):
     """어디든지 크루즈: 가는 지역마다 사진 + 최저가 + 일정 수. 사진은 그 지역 최저가 일정의 배 사진(배 이름을 같이 적는다)."""
     out, used = [], set()
@@ -2190,8 +2196,7 @@ def region_cards(rows, fx=None, home=False):
         if shot:
             used.add(shot["photo"])
         # 첫 화면은 작은 사진을 보일 때만 부른다(화면이 열리면 find.js 가 위에 나온 곳을 빼고 다시 그린다)
-        src, when = (shot["photo"], "lazy") if home and shot else (big_photo(shot["photo"]) if shot else "", "eager")
-        img = (f'<img src="{src}" alt="" width="1200" height="800" loading="{when}" decoding="async">'
+        img = (f'<img src="{shot["photo"]}"{"" if home else photo_set(shot["photo"])} alt="" width="1200" height="800" loading="lazy" decoding="async">'
                if shot else f'<span class="rc-none" aria-hidden="true">{SHIP_ICON}</span>')
         out.append(
             f'<li class="rc"><a href="/find?region={e(reg)}">'

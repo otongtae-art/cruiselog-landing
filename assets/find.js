@@ -31,6 +31,8 @@
   function roomFor(r, n) { var b = null; (r.fares || []).forEach(function (f) { if (f.won && f.on === n && (!b || f.won < b.won)) b = f; }); return b; }
   function cdLow(r) { return r && (r.cd || (r.tl === '세금 별도' ? r.tl : '')) || ''; }      // 최저 요금 옆에 적는 조건
   function cdMin(rs) { return cdLow(minRow(rs)); }
+  // 휴대폰에는 작은 사진, 넓은 화면에는 큰 사진(episodes.py 의 photo_set 과 같다)
+  function $set(u) { var b = $big(u); return b === u ? '' : ' srcset="' + $esc(u) + ' 480w, ' + $esc(b) + ' 960w" sizes="(max-width: 700px) 160px, 320px"'; }
   function $big(u) { return String(u || '').replace('-s.webp', '.webp').replace('/500px-', '/960px-'); }   // 작은 사진 주소 → 큰 사진 주소
   function cdTag(c) { return c ? '<small class="cd">' + $esc(c) + '</small>' : ''; }
   var STAR = '<p class="cd-note">* 여러 명이 한 방을 채울 때의 1인 요금, 세금 별도</p>';
@@ -495,7 +497,7 @@
       if (shot) used[shot.photo] = 1;
       var ports = uniq(xs, function (x) { return x.port; }).sort().slice(0, 3).map($esc).join(', ');
       return '<li class="rc"><a href="/find?region=' + encodeURIComponent(reg) + ANYQ + '"><span class="rc-ph">' +
-        (shot ? '<img src="' + ('rest' in box.dataset ? shot.photo : $big(shot.photo)) + '" alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ps || shot.ship) + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
+        (shot ? '<img src="' + shot.photo + '"' + ('rest' in box.dataset ? '' : $set(shot.photo)) + ' alt="" width="1200" height="800" loading="lazy" decoding="async"><small>' + $esc(shot.ps || shot.ship) + '</small>' : '<span class="rc-none" aria-hidden="true">' + SHIP() + '</span>') +
         '</span><span class="rc-t"><b>' + $esc(reg) + '</b><span>일정 ' + xs.length + '개' + (top.length ? '' : ' · ' + ports + ' 출발') + '</span></span><span class="rc-p"><small>최저</small><b>' + $krw(xs[0].lo) + '부터</b>' + cdTag(cdLow(xs[0])) + '</span></a></li>';
     }).join('');
   }
@@ -703,7 +705,7 @@
   // 일정 받기: 안 되면 1초, 3초 뒤에 두 번 더 받는다. 20초 동안 답이 없어도 실패로 본다. 그래도 안 되면 부르는 쪽이 failed() 를 보인다
   function load(n) {
     var c = window.AbortController ? new AbortController() : null, t = c && setTimeout(function () { c.abort(); }, 2e4);
-    return fetch('/find/data.json', { cache: 'no-cache', signal: c ? c.signal : undefined }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { clearTimeout(t); return j; }, function (e) {
+    return fetch('/find/data.json', { cache: n ? 'no-cache' : 'default', signal: c ? c.signal : undefined }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { clearTimeout(t); return j; }, function (e) {
       clearTimeout(t); n = n || 0; if (n > 1) throw e;
       return new Promise(function (ok) { setTimeout(ok, n ? 3000 : 1000); }).then(function () { return load(n + 1); });
     });

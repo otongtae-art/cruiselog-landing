@@ -699,7 +699,7 @@ p, li, dd, td, th, .page-hero-copy, .answer-short {
    작은 이름표는 영문 고정폭 글꼴(IBM Plex Mono)인데 한글 글자가 없어 시스템 글꼴로 바뀌고
    글자 사이가 벌어졌다. 한글은 본문 글꼴로 받고, 한글이 들어가는 이름표는 자간을 줄인다. */
 :root {
-  --font-mono: "IBM Plex Mono", "Noto Sans KR", Consolas, monospace;
+  --font-mono: "IBM Plex Mono", "Pretendard Variable", Pretendard, "Noto Sans KR", Consolas, monospace;
 }
 .eyebrow, .about-scope span, .record-meta dt, .record-table th,
 .error-code, .link-rows .row-tag, .source-list span, .steps .step-when {
