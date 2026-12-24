@@ -960,9 +960,9 @@ body.fd-lock { overflow: hidden; }
 .ak-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
 .ak-row .ak { height: 24px; font-size: 14px; }
 .ep-inbox .ep-card { position: relative; }
-.ep-inbox .ep-card:has(.k-price) > a { box-shadow: inset 3px 0 0 #d4532f; }
-.ep-inbox .ep-card:has(.k-go) > a { box-shadow: inset 3px 0 0 #1f8a63; }
-.ep-inbox .ep-card:has(.k-new) > a { box-shadow: inset 3px 0 0 #d9a514; }
+
+
+
 @media (min-width: 900px) { .ep-list .page-hero .narrow { width: min(860px, 100%); max-width: 860px; } }
 /* 알림함: 필터 세 칸 간격·폭 고르게(좁으면 칸이 줄어들고 글은 말줄임) */
 .ep-filter { gap: 8px; }
@@ -1295,3 +1295,51 @@ body.fd-lock { overflow: hidden; }
 .mn-p { text-align: right; white-space: nowrap; }
 .sv [data-mine] { margin-top: 24px; margin-bottom: 32px; } .fd-res > [data-mine="none"] { margin-top: 20px; }
 @media (min-width: 900px) { .mn { padding: 24px; } .mn .ep-btn { width: 100%; max-width: 360px; } }
+
+/* ── 깊이(2026-12-24 대표: "다 평면적이야" → "트렌디하고 어울려야"). 단색 면 + 부드러운 그림자만.
+   광택·두꺼운 밑테·안쪽 그림자·그러데이션 단추는 쓰지 않는다(옛날 앱 단추처럼 보임). 누르면 살짝 작아진다 */
+:root {
+  --d-lift-1: 0 1px 2px rgba(22, 36, 43, .05), 0 8px 24px -8px rgba(22, 36, 43, .14);
+  --d-lift-2: 0 2px 4px rgba(22, 36, 43, .05), 0 20px 44px -14px rgba(22, 36, 43, .26);
+  --d-key-sh: 0 0 0 1px rgba(22, 36, 43, .08), 0 1px 2px rgba(22, 36, 43, .06), 0 4px 12px -4px rgba(22, 36, 43, .14);
+  --d-red: #b93a24;
+  --d-red-2: #9c2f1c;
+  --d-red-sh: 0 10px 22px -8px rgba(185, 58, 36, .5);
+  --d-on: #0d3b4e;
+  --d-on-sh: 0 6px 14px -6px rgba(13, 59, 78, .45);
+  --d-tone: #f3efe5;
+}
+/* 단추 */
+.ep-btn, .tp-go { border-color: transparent; background: var(--d-on); box-shadow: var(--d-on-sh); }
+.ep-btn:hover { background: #14506a; }
+.ep-btn.ghost, .ep-btn.ghost:hover { border-color: transparent; background: #fff; box-shadow: var(--d-key-sh); }
+.tp-cta, .ep-book .ep-btn:not(.ghost), .ep-btn.ep-red { border-color: transparent; background: var(--d-red); box-shadow: var(--d-red-sh); }
+.tp-cta:hover, .ep-book .ep-btn:not(.ghost):hover, .ep-btn.ep-red:hover { background: var(--d-red-2); }
+.cmpb, .tp-nav .cmpb, .tp-pax button, .mn-c button:not(:disabled), .fd-filter .fc:not(.is-off), .hrt:not(.hrt-b), .ep-chips a, .st-row button:not(:disabled) { border-color: transparent; background: #fff; box-shadow: var(--d-key-sh); }
+.cmpb[aria-pressed="true"], .tp-nav .cmpb[aria-pressed="true"], .tp-pax button[aria-pressed="true"], .mn-c button[aria-pressed="true"], .fd-filter .fc:has(input:checked), .st-row button[aria-pressed="true"], .ep-chips a[aria-current="page"] { border-color: transparent; background: var(--d-on); box-shadow: none; }
+.any-f select, .ep-filter select { border-color: transparent; background-color: #fff; box-shadow: var(--d-key-sh); }
+.ep-btn, .tp-cta, .tp-go, .cmpb, .tp-pax button, .mn-c button, .fd-filter .fc, .st-row button, .ep-chips a { transition: transform 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms ease-out; }
+.ep-btn:active, .tp-cta:active, .tp-go:active, .cmpb:active, .tp-pax button:active, .mn-c button:not(:disabled):active, .fd-filter .fc:not(.is-off):active, .st-row button:active, .ep-chips a:active { transform: scale(.97); }
+/* 고르는 띠 */
+.fd-sort, .fd-bar .fd-sort { background: #e9e4d6; box-shadow: none; }
+.fd-sort button[aria-selected="true"], .fd-bar .fd-sort button[aria-selected="true"] { background: #fff; box-shadow: 0 1px 2px rgba(22, 36, 43, .08), 0 4px 12px -4px rgba(22, 36, 43, .2); }
+.mn-u { border-color: transparent; background: var(--d-tone); }
+.rg-in input::-webkit-slider-thumb { background: #fff; box-shadow: 0 2px 8px -1px rgba(22, 36, 43, .3); }
+/* 카드 */
+.fd-row, .rs-list, .tp-sel, .tp-cab, .tp-tr, .mn, .sv-list li, .xm ul, .ep-board, .fd-cal, .fd-step, .cmp { background: #fff; box-shadow: var(--d-lift-1); }
+.rc a, .rc a:hover { background: #fff; box-shadow: var(--d-lift-1); transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+.rc a:hover { transform: translateY(-3px); box-shadow: var(--d-lift-2); }
+.tp-buy { background: #fff; box-shadow: var(--d-lift-2); }
+.tp-ph img, .tp-map svg { box-shadow: var(--d-lift-1); }
+.xm-total { background: var(--d-on); box-shadow: var(--d-on-sh); }
+.ep-board .ep-card a { background: none; }
+.ep-board .ep-card a:hover { background: var(--d-tone); }
+.cmp { border-radius: 16px; }
+.cmp thead th { padding-top: 8px; }
+.cmp tfoot td { padding-bottom: 14px; }
+.cmpt { box-shadow: 0 18px 40px -12px rgba(7, 26, 33, .6); }
+.cmpt > div + a { background: #fff; }
+.ep-chips { padding: 2px 2px 10px; }
+.ep-chips li, .ep-chips li + li { margin: 0; }
+@media (min-width: 900px) { .fd-filter { background: #fff; box-shadow: var(--d-lift-1); } }
+@media (prefers-reduced-motion: reduce) { .ep-btn, .tp-cta, .tp-go, .cmpb, .rc a, .tp-pax button, .mn-c button, .fd-filter .fc, .st-row button, .ep-chips a { transition: none; } .rc a:hover { transform: none; } }

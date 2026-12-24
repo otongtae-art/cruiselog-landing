@@ -262,3 +262,51 @@ body.has-cmpt main { padding-bottom: 104px; }
 .fd-pkl b { margin-left: auto; text-align: right; white-space: nowrap; }
 .fd-pkl small { display: block; color: var(--s-mute); font-size: 12px; font-weight: 400; line-height: 16px; }
 .fd-pk { scroll-margin-top: 140px; }
+
+/* ── 깊이(값은 ep.css 맨 아래 :root) ── */
+/* 찾는 상자는 짙은 띠와 바탕에 걸쳐 떠 있는 흰 판 하나. 칸은 가는 줄로만 나눈다 */
+.sq-hero { display: flow-root; padding-bottom: 0; }
+.sq-hero form.sq { position: relative; margin-bottom: -28px; }
+.sq-hero + .hub-block, .hub-page main > .sq-hero ~ .hub-block:nth-of-type(2) { padding-top: 60px; }
+form.sq, .fd-page .fd-top form.sq { padding: 8px; border-radius: 20px; box-shadow: var(--d-lift-2); }
+.sq-c:hover { background: var(--d-tone); }
+.sq-go, .fd-page .fd-filter .fd-apply { border-color: transparent; border-radius: 14px; box-shadow: var(--d-red-sh); transition: transform 160ms ease-out, background-color 160ms ease-out; }
+.sq-go:active { transform: scale(.98); }
+.sq-sum { box-shadow: 0 8px 20px -8px rgba(0, 0, 0, .45); }
+.sq-chips button, .no-b button, .sq-ms > button:not(.is-no), .rw-ms button, .fd-page .fd-bar .fd-open, .fd-ss select, .qk a { border-color: transparent; background-color: #fff; box-shadow: var(--d-key-sh); transition: transform 160ms ease-out, background-color 160ms ease-out; }
+.fd-ss select { appearance: none; padding-right: 36px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2316242b' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); background-position: right 12px center; background-repeat: no-repeat; }
+.sq-chips button:active, .no-b button:active, .sq-ms > button:not(.is-no):active, .rw-ms button:active, .fd-page .fd-bar .fd-open:active, .qk a:active, .dc-d.has:active { transform: scale(.97); }
+.sq-p button[aria-pressed="true"], .rw-ms button[aria-pressed="true"] { border-color: transparent; background: var(--d-on); box-shadow: none; }
+.sq-p button:disabled { box-shadow: none; }
+/* 카드 */
+.qp li, .fd-pkl { border-color: transparent; background: #fff; box-shadow: var(--d-lift-1); }
+.qp li { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+.qp li:hover { transform: translateY(-3px); box-shadow: var(--d-lift-2); }
+.qp .qp-wait, .qp .qp-wait:hover { box-shadow: none; transform: none; }
+.qp .qp-all { background: var(--d-on); }
+.qp-all .qp-a, .qp-all .qp-a:hover { background: none; color: #fff; }
+.qp-all small { color: #c9d8dc; }
+/* 결과 카드 = 탑승권: 아래 칸은 절취선 너머의 반쪽. 양쪽 반달 홈은 바탕색 */
+.rw { border: 0; background: #fff; box-shadow: var(--d-lift-1); transition: box-shadow 200ms ease-out; }
+@media (hover: hover) { .rw:has(.rw-a:hover) { box-shadow: var(--d-lift-2); } }
+.rw-dt { position: relative; }
+.rw-dt, .rw:not(:has(.rw-dt)) .rw-act { border-top: 1.5px dashed #d8d3c5; background: none; }
+.rw-dt::before, .rw-dt::after, .rw:not(:has(.rw-dt)) .rw-act::before, .rw:not(:has(.rw-dt)) .rw-act::after { position: absolute; z-index: 1; top: -9px; left: -9px; width: 17px; height: 17px; border-radius: 50%; background: #efebe1; content: ""; pointer-events: none; }
+.rw-dt::after, .rw:not(:has(.rw-dt)) .rw-act::after { right: -9px; left: auto; }
+/* 출발일이 하나뿐인 카드: 하트가 카드 오른쪽 위에 있어야 해서 이 칸에는 기준점(position)을 두지 않고 홈을 카드 바닥에서 잰다 */
+.rw:not(:has(.rw-dt)) .rw-act::before, .rw:not(:has(.rw-dt)) .rw-act::after { top: auto; bottom: 43px; }
+.rw .rw-dt summary { min-height: 52px; }
+.rw:not(:has(.rw-dt)) .rw-act { height: 52px; }
+.rw:not(:has(.rw-dt)) .rw-act .rw-n { padding-top: 16px; }
+.rw-act .hrt { background: none; box-shadow: none; }
+/* 보이는 높이 34px, 눌리는 자리는 투명 테두리까지 46px */
+.rw .rw-act .cmpb { z-index: 2; right: 2px; min-height: 46px; margin-top: 4px; padding: 0 14px; border: 6px solid transparent; background: var(--d-tone) padding-box; box-shadow: none; }
+.rw .rw-act .cmpb[aria-pressed="true"] { background-color: var(--d-on); }
+.rw:not(:has(.rw-dt)) .rw-act .cmpb { margin-top: 2px; }
+.rw-ms { padding-top: 2px; padding-bottom: 8px; }
+@media (min-width: 900px) {
+  .sq-hero form.sq { margin-bottom: -36px; }
+  .sq-hero + .hub-block, .hub-page main > .sq-hero ~ .hub-block:nth-of-type(2) { padding-top: 76px; }
+}
+@media (max-width: 899px) { .fd-page .fd-filter .fd-apply { box-shadow: 0 32px 0 24px #f6f1e7; } }
+@media (prefers-reduced-motion: reduce) { .qp li, .rw, .sq-go { transition: none; } .qp li:hover { transform: none; } }
