@@ -21,6 +21,22 @@
 ],
 "state": null
 },
+"Bornholm": {
+"country": "덴마크",
+"ll": [
+55.1431,
+14.9226
+],
+"state": "덴마크 수도 지역"
+},
+"Eastport": {
+"country": "미국",
+"ll": [
+40.8448,
+-72.7318
+],
+"state": "뉴욕"
+},
 "Fuerte Amador": null,
 "Gdansk (Gdynia)": {
 "country": "폴란드",
@@ -88,6 +104,22 @@
 ],
 "state": "Colima"
 },
+"New York City (Manhattan Or Brooklyn)": {
+"country": "미국",
+"ll": [
+40.7127,
+-74.006
+],
+"state": "뉴욕"
+},
+"Newport": {
+"country": "미국",
+"ll": [
+41.49,
+-71.3138
+],
+"state": "로드아일랜드"
+},
 "Panama Canal Full Transit Historic Locks": null,
 "Panama Canal Partial Transit New Locks": null,
 "Prince Rupert, British Columbia": {
@@ -134,6 +166,7 @@
 "state": "캘리포니아"
 },
 "Sept Iles": null,
+"Stornoway": null,
 "Wrangell": {
 "country": "미국",
 "ll": [
