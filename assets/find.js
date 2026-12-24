@@ -241,7 +241,7 @@
     }
     function sail(r) {
       var i = shown.push({ r: r }) - 1;
-      return '<li role="option" id="sq-o' + i + '" aria-selected="false" class="is-sail" data-o="' + i + '"><span><b>' + $esc(r.ship) + '</b><small>' + mName(r.date.slice(0, 7)) + ' ' + (+r.date.slice(8)) + '일 · ' + $esc(r.port) + ' 출발 · ' + r.nights + '박</small></span><em>' + $krw(r.lo) + '<small>1인' + (r.cd ? ' · ' + r.cd : '') + '</small></em></li>';
+      return '<li role="option" id="sq-o' + i + '" aria-selected="false" class="is-sail" data-o="' + i + '"><span><b>' + $esc(r.ship) + '</b><small>' + mName(r.date.slice(0, 7)) + ' ' + (+r.date.slice(8)) + '일 · ' + $esc(r.port) + ' 출발 · ' + ntH(r) + '</small></span><em>' + $krw(r.lo) + '<small>1인' + (r.cd ? ' · ' + r.cd : '') + '</small></em></li>';
     }
     function group(t, lis) { return lis.length ? '<li class="sq-h" role="presentation">' + t + '</li>' + lis.join('') : ''; }
     function none(t, s) { return '<li class="sq-none" role="presentation"><b>' + $esc(t) + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</li>'; }
@@ -451,14 +451,14 @@
     F.kmax.insertAdjacentHTML('beforeend', cuts.sort(function (a, b) { return a - b; }).map(function (c) { return '<option value="' + c + '">' + num(c) + '만원까지</option>'; }).join(''));
     var NB = nbBands(rs), nq = nbObj(q.get('nights')); if (nq && !NB.some(function (b) { return b[0] === nq[0]; })) NB.push(nq);
     F.nights.insertAdjacentHTML('beforeend', NB.map(function (b) { return '<option value="' + b[0] + '">' + b[1] + '</option>'; }).join(''));
-    var nights = rs.map(function (r) { return r.lo * FX / 1e4 / (r.nights || 1); }).sort(function (a, b) { return a - b; }), low = Math.max(1, Math.round(nights[Math.floor(nights.length / 4)] || 0));
+    var nights = rs.filter(function (r) { return !r.ct; }).map(function (r) { return r.lo * FX / 1e4 / (r.nights || 1); }).sort(function (a, b) { return a - b; }), low = Math.max(1, Math.round(nights[Math.floor(nights.length / 4)] || 0));
     var land = topPlaces(rs, 9).filter(function (c) { return c.k === 'cty'; })[0], ALLB = nbBands(rs), b0 = ALLB[0], b1 = ALLB[ALLB.length - 1];
     var ST = {
       noflight: ['비행기 없이(한국 왕복)', function (r) { return r.korea && r.end === r.port; }, function (u) { u.set('korea', '1'); u.set('trip', 'round'); }],
       short: b0 && ['짧게 ' + b0[3] + '박 이하', function (r) { return r.nights <= b0[3]; }, function (u) { u.set('nmax', Math.min(b0[3], +(u.get('nmax') || b0[3]))); }],
       cty: land && [land.v + ' 들르는', function (r) { return toHit(r, 'cty', land.v); }, function (u) { u.set('cty', land.v); }],
       long: b1 && b1 !== b0 && ['길게 ' + b1[2] + '박 이상', function (r) { return r.nights >= b1[2]; }, function (u) { u.set('nmin', Math.max(b1[2], +(u.get('nmin') || b1[2]))); }],
-      cheapnight: FX && ['하룻밤 ' + num(low) + '만원 아래', function (r) { return r.nights && r.lo * FX / 1e4 / r.nights < low; }, function (u) { u.set('sort', 'night'); }]
+      cheapnight: FX && ['하룻밤 ' + num(low) + '만원 아래', function (r) { return !r.ct && r.nights && r.lo * FX / 1e4 / r.nights < low; }, function (u) { u.set('sort', 'night'); }]
     };
     document.querySelector('[data-st]').innerHTML = Object.keys(ST).filter(function (k) { return ST[k] && rs.some(ST[k][1]); }).map(function (k) { return '<button type="button" class="st" data-style="' + k + '" aria-pressed="false">' + $esc(ST[k][0]) + '</button>'; }).join('');
     Object.keys(F).forEach(function (k) { if (q.get(k) && [].some.call(F[k].options, function (o) { return o.value === q.get(k); })) F[k].value = q.get(k); });
@@ -651,7 +651,7 @@
     box.innerHTML = xs.map(function (o) {
       var r = o.r, b = bestOf(r), won = b && b.cur === 'KRW', amt = b && b.krw ? b.krw : r.fares[0].amt * FX;
       return '<li><a href="/find?' + (o.one ? 'ship=' + encodeURIComponent(r.ship) + '&' : '') + 'port=' + encodeURIComponent(r.port) + '&sort=date"><span class="rs-d"><b>' + (+r.date.slice(5, 7)) + '.' + (+r.date.slice(8)) + '</b><small>' + r.date.slice(0, 4) + '</small></span>' +
-        '<span class="rs-m"><b>' + $esc(r.ship) + '</b><small>' + $esc(r.port) + ' 출발 · ' + r.nights + '박' + (o.n > 1 ? ' 외 일정 ' + (o.n - 1) + '개' : '') + '</small><em class="nw-in">' + sp(o.a, o.z) + ' 들어옴</em></span>' +
+        '<span class="rs-m"><b>' + $esc(r.ship) + '</b><small>' + $esc(r.port) + ' 출발 · ' + ntH(r) + (o.n > 1 ? ' 외 일정 ' + (o.n - 1) + '개' : '') + '</small><em class="nw-in">' + sp(o.a, o.z) + ' 들어옴</em></span>' +
         '<span class="rs-p"><b>' + (amt ? (won ? '' : '약 ') + $man(amt) + '원' : $usd(r.fares[0].amt)) + '</b><small>1인' + (won || !amt ? '' : ' ' + $usd(Math.ceil(b && b.cur === 'USD' ? b.amt : r.fares[0].amt))) + '</small>' + cdTag(cdOf(b)) + '</span></a></li>';
     }).join('');
   }
@@ -685,6 +685,10 @@
   // r.lo = 그 일정의 1인 최저 요금(달러로 견줌): 달러 요금과, 원화로 파는 곳(패키지 빼고) 중 싼 것
   // r.rg = 들어가는 지역들: 가는 지역 + 들르는 나라 중 지역 이름과 같은 것(일본·멕시코). 같은 이름이면 어디서 봐도 같은 개수가 된다
   // 타는 곳과 내리는 곳을 짧게: '부산 왕복', '포트 클랑 → 싱가포르 · 편도'. 내리는 곳을 모르면 타는 곳만
+  // 박수 글: 육지 관광이 묶인 상품(ct)은 배 박수(cn)와 육지 박수를 나눠 적고, 배 박수를 모르면 전체 박수라고 적는다. r.nights 는 언제나 전체 박수
+  function nt(r) { return !r.ct ? r.nights + '박' : r.cn ? '배 ' + r.cn + '박 + 육지 관광 ' + (r.nights - r.cn) + '박' : '육지 관광 포함 ' + r.nights + '박'; }
+  // 화면에 넣을 때: 육지 관광 글은 중간에서 줄이 갈리지 않게 한 덩어리로
+  function ntH(r) { return r.ct ? '<span class="rw-nt">' + nt(r) + '</span>' : nt(r); }
   function way(r) { var cut = function (p) { return String(p).replace(/\(.*?\)/g, '').trim(); }, a = cut(r.port); return !r.end ? a + ' 출발' : r.end === r.port ? a + ' 왕복' : a + ' → ' + cut(r.end) + ' · 편도'; }
   function dress(j) {
     var names = {}, fx = (j.fx && j.fx.usd) || 0; (j.rows || []).forEach(function (r) { names[r.region] = 1; });
@@ -727,7 +731,7 @@
     var b = ev.target.closest && ev.target.closest('[data-heart]'); if (!b) return;
     ev.preventDefault();
     var id = b.dataset.heart, k = lsGet(KKEY, {}), r = KROWS[id], x = r && bestOf(r);
-    if (k[id]) delete k[id]; else if (r) k[id] = { at: TODAY, krw: x ? Math.round(x.krw) : null, amt: x ? x.amt : null, cur: x ? x.cur : '', n: x ? x.n : '', ship: r.ship, date: r.date, port: r.port, nights: r.nights };
+    if (k[id]) delete k[id]; else if (r) k[id] = { at: TODAY, krw: x ? Math.round(x.krw) : null, amt: x ? x.amt : null, cur: x ? x.cur : '', n: x ? x.n : '', ship: r.ship, date: r.date, port: r.port, nights: r.nights, nt: nt(r) };
     if (!lsSet(KKEY, k)) return;
     document.querySelectorAll('[data-heart="' + id + '"]').forEach(function (e) { e.setAttribute('aria-pressed', !!k[id]); var s = e.querySelector('span'); if (s) s.textContent = k[id] ? '찜함' : '찜'; });
     keepCount(); document.dispatchEvent(new CustomEvent('keep-change'));
@@ -756,7 +760,7 @@
   });
   tray();
   // 일정 상세(trip.js)가 같이 쓰는 도구
-  window.CF = { load: load, sold: sold, failed: failed, tax: taxOf, shift: shift, way: way, roomFor: roomFor, cdOf: cdOf, unpack: function (j) { unpack(j); dress(j); FX = (j.fx && j.fx.usd) || 0; return j; }, ic: ic, won: $won, krw: $krw, man: $man, esc: $esc, kday: kday, cond: cond, big: $big, today: TODAY, scenic: SCENIC, best: bestOf, heart: heart, cmp: cmpBtn, know: function (rs) { rs.forEach(function (r) { KROWS[r.id] = r; }); }, keep: function (v) { return v ? (lsSet(KKEY, v), keepCount()) : lsGet(KKEY, {}); } };
+  window.CF = { load: load, sold: sold, failed: failed, tax: taxOf, shift: shift, way: way, nt: nt, ntH: ntH, roomFor: roomFor, cdOf: cdOf, unpack: function (j) { unpack(j); dress(j); FX = (j.fx && j.fx.usd) || 0; return j; }, ic: ic, won: $won, krw: $krw, man: $man, esc: $esc, kday: kday, cond: cond, big: $big, today: TODAY, scenic: SCENIC, best: bestOf, heart: heart, cmp: cmpBtn, know: function (rs) { rs.forEach(function (r) { KROWS[r.id] = r; }); }, keep: function (v) { return v ? (lsSet(KKEY, v), keepCount()) : lsGet(KKEY, {}); } };
   document.querySelectorAll('[data-rc-home]').forEach(recentHome);
   var list = document.querySelector('[data-fd-list]');
   if (!list) {
@@ -1000,7 +1004,7 @@
     html += chk('korea', st.korea, '한국에서 타기', rows.filter(function (r) { return ok(r, 'korea') && r.korea; }));
     if (st.drop || rows.some(function (r) { return r.dr; })) html += chk('drop', st.drop, '요금 내린 것만', rows.filter(function (r) { return ok(r, 'drop') && r.dr; }));
     html += rangeBox('pr', '1인 예산', RG.pr, st.kmin, st.kmax, fmtPr, rows.filter(function (r) { return ok(r, 'pr'); }), manOf);
-    html += rangeBox('nr', '박수', RG.nr, st.nmin, st.nmax, fmtNr, rows.filter(function (r) { return ok(r, 'nr'); }), function (r) { return r.nights; });
+    html += rangeBox('nr', '박수', RG.nr, st.nmin, st.nmax, fmtNr, rows.filter(function (r) { return ok(r, 'nr'); }), function (r) { return r.nights; }) + (rows.some(function (r) { return r.ct && ok(r, 'nr'); }) ? '<p class="rg-note">육지 관광이 묶인 일정은 육지 박수까지 더해서 찾아요</p>' : '');
     html += fcBox('port');
     var nears = []; st.port.forEach(function (p) { ((data.near || {})[p] || []).forEach(function (n) { if (st.port.indexOf(n[0]) < 0 && !nears.some(function (x) { return x[0] === n[0]; })) nears.push(n); }); });
     if (nears.length) {
@@ -1053,7 +1057,7 @@
     var html = '';
     SORTS.forEach(function (s) {
       var top = set.length ? sortRows(set.slice(), s[0])[0] : null;
-      var price = top ? (s[0] === 'night' ? $krw((fare(top) || top.fares[0]).amt / (top.nights || 1)) : $krw((fare(top) || top.fares[0]).amt)) : '—';
+      var price = top && !(s[0] === 'night' && top.ct) ? (s[0] === 'night' ? $krw((fare(top) || top.fares[0]).amt / (top.nights || 1)) : $krw((fare(top) || top.fares[0]).amt)) : '—';
       html += '<button type="button" role="tab" aria-selected="' + (st.sort === s[0]) + '" data-sort="' + s[0] + '"><span>' + s[1] + '</span><b>' + price + '</b></button>';
     });
     sortBox.innerHTML = html;
@@ -1082,9 +1086,9 @@
     var fell = r.dr && p.b && !st.inc.length && !st.kind.length && !st.cabin.length ? '<span class="rw-dr">지난 최저보다 ' + $man(r.dr[1] - p.b.krw) + '원 내림</span>' : '';
     li.innerHTML = '<a class="rw-a" href="' + tripUrl(r) + '">' +
       '<span class="rw-ph">' + (r.photo ? '<img src="' + r.photo + '" alt="" width="480" height="320"' + (PHN++ < 3 ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">' : '<span class="rw-no">' + SHIP() + '</span>') + '</span>' +
-      '<span class="rw-m"><b class="rw-ship">' + esc(r.ship) + '</b><span class="rw-when">' + dayName(r) + ' · ' + r.nights + '박</span>' +
+      '<span class="rw-m"><b class="rw-ship">' + esc(r.ship) + '</b><span class="rw-when">' + dayName(r) + ' · ' + ntH(r) + '</span>' +
       '<span class="rw-way">' + esc(way(r)) + '</span>' + (mid.length ? '<span class="rw-via">' + esc(mid.slice(0, 4).map(short).join(' · ')) + (mid.length > 4 ? ' 외 ' + (mid.length - 4) + '곳' : '') + '</span>' : r.pn ? '<span class="rw-via">' + esc(r.pn) + '</span>' : '') + fell + (st.sort === 'best' ? why(r) : '') + '</span>' +
-      '<span class="rw-p"><b>' + p.big + (p.from ? '<i>부터</i>' : '') + '</b><small class="rw-tax">' + bits(['1인', p.rm ? esc(p.rm.trim()) : '', p.tax, p.own]) + '</small><small>' + bits([p.rm ? roomTxt(r, st.pax) || '1박 ' + p.night : '1박 ' + p.night, st.pax > 1 && FX && !p.rm ? st.pax + '명 ' + $man(p.v * st.pax) + '원' + (p.tax === '세금 별도' ? ', 세금 별도' : '') : '']) + '</small></span></a>' +
+      '<span class="rw-p"><b>' + p.big + (p.from ? '<i>부터</i>' : '') + '</b><small class="rw-tax">' + bits(['1인', p.rm ? esc(p.rm.trim()) : '', p.tax, p.own]) + '</small><small>' + bits([p.rm && roomTxt(r, st.pax) || (r.ct ? '' : '1박 ' + p.night), st.pax > 1 && FX && !p.rm ? st.pax + '명 ' + $man(p.v * st.pax) + '원' + (p.tax === '세금 별도' ? ', 세금 별도' : '') : '']) + '</small></span></a>' +
       '<div class="rw-act">' + heart(r) + cmpBtn(r) + '<span class="rw-n">' + (g && g.length > 1 ? '' : who) + '</span></div>';
     if (g && g.length > 1) li.appendChild(dateList(r, g, who));
     return li;
@@ -1161,11 +1165,11 @@
     var g = {}, now = DAY(TODAY);
     rows.forEach(function (r) { var k = (r.rx ? '|' : '') + r.region + '|' + lenOf(r.nights); (g[k] = g[k] || []).push(r); r._pn = r.lo / (r.nights || 1); });   // 여러 명 방 요금(r.cd)은 2인 1실 요금과 견주지 않는다
     Object.keys(g).forEach(function (k) {
-      var xs = g[k].filter(function (r) { return !r.cd && !r.hd; }).map(function (r) { return r._pn; }).sort(function (a, b) { return a - b; }), n = xs.length;
+      var xs = g[k].filter(function (r) { return !r.cd && !r.hd && !r.ct; }).map(function (r) { return r._pn; }).sort(function (a, b) { return a - b; }), n = xs.length;
       g[k].forEach(function (r) {
         var lo = 0, hi = n; while (lo < hi) { var m = (lo + hi) >> 1; if (xs[m] < r._pn) lo = m + 1; else hi = m; }
-        r._pc = n >= 5 && !r.cd && !r.hd ? lo / n : null; r._gn = n;
-        var b = bestOf(r), age = Math.max(0, now - DAY((b && b.at) || r.checked || TODAY)), stops = Math.max(0, r._ns) / Math.max(1, r.nights);
+        r._pc = n >= 5 && !r.cd && !r.hd && !r.ct ? lo / n : null; r._gn = n;
+        var b = bestOf(r), age = Math.max(0, now - DAY((b && b.at) || r.checked || TODAY)), stops = Math.max(0, r._ns) / Math.max(1, r.cn || r.nights);
         r._age = age; r._sc = 60 * (1 - (r._pc === null ? .5 : r._pc)) + 25 * Math.min(1, stops / .7) + 15 * Math.max(0, 1 - age / 7);
       });
     });
@@ -1184,7 +1188,7 @@
       if (key === 'best') return b._sc - a._sc || fa.amt - fb.amt;
       if (key === 'short') return (a.nights || 0) - (b.nights || 0) || h || fa.amt - fb.amt;
       if (key === 'date') return a.date < b.date ? -1 : a.date > b.date ? 1 : fa.amt - fb.amt;
-      if (key === 'night') return fa.amt / (a.nights || 1) - fb.amt / (b.nights || 1);
+      if (key === 'night') return (a.ct || 0) - (b.ct || 0) || fa.amt / (a.nights || 1) - fb.amt / (b.nights || 1);
       return fa.amt - fb.amt;
     });
   }
@@ -1251,7 +1255,7 @@
     rows.forEach(function (r) { r._f = fails(r); });
     var set = rows.filter(function (r) { return ok(r); }), sorted = sortRows(set.slice()), groups = [], gi = {};
     sorted.forEach(function (r) {
-      var k = [r.ship, r.port, r.nights, (r.route || []).join('>'), r.pn || ''].join('|');
+      var k = [r.ship, r.port, nt(r), (r.route || []).join('>'), r.pn || ''].join('|');
       if (gi[k] === undefined) { gi[k] = groups.length; groups.push([r]); } else groups[gi[k]].push(r);
     });
     list.innerHTML = ''; groups.slice(0, st.shown).forEach(function (g) { list.appendChild(card(g[0], g)); });

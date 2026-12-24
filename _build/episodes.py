@@ -872,7 +872,7 @@ class Page:
                 f'<li{pin_cls}><a href="{e(href)}"'
                 + (f' target="_blank" rel="noopener noreferrer"{sold((best or {}).get("n") or r.get("line") or ship)}' if ext else "") + ">"
                 f'<span class="rs-d"><b>{day.month}.{day.day}</b><small>{WEEK[day.weekday()]}</small></span>'
-                f'<span class="rs-m"><b>{e(name(r["port"]))} 출발 · {r["nights"]}박</b>'
+                f'<span class="rs-m"><b>{e(name(r["port"]))} 출발 · {nights_html(r)}</b>'
                 f'<small>{e(via(r))}</small></span>{price}{CHEVRON}</a></li>')
         more = (f'<a class="ep-btn ghost" href="/find?ship={quote(ship)}' + (f'&port={quote(port)}' if port else "")
                 + f'&sort=date">{len(mine)}개 일정 모두 보기</a>' if len(mine) > limit else "")
@@ -1145,7 +1145,7 @@ class Page:
             day = d(r["date"])
             name = f'{r["ship"]} · ' if len(ships) > 1 else ""
             items.append(f'<li data-day="{r["date"]}"><a href="/find/trip?id={r["id"]}"><span class="rs-d"><b>{day.month}.{day.day}</b><small>{day.year}</small></span>'
-                         f'<span class="rs-m"><b>{e(name)}{r["nights"]}박</b><small>{e(way_word(r))}</small></span>'
+                         f'<span class="rs-m"><b>{e(name)}{nights_html(r)}</b><small>{e(way_word(r))}</small></span>'
                          f'<span class="rs-p"><b>{krw_from(r)}</b><small>1인</small>{cond_small(r)}</span>{CHEVRON}</a></li>')
         days = sorted(x for x in (str(r.get("checked") or "")[:10] for r in picks) if x)
         note = f'<p class="rs-note">요금 {kspan(days[0], days[-1])} 확인</p>' if days else ""
@@ -1724,6 +1724,27 @@ def _seller(x, fx, fallback_url=""):
             "u": _track(url)}
 
 
+def tour_bits(s):
+    """배와 육지 관광이 묶인 상품(12-24): ct=1, 배 박수를 알면 cn(배 박수)과 ca(배에서 내리는 날). nights 는 육지까지 더한 전체 박수다."""
+    if not s.get("cruisetour"):
+        return {}
+    n, cn = int(s.get("nights") or 0), int(s.get("cruise_nights") or 0)
+    if not 0 < cn < n:
+        return {"ct": 1}
+    return {"ct": 1, "cn": cn, **({"ca": str(s["cruise_arrive_date"])[:10]} if s.get("cruise_arrive_date") else {})}
+
+
+def nights_word(r):
+    """박수 글. find.js 의 nt 와 같다."""
+    n = r["nights"]
+    return f"{n}박" if not r.get("ct") else f"배 {r['cn']}박 + 육지 관광 {n - r['cn']}박" if r.get("cn") else f"육지 관광 포함 {n}박"
+
+
+def nights_html(r):
+    """육지 관광 글은 중간에서 줄이 갈리지 않게 한 덩어리로(find.js 의 ntH)."""
+    return f'<span class="rw-nt">{nights_word(r)}</span>' if r.get("ct") else nights_word(r)
+
+
 def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     day = d(s.get("depart_date"))
     route = _route(s)
@@ -1737,7 +1758,7 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     row = {
         "ship": s.get("ship") or "", "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""), "date": f"{day:%Y-%m-%d}", "nights": n,
         "port": port, "end": known_end, "route": route, "group": port_group(port), "sd": s.get("sea_days") or None, "se": s.get("ship_en") or "",
-        "cty": sorted({g["country"] for g in map(ports_geo().get, route_places(route, n)) if g.get("country")}),
+        "cty": sorted({g["country"] for g in map(ports_geo().get, route_places(route, int(s.get("cruise_nights") or n))) if g.get("country")}),
         "region": _region(s, route, port, end),
         "korea": is_korea(port), "nw": str(s.get("first_seen") or "")[:10] if s.get("is_new") is True else None, "url": url, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "ps": cat_photo(s)[2],
         "fares": fj, "tip": _tip(tip), "checked": checked, "rate": getattr(site, "fx", (None, ""))[0] or rate,
@@ -1749,6 +1770,7 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     }
     if any(not pkg for _, pkg in s.get("_hd") or []):
         row["hd"] = 1
+    row.update(tour_bits(s))
     # 판매처 요금이 어느 방을 몇 명이 쓸 때인지: 같은 금액의 방 요금에서 옮긴다
     for x in row["sel"]:
         room = next((f for f in fj if f.get("on") and f["won"] == x["amt"] and x["cur"] == "KRW" and not x["pkg"]), None)
@@ -1907,6 +1929,11 @@ def all_sailings(site):
             have = seen[key]
             new = _row(site, s, fares, s.get("page_url") or s.get("book_url") or "", s.get("tip_per_day"),
                        str(s.get("checked_at") or "")[:10], next((usd_rate(f) for f in fares if usd_rate(f)), None))
+            # 배·날짜·항로·박수가 모두 같은 줄 하나라도 육지 관광 상품이면 둘 다 그렇다(같은 배가 같은 길을 더 오래 갈 수는 없다)
+            if new["route"] == have["route"] and bool(new.get("ct")) != bool(have.get("ct")):
+                bits = {k: x[k] for x in (new, have) for k in ("ct", "cn", "ca") if k in x}
+                new.update(bits)
+                have.update(bits)
             if new["fares"][0]["amt"] < have["fares"][0]["amt"]:
                 new.update({"_n": 1, "_cat": True, "out": not s.get("page_url")})
                 seen[key] = new
@@ -2322,6 +2349,6 @@ def find_row(r):
     photo = f'<img src="{e(r["photo"])}" alt="" width="480" height="320" loading="lazy" decoding="async">' if r["photo"] else f'<span class="rw-no">{SHIP_ICON}</span>'
     mid = [p for p in dict.fromkeys(r["route"][1:]) if p not in (r["port"], r["end"])]
     return (f'<li class="rw" data-day="{r["date"]}"><a class="rw-a" href="/find/trip?id={r["id"]}"><span class="rw-ph">{photo}</span>'
-            f'<span class="rw-m"><b class="rw-ship">{e(r["ship"])}</b><span class="rw-when">{day.month}월 {day.day}일 ({WEEK[day.weekday()]}) · {r["nights"]}박</span>'
+            f'<span class="rw-m"><b class="rw-ship">{e(r["ship"])}</b><span class="rw-when">{day.month}월 {day.day}일 ({WEEK[day.weekday()]}) · {nights_html(r)}</span>'
             f'<span class="rw-way">{e(way_word(r))}</span><span class="rw-via">{e(" · ".join(mid[:4]))}</span></span>'
             f'<span class="rw-p"><b>{"약 " if r.get("rate") and not won else ""}{krw_from(r)}</b><small class="rw-tax">{" · ".join(x for x in ("1인", low_cond(r) or low_tax(r), "" if won else _usd(math.ceil(f["amt"]))) if x)}</small></span></a></li>')

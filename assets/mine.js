@@ -146,7 +146,7 @@
       box.hidden = false;
       box.innerHTML = '<div class="mn mn-news"><h2>' + esc(label(m, ports())) + '</h2><p>' + (some ? '최근 7일 ' + [nw.length ? '새 일정 ' + num(nw.length) + '개' : '', dr.length ? '요금 내린 일정 ' + num(dr.length) + '개' : ''].filter(Boolean).join(' · ') : '가장 가까운 출발') + '</p><ul>' + list.map(function (r) {
         var d = r.date.split('-'), b = C.best(r), tag = dr.indexOf(r) > -1 ? '요금 내림' : nw.indexOf(r) > -1 ? '새 일정' : '', cd = r.cd || r.tl;      // 목록 카드와 같은 기준: 여러 명 방 조건, 아니면 세금 포함·별도. 자료에 없으면 빈칸
-        return '<li><a href="/find/trip?id=' + r.id + '"><span class="mn-d"><b>' + (+d[1]) + '.' + (+d[2]) + '</b><small>' + d[0] + '</small></span><span class="mn-m"><b>' + esc(r.ship) + '</b><small>' + esc(C.way(r)) + ' · ' + r.nights + '박</small>' + (tag ? '<i>' + tag + '</i>' : '') + '</span><span class="mn-p"><b>' + (b && b.cur === 'KRW' ? '' : '약 ') + C.man(r.lo * FX) + '원</b><small>1인' + (cd ? ' · ' + esc(cd) : '') + '</small></span></a></li>';
+        return '<li><a href="/find/trip?id=' + r.id + '"><span class="mn-d"><b>' + (+d[1]) + '.' + (+d[2]) + '</b><small>' + d[0] + '</small></span><span class="mn-m"><b>' + esc(r.ship) + '</b><small>' + esc(C.way(r)) + ' · ' + C.ntH(r) + '</small>' + (tag ? '<i>' + tag + '</i>' : '') + '</span><span class="mn-p"><b>' + (b && b.cur === 'KRW' ? '' : '약 ') + C.man(r.lo * FX) + '원</b><small>1인' + (cd ? ' · ' + esc(cd) : '') + '</small></span></a></li>';
       }).join('') + '</ul></div>';
     });
   }

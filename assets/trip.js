@@ -45,7 +45,7 @@
   function route(r) {
     var rt = r.route || []; if (rt.length < 2) return '';
     return '<ol class="tp-rt">' + rt.map(function (p, i) {
-      var end = i === rt.length - 1, w = i === 0 ? md(day(r.date)) + ' 출발' : end ? md(day(r.date, r.nights)) + ' 도착' : '';
+      var end = i === rt.length - 1, w = i === 0 ? md(day(r.date)) + ' 출발' : end ? (r.ct ? r.ca && md(day(r.ca)) + ' 도착' : md(day(r.date, r.nights)) + ' 도착') : '';
       return '<li' + (i === 0 || end ? ' class="is-end"' : '') + '><b>' + esc(p) + '</b>' + (w ? '<small>' + w + '</small>' : '') + '</li>';
     }).join('') + '</ol>';
   }
@@ -55,7 +55,7 @@
     var names = pts.map(function (p) { return p.n; }).filter(function (n, i, a) { return a.indexOf(n) === i; }); if (names.length < 2) return '';
     // 이름이 같은 다른 항구(시드니: 호주·캐나다)면 그 박수에 못 가는 거리가 된다. 그런 지도는 그리지 않는다
     var far = 0; pts.forEach(function (p, i) { var o = pts[i - 1]; if (!o) return; var k = Math.PI / 180, h = Math.pow(Math.sin((p.la - o.la) * k / 2), 2) + Math.cos(p.la * k) * Math.cos(o.la * k) * Math.pow(Math.sin((p.lo - o.lo) * k / 2), 2); far += 12742 * Math.asin(Math.sqrt(h)); });
-    if (far > Math.max(1, r.nights) * 1067) return '';
+    if (far > Math.max(1, r.cn || r.nights) * 1067) return '';
     var R = Math.PI / 180, sx = 0, sy = 0; pts.forEach(function (p) { sx += Math.cos(p.lo * R); sy += Math.sin(p.lo * R); });
     var c0 = Math.atan2(sy, sx) / R, X = function (lo) { return ((lo - c0 + 540) % 360 + 360) % 360 - 180; }, Y = function (la) { la = Math.max(-80, Math.min(82, la)); return -Math.log(Math.tan(Math.PI / 4 + la * R / 2)) / R; };
     var xs = pts.map(function (p) { return p.x = X(p.lo); }), ys = pts.map(function (p) { return p.y = Y(p.la); });
@@ -104,10 +104,10 @@
   function rows(xs, cur, ship) {
     return '<ul class="rs-list tp-rows">' + xs.map(function (r) {
       var d = day(r.date), b = best(r);
-      return '<li' + (r.id === cur ? ' class="is-pin"' : '') + '><a href="/find/trip?id=' + r.id + (pax !== 2 ? '&pax=' + pax : '') + '"><span class="rs-d"><b>' + (d.getUTCMonth() + 1) + '.' + d.getUTCDate() + '</b><small>' + d.getUTCFullYear() + '</small></span><span class="rs-m"><b>' + (ship ? esc(r.ship) : esc(r.port) + ' 출발 · ' + r.nights + '박') + '</b><small>' + (ship ? esc(r.port) + ' 출발 · ' + r.nights + '박 · ' : '') + esc((r.route || []).slice(1, -1).slice(0, 3).join(', ') || (r.rx ? '' : r.region)) + '</small></span><span class="rs-p"><b>' + (b ? big(b.amt, b.cur, b.krw) : big(r.fares[0].amt, 'USD')) + '</b><small>1인' + (b && small(b.amt, b.cur, b.krw) ? ' · ' + small(b.amt, b.cur, b.krw) : '') + '</small>' + (C.cdOf(b) || taxNow(r) === '세금 별도' ? '<small class="cd">' + (C.cdOf(b) || '세금 별도') + '</small>' : '') + '</span>' + chev() + '</a></li>';
+      return '<li' + (r.id === cur ? ' class="is-pin"' : '') + '><a href="/find/trip?id=' + r.id + (pax !== 2 ? '&pax=' + pax : '') + '"><span class="rs-d"><b>' + (d.getUTCMonth() + 1) + '.' + d.getUTCDate() + '</b><small>' + d.getUTCFullYear() + '</small></span><span class="rs-m"><b>' + (ship ? esc(r.ship) : esc(r.port) + ' 출발 · ' + C.ntH(r)) + '</b><small>' + (ship ? esc(r.port) + ' 출발 · ' + C.ntH(r) + ' · ' : '') + esc((r.route || []).slice(1, -1).slice(0, 3).join(', ') || (r.rx ? '' : r.region)) + '</small></span><span class="rs-p"><b>' + (b ? big(b.amt, b.cur, b.krw) : big(r.fares[0].amt, 'USD')) + '</b><small>1인' + (b && small(b.amt, b.cur, b.krw) ? ' · ' + small(b.amt, b.cur, b.krw) : '') + '</small>' + (C.cdOf(b) || taxNow(r) === '세금 별도' ? '<small class="cd">' + (C.cdOf(b) || '세금 별도') + '</small>' : '') + '</span>' + chev() + '</a></li>';
     }).join('') + '</ul>';
   }
-  function wayKey(r) { return [r.pn || '', r.ship, r.port, r.nights, (r.route || []).join('>')].join('|'); }
+  function wayKey(r) { return [r.pn || '', r.ship, r.port, C.nt(r), (r.route || []).join('>')].join('|'); }
   function priceKrw(r) { var b = best(r); return b ? krwOf(b.amt, b.cur, b.krw) : r.fares[0].amt * FX; }
   // 같은 배·같은 길·같은 박수의 다른 날짜와 요금: 이 일정과 가까운 날짜 6개
   function sameWay(r) {
@@ -148,7 +148,7 @@
     var u = new URL(location.href); if (pax === 2) u.searchParams.delete('pax'); else u.searchParams.set('pax', pax); history.replaceState(history.state, '', u.pathname + u.search);
   }
   function share(r, btn) {
-    var u = location.origin + '/find/trip?id=' + r.id + '&src=share', t = r.ship + ' ' + (r.port ? r.port + ' 출발 ' : '') + r.nights + '박, ' + md(day(r.date)), say = btn.querySelector('span');
+    var u = location.origin + '/find/trip?id=' + r.id + '&src=share', t = r.ship + ' ' + (r.port ? r.port + ' 출발 ' : '') + C.nt(r) + ', ' + md(day(r.date)), say = btn.querySelector('span');
     var done = function (m) { say.textContent = m; setTimeout(function () { say.textContent = '공유'; }, 2200); };
     var copy = function () { return navigator.clipboard.writeText(u).then(function () { done('주소 복사됨'); }, function () { window.prompt('주소를 길게 눌러 복사하세요', u); }); };
     if (navigator.share && matchMedia('(pointer: coarse)').matches) navigator.share({ title: t, text: t, url: u }).catch(function (e) { if (e.name !== 'AbortError') copy(); }); else copy();
@@ -156,14 +156,14 @@
   function draw(r, hist, geo, land) {
     var hasRoom = best(r) && best(r).on > 2, paxs = [1, 2, 3, 4].filter(function (n) { return !hasRoom || C.roomFor(r, n); });
     if (hasRoom && paxs.length && paxs.indexOf(pax) < 0) pax = paxs[0];
-    var b = best(r), a = day(r.date), z = day(r.date, r.nights), one = b ? b.amt : r.fares[0].amt, cur = b ? b.cur : 'USD';
-    document.title = r.ship + ' ' + r.port + ' 출발 ' + r.nights + '박, ' + md(a) + ' — 크루즈알리미';
+    var b = best(r), a = day(r.date), z = !r.ct ? day(r.date, r.nights) : r.ca ? day(r.ca) : null, one = b ? b.amt : r.fares[0].amt, cur = b ? b.cur : 'USD';
+    document.title = r.ship + ' ' + r.port + ' 출발 ' + C.nt(r) + ', ' + md(a) + ' — 크루즈알리미';
     var go = b && b.u && data.sellerLinks !== false ? '<a class="ep-btn tp-cta" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer"' + C.sold(b.n) + '><span class="ep-btn-t">' + esc(b.n) + '에서 보기</span></a><p class="tp-by">예약과 결제는 ' + esc(b.n) + '에서 해요</p>' : '';
     var m = map(r, geo, land), rt = route(r);
     box.innerHTML = '<nav class="tp-nav"><a href="/find" data-tp-back>' + '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>크루즈 찾기</a><span class="tp-acts">' + C.cmp(r) + C.heart(r, 1) + '<button type="button" data-tp-share><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4 M8 7.5 12 3.5l4 4 M5 12v8h14v-8"/></svg><span aria-live="polite">공유</span></button></span></nav>' +
-      '<div class="tp-top"><div class="tp-info"><h1>' + esc(r.ship) + '</h1><p class="tp-line1">' + esc(C.way(r)) + ' · ' + r.nights + '박 · ' + esc(r.line) + '</p>' + (r.pn ? '<p class="tp-line1">' + esc(r.pn) + (r.tm && r.tm[0] && r.tm[1] ? ' · ' + esc(r.tm[0]) + ' 출발, ' + esc(r.tm[1]) + ' 도착' : '') + '</p>' : '') + '<p class="tp-dates"><b>' + ymd(a) + '</b><i aria-hidden="true"></i><b>' + (a.getUTCFullYear() === z.getUTCFullYear() ? md(z) : ymd(z)) + '</b></p>' + (r.sd ? '<p class="tp-line1">항구에 서지 않고 바다에서 보내는 날 ' + r.sd + '일</p>' : '') +
+      '<div class="tp-top"><div class="tp-info"><h1>' + esc(r.ship) + '</h1><p class="tp-line1">' + esc(C.way(r)) + ' · ' + C.ntH(r) + ' · ' + esc(r.line) + '</p>' + (r.pn ? '<p class="tp-line1">' + esc(r.pn) + (r.tm && r.tm[0] && r.tm[1] ? ' · ' + esc(r.tm[0]) + ' 출발, ' + esc(r.tm[1]) + ' 도착' : '') + '</p>' : '') + '<p class="tp-dates"><b>' + ymd(a) + (z ? '</b><i aria-hidden="true"></i><b>' + (a.getUTCFullYear() === z.getUTCFullYear() ? md(z) : ymd(z)) : '') + '</b></p>' + (r.ct ? '<p class="tp-line1 tp-dn">' + (z ? '배를 타고 내리는 날이에요' : '배가 떠나는 날이에요') + '</p>' : '') + (r.sd ? '<p class="tp-line1">항구에 서지 않고 바다에서 보내는 날 ' + r.sd + '일</p>' : '') +
       (r.photo ? '<figure class="tp-ph"><img src="' + esc(C.big(r.photo)) + '" alt="' + esc(r.ship) + '" width="960" height="640" decoding="async">' + (r.pc ? '<figcaption>' + esc(r.pc) + '</figcaption>' : '') + '</figure>' : '') + '</div>' +
-      '<div class="tp-buy"><p class="tp-price"><small>1인' + (b && b.on > 2 ? ' · ' + esc((b.rm + ' ' + b.on + '인실').trim()) : '') + (taxNow(r) ? ' · ' + taxNow(r) : '') + '</small><b>' + big(one, cur, b && b.krw) + ((b ? b.from : r.fares[0].from) ? '<i>~</i>' : '') + '</b><small>' + [small(one, cur, b && b.krw), '1박 ' + big(one / (r.nights || 1), cur, b && b.krw ? b.krw / (r.nights || 1) : 0), b ? b.n : '', b && b.at ? C.kday(b.at) + ' 확인' : ''].filter(Boolean).map(esc).join(' · ') + '</small>' + (air(r) ? '<small class="tp-air">' + air(r) + '</small>' : '') + '</p>' +
+      '<div class="tp-buy"><p class="tp-price"><small>1인' + (b && b.on > 2 ? ' · ' + esc((b.rm + ' ' + b.on + '인실').trim()) : '') + (taxNow(r) ? ' · ' + taxNow(r) : '') + '</small><b>' + big(one, cur, b && b.krw) + ((b ? b.from : r.fares[0].from) ? '<i>~</i>' : '') + '</b><small>' + [small(one, cur, b && b.krw), r.ct ? '' : '1박 ' + big(one / (r.nights || 1), cur, b && b.krw ? b.krw / (r.nights || 1) : 0), b ? b.n : '', b && b.at ? C.kday(b.at) + ' 확인' : ''].filter(Boolean).map(esc).join(' · ') + '</small>' + (air(r) ? '<small class="tp-air">' + air(r) + '</small>' : '') + '</p>' +
       '<div class="tp-pax" role="group" aria-label="인원">' + paxs.map(function (n) { return '<button type="button" data-pax="' + n + '">' + n + '명</button>'; }).join('') + '</div><p class="tp-total" data-tp-total aria-live="polite"></p><p class="tp-by tp-calc" data-tp-calc hidden></p>' + go +
       (r.url && !/^https?:/.test(r.url) ? '<a class="ep-btn ghost" href="' + esc(r.url) + '"><span class="ep-btn-t">이 일정 정리 보기</span></a>' : '') + '</div></div>' +
       '<div class="tp-cols">' + sec('같은 길 다른 날짜와 요금', sameWay(r), 'tp-wide') + sec('판매처 ' + r.sel.length + '곳 비교', r.sel.length > 1 ? sellers(r) : '') + sec('들르는 곳', m && rt ? '<div class="tp-way">' + m + rt + '</div>' : rt, 'tp-wide') + sec('방별 1인 요금', cabins(r)) + sec('요금에 든 것', guide(incl(r))) + sec('가격 추이', trend(r, hist[r.id])) + sec('비슷한 일정', similar(r), 'tp-wide') + '</div>';
