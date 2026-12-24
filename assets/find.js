@@ -88,7 +88,7 @@
         if (w.length > 1) { var g = stg[w[0]] = stg[w[0]] || {}; g[p] = (g[p] || 0) + 1; }
       });
       if (!r.rx) add(m, 'region', r.region, '지역'); (r.cty || []).forEach(function (c) { add(m, 'cty', c, '나라'); });
-      add(m, 'ship', r.ship, '배 · ' + r.line, [r.se]); add(m, 'line', r.line, '선사');
+      add(m, 'ship', r.ship, '배 · ' + r.line, [r.se]); add(m, 'line', r.line, '선사', [r.line.replace('로얄', '로열')]);      // '로열캐리비안'이라고 쳐도 찾아지게
     });
     // 지방 이름 하나로 여러 항구: '오키나와현' = 나하·이시가키·미야코지마
     Object.keys(stg).forEach(function (s) {

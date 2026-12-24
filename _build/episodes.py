@@ -1889,6 +1889,7 @@ def low_cond(r):
     return room_cond(x) if x and x["krw"] / r["rate"] <= r["fares"][0]["amt"] + .01 else ""
 
 
+SAME_SELLER = {"로열캐리비안": LINE_KO["로열캐리비안"]}  # 고정 허용: 같은 선사의 두 표기(12-24 대표: 로얄캐리비안으로)
 SAME_SHIP = {"팬스타 크루즈 미라클": "팬스타 미라클"}  # 고정 허용: 여행사가 다르게 적는 같은 배의 이름
 SAME_PORT = {"인천(서울)": "인천", "치비타베키아(로마)": "로마(치비타베키아)", "라벤나(베네치아)": "라벤나", "호놀룰루(오아후)": "호놀룰루"}  # 고정 허용: 같은 항구의 다른 이름
 
@@ -1976,6 +1977,11 @@ def all_sailings(site):
         fell = price_log.dropped(log, r["id"], h, x, site.fx[0] or 0) if h and not r.get("hd") else None
         if fell:
             r["dr"] = fell
+        # 판매처 이름도 선사 이름과 같게(로얄캐리비안). 요금 장부는 자료에 적힌 이름으로 찾으므로 장부를 본 뒤에 바꾼다
+        for v in r["sel"]:
+            v["n"] = SAME_SELLER.get(v["n"], v["n"])
+        for f in r["fares"]:
+            f["seller"] = SAME_SELLER.get(f.get("seller"), f.get("seller"))
         # 자료마다 다르게 적힌 같은 항구를 한 이름으로(찾기에서 '인천'을 고르면 '인천(서울)' 일정도 나오게). 주소(id)는 바꾸지 않는다
         r["port"], r["end"] = SAME_PORT.get(r["port"], r["port"]), SAME_PORT.get(r["end"], r["end"])
         r["route"] = [SAME_PORT.get(p, p) for p in r["route"]]
