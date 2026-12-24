@@ -1142,6 +1142,7 @@
   }
   var NEAR = [], noneBox = document.querySelector('.fd-none');
   function drawNone(on) {
+    var mn = document.querySelector('[data-mine-wrap]'); if (mn) mn.hidden = !on;
     noneBox.hidden = !on; if (!on) { noneBox.innerHTML = ''; return; }
     var unknown = st.q && !qSets(st.q).any, al = unknown ? alike(IDX, st.q) : [];
     NEAR = unknown ? al.map(function (x) { return { t: x.v, fn: function () { wipe(st, 'to'); st[x.k] = x.vs.slice(); } }; }) : nearest();
@@ -1271,6 +1272,7 @@
     else if (history.state && history.state.sq) history.replaceState(null, '', u); else history.pushState(null, '', u);
     clearTimeout(rcT); if (nFilters() && sorted.length) rcT = setTimeout(function () { remember(s); }, 2500);
     drawRecent(s);
+    document.dispatchEvent(new CustomEvent('cf-render', { detail: { q: s, rows: rows, fx: FX } }));      // 내 조건 소식(mine.js)
   }
   // ── 최근 찾은 조건(1-6): 이 기기에만, 6개까지. 조건을 고르고 2.5초 머물거나 일정을 열면 남는다 ──
   var rcT = 0, rcBox = null;

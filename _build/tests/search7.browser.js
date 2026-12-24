@@ -100,7 +100,7 @@ async (page) => {
     for (const u of ['/', '/find/?cty=' + E('일본'), '/find/?q=zzz', '/find/anywhere/', '/v/busan-msc-bellissima-2027-01-26/', '/v/pick-diamond-princess-japan-9n/', '/v/1/', '/credits/']) {
       const r = await page.goto(BASE + u); await wait(900); const x = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth); ok(name + ' 열림·넘침 없음 ' + decodeURIComponent(u), r.status() === 200 && x <= 0, x);
     }
-    await page.goto(BASE + '/v/busan-msc-bellissima-2027-01-26/'); const hr = await page.locator('.ep-find a').getAttribute('href'); await open(hr.replace('/find?', '/find/?')); ok(name + ' 편 → 비슷한 크루즈', (await count()) > 0, await count());
+    await page.goto(BASE + '/v/busan-msc-bellissima-2027-01-26/'); const hr = await page.locator('.ep-find a:visible').getAttribute('href'); await open(hr.replace('/find?', '/find/?')); ok(name + ' 편 → 비슷한 크루즈', (await count()) > 0, await count());
   }
   // 바로 찾아보기: 기준 날짜를 바꿔 열면 여행지가 바뀌고, 칸의 개수·최저 요금은 눌렀을 때 결과와 같다
   const seen = {};

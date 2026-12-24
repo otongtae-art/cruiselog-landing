@@ -28,7 +28,9 @@ KEEP = ["id", "kind", "format", "slug", "title", "summary", "status", "checked_a
         # {"ship": "MSC 벨리시마", "ship_en": "MSC Bellissima", "port": "부산", "date": "2027-02-13", "nights": 4} — port·date·ship_en·nights 는 없어도 된다
         "sail_ref",
         # 2026-12-23 대장: 정보 파일이 딱지를 정하면 사이트·게시글·DM 이 같은 딱지를 쓴다("가격"·"출발"·"처음")
-        "alert_kind"]
+        "alert_kind",
+        # 2026-12-24 대장: 편의 관심 하나. '내 조건 고르기'(mine.js)가 이 값에 맞는 단추를 미리 골라 둔다
+        "interest"]
 
 # 제작 쪽 콘텐츠 기준(콘텐츠_기준.md 4장)과 같은 금지 문장. 하나라도 있으면 그 편 페이지를 만들지 않는다.
 BANNED = ["뺐어요", "확인이 안 돼서", "안 적혀 있어서", "예약할 때 확인", "한 번 더 확인", "직접 확인",
@@ -1151,6 +1153,12 @@ class Page:
         return (f'<section class="ep-sec rs rs-told"><h2>{e(" · ".join(ships[:2]))} 타는 날</h2><ol class="rs-list" data-day-box>{"".join(items)}</ol>{note}'
                 f'<a class="ep-btn ep-red" href="/find?{"&amp;".join("ship=" + quote(s) for s in ships)}&amp;sort=date"><span class="ep-btn-t">날짜와 요금 모두 보기</span><small>{n:,}개</small></a></section>')
 
+    def mine(self):
+        """내 조건 고르기 칸(mine.js): 일정 아래 한 번. 편 정보의 interest(관심 하나)에 맞는 단추를 미리 골라 둔다."""
+        want = str(self.data.get("interest") or "").strip()
+        attr = f' data-want="{e(want)}"' if want else ""
+        return f'<section class="ep-sec" data-mine="reel" data-js="/assets/find.js"{attr} hidden></section><script src="/assets/mine.js" defer></script>'
+
     def find_similar(self, red=False, attr=""):
         """맨 아래 단추: 이 편의 배·지역·달로 조건을 채운 찾기 결과. 결과가 있는 조건만 쓴다(0개로 가지 않게)."""
         rows = getattr(self.site, "_rows", None)
@@ -1211,7 +1219,7 @@ class Page:
         parts, told = [], ""
         if self.template == "tips" or (self.template == "compare" and not sails):
             told = self.told_sailings()
-            parts += [told, self.tips_cards()]
+            parts += [told, self.mine(), self.tips_cards()]
             parts.append(self.facts())
         elif len(sails) > 1:
             if self.gone:
@@ -1220,6 +1228,7 @@ class Page:
                          + "".join(self.sailing_card(i + 1, s, len(sails)) for i, s in enumerate(sails)) + "</section>")
             if not self.gone:
                 parts.append(self.find_similar(red=True, attr=" data-hide-when-ended"))
+            parts.append(self.mine())
             parts.append(self.facts())
         elif sails:
             # 2026-12-18 릴스 기획안 v2: DM 뒤 짧은 시간에 결정하도록 탑승권 → 붙는 돈·합계 → 다른 일정 → 버튼 하나
@@ -1230,6 +1239,7 @@ class Page:
             btn = "" if self.gone else self.book_btn(s0)
             if btn:
                 parts.append(f'<div class="ep-sec ep-book">{btn}</div>')
+            parts.append(self.mine())
             parts.append(self.days())
             parts.append(self.facts())
             parts.append("" if self.gone else self.find_similar(red=not btn, attr=" data-hide-when-ended"))
@@ -1239,12 +1249,14 @@ class Page:
             # 이야기 편: 위 카드에 이야기의 핵심 사실, 바로 아래 출발 알림(이야기의 배와 다를 수 있어 따로 이름을 단다)
             parts.append(self.ref_sailings(story=True) or self.own_sailing())
             parts.append(self.find_similar(red=True))
+            parts.append(self.mine())
             # 위 카드가 사실을 다섯 개까지 보여 준다. '출발' 줄은 바로 위 일정 칸이 대신하므로 세지 않는다
             if len([f for f in self.data.get("facts") or [] if f.get("text") and plain(f.get("label", "")) != "출발"]) > 5:
                 parts.append(self.facts())
         else:
             told = self.told_sailings()
             parts.append(told)
+            parts.append(self.mine())
             parts.append(self.facts(open_=bool((self.data.get("table") or {}).get("rows"))))
             parts.append(self.record_link())
         parts += self.related()
@@ -2234,13 +2246,14 @@ def render_find(site):
         '    </div></section>\n'
         '    <section class="fd-body"><div class="container">\n'
         '      <div class="fd-layout"><aside class="fd-filter" id="fd-filter" aria-label="거르기"></aside><div class="fd-res">\n'
+        '        <section data-mine="news" hidden></section>\n'
         f'        <div class="fd-sum"><p aria-live="polite"><b data-fd-count>크루즈 {len(rows):,}개</b> <span data-fd-min></span></p></div>{WAIT_JS}\n'
         '        <div class="fd-bar"><label class="fd-ss"><span class="sr">정렬</span><select data-fd-sortsel></select></label><div class="fd-sort" role="tablist" aria-label="정렬"></div>'
         '<button type="button" class="fd-open" data-fd-open aria-controls="fd-filter"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">'
         '<path d="M4 7h16M7 12h10M10 17h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>거르기<em data-fd-n></em></button></div>\n'
         f'        <ol class="rw-l" data-fd-list>{"".join(find_row(r) for r in first)}</ol>\n'
         '        <button type="button" class="ep-btn ghost fd-more" data-fd-more hidden><span class="ep-btn-t">일정 더 보기</span></button>\n'
-        '        <div class="fd-none" hidden></div>\n'
+        '        <div class="fd-none" hidden></div>\n        <div data-mine-wrap hidden><section data-mine="none" hidden></section></div>\n'
         f'        <section class="fd-pk" id="pk" hidden data-pk-wrap><h2>한국 출발 패키지</h2>{package_block(True, 4)}</section>\n'
         f'        <p class="fd-note"><b class="fd-upd" data-fd-updated>마지막 갱신 {kdate(checked)}</b></p>{PHOTO_LINE}\n'
         '      </div></div>\n'
@@ -2248,7 +2261,7 @@ def render_find(site):
         f'<ul class="rc-grid" data-live-rc>{region_cards(rows)}</ul></section>\n'
         '    </div></section>\n'
         '    <div class="fd-scrim" data-fd-close hidden></div>\n'
-        '    <script src="/assets/find.js" defer></script>'
+        '    <script src="/assets/mine.js" defer></script>\n    <script src="/assets/find.js" defer></script>'      # mine.js 가 먼저: find.js 가 처음 그릴 때 보내는 신호를 받는다
     )
     site.page("find", main, "크루즈 찾기 — 가는 곳·타는 곳·날짜로 요금 비교",
               f"{top_regions(rows)}까지 크루즈를 가는 지역, 출발 항구, 출발 달, 박수로 골라 1인 요금과 하룻밤 요금으로 비교해요",
@@ -2287,7 +2300,7 @@ def render_find(site):
     for path, title, desc in (("find/saved", "찜한 크루즈", "찜한 크루즈의 지금 요금과 저장한 뒤 달라진 금액을 보여 드려요"),
                               ("find/compare", "크루즈 나란히 비교", "고른 크루즈의 요금, 박수, 들르는 곳, 판매처를 나란히 보여 드려요")):
         site.page(path, f'    <div class="tp sv" data-sv="{path.split("/")[1]}"><div class="container"><p class="tp-wait" role="status">일정을 불러오고 있어요</p></div></div>\n'
-                  + ('    <section class="container sv-rc" hidden><h2>최근 찾은 것</h2><nav class="qk" data-rc-home aria-label="최근 찾은 것"></nav></section>\n' if path == "find/saved" else "")
+                  + ('    <div class="tp sv"><section class="container" data-mine="saved" hidden></section></div>\n    <script src="/assets/mine.js" defer></script>\n    <section class="container sv-rc" hidden><h2>최근 찾은 것</h2><nav class="qk" data-rc-home aria-label="최근 찾은 것"></nav></section>\n' if path == "find/saved" else "")
                   + '    <script src="/assets/find.js" defer></script>\n    <script src="/assets/saved.js" defer></script>',
                   title, desc, robots="noindex, follow", in_sitemap=False, body_class="fd-page", head_extra=find_css())
     site.page("find/anywhere", any_main, "어디든지 크루즈 — 지역마다 가장 싼 요금",

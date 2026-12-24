@@ -19,7 +19,7 @@
   function saved() {
     var k = C.keep(), ids = Object.keys(k).sort(function (a, b) { return k[a].date < k[b].date ? -1 : 1; });
     if (!ids.length) { empty('찜한 크루즈', '마음에 드는 일정의 하트를 누르면 여기에 모이고, 저장한 뒤 요금이 얼마나 달라졌는지 보여 드려요.'); return; }
-    box.innerHTML = '<div class="sv-h"><h1>찜한 크루즈</h1><p>이 기기에만 저장돼요. 두세 개를 골라 나란히 비교할 수 있어요.</p></div><ul class="sv-list">' + ids.map(function (id) {
+    box.innerHTML = '<div class="sv-h"><h1>찜한 크루즈</h1><p>찜은 이 휴대폰에만 저장돼요. 오래 안 오면 브라우저가 지울 수 있어요.</p><p>두세 개를 골라 나란히 비교할 수 있어요.</p></div><ul class="sv-list">' + ids.map(function (id) {
       var r = byId[id], s = k[id], b = r && C.best(r);
       if (!alive(r)) return '<li class="is-gone"><span class="sv-a"><span class="sv-m"><b>' + esc(s.ship) + '</b><small>' + when(s.date) + ' · ' + esc(s.port) + ' 출발 · ' + esc(s.nights) + '박</small><span class="sv-mv">판매가 끝났어요</span></span></span><span class="sv-act"><button type="button" class="cmpb" data-drop="' + esc(id) + '">지우기</button></span></li>';
       return '<li><a class="sv-a" href="/find/trip?id=' + id + '">' + (r.photo ? '<img src="' + esc(r.photo) + '" alt="" width="480" height="320" loading="lazy" decoding="async">' : '') +

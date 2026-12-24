@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-JS = ("find.js", "trip.js", "saved.js", "site.js", "live.js", "sheet.js")
+JS = ("find.js", "trip.js", "saved.js", "site.js", "live.js", "sheet.js", "from.js", "mine.js")
 PY = ("episodes.py", "build.py", "fields.py")
 PATTERNS = (("날짜", re.compile(r"\b20[2-9]\d[-./년]\s?\d{1,2}|\d{1,2}월 ?\d{1,2}일")),
             ("금액", re.compile(r"\d[\d,.]*만 ?\d*천? ?원|(?:US)?\$\d|₩\d|1달러 \d")))
