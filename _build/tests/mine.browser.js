@@ -1,6 +1,6 @@
-// 내 조건(mine.js) 시험. 미리 만든 사이트를 127.0.0.1:8765 로 띄워 두고 돌린다. 화면 사진은 OUT 폴더에 남긴다
+// 내 조건(mine.js) 시험. 미리 만든 사이트를 127.0.0.1:8765 로 띄워 두고 돌린다. 화면 사진은 OUT 자리에 남긴다
 async (page) => {
-  const B = 'http://127.0.0.1:8765', OUT = 'C:/Users/PC/AppData/Local/Temp/claude/s/019775361689/scratchpad/mine-', bad = [], log = [];
+  const B = 'http://127.0.0.1:8765', OUT = '.playwright-mcp/mine-', bad = [], log = [];
   const br = page.context().browser();
   const open = async (o = {}) => {
     const c = await br.newContext({ viewport: { width: o.w || 375, height: 812 }, isMobile: !o.w, hasTouch: !o.w, deviceScaleFactor: 2 });
