@@ -29,6 +29,7 @@
 ],
 "state": "덴마크 수도 지역"
 },
+"Ceuta, Spanish Morocco": null,
 "Eastport": {
 "country": "미국",
 "ll": [
@@ -53,6 +54,14 @@
 -23.2593
 ],
 "state": null
+},
+"Guaymas": {
+"country": "멕시코",
+"ll": [
+28.0739,
+-111.0185
+],
+"state": "Sonora"
 },
 "Hanoi (Halong Bay)": {
 "country": "베트남",
@@ -167,6 +176,14 @@
 },
 "Sept Iles": null,
 "Stornoway": null,
+"Tilbury": {
+"country": "영국",
+"ll": [
+51.4616,
+0.3637
+],
+"state": "잉글랜드"
+},
 "Wrangell": {
 "country": "미국",
 "ll": [
