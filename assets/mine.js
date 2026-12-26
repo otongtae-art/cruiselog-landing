@@ -71,6 +71,10 @@
     if (saved && saved.from) m = { from: saved.from, to: saved.to, pay: saved.pay, ig: saved.ig }; else saved = null;
     function hidden() { var x = get(XKEY); return !saved && x && today() - x < HIDE; }
     function store() { saved = { from: m.from, to: m.to, pay: m.pay, krs: ports(), ig: m.ig || IG ? 1 : 0 }; m.ig = saved.ig; put(KEY, saved); put(XKEY, null); }
+    function tell() {      // 세기를 켠 때만(assets/count.js): 끝냈다는 것과 고른 항목의 이름만
+      if (!window.CACount) return;
+      window.CACount('mine-done'); window.CACount('interest', 'from-' + m.from); window.CACount('interest', 'to-' + m.to); if (m.from === 'any') window.CACount('interest', 'pay-' + (m.pay || 'any'));
+    }
     function shell(h) { box.hidden = false; box.innerHTML = '<div class="mn">' + h + '</div>'; }
     function closed() {
       if (hidden()) { box.hidden = true; return; }
@@ -126,7 +130,7 @@
       if (a === 'open') start(b); else if (a === 'edit') { b.textContent = '세고 있어요'; start(); }
       else if (a === 'close') { put(XKEY, today()); box.hidden = true; } else if (a === 'shut') { open = false; how = ''; draw(); }
       else if (a === 'drop') { put(KEY, null); saved = null; m = null; open = false; how = ''; closed(); }
-      else if (a === 'keep') keep(); else if (a === 'go' && rows) store();
+      else if (a === 'keep') { keep(); tell(); } else if (a === 'go') { if (rows) store(); tell(); }
     });
     closed();
   }

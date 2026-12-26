@@ -67,6 +67,7 @@
   // 측정 도구가 붙으면 여기로 클릭이 모인다. 도구가 없으면 아무 일도 하지 않는다.
   var track = function (name, detail) {
     try {
+      if (window.CACount) window.CACount(name, detail.seller);      // assets/count.js. 세기를 켠 때만 있다
       if (window.umami && window.umami.track) window.umami.track(name, detail);
       else if (window.gtag) window.gtag("event", name, detail);
       else if (window.va) window.va("event", { name: name, data: detail });

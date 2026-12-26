@@ -819,7 +819,7 @@ class Page:
                                              for s in getattr(self.site, "extra_sailings", []) if s.get("ship_en") and s.get("ship")}
         names |= {alias[n] for n in list(names) if n in alias}
         port = str(ref.get("port") or "").strip()
-        port = PORT_ALIAS.get(port, port)     # 대본·정보 파일이 도시 이름으로 적어도 일정 자료의 항구 이름으로
+        port = port_names.one(PORT_ALIAS.get(port, port))     # 대본·정보 파일이 도시 이름으로 적어도 일정 자료의 항구 이름으로
         rows = getattr(self.site, "_rows", None)
         if rows is None:
             rows = self.site._rows = all_sailings(self.site)
@@ -856,13 +856,16 @@ class Page:
             return " · ".join(dict.fromkeys(name(x) for x in way))[:60]
         ship = mine[0]["ship"]
         shown_port = name(mine[0]["port"]) if port else ""
-        items, checked = [], set()
+        items, checked, ads = [], set(), []
         for r in mine[:limit]:
             day = d(r["date"])
             sel = [x for x in r.get("sel") or [] if x.get("krw") and not x.get("pkg")]
             best = min(sel, key=lambda x: x["krw"]) if sel else None
             href = (best or {}).get("u") or r.get("url") or f"/find?ship={quote(ship)}&sort=date"
             ext = href.startswith("http") and "cruise-allimi" not in href
+            af = ext and bool((best or {}).get("af"))
+            ads += [best["n"]] if af else []
+            tag = f'<i class="ad-tag">{AF.LABEL}</i>' if af else ""
             # 요금은 원화 크게, 달러는 작게(첫 화면과 같은 규칙), 확인일은 아래 한 줄
             amount, cond, at = row_price(r)
             checked.add(at)
@@ -870,9 +873,9 @@ class Page:
             pin_cls = (' class="is-pin"' if is_pin(r) else "") + f' data-day="{r["date"]}"'
             items.append(
                 f'<li{pin_cls}><a href="{e(href)}"'
-                + (f' target="_blank" rel="noopener noreferrer"{sold((best or {}).get("n") or r.get("line") or ship)}' if ext else "") + ">"
+                + (f' target="_blank" rel="{"sponsored noopener" if af else "noopener noreferrer"}"{sold((best or {}).get("n") or r.get("line") or ship)}' if ext else "") + ">"
                 f'<span class="rs-d"><b>{day.month}.{day.day}</b><small>{WEEK[day.weekday()]}</small></span>'
-                f'<span class="rs-m"><b>{e(name(r["port"]))} 출발 · {nights_html(r)}</b>'
+                f'<span class="rs-m"><b>{e(name(r["port"]))} 출발 · {nights_html(r)}{tag}</b>'
                 f'<small>{e(via(r))}</small></span>{price}{CHEVRON}</a></li>')
         more = (f'<a class="ep-btn ghost" href="/find?ship={quote(ship)}' + (f'&port={quote(port)}' if port else "")
                 + f'&sort=date">{len(mine)}개 일정 모두 보기</a>' if len(mine) > limit else "")
@@ -880,7 +883,7 @@ class Page:
         days = sorted(c for c in checked if c)
         note = f'<p class="rs-note">요금 {kspan(days[0], days[-1])} 확인 · 1인 {"요금" if any(low_cond(r) for r in mine[:limit]) else "최저가"}</p>' if days else ""
         head = f"출발 알림: {head}" if story else head
-        return f'<section class="ep-sec rs"><h2>{head}</h2><ol class="rs-list" data-day-box>{"".join(items)}</ol>{note}{more}</section>'
+        return f'<section class="ep-sec rs"><h2>{head}</h2>{AF.note(ads)}<ol class="rs-list" data-day-box>{"".join(items)}</ol>{note}{more}</section>'
 
     def own_sailing(self):
         """sail_ref 의 배가 일정 목록에 없을 때(자동 수집을 하지 않는 팬스타 등): 정보 파일 sailings 칸의 앞으로 떠나는 일정만 보여 주고
@@ -1525,8 +1528,10 @@ def ship_img(name, small=False, cls="", lazy=True):
 # 데이터: 편(data/episodes) 일정 + 정보수집 세션이 넣을 data/sailings/*.json(같은 모양). 빌드가 find/data.json 하나로 묶고,
 # 화면은 그 JSON 을 브라우저에서 거른다(수천 편이 되어도 HTML 이 무거워지지 않게 20개씩 그린다).
 import json as _json
+import affiliate as AF
 import catalog_guard
 import check_links
+import port_names
 import price_log
 import photo_copies
 import region_check
@@ -1663,6 +1668,12 @@ def _track(url):
     return url + ("&" if "?" in url else "?") + "utm_source=cruise_allimi"
 
 
+def _out(url, name):
+    """판매처로 나가는 주소. 제휴가 켜진 판매처면 제휴 주소와 표시(af)를 함께 준다. 꺼져 있으면 주소만."""
+    to, af = AF.link(url, name)
+    return {"u": to, **({"af": 1} if af else {})}
+
+
 DEAD_LINKS = check_links.dead()
 
 
@@ -1721,7 +1732,7 @@ def _seller(x, fx, fallback_url=""):
             "from": (x.get("price_kind") or x.get("kind_price") or "") == "from",
             "prod": x.get("product") or x.get("product_name") or x.get("title") or "",
             "per": x.get("per") or "", "at": str(x.get("checked_at") or "")[:16],
-            "u": _track(url)}
+            **_out(_track(url), x.get("name") or x.get("seller") or "")}
 
 
 def tour_bits(s):
@@ -1752,13 +1763,15 @@ def _row(site, s, fares, url, tip, checked, rate, sellers=None):
     end = s.get("disembark_port") or (route[-1] if route else "")
     # 내리는 항구를 모르는 일정(항로에 출발 항구만 있음)은 비워 둔다. 화면의 '돌아옴 / 다른 항구' 어느 쪽에도 넣지 않는다
     known_end = s.get("disembark_port") or (route[-1] if len(route) > 1 else "")
+    # 화면에는 한 이름으로(인천(서울) → 인천, 시트카 → 싯카). 주소(id)와 지역 판정은 자료에 적힌 이름 그대로 쓴다
+    a, z, way = port_names.tidy(port, known_end, route, ports_geo())
     n = int(s.get("nights") or 0)
     names = [x.get("name") for x in (s.get("sellers") or []) if isinstance(x, dict) and x.get("name")]
     fj = sorted((_fare_json(f, names[0] if len(names) == 1 else "") for f in fares), key=lambda f: f["amt"])
     row = {
         "ship": s.get("ship") or "", "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""), "date": f"{day:%Y-%m-%d}", "nights": n,
-        "port": port, "end": known_end, "route": route, "group": port_group(port), "sd": s.get("sea_days") or None, "se": s.get("ship_en") or "",
-        "cty": sorted({g["country"] for g in map(ports_geo().get, route_places(route, int(s.get("cruise_nights") or n))) if g.get("country")}),
+        "port": a, "end": z, "route": way, "_pid": port, "group": port_group(port), "sd": s.get("sea_days") or None, "se": s.get("ship_en") or "",
+        "cty": sorted({g["country"] for g in map(ports_geo().get, route_places(way, int(s.get("cruise_nights") or n))) if g.get("country")}),
         "region": _region(s, route, port, end),
         "korea": is_korea(port), "nw": str(s.get("first_seen") or "")[:10] if s.get("is_new") is True else None, "url": url, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "ps": cat_photo(s)[2],
         "fares": fj, "tip": _tip(tip), "checked": checked, "rate": getattr(site, "fx", (None, ""))[0] or rate,
@@ -1798,7 +1811,7 @@ def ports_geo():
             raw = _json.loads((Path(__file__).resolve().parent.parent / "data" / "ports_geo.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             raw = {}
-        _GEO = {k: v for k, v in raw.items() if v}
+        _GEO = port_names.geo(raw)
     return _GEO
 
 
@@ -1891,7 +1904,6 @@ def low_cond(r):
 
 SAME_SELLER = {"로열캐리비안": LINE_KO["로열캐리비안"]}  # 고정 허용: 같은 선사의 두 표기(12-24 대표: 로얄캐리비안으로)
 SAME_SHIP = {"팬스타 크루즈 미라클": "팬스타 미라클"}  # 고정 허용: 여행사가 다르게 적는 같은 배의 이름
-SAME_PORT = {"인천(서울)": "인천", "치비타베키아(로마)": "로마(치비타베키아)", "라벤나(베네치아)": "라벤나", "호놀룰루(오아후)": "호놀룰루"}  # 고정 허용: 같은 항구의 다른 이름
 
 
 def all_sailings(site):
@@ -1958,7 +1970,7 @@ def all_sailings(site):
     rows = sorted(seen.values(), key=lambda r: (r["date"], r["fares"][0]["amt"]))
     # 지역 이름이 나라 이름과 같으면(일본·멕시코) 나라와 지역이 같은 일정을 세게 맞춘다: 그 지역 일정은 그 나라에도 넣는다(반대쪽은 regs)
     for r in rows:
-        r["id"] = price_log.sid(r["ship"], r["date"], r["port"], r["nights"])     # 일정 주소(/find/trip?id=)
+        r["id"] = price_log.sid(r["ship"], r["date"], r.pop("_pid"), r["nights"])     # 일정 주소(/find/trip?id=). 자료에 적힌 항구 이름으로
     from sync_ports import SCENIC
     site.region_out = region_check.mark(rows, ports_geo(), SCENIC)
     lands = {c for r in rows for c in r["cty"]}
@@ -1982,9 +1994,6 @@ def all_sailings(site):
             v["n"] = SAME_SELLER.get(v["n"], v["n"])
         for f in r["fares"]:
             f["seller"] = SAME_SELLER.get(f.get("seller"), f.get("seller"))
-        # 자료마다 다르게 적힌 같은 항구를 한 이름으로(찾기에서 '인천'을 고르면 '인천(서울)' 일정도 나오게). 주소(id)는 바꾸지 않는다
-        r["port"], r["end"] = SAME_PORT.get(r["port"], r["port"]), SAME_PORT.get(r["end"], r["end"])
-        r["route"] = [SAME_PORT.get(p, p) for p in r["route"]]
     return rows
 
 
@@ -2008,13 +2017,13 @@ def pkg_dest(s, route, port):
     if not ports:
         text = " ".join(str(v.get("product_name") or "") for v in s.get("sellers") or [] if isinstance(v, dict)).replace("상해", "상하이")      # 고정 허용: 같은 도시의 두 표기
         found = {}
-        for p in geo:
+        for p in (x for x in geo if x not in port_names.AT and x not in port_names.SAME.values()):      # 자료에 적힌 이름만
             for word in re.split(r"[()]", p):
                 if len(word.strip()) > 1 and abroad(p) and word.strip() in text and geo[p].get("country") in PKG_LANDS:
                     found.setdefault(text.index(word.strip()), p)
         ports = [found[i] for i in sorted(found)]
     lands = s.get("dest_countries") or [(geo.get(p) or {}).get("country") for p in ports]
-    return list(dict.fromkeys(ports)), sorted({c for c in lands if c})
+    return list(dict.fromkeys(map(port_names.one, ports))), sorted({c for c in lands if c})
 
 
 PKG_LANDS = ("일본", "중국", "대만", "홍콩", "러시아", "베트남", "필리핀", "싱가포르")      # 고정 허용: 한국에서 배로 가는 나라. 상품 이름의 다른 낱말을 먼 나라 항구로 읽지 않게
@@ -2047,7 +2056,7 @@ def package_rows(site):
         to, cty = pkg_dest(s, route, port)
         key = (name, f"{day:%Y-%m-%d}")
         row = out.setdefault(key, {"ship": name, "line": LINE_KO.get(s.get("line") or "", s.get("line") or ""),
-                                   "date": key[1], "nights": int(s.get("nights") or 0), "port": port,
+                                   "date": key[1], "nights": int(s.get("nights") or 0), "port": port_names.one(port),
                                    "region": _region(s, route if len(route) > 1 else [port, *to], port, s.get("disembark_port") or (route[-1] if route else "")),
                                    "to": to, "cty": cty, "photo": cat_photo(s)[0], "pc": cat_photo(s)[1], "sel": []})
         have = {(x["n"], x["u"]) for x in row["sel"]}
@@ -2266,13 +2275,14 @@ def render_find(site):
         return o
     # 지역에 안 가는 일정 장부: 바뀌었을 때만 파일이 달라진다(--apply 때 data/ 에 적힌다)
     site.pages["data/sailings/region_out.json"] = _json.dumps(site.region_out, ensure_ascii=False, indent=0, sort_keys=True) + "\n"
+    used = {p for r in rows for p in [r["port"], r["end"], *r["route"]] if p}
     site.pages["find/data.json"] = _json.dumps({**_pack(_slim(rows), site.fx[0]), "alert": alert, "checked": checked, "built": built,
                                               "fx": {"usd": site.fx[0], "date": site.fx[1]},
                                               "sellerLinks": site.config.get("seller_links", True) is not False,
                                               "pk": package_rows(site),
                                               "gd": next((f'/v/{x["slug"]}' for x in site.episodes if x.get("slug") == "whats-included"), ""), "near": near_ports(rows), "pp": place_photos(),
-                                              "places": {p: [x for x in (g.get("state"), g.get("country")) if x]
-                                                         for p, g in ports_geo().items() if p in {q for r in rows for q in r["route"]}},
+                                              "places": {p: port_names.korean([g.get("state"), g.get("country")]) for p, g in ports_geo().items() if p in used},
+                                              "al": port_names.old_names(used),
                                                  "regions": [k for k in REGION_PORTS] + ["그 밖의 지역"]},
                                                 ensure_ascii=False, separators=(",", ":"))
     first = sorted(rows, key=lambda r: (r.get("hd") or 0, low_amt(r)))[:20]

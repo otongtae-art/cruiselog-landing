@@ -1,0 +1,128 @@
+/* 글 칸 /guide/<이름> 과 글로 가는 줄(2026-12-26). ep.css·search.css 다음에 불러온다.
+   색·글자 크기·간격은 찾기 화면(search.css)의 것만 쓴다: 12·14·16·20·24·32, 굵기 400·700, 간격은 4의 배수 */
+.ar .ar-b { padding: 16px 0 56px; }
+.ar .ar-top { padding: 20px 0 24px; }
+.ar-top .container { display: grid; gap: 16px; }
+.ar-top h1 { margin: 0; font: 700 24px/32px var(--ep-font); letter-spacing: -.02em; word-break: keep-all; }
+.ar-top h1 span { display: block; font-size: 20px; font-weight: 400; line-height: 28px; }
+.ar-cr { margin: 0; }
+.ar-cr a { display: inline-flex; min-height: 44px; align-items: center; margin: -12px 0 0; color: #cfe0e4; font-size: 14px; }
+.ar-at { margin: 8px 0 0; color: #cfe0e4; font-size: 14px; line-height: 20px; }
+.ar-top img { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; object-fit: cover; }
+
+.ar-s { margin: 40px 0 0; }
+.ar-s h2 { margin: 0 0 12px; font: 700 20px/28px var(--ep-font); letter-spacing: -.02em; word-break: keep-all; }
+.ar-s h3 { margin: 0 0 4px; font: 700 16px/24px var(--ep-font); word-break: keep-all; }
+.ar-p { margin: 0 0 12px; color: var(--s-mute); font-size: 16px; line-height: 24px; word-break: keep-all; }
+.ar-lead { margin: 20px 0 0; font-size: 16px; line-height: 28px; word-break: keep-all; }
+/* 배·항구 카드: 넓은 화면에서도 휴대폰과 같은 모양(사진 왼쪽, 글과 요금 오른쪽) */
+.ar-g .rw-m { padding-right: 0; }
+.ar-g .rw-way, .ar-g .rw-via { margin-right: 0; }
+.ar-g .rw-ship, .ar-g .rw-via { white-space: normal; }
+.ar-g .rw-ph { height: 100%; min-height: 128px; }
+
+/* 먼저 볼 답: 가장 싼 요금 · 여행사 상품 · 가장 빠른 출발 · 일정 수. 칸을 누르면 그 일정으로 */
+.ar-f { display: grid; gap: 1px; margin: 0; padding: 0; overflow: hidden; border-radius: 16px; background: var(--s-line); box-shadow: var(--d-lift-1); list-style: none; }
+.ar-f a { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 0 12px; height: 100%; padding: 16px; background: var(--s-face); color: var(--s-ink); text-decoration: none; }
+.ar-f a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.ar-f span { grid-row: 1 / span 3; padding-top: 4px; color: var(--s-mute); font-size: 14px; line-height: 20px; word-break: keep-all; }
+.ar-f b { font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ar-f strong { font-size: 14px; font-weight: 700; line-height: 20px; word-break: keep-all; }
+.ar-f small { color: var(--s-mute); font-size: 14px; line-height: 20px; word-break: keep-all; }
+
+/* 달마다 */
+.ar-m { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ar-m a { display: grid; min-height: 88px; align-content: center; justify-items: center; padding: 8px 4px; border-radius: 12px; background: var(--s-face); box-shadow: var(--d-key-sh); color: var(--s-ink); text-align: center; text-decoration: none; transition: box-shadow 200ms ease-out; }
+.ar-m a:hover { box-shadow: var(--d-lift-2); }
+.ar-m b { font-size: 14px; font-weight: 400; line-height: 20px; }
+.ar-m span { font-size: 16px; font-weight: 700; line-height: 24px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ar-m small { color: var(--s-mute); font-size: 12px; line-height: 16px; }
+.ar-m .is-low a { background: var(--s-lowbg); }
+.ar-m .is-low span { color: var(--s-low); }
+
+.ar-o + .ar-o { margin-top: 24px; }
+.ar-more { display: inline-flex; min-height: 44px; align-items: center; color: var(--s-deep); font-size: 14px; font-weight: 700; }
+.ar .rs-m small { white-space: normal; }
+.ar .rs-list a { grid-template-columns: 58px minmax(0, 1fr) auto 20px; }
+
+/* 방마다 요금 */
+.ar-t { width: 100%; border-collapse: separate; border-spacing: 0; overflow: hidden; border-radius: 16px; background: var(--s-face); box-shadow: var(--d-lift-1); font-size: 14px; line-height: 20px; }
+.ar-t th, .ar-t td { padding: 12px 16px; text-align: left; font-weight: 400; }
+.ar-t thead th { color: var(--s-mute); }
+.ar-t tbody th, .ar-t tbody td { border-top: 1px solid var(--s-line); }
+.ar-t th:last-child, .ar-t td:last-child { text-align: right; }
+.ar-t td b { font-size: 16px; font-variant-numeric: tabular-nums; }
+
+/* 배만 / 여행사 상품 */
+.ar-v { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ar-v li { padding: 16px; border-radius: 16px; background: var(--s-face); box-shadow: var(--d-lift-1); }
+.ar-v p { margin: 0 0 12px; font-size: 14px; line-height: 20px; word-break: keep-all; }
+.ar-v dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
+.ar-v dl > div + div { padding-left: 16px; border-left: 1px solid var(--s-line); }
+.ar-v dt { color: var(--s-mute); font-size: 14px; line-height: 20px; }
+.ar-v dd { display: grid; margin: 0; }
+.ar-v dd b { font-size: 20px; font-weight: 700; line-height: 28px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.ar-v dd small { color: var(--s-mute); font-size: 14px; line-height: 20px; }
+
+.ar-c { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ar-c li { padding: 8px 12px; border-radius: 12px; background: var(--s-face); box-shadow: var(--d-key-sh); color: var(--s-mute); font-size: 14px; line-height: 20px; }
+.ar-c b { color: var(--s-ink); font-weight: 700; }
+
+.ar-q { display: grid; gap: 1px; overflow: hidden; border-radius: 16px; background: var(--s-line); box-shadow: var(--d-lift-1); }
+.ar-q > div { padding: 16px; background: var(--s-face); }
+.ar-q p { margin: 0; font-size: 16px; line-height: 24px; word-break: keep-all; }
+
+.ar-go { margin: 40px 0 0; }
+.ar-go .ep-btn { width: 100%; min-height: 56px; }
+
+/* 목록 화면: 첫 묶음은 머리 바로 밑에 */
+.ar-i .ar-s:first-child { margin-top: 16px; }
+.ar-new { display: grid; gap: 16px; }
+@media (max-width: 699px) {
+  .ar-i .rc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-i .rc a { height: 100%; grid-template-columns: 1fr; align-content: start; gap: 0; }
+  .ar-i .rc-t { padding: 12px 12px 0; }
+  .ar-i .rc-t b, .ar-i .rc-p b { font-size: 16px; line-height: 24px; }
+  .ar-i .rc-p { justify-items: start; padding: 0 12px 12px; }
+  .ar-i .rc-p small.cd { margin: 0; text-align: left; }
+}
+.ar-new .rc-grid { grid-template-columns: 1fr; }
+
+/* 글로 가는 줄 */
+.ar-l { display: grid; gap: 0 32px; margin: 0; padding: 0; list-style: none; }
+.ar-l a { display: flex; min-height: 52px; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--s-line); color: var(--s-ink); text-decoration: none; }
+.ar-l b { min-width: 0; font-size: 16px; font-weight: 700; line-height: 24px; word-break: keep-all; }
+.ar-l span { display: grid; flex: none; justify-items: end; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
+.ar-l small { color: var(--s-mute); font-size: 12px; line-height: 16px; }
+.ar-l a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+.ar-f a:focus-visible { outline: 3px solid #2f7f9c; outline-offset: -3px; }
+.ar-m a:focus-visible, .ar-l a:focus-visible, .ar-more:focus-visible, .ar-cr a:focus-visible, .ar .rs-list a:focus-visible { outline: 3px solid #2f7f9c; outline-offset: 2px; }
+
+@media (min-width: 700px) {
+  .ar-f { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ar-f.is-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-f a { grid-template-columns: 1fr; align-content: start; padding: 20px; }
+  .ar-f span { grid-row: auto; padding: 0 0 4px; }
+  .ar-g { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-g .rw-a { grid-template-columns: 128px minmax(0, 1fr); gap: 0 16px; padding: 12px; }
+  .ar-g .rw-ph { grid-row: 1 / span 2; min-height: 144px; }
+  .ar-g .rw-m { align-content: start; gap: 0; }
+  .ar-g .rw-ship { font-size: 16px; line-height: 24px; }
+  .ar-g .rw-p { margin-top: 4px; padding: 0; border: 0; }
+  .ar-g .rw-p b { font-size: 20px; line-height: 28px; }
+  .ar-m { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ar-v { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-l { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-go .ep-btn { width: 320px; }
+}
+@media (min-width: 1000px) {
+  .ar .ar-top { padding: 40px 0; }
+  .ar-top .container { grid-template-columns: minmax(0, 1fr) 440px; align-items: center; gap: 48px; }
+  .ar-top h1 { font-size: 32px; line-height: 44px; }
+  .ar:not(.ar-i) .ar-b > .container, .ar:not(.ar-i) .ar-top > .container { max-width: 920px; }
+  .ar-m { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .ar-l { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ar-new { display: grid; grid-template-columns: 291px minmax(0, 1fr); align-items: start; gap: 12px 48px; }
+}
+@media (prefers-reduced-motion: reduce) { .ar-m a { transition: none; } }

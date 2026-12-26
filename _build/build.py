@@ -31,6 +31,8 @@ from xml.etree import ElementTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fields as F  # noqa: E402
 import episodes as EP  # noqa: E402
+import affiliate as AF  # noqa: E402
+import articles as AR  # noqa: E402
 import check_fixed  # noqa: E402
 
 BUILD_DIR = Path(__file__).resolve().parent
@@ -574,6 +576,7 @@ class Site:
         self.pages = {}       # 상대 경로 → 내용
         self.binary = {}      # 상대 경로 → 만들어 둔 파일(정리본 이미지)
         self.sitemap = []     # (주소, 마지막 수정일)
+        self.articles = []    # 출발지·여행지 글(articles.py)
 
     # ── 공통 ──────────────────────────────────────────────────────────
     def nav(self):
@@ -647,6 +650,7 @@ class Site:
             "site_name": e(self.config["site_name"]),
             "site_url": self.site_url,
             "head_extra": "\n".join(head),
+            "count_script": f'\n  <script src="/assets/count.js" data-site="{e(self.config["count_site"])}" defer></script>' if self.config.get("count_site") else "",
             "body_class": body_class,
             "body_attrs": body_attrs,
             "nav_links": "\n".join(link(h, l, 8) for h, l in nav),
@@ -660,7 +664,7 @@ class Site:
         for key, value in values.items():
             out = out.replace("{{" + key + "}}", value)
         # 바뀐 스타일·스크립트를 방문자 브라우저가 바로 받도록 파일 내용으로 만든 꼬리표를 붙인다.
-        for asset in ("assets/from.js", "assets/site.css", "assets/hub.css", "assets/site.js", "assets/live.js", "assets/sheet.js", "assets/find.js", "assets/trip.js", "assets/saved.js", "assets/mine.js"):
+        for asset in ("assets/from.js", "assets/count.js", "assets/site.css", "assets/hub.css", "assets/site.js", "assets/live.js", "assets/sheet.js", "assets/find.js", "assets/trip.js", "assets/saved.js", "assets/mine.js"):
             out = out.replace(f'"/{asset}"', f'"/{asset}?v={asset_version(asset)}"')
         out = re.sub(r"\n{3,}", "\n\n", out)
         self.pages[(path + "/index.html") if path else "index.html"] = out
@@ -1202,6 +1206,9 @@ class Site:
                                       f"{F.STATUS_SHOW[r['_status']]} · 확인일 {fmt_date(r[F.CHECKED_AT])}")
                         for r in sorted(items, key=lambda r: r[F.TITLE])]
                 body = '        <section>\n          <ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>\n        </section>"
+            if kind == F.KIND_GUIDE and self.articles:      # 일정과 가격 글이 먼저, 기초 설명이 다음
+                AR.index(self, '<ul class="link-rows">\n' + lines(rows, 12) + "\n          </ul>", F.KIND_LIST_TITLE[kind], F.KIND_LIST_COPY[kind])
+                continue
             main = (f"{self.list_hero(kind)}\n{self.kakao_inline('top')}\n"
                     '    <section class="section section-paper info-section">\n      <div class="info-body">\n'
                     f"{body}\n      </div>\n    </section>")
@@ -1233,6 +1240,8 @@ class Site:
             )
         # 게시된 편: 새로 올린 크루즈 + 주제 묶음(episodes.py)
         blocks += EP.home_blocks(self, self.hub_block)
+        if self.articles:      # 맨 아래: 출발지·여행지마다 정리한 글로 가는 줄
+            blocks.append(self.hub_block("날짜와 요금 한눈에", AR.link_list(self, self.articles[:6]), "/guide", "모두 보기"))
         if self.videos and not self.episodes:   # 편 페이지가 있으면 옛 영상 요약은 /v 에만 둔다
             rows = [self.link_row(v["_url"], f"#{v[F.V_NO]}", self.sheet_title(v).replace("[", "").replace("]", ""),
                                   F.DM_KINDS[self.sheet_kind(v)])
@@ -1271,7 +1280,7 @@ class Site:
             main = '    <div class="hub">\n' + "\n".join(blocks) + "\n    </div>"
         self.page("", main, f"{cfg['site_name']} — {cfg['site_tagline']}",
                   "한국에서 떠나는 크루즈의 일정과 배, 드는 돈, 준비할 것을 확인한 날짜와 같이 정리했어요",
-                  body_class="hub-page", head_extra=(EP.find_css() if self.episodes else EP.css_link()) + f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>')
+                  body_class="hub-page", head_extra=(AR.css() if self.articles else EP.find_css() if self.episodes else EP.css_link()) + f'\n  <script type="application/ld+json">\n{json_ld}\n  </script>')
 
     # ── 영상별 짧은 주소 ──────────────────────────────────────────────
     # ── 정리본(/v/번호) ────────────────────────────────────────────────
@@ -1602,7 +1611,17 @@ class Site:
             main = (BUILD_DIR / "pages" / f"{name}.main.html").read_text(encoding="utf-8").rstrip("\n")
             if not self.by_kind[F.KIND_SCHEDULE]:
                 main = main.replace('href="/schedule"', 'href="/"')
-            self.page(name, main, title, description)
+            self.page(name, self.switched(main), title, description)
+
+    def switched(self, main):
+        """세기(count)·제휴(ads)를 켰는지에 따라 달라지는 글. <!--if:이름--> 켰을 때 <!--else--> 껐을 때 <!--end-->"""
+        on = {"count": bool(self.config.get("count_site")), "ads": bool(AF.ACTIVE)}
+        main = re.sub(r"<!--if:(\w+)-->\n?(.*?)(?:<!--else-->\n?(.*?))?<!--end-->\n?", lambda m: (m[2] if on[m[1]] else m[3]) or "", main, flags=re.S)
+        none = ["회원가입", "댓글", "문의 폼"] + ([] if on["ads"] else ["광고"]) + ([] if on["count"] else ["방문자 분석 도구"])
+        none = f'{", ".join(none[:-1])} 또는 {none[-1]}'
+        main = main.replace("{{policy_none}}", AR.josa(none, "이", "가"))
+        since = [str(self.config.get(k) or "") for k, name in (("count_since", "count"), ("affiliate_since", "ads")) if on[name]]
+        return re.sub(r"\{\{policy_date:([\d-]+)\}\}", lambda m: max([m[1], *since]), main)
 
     # ── 사진 정보(/credits) ───────────────────────────────────────────
     # 2026-12-17 대표: 영상·표지·사이트 화면에는 사진 출처를 적지 않는다. CC BY·BY-SA 조건(작가·라이선스·원본)은
@@ -1728,15 +1747,17 @@ class Site:
         self.fx = EP.site_fx(self)      # 오늘 받은 환율. 모든 페이지가 같은 값을 쓴다
         for record in self.records:
             renderers[record[F.KIND]](record)
-        self.render_lists()
         # 일정 목록을 먼저 읽는다: 이야기 편 페이지(sail_ref)가 그 배의 앞으로 떠나는 일정을 붙인다
         self.extra_sailings = EP.load_extra_sailings(ROOT / "data" / "sailings", self.log)
         EP.render_episodes(self)
         EP.render_find(self)
+        AR.render_articles(self)        # 출발지·여행지 글. 가이드 목록과 첫 화면이 글 목록(self.articles)을 쓴다
+        self.render_lists()
         self.render_sheets()
         self.render_static_pages()
         self.render_credits()
         self.render_home()
+        AR.feed(self)
         self.render_sitemap()
         self.render_manifest()
         self.render_vercel_json()
@@ -1951,6 +1972,8 @@ def check_site(site, out_dir, config, log):
         if 'rel="sponsored' in text and "affiliate-note" not in text:
             log.fail(f"추천 링크 버튼에 제휴 표시가 없음: {relative}")
 
+    check_switches(site, config, log)
+
     # 5-1) 정리본: 첫 화면 한 장(제목·확인일), 검색 표시, 제휴 표시
     for video in site.videos:
         number = video[F.V_NO]
@@ -1966,6 +1989,7 @@ def check_site(site, out_dir, config, log):
 
     # 5-2) 게시된 편의 정리본(/v/<slug>)
     EP.check_episodes(site, log)
+    AR.check(site, log)
 
     # 5) 정보 페이지마다 출처와 확인일이 화면에 있는지
     for record in site.records:
@@ -1986,6 +2010,30 @@ def check_site(site, out_dir, config, log):
 # ════════════════════════════════════════════════════════════════════════
 # ④ 실제 폴더에 반영
 # ════════════════════════════════════════════════════════════════════════
+def check_switches(site, config, log):
+    """세기와 제휴: 꺼져 있으면 흔적이 없어야 하고, 켜져 있으면 개인정보처리방침과 표시가 함께 있어야 올라간다."""
+    policy, day = site.pages.get("privacy/index.html", ""), r"20\d\d-\d\d-\d\d"
+    for problem in AF.selfcheck(EP._seller, site.today):
+        log.fail(f"제휴 스위치: {problem}")
+    if (AF.LABEL + "</b> ") not in (ROOT / "assets/find.js").read_text(encoding="utf-8") or AF.NOTE not in (ROOT / "assets/find.js").read_text(encoding="utf-8"):
+        log.fail("제휴 안내 문장이 affiliate.py 와 find.js 에서 서로 다름")
+    if "<!--if:" in policy or "{{policy" in policy:
+        log.fail("개인정보처리방침에 바뀌지 않은 자리가 남음")
+    counted = [k for k, v in site.pages.items() if k.endswith(".html") and "assets/count.js" in v]
+    if not config.get("count_site"):
+        if counted or "GoatCounter" in policy:
+            log.fail(f"세기를 켜지 않았는데 흔적이 있음: {counted[:3]}")
+    else:
+        if not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,62}", str(config["count_site"])) or not re.fullmatch(day, str(config.get("count_since") or "")):
+            log.fail("count_site(영어 소문자·숫자·-)나 count_since(켜는 날)가 잘못됨")
+        if "GoatCounter" not in policy or "data-nocount" not in policy or "분석 도구가 없" in policy or not counted:
+            log.fail("세기를 켰는데 개인정보처리방침에 도구 이름이나 '세지 않기'가 없음")
+    if AF.ACTIVE and (not re.fullmatch(day, str(config.get("affiliate_since") or "")) or "제휴 링크입니다" not in policy):
+        log.fail("제휴를 켰는데 affiliate_since 나 개인정보처리방침 글이 없음")
+    if not AF.ACTIVE and any('class="affiliate-note ad-note"' in v for k, v in site.pages.items() if k.endswith(".html")):
+        log.fail("제휴를 끈 상태인데 수수료 안내가 있음")
+
+
 def apply_to_root(site, out_dir, count, log):
     previous = load_json(MANIFEST_PATH).get("files", []) if MANIFEST_PATH.exists() else []
     current = sorted(set(site.pages) | set(site.binary))
@@ -2013,12 +2061,17 @@ def main():
     parser.add_argument("--today", help="오늘 날짜를 바꿔서 시험한다(예: 2027-01-05)")  # 고정 허용: 화면이 아니라 도움말의 날짜 예시
     parser.add_argument("--from", dest="extra", action="append", default=[],
                         help="정보 파일 폴더를 더한다(시험용, 반영하지 않음). 폴더 안에 schedule/ ship/ … 이 있어야 한다")
+    parser.add_argument("--config", help="시험용 설정 파일(기본: _build/config.json). --apply 와 함께 쓸 수 없다")
     parser.add_argument("--out", help="결과를 만들 폴더(기본: _build/_out/site)")
     parser.add_argument("--apply", action="store_true", help="검사를 통과하면 실제 폴더에 반영한다")
     args = parser.parse_args()
 
     log = Log()
-    config = load_json(BUILD_DIR / "config.json")
+    if args.config and args.apply:
+        parser.error("시험용 설정으로는 반영하지 않는다")
+    config = load_json(Path(args.config) if args.config else BUILD_DIR / "config.json")
+    for problem in AF.setup(config):
+        log.fail(f"제휴 설정: {problem}")
     today = parse_date(args.today) or datetime.now(KST).date()
     out_dir = Path(args.out).resolve() if args.out else OUT_DIR
     folders = [DATA_DIR] + ([SAMPLE_DIR] if args.samples else []) + [Path(x).resolve() for x in args.extra]

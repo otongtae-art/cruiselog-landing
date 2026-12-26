@@ -19,6 +19,10 @@
   "_측정": "도구가 정해질 때까지 비워 둔다. 채우는 배포에서 개인정보처리방침도 함께 고친다.",
   "analytics_head_html": "",
 
+  "_방문세기": "count_site 에 GoatCounter 주소 이름(○○.goatcounter.com 의 ○○)을 넣으면 세기가 켜지고 개인정보처리방침 글도 함께 바뀐다. count_since 는 켜는 날(2027-01-05 모양). 비어 있으면 아무것도 세지 않는다. 켜기 전에 서버 나라(핀란드·독일)를 https://www.goatcounter.com/privacy 에서 다시 본다.",
+  "count_site": "",
+  "count_since": "",
+
   "_가격알림": "크루즈 찾기 결과의 '요금이 내리면 알려 드릴까요?' 카드가 여는 주소(2026-12-19 대장: 인스타 @cruise_allimi DM).",
   "price_alert_url": "https://ig.me/m/cruise_allimi",
   "_판매처링크": "true(기본): 결과 카드의 큰 버튼이 최저가 판매처 상품 페이지로 바로 감(2026-12-19 대표 '최저가를 집어주는 거야, 스카이스캐너처럼'). 판매처 주소가 없는 일정만 DM.",
@@ -31,8 +35,10 @@
     "threads": "https://www.threads.com/@cruise_allimi"
   },
 
-  "_제휴": "false면 데이터에 추천 링크가 있어도 버튼을 만들지 않는다(2단계 전까지 false).",
+  "_제휴": "false면 아무것도 바뀌지 않는다. 켜기 전에: 제휴사 승인, 상업용으로 써도 되는 호스팅(Vercel 무료는 안 됨), affiliate_since(켜는 날). 판매처별 값은 _build/affiliate.py 맨 위 설명대로 적는다.",
   "affiliate_enabled": false,
+  "affiliate_since": "",
+  "affiliate_sellers": {},
 
   "_출처": "비어 있으면 검사하지 않는다. 채우면 이 도메인의 출처만 통과한다.",
   "allowed_source_domains": [],

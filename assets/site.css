@@ -2177,3 +2177,42 @@ button {
 .cr-group .cr-title { font-weight: 600; word-break: keep-all; overflow-wrap: anywhere; }
 .cr-group .cr-used { color: #5f6f73; font-size: 13px; word-break: keep-all; }
 .cr-group li a { text-underline-offset: 3px; }
+
+/* 제휴 링크 표시(지금은 꺼져 있다. _build/affiliate.py) */
+.ad-tag {
+  display: inline-block;
+  margin: 0 0 0 6px !important;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  color: #6b4a00 !important;
+  font-size: 12px !important;
+  font-style: normal;
+  font-weight: 700 !important;
+  line-height: 18px;
+  vertical-align: 1px;
+}
+
+.affiliate-note.ad-note {
+  text-align: left;
+  margin: 0 0 12px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff3d6;
+  color: #4a3500;
+  font-size: 14px;
+  line-height: 20px;
+  word-break: keep-all;
+}
+
+.affiliate-note.ad-note b {
+  margin-right: 6px;
+}
+
+/* 개인정보 화면의 '세지 않기' 단추: 글 아래 한 줄 */
+[data-nocount]:not([hidden]) {
+  display: flex;
+  width: fit-content;
+  margin-top: 12px;
+}

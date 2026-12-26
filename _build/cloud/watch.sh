@@ -10,7 +10,7 @@ export PYTHONIOENCODING=utf-8
 LIMIT_SEC="${WATCH_SECONDS:-19800}"     # 5시간 30분 뒤 끝내고 워크플로가 자기 자신을 다시 부른다
 START=$(date +%s)
 
-undo() { git reset -q; git checkout -- . ; git clean -fdq -- v data/episodes data/sailings; }
+undo() { git reset -q; git checkout -- . ; git clean -fdq -- v guide data/episodes data/sailings; }
 # 만들기·올리기가 실패하면 PENDING 에 까닭을 남겨 다음 차례에 다시 한다. 세 번 이어서 실패하면 30분에 한 번만 다시 한다
 PENDING=""; FAILS=0; NEXT_TRY=0
 build_and_push() {
@@ -65,7 +65,7 @@ LAST=$(git rev-parse HEAD)
 while [ $(( $(date +%s) - START )) -lt "$LIMIT_SEC" ]; do
   sleep 180
   # 반영 못 한 빌드 찌꺼기가 남아 있으면 pull 이 매번 막히므로 먼저 치운다
-  git checkout -- . ; git clean -fdq -- v data/episodes data/sailings
+  git checkout -- . ; git clean -fdq -- v guide data/episodes data/sailings
   git pull -q --rebase || { echo "::warning::pull 실패"; continue; }
   NOW=$(date +%s)
   if [ -n "$PENDING" ]; then

@@ -25,12 +25,12 @@
     // '가장 싼 곳'은 세금 조건이 같은 요금끼리만: 하나라도 다르거나 자료에 없으면 붙이지 않는다. 여러 명 방 요금도 마찬가지
     var ship = xs.filter(function (x) { return !x.pkg && x.krw != null; });
     var low = !r.hd && ship.length > 1 && !C.cdOf(ship[0]) && ship.every(function (x) { return C.tax(x) && C.tax(x) === C.tax(ship[0]); });
-    return '<ul class="tp-sel">' + xs.map(function (x, i) {
+    return C.adNote(xs) + '<ul class="tp-sel">' + xs.map(function (x, i) {
       var inc = (x.inc || []).map(function (k) { return INCN[k]; }).filter(Boolean);
-      return '<li' + (low && i === 0 ? ' class="is-low"' : '') + '><span class="tp-sel-m"><b>' + esc(x.n) + '</b>' + (low && i === 0 ? '<i>가장 싼 곳</i>' : '') +
+      return '<li' + (low && i === 0 ? ' class="is-low"' : '') + '><span class="tp-sel-m"><b>' + esc(x.n) + '</b>' + C.adTag(x) + (low && i === 0 ? '<i>가장 싼 곳</i>' : '') +
         '<small>' + [x.pkg ? '패키지' : '배 요금', x.on ? (x.rm + ' ' + x.on + '인실').trim() : '', C.tax(x) === '세금 별도' ? '세금 별도' : '', inc.length ? inc.join('·') + ' 포함' : '', x.at ? C.kday(x.at) + ' 확인' : ''].filter(Boolean).map(esc).join(' · ') + '</small></span>' +
         '<span class="tp-sel-p"><b>' + big(x.amt, x.cur, x.krw) + (x.from ? '<i>~</i>' : '') + '</b><small>' + small(x.amt, x.cur, x.krw) + '</small></span>' +
-        (x.u && data.sellerLinks !== false ? '<a class="tp-go" href="' + esc(x.u) + '" target="_blank" rel="noopener noreferrer"' + C.sold(x.n) + ' aria-label="' + esc(x.n) + ' 예약 화면으로">선택' + C.ic('go', 14) + '</a>' : '') + '</li>';
+        (x.u && data.sellerLinks !== false ? '<a class="tp-go" href="' + esc(x.u) + '" target="_blank"' + C.rel(x) + C.sold(x.n) + ' aria-label="' + esc(x.n) + ' 예약 화면으로">선택' + C.ic('go', 14) + '</a>' : '') + '</li>';
     }).join('') + '</ul>';
   }
   // ── 방별 요금: 방 이름이 적힌 요금이 있을 때만 ──
@@ -158,7 +158,7 @@
     if (hasRoom && paxs.length && paxs.indexOf(pax) < 0) pax = paxs[0];
     var b = best(r), a = day(r.date), z = !r.ct ? day(r.date, r.nights) : r.ca ? day(r.ca) : null, one = b ? b.amt : r.fares[0].amt, cur = b ? b.cur : 'USD';
     document.title = r.ship + ' ' + r.port + ' 출발 ' + C.nt(r) + ', ' + md(a) + ' — 크루즈알리미';
-    var go = b && b.u && data.sellerLinks !== false ? '<a class="ep-btn tp-cta" href="' + esc(b.u) + '" target="_blank" rel="noopener noreferrer"' + C.sold(b.n) + '><span class="ep-btn-t">' + esc(b.n) + '에서 보기</span></a><p class="tp-by">예약과 결제는 ' + esc(b.n) + '에서 해요</p>' : '';
+    var go = b && b.u && data.sellerLinks !== false ? C.adNote([b]) + '<a class="ep-btn tp-cta" href="' + esc(b.u) + '" target="_blank"' + C.rel(b) + C.sold(b.n) + '><span class="ep-btn-t">' + esc(b.n) + '에서 보기</span></a><p class="tp-by">예약과 결제는 ' + esc(b.n) + '에서 해요</p>' : '';
     var m = map(r, geo, land), rt = route(r);
     box.innerHTML = '<nav class="tp-nav"><a href="/find" data-tp-back>' + '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>크루즈 찾기</a><span class="tp-acts">' + C.cmp(r) + C.heart(r, 1) + '<button type="button" data-tp-share><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4 M8 7.5 12 3.5l4 4 M5 12v8h14v-8"/></svg><span aria-live="polite">공유</span></button></span></nav>' +
       '<div class="tp-top"><div class="tp-info"><h1>' + esc(r.ship) + '</h1><p class="tp-line1">' + esc(C.way(r)) + ' · ' + C.ntH(r) + ' · ' + esc(r.line) + '</p>' + (r.pn ? '<p class="tp-line1">' + esc(r.pn) + (r.tm && r.tm[0] && r.tm[1] ? ' · ' + esc(r.tm[0]) + ' 출발, ' + esc(r.tm[1]) + ' 도착' : '') + '</p>' : '') + '<p class="tp-dates"><b>' + ymd(a) + (z ? '</b><i aria-hidden="true"></i><b>' + (a.getUTCFullYear() === z.getUTCFullYear() ? md(z) : ymd(z)) : '') + '</b></p>' + (r.ct ? '<p class="tp-line1 tp-dn">' + (z ? '배를 타고 내리는 날이에요' : '배가 떠나는 날이에요') + '</p>' : '') + (r.sd ? '<p class="tp-line1">항구에 서지 않고 바다에서 보내는 날 ' + r.sd + '일</p>' : '') +

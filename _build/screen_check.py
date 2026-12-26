@@ -81,10 +81,12 @@ class Site(http.server.SimpleHTTPRequestHandler):
 
 def pages(root):
     """시험할 주소. 일정 번호와 편 이름은 그날 자료에서 고른다."""
-    out = [("/", ".sq-go"), ("/find", ".rw"), ("/find?korea=1", ".rw, .fd-none:not([hidden])"), ("/find/anywhere", ".rc"), ("/v", "main a"), ("/find/saved", "h1")]
+    out = [("/", ".sq-go"), ("/find", ".rw"), ("/find?korea=1", ".rw, .fd-none:not([hidden])"), ("/find/anywhere", ".rc"), ("/v", "main a"), ("/find/saved", "h1"), ("/guide", "main a")]
     data = json.loads((root / "find" / "data.json").read_text(encoding="utf-8"))
     ids = [r["id"] for r in data["rows"]]
     out += [(f"/find/trip?id={ids[i]}", ".tp-cta") for i in sorted({0, len(ids) // 2, len(ids) - 1})]
+    # 날짜와 요금 글(articles.py)은 모두 본다. 출발지·여행지가 늘면 글도 저절로 늘어난다
+    out += [(f"/guide/{p.parent.name}", "h1") for p in sorted((root / "guide").glob("*/index.html"))]
     eps = sorted((p for p in (root / "v").glob("*/index.html") if not p.parent.name.isdigit()), key=lambda p: p.parent.name)
     return out + [(f"/v/{eps[i].parent.name}", "h1") for i in sorted({0, len(eps) // 3, 2 * len(eps) // 3, len(eps) - 1} if eps else ())]
 

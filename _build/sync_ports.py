@@ -20,7 +20,7 @@ OUT = ROOT / "data" / "ports_geo.json"
 CATALOG = ROOT / "data" / "sailings" / "catalog.json"
 VIDEO = "https://raw.githubusercontent.com/otongtae-art/cruise-allimi-video/main/collect/lib/"
 UA = {"User-Agent": "cruise-site-builder/1.0"}
-SCENIC = re.compile(r"해상 관광|경관 구간|\(통과\)|빙하|피오르|해협|사운드$|인사이드 패시지|엔디콧 암|^바다 위$")
+SCENIC = re.compile(r"해상 관광|경관 구간|통과\)|빙하|[ (]피오르|해협|사운드$|인사이드 패시지|엔디콧 암|^바다 위$")
 KM_PER_NIGHT = 24 * 1.852 * 24          # 24노트로 하루
 MAX_NEW = 25                            # 한 번에 찾는 새 이름 수(한 이름에 1~6초, 감시가 5분에서 끊는다)
 
