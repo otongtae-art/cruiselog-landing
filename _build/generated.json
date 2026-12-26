@@ -2,6 +2,7 @@
  "page_count": 77,
  "files": [
   "about/index.html",
+  "alerts.json",
   "credits/index.html",
   "data-deletion/index.html",
   "data/sailings/region_out.json",
