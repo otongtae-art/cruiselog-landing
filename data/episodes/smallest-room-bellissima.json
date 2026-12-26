@@ -1,0 +1,89 @@
+{
+ "id": "story-smallest-room-bellissima",
+ "kind": "guide",
+ "format": "story",
+ "slug": "smallest-room-bellissima",
+ "title": "이 배에서 제일 작은 방",
+ "summary": "MSC 벨리시마 제일 작은 방 10㎡(침대·샤워·금고·미니바), 제일 큰 방 97㎡",
+ "status": "확인됨",
+ "checked_at": "2026-12-22",
+ "scope_note": "MSC 공식 안내 기준",
+ "sources": [
+  {
+   "id": "msc-cabins",
+   "name": "MSC Cruises 공식(이스라엘) — MSC 벨리시마 방",
+   "short": "MSC 공식",
+   "url": "https://msccruises.co.il/?p=29757",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-22",
+   "quote": "안쪽 1인용 10㎡(침대·샤워·금고·미니바), 로얄 스위트 58㎡+발코니 39㎡, 듀플렉스 2층(대장 조사 메모)"
+  },
+  {
+   "id": "ick-sail",
+   "name": "MSC 공식 파트너 ICK — MSC 벨리시마 2027-02-04",
+   "short": "MSC 공식 파트너(ICK)",
+   "url": "https://cruisebooking.co.kr/bbs/board.php?bo_table=p1&wr_id=79",
+   "official_kind": "cruise_line_kr_agent",
+   "checked_at": "2026-12-22",
+   "partner_basis": {
+    "url": "https://www.msccruises.com/int/korea/contact-us",
+    "partner": "ICK — International Cruise Korea",
+    "operator_evidence": "사이트 하단 \"COPYRIGHT ⓒICK, ALL RIGHTS RESERVED.\"",
+    "checked_at": "2026-12-02"
+   },
+   "quote": "MSC 벨리시마 2027-02-04 부산 출발 4박"
+  }
+ ],
+ "sailings": [
+  {
+   "line": "MSC",
+   "ship": "MSC 벨리시마",
+   "depart_date": "2027-02-04",
+   "nights": 4,
+   "arrive_date": "2027-02-08",
+   "embark_port": "부산",
+   "disembark_port": "부산",
+   "route": [
+    "부산",
+    "상하이",
+    "부산"
+   ],
+   "src": "ick-sail"
+  }
+ ],
+ "facts": [
+  {
+   "label": "제일 작은 방",
+   "text": "안쪽 1인용 10㎡(약 세 평), 침대·샤워실·금고·미니바",
+   "src": "msc-cabins"
+  },
+  {
+   "label": "제일 큰 방",
+   "text": "로얄 스위트 58㎡ + 발코니 39㎡ = 97㎡",
+   "src": "msc-cabins"
+  },
+  {
+   "label": "2층 방",
+   "text": "계단으로 오르는 듀플렉스 방",
+   "src": "msc-cabins"
+  },
+  {
+   "label": "출발",
+   "text": "MSC 벨리시마 2027-02-04 부산 출발 4박",
+   "src": "ick-sail"
+  }
+ ],
+ "sail_ref": {
+  "ship": "MSC 벨리시마",
+  "port": "부산",
+  "date": "2027-02-04"
+ },
+ "alert_kind": "처음",
+ "interest": "처음 타는 분",
+ "_auto": {},
+ "_from": {
+  "data_file": "data/story-12-29-smallest-room-bellissima.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/smallest-room-bellissima",
+  "posted_at": "2026-12-26T10:44:28.129Z"
+ }
+}
