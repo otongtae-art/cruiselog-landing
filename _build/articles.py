@@ -574,7 +574,8 @@ def render_articles(site):
         was = set(json.loads((HERE / "generated.json").read_text(encoding="utf-8")).get("files", []))
     except (OSError, ValueError):
         was = set()
-    site.articles = plan(site, EP.all_sailings(site) if site.episodes else [], was)
+    site.all_rows = EP.all_sailings(site) if site.episodes else []      # 알림감(alerts.py)도 이 줄을 쓴다
+    site.articles = plan(site, site.all_rows, was)
     site.by_url = {r["_url"]: r.get(F.QUESTION) or r[F.TITLE] for r in site.records}
     for a in site.articles:
         text = about(a)

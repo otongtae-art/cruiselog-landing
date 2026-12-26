@@ -33,6 +33,7 @@ import fields as F  # noqa: E402
 import episodes as EP  # noqa: E402
 import affiliate as AF  # noqa: E402
 import articles as AR  # noqa: E402
+import alerts as AL  # noqa: E402
 import check_fixed  # noqa: E402
 
 BUILD_DIR = Path(__file__).resolve().parent
@@ -1758,6 +1759,7 @@ class Site:
         self.render_credits()
         self.render_home()
         AR.feed(self)
+        AL.render(self)                 # 새로 들어온·요금 내린 일정(alerts.json)
         self.render_sitemap()
         self.render_manifest()
         self.render_vercel_json()
@@ -1990,6 +1992,7 @@ def check_site(site, out_dir, config, log):
     # 5-2) 게시된 편의 정리본(/v/<slug>)
     EP.check_episodes(site, log)
     AR.check(site, log)
+    AL.check(site, log)
 
     # 5) 정보 페이지마다 출처와 확인일이 화면에 있는지
     for record in site.records:
