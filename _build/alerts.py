@@ -18,13 +18,13 @@ def _item(r, kind):
     won, cond = AR.price(r)
     stops = [p for p in dict.fromkeys(r["route"]) if p and p not in (r["port"], r["end"]) and p != "바다 위"]
     return {"id": r["id"], "kind": kind, "ship": r["ship"], "line": r["line"], "date": r["date"], "nights": r["nights"], "port": r["port"], "end": r["end"],
-            "region": r["region"], "korea": bool(r["korea"]), "stops": stops[:6], "price": won.replace("\u00a0", " "), "won": round(x["krw"]), "cond": cond, "at": str(x.get("at") or r["checked"])[:10]}
+            "region": r["region"], "korea": bool(r["korea"]), "stops": stops[:6], "price": won.replace("\u00a0", " "), "won": round(x["krw"]), "cond": cond, "two": r["fares"][0].get("occ") == "2인 1실", "at": str(x.get("at") or r["checked"])[:10]}
 
 
 def pick(site):
     first, news = str(site.today + timedelta(days=SOON)), str(site.today - timedelta(days=DAYS))
-    # 요금이 갑자기 뛴 일정·육지 관광이 섞인 상품·지역이 안 맞는 일정은 빼고, 배만 타는 요금이 있는 것만
-    rows = [r for r in getattr(site, "all_rows", []) if r["date"] >= first and r["sel"] and r["sel"][0].get("krw") and not r["sel"][0].get("pkg")
+    # 요금이 갑자기 뛴 일정·육지 관광이 섞인 상품·여럿이 쓰는 방만 있는 값·지역이 안 맞는 일정은 빼고, 배만 타는 요금이 있는 것만
+    rows = [r for r in getattr(site, "all_rows", []) if r["date"] >= first and r["sel"] and r["sel"][0].get("krw") and not (r["sel"][0].get("pkg") or r["sel"][0].get("rm"))
             and not (r.get("hd") or r.get("ct") or r.get("rx")) and r["nights"] > 0 and r["port"]]
     out = []
     for r in rows:
