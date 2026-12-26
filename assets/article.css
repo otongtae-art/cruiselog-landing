@@ -94,6 +94,7 @@
 .ar-l b { min-width: 0; font-size: 16px; font-weight: 700; line-height: 24px; word-break: keep-all; }
 .ar-l span { display: grid; flex: none; justify-items: end; font-size: 14px; line-height: 20px; font-variant-numeric: tabular-nums; }
 .ar-l small { color: var(--s-mute); font-size: 12px; line-height: 16px; }
+.ar-x span { display: flex; align-items: center; }
 .ar-l a:hover b { text-decoration: underline; text-underline-offset: 4px; }
 
 .ar-f a:focus-visible { outline: 3px solid #2f7f9c; outline-offset: -3px; }

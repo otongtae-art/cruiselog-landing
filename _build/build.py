@@ -1616,7 +1616,7 @@ class Site:
 
     def switched(self, main):
         """세기(count)·제휴(ads)를 켰는지에 따라 달라지는 글. <!--if:이름--> 켰을 때 <!--else--> 껐을 때 <!--end-->"""
-        on = {"count": bool(self.config.get("count_site")), "ads": bool(AF.ACTIVE)}
+        on = {"count": bool(self.config.get("count_site")), "ads": AF.on()}
         main = re.sub(r"<!--if:(\w+)-->\n?(.*?)(?:<!--else-->\n?(.*?))?<!--end-->\n?", lambda m: (m[2] if on[m[1]] else m[3]) or "", main, flags=re.S)
         none = ["회원가입", "댓글", "문의 폼"] + ([] if on["ads"] else ["광고"]) + ([] if on["count"] else ["방문자 분석 도구"])
         none = f'{", ".join(none[:-1])} 또는 {none[-1]}'
@@ -2031,10 +2031,15 @@ def check_switches(site, config, log):
             log.fail("count_site(영어 소문자·숫자·-)나 count_since(켜는 날)가 잘못됨")
         if "GoatCounter" not in policy or "data-nocount" not in policy or "분석 도구가 없" in policy or not counted:
             log.fail("세기를 켰는데 개인정보처리방침에 도구 이름이나 '세지 않기'가 없음")
-    if AF.ACTIVE and (not re.fullmatch(day, str(config.get("affiliate_since") or "")) or "제휴 링크입니다" not in policy):
+    if AF.on() and (not re.fullmatch(day, str(config.get("affiliate_since") or "")) or "제휴 링크입니다" not in policy):
         log.fail("제휴를 켰는데 affiliate_since 나 개인정보처리방침 글이 없음")
-    if not AF.ACTIVE and any('class="affiliate-note ad-note"' in v for k, v in site.pages.items() if k.endswith(".html")):
+    if not AF.on() and any('class="affiliate-note ad-note"' in v for k, v in site.pages.items() if k.endswith(".html")):
         log.fail("제휴를 끈 상태인데 수수료 안내가 있음")
+    for k, v in site.pages.items():                                       # 투어·유심 자리: 글 맨 앞 안내가 먼저, 줄마다 '광고'
+        for box in re.findall(r'<ul class="ar-l ar-x">.*?</ul>', v, re.S) if k.endswith(".html") else []:
+            top = v.find(AF.NOTE_EXTRA)
+            if not 0 < top < v.find('rel="sponsored') or box.count("<a ") != box.count(f'class="ad-tag">{AF.LABEL}<'):
+                log.fail(f"투어·유심 링크에 광고 표시가 빠짐: {k}")
 
 
 def apply_to_root(site, out_dir, count, log):

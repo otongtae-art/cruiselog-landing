@@ -39,6 +39,8 @@
   "affiliate_enabled": false,
   "affiliate_since": "",
   "affiliate_sellers": {},
+  "_투어유심": "항구 투어·유심 제휴(KKday·유심사 같은 곳). affiliate_enabled 가 true 일 때만 출발지·여행지 글에 나온다. 적는 모양은 _build/affiliate.py 맨 위.",
+  "affiliate_extras": [],
 
   "_출처": "비어 있으면 검사하지 않는다. 채우면 이 도메인의 출처만 통과한다.",
   "allowed_source_domains": [],

@@ -13,6 +13,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import quote
 
+import affiliate as AF
 import episodes as EP
 import fields as F
 from sync_ports import SCENIC, km
@@ -514,14 +515,16 @@ def html(site, a):
     big = EP.big_photo(src) if src else ""
     ask = answers(a)
     by_month, month_lead = months(a)
+    ads = AF.extras([p for p, _ in visits(rows).most_common()])      # 투어·유심(제휴를 켰을 때만)
     parts = [
-        facts(site, a), f'<p class="ar-lead">{e(lead(site, a))}</p>',
+        AF.extra_note(ads), facts(site, a), f'<p class="ar-lead">{e(lead(site, a))}</p>',
         sec("배마다 이렇게 달라요", ship_cards(a)) if a["kind"] == "port" else sec("며칠을 탈까요", night_cards(a)) if a["kind"] == "short" else sec("어디서 타요", port_cards(a)),
         sec("어디서 타요", port_cards(a)) if a["kind"] == "short" else "",
         sec("달마다 1인 요금", by_month, month_lead),
         sec("떠나는 날짜", dates(a)) if a["kind"] == "port" and EP.is_korea(a["key"]) else picks(a),
         sec("이 바다를 다니는 배", ship_cards(a, 6)) if a["kind"] == "region" else "",
         rooms(a), pairs(site, a) if a["kind"] == "port" and EP.is_korea(a["key"]) else "", stops(a) if a["kind"] != "short" else "",
+        sec("항구에 내리는 날 준비할 것", AF.extra_list(ads)),
         sec("많이 묻는 것", '<div class="ar-q">' + "".join(f"<div><h3>{e(q)}</h3><p>{e(t)}</p></div>" for q, t in ask) + "</div>") if ask else "",
     ]
     more = [u for u in GUIDES if u in site.by_url]

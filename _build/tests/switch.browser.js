@@ -75,6 +75,19 @@ async (page) => {
     if (hot.length) ok(w + ' 패키지: 목록 앞 안내, 줄마다 광고 표시', /^광고 /.test(v.note) && v.first && hot.every((x) => x[1] === 'sponsored noopener' && x[2]), v);
     ok(w + ' 패키지: 다른 여행사에는 표시 없음', v.links.filter((x) => !ads.includes(x[0])).every((x) => x[1] === 'noopener noreferrer')); ok(w + ' 패키지 화면 넘침 없음', (await s.wide()) <= 0); await s.c.close();
   }
+  for (const w of [375, 1280]) { // 글의 투어·유심 자리(affiliate_extras): 안내가 글 맨 앞, 줄마다 '광고', 누르면 세기
+    const s = await open({ w }), p = s.p, g = ((await (await page.request.get(ON + '/sitemap.xml')).text()).match(/\/guide\/cruise-from-[a-z-]+/g) || [])[0]; await p.goto(SITE + g + '?src=threads-post'); await wait(p);
+    const v = await p.evaluate(() => {
+      const box = document.querySelector('.ar-x'), n = document.querySelector('.ar-b .ad-note'), r = (e) => e.getBoundingClientRect(); if (!box || !n) return null;
+      return { say: n.innerText, first: n === document.querySelector('.ar-b > .container').firstElementChild, before: r(n).bottom < r(box).top, rows: [...box.querySelectorAll('a')].map((a) => [a.rel, a.target, a.dataset.seller, !!a.querySelector('.ad-tag'), r(a).height >= 44, a.querySelector('b').getClientRects().length]) };
+    });
+    ok(w + ' 글: 맨 앞에 광고 안내', v && v.first && v.before && /^광고 이 글에는 광고 링크가 있어요/.test(v.say) && /수수료를 받아요/.test(v.say), v);
+    ok(w + ' 글: 줄마다 광고 표시와 누를 자리', v && v.rows.length > 1 && v.rows.every((x) => x[0] === 'sponsored noopener' && x[1] === '_blank' && x[2] && x[3] && x[4]), v);
+    ok(w + ' 글: 화면 넘침 없음', (await s.wide()) <= 0);
+    await p.locator('.ar-x a').first().click(); await wait(p); ok(w + ' 글: 투어·유심 누름을 셈', s.names().some((x) => x.startsWith('seller/threads-post/guide-') && x.endsWith('/' + v.rows[0][2])), s.names());
+    await p.locator('.ar-x').scrollIntoViewIfNeeded(); await p.screenshot({ path: 'extras-' + w + '.png' }); await p.evaluate(() => scrollTo(0, 0)); await p.screenshot({ path: 'extras-top-' + w + '.png' }); await s.c.close();
+  }
+  ok('끈 사이트의 글에는 투어·유심 자리 없음', !/ar-x|ad-note/.test(await (await page.request.get(BASE + '/guide/' + ((await (await page.request.get(BASE + '/sitemap.xml')).text()).match(/\/guide\/([a-z-]+)/) || [])[1] + '/')).text()));
   { // 평소(끈) 사이트에는 흔적이 없다
     const p = page; await p.setViewportSize({ width: 375, height: 812 }); await p.goto(BASE + '/find/trip?id=' + one.id); await p.waitForSelector('.tp-cta');
     const v = await p.evaluate(() => ({ n: document.querySelectorAll('.ad-tag, .ad-note, script[src*="count.js"]').length, rel: document.querySelector('.tp-cta').rel, c: typeof window.CACount })); ok('끈 사이트: 표시·세기 흔적 0', v.n === 0 && v.rel === 'noopener noreferrer' && v.c === 'undefined', v);
