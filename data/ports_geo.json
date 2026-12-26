@@ -13,6 +13,14 @@
 "7 Day Pre-Tour": null,
 "8 Day Post-Tour": null,
 "9 Days at Sea": null,
+"Alexandria": {
+"country": "루마니아",
+"ll": [
+43.9702,
+25.3288
+],
+"state": null
+},
 "Beijing (Tianjin)": {
 "country": "중국",
 "ll": [
