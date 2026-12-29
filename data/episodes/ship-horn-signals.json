@@ -1,0 +1,91 @@
+{
+ "id": "story-ship-horn-signals",
+ "kind": "guide",
+ "format": "story",
+ "slug": "ship-horn-signals",
+ "title": "뱃고동 세 번의 뜻",
+ "summary": "뱃고동 짧게 한 번 오른쪽, 두 번 왼쪽, 세 번 엔진을 뒤로, 다섯 번은 의문",
+ "status": "확인됨",
+ "checked_at": "2026-12-22",
+ "scope_note": "국제해상충돌예방규칙 기준",
+ "sources": [
+  {
+   "id": "colreg",
+   "name": "IMO — 국제해상충돌예방규칙(COLREG)",
+   "short": "IMO",
+   "url": "https://www.imo.org/en/About/Conventions/Pages/COLREG.aspx",
+   "official_kind": "government",
+   "checked_at": "2026-12-22",
+   "quote": "제34조 조종·경고 신호(짧은 1번 우현, 2번 좌현, 3번 후진 기관, 5번 이상 의문)"
+  },
+  {
+   "id": "rci-sail",
+   "name": "Royal Caribbean 공식 — 네비게이터 오브 더 시즈 2027-08-31 싱가포르 출발 4박",
+   "short": "로열캐리비안 공식",
+   "url": "https://www.royalcaribbean.com/itinerary/4-night-penang-phuket-cruise-from-singapore-on-navigator-NV04I913",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-21",
+   "quote": "4 Night Penang & Phuket Cruise from Singapore on Navigator (NV04I913), 2027-08-31 출발",
+   "note": "수집기(data/catalog/sailings.json, 로열캐리비안 공식 일정 페이지에서 2026-12-21 수집)로 확인"
+  }
+ ],
+ "sailings": [
+  {
+   "line": "로열캐리비안",
+   "ship": "네비게이터 오브 더 시즈",
+   "depart_date": "2027-08-31",
+   "nights": 4,
+   "arrive_date": "2027-09-04",
+   "embark_port": "싱가포르",
+   "disembark_port": "싱가포르",
+   "route": [
+    "싱가포르",
+    "페낭",
+    "푸껫",
+    "싱가포르"
+   ],
+   "src": "rci-sail"
+  }
+ ],
+ "facts": [
+  {
+   "label": "한 번",
+   "text": "오른쪽으로 돈다",
+   "src": "colreg"
+  },
+  {
+   "label": "두 번",
+   "text": "왼쪽으로 돈다",
+   "src": "colreg"
+  },
+  {
+   "label": "세 번",
+   "text": "엔진을 뒤로 돌리는 중",
+   "src": "colreg"
+  },
+  {
+   "label": "다섯 번",
+   "text": "상대 배 뜻을 모르겠다는 경고",
+   "src": "colreg"
+  },
+  {
+   "label": "출발",
+   "text": "네비게이터 오브 더 시즈 2027-08-31 싱가포르 출발 4박(페낭·푸껫)",
+   "src": "rci-sail"
+  }
+ ],
+ "sail_ref": {
+  "ship": "네비게이터 오브 더 시즈",
+  "port": "싱가포르",
+  "date": "2027-08-31",
+  "nights": 4
+ },
+ "alert_kind": "처음",
+ "interest": "처음 타는 분",
+ "_auto": {},
+ "_from": {
+  "data_file": "data/story-01-01-ship-horn-signals.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/ship-horn-signals",
+  "posted_at": "2026-12-29T11:02:28.800Z"
+ }
+}
