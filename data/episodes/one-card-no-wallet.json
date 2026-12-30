@@ -1,0 +1,94 @@
+{
+ "id": "story-one-card-no-wallet",
+ "kind": "guide",
+ "format": "story",
+ "slug": "one-card-no-wallet",
+ "title": "지갑이 필요 없는 배",
+ "summary": "크루즈에선 방 카드 한 장이 방 열쇠이자 지갑 — 신용·체크카드 연결이나 현금 맡기기, 결제는 달러·유로",
+ "status": "확인됨",
+ "checked_at": "2026-12-22",
+ "scope_note": "MSC 공식 안내 기준",
+ "sources": [
+  {
+   "id": "msc-onboard",
+   "name": "MSC Cruises 공식(이스라엘) — 배 안 안내(결제)",
+   "short": "MSC 공식",
+   "url": "https://msccruises.co.il/en/faq/on-board-information-2/",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-22",
+   "quote": "배 안 결제는 방 카드로, 신용·체크카드 연결 또는 현금 예치, 달러·유로 청구(대장 조사 메모)"
+  },
+  {
+   "id": "msc-embark",
+   "name": "MSC Cruises 공식(이스라엘) — 승선 안내",
+   "short": "MSC 공식",
+   "url": "https://msccruises.co.il/en/manage-booking/before-departure/embarkation/",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-22",
+   "quote": "방 카드가 방 열쇠·결제 수단(대장 조사 메모)"
+  },
+  {
+   "id": "rci-sail",
+   "name": "Royal Caribbean 공식 — 스펙트럼 오브 더 시즈 2027-11-15 홍콩 출발 5박",
+   "short": "로열캐리비안 공식",
+   "url": "https://www.royalcaribbean.com/itinerary/5-night-okinawa-ishigaki-cruise-from-hong-kong-on-spectrum-SC05J047",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-21",
+   "quote": "SC05J047, 2027-11-15 홍콩 출발 5박",
+   "note": "수집기(data/catalog/sailings.json, 로열캐리비안 공식 일정 페이지)로 확인"
+  }
+ ],
+ "sailings": [
+  {
+   "line": "로열캐리비안",
+   "ship": "스펙트럼 오브 더 시즈",
+   "depart_date": "2027-11-15",
+   "nights": 5,
+   "arrive_date": "2027-11-20",
+   "embark_port": "홍콩",
+   "disembark_port": "홍콩",
+   "route": [
+    "홍콩",
+    "나하",
+    "이시가키",
+    "홍콩"
+   ],
+   "src": "rci-sail"
+  }
+ ],
+ "facts": [
+  {
+   "label": "방 카드",
+   "text": "방 열쇠이자 배 안 결제 수단",
+   "src": "msc-embark"
+  },
+  {
+   "label": "연결",
+   "text": "신용카드·체크카드를 연결하거나 안내 데스크에 현금을 맡김",
+   "src": "msc-onboard"
+  },
+  {
+   "label": "통화",
+   "text": "쓴 돈은 달러나 유로로 청구",
+   "src": "msc-onboard"
+  },
+  {
+   "label": "출발",
+   "text": "출발 알림: 스펙트럼 오브 더 시즈 2027-11-15 홍콩 출발 5박",
+   "src": "rci-sail"
+  }
+ ],
+ "sail_ref": {
+  "ship": "스펙트럼 오브 더 시즈",
+  "port": "홍콩",
+  "date": "2027-11-15"
+ },
+ "alert_kind": "처음",
+ "interest": "처음 타는 분",
+ "_auto": {},
+ "_from": {
+  "data_file": "data/story-01-02-one-card-no-wallet.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/one-card-no-wallet",
+  "posted_at": "2026-12-30T10:45:58.129Z"
+ }
+}
