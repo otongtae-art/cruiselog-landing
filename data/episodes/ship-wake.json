@@ -1,0 +1,89 @@
+{
+ "id": "story-ship-wake",
+ "kind": "guide",
+ "format": "story",
+ "slug": "ship-wake",
+ "title": "배 뒤에 남는 하얀 길",
+ "summary": "배 뒤 하얀 길은 공기 방울 — 물속 10m 넘게 내려가고 10분쯤 남음",
+ "status": "확인됨",
+ "checked_at": "2026-12-22",
+ "scope_note": "해양과학 논문 기준",
+ "sources": [
+  {
+   "id": "wake",
+   "name": "Ocean Science 17, 1285–1302 (2021) — 배 뒤 물길 관측",
+   "short": "Ocean Science 논문",
+   "url": "https://os.copernicus.org/articles/17/1285/2021/",
+   "official_kind": "peer_reviewed",
+   "checked_at": "2026-12-22",
+   "quote": "turbulent wakes … median of around 10 min (초록) · 깊이 가운데값 10m 넘음"
+  },
+  {
+   "id": "rci-sail",
+   "name": "Royal Caribbean 공식 — 앤섬 오브 더 시즈 2027-05-14 밴쿠버 출발 7박",
+   "short": "로열캐리비안 공식",
+   "url": "https://www.royalcaribbean.com/itinerary/7-night-northbound-alaska-hubbard-glacier-from-vancouver-on-anthem-AN07A461",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-21",
+   "quote": "7 Night Northbound Alaska & Hubbard Glacier from Vancouver on Anthem (AN07A461), 2027-05-14 출발",
+   "note": "수집기(data/catalog/sailings.json, 로열캐리비안 공식 일정 페이지에서 2026-12-21 수집)로 확인"
+  }
+ ],
+ "sailings": [
+  {
+   "line": "로열캐리비안",
+   "ship": "앤섬 오브 더 시즈",
+   "depart_date": "2027-05-14",
+   "nights": 7,
+   "arrive_date": "2027-05-21",
+   "embark_port": "밴쿠버",
+   "disembark_port": "수어드",
+   "route": [
+    "밴쿠버",
+    "케치칸",
+    "아이시스트레이트포인트",
+    "싯카",
+    "스캐그웨이",
+    "허버드 빙하",
+    "수어드"
+   ],
+   "src": "rci-sail"
+  }
+ ],
+ "facts": [
+  {
+   "label": "정체",
+   "text": "프로펠러가 만든 공기 방울",
+   "src": "wake"
+  },
+  {
+   "label": "깊이",
+   "text": "물속 10m 넘게",
+   "src": "wake"
+  },
+  {
+   "label": "시간",
+   "text": "배가 떠나도 10분쯤 흔적이 남음",
+   "src": "wake"
+  },
+  {
+   "label": "출발",
+   "text": "앤섬 오브 더 시즈 2027-05-14 밴쿠버 출발 7박 알래스카(허버드 빙하, 수어드 도착)",
+   "src": "rci-sail"
+  }
+ ],
+ "sail_ref": {
+  "ship": "앤섬 오브 더 시즈",
+  "port": "밴쿠버",
+  "date": "2027-05-14",
+  "nights": 7
+ },
+ "alert_kind": "처음",
+ "interest": "처음 타는 분",
+ "_auto": {},
+ "_from": {
+  "data_file": "data/story-01-03-ship-wake.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/ship-wake",
+  "posted_at": "2026-12-31T10:46:08.552Z"
+ }
+}
