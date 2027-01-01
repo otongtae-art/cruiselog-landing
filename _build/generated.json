@@ -1,5 +1,5 @@
 {
- "page_count": 83,
+ "page_count": 84,
  "files": [
   "about/index.html",
   "alerts.json",
@@ -98,6 +98,7 @@
   "v/tip-checklist-carnival-2026-12-10/index.html",
   "v/tip-compare-lines-2026-12-16/index.html",
   "v/whats-included/index.html",
+  "v/why-ship-stays-upright/index.html",
   "vercel.json"
  ]
 }

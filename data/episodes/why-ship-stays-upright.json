@@ -1,0 +1,113 @@
+{
+ "id": "story-why-ship-stays-upright",
+ "kind": "guide",
+ "format": "story",
+ "slug": "why-ship-stays-upright",
+ "title": "이 큰 배가 왜 안 넘어질까",
+ "summary": "MSC 벨리시마 물에 잠긴 깊이 약 9m, 폭 43m — 무거운 건 아래에",
+ "status": "확인됨",
+ "checked_at": "2026-12-22",
+ "scope_note": "MSC 공식 안내 기준",
+ "sources": [
+  {
+   "id": "msc-ship",
+   "name": "MSC Cruises 공식 — MSC Bellissima",
+   "short": "MSC 공식",
+   "url": "https://www.msccruises.com/int/our-cruises/ships/msc-bellissima",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-02",
+   "quote": "Gross tonnage: 171,598 tons",
+   "note": "폭·잠긴 깊이는 2026-12-23 선급 Bureau Veritas 공개 등록부(BV Fleet, IMO 9760524)에서 직접 확인: Breadth 43 m · Draught 8.75 m · Gross Tonnage 171598"
+  },
+  {
+   "id": "rc-float",
+   "name": "Royal Caribbean 공식 — 크루즈 배가 뜨는 원리",
+   "short": "로열캐리비안 공식",
+   "url": "https://www.royalcaribbean.com/guides/how-cruise-ships-float",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-23",
+   "quote": "Cruise ships are designed so that their heaviest components, such as engines and fuel tanks, sit low in the vessel, lowering the center of gravity and making the ship more resistant to tipping.",
+   "note": "물은 같은 글의 배 아래쪽 평형수 탱크(Ballast tanks … built into the lower part of a ship's hull)"
+  },
+  {
+   "id": "rc-cabin",
+   "name": "Royal Caribbean 공식 — 뱃멀미 예방 안내",
+   "short": "로얄캐리비안 공식",
+   "url": "https://www.royalcaribbean.com/faq/questions/motion-sickness-prevention-treatment-onboard",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-22",
+   "quote": "The lower you are to the water line, and the closer you are to the center of the ship, the less movement you will experience."
+  },
+  {
+   "id": "rci-sail",
+   "name": "Royal Caribbean 공식 — 마리너 오브 더 시즈 2027-05-11 바르셀로나 출발 7박",
+   "short": "로열캐리비안 공식",
+   "url": "https://www.royalcaribbean.com/itinerary/7-night-spain-morocco-cruise-from-barcelona-on-mariner-MA07M895",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-21",
+   "quote": "MA07M895, 2027-05-11 바르셀로나 출발 7박",
+   "note": "수집기(data/catalog/sailings.json, 로열캐리비안 공식 일정 페이지)로 확인"
+  }
+ ],
+ "sailings": [
+  {
+   "line": "로열캐리비안",
+   "ship": "마리너 오브 더 시즈",
+   "depart_date": "2027-05-11",
+   "nights": 7,
+   "arrive_date": "2027-05-18",
+   "embark_port": "바르셀로나",
+   "disembark_port": "바르셀로나",
+   "route": [
+    "바르셀로나",
+    "카디스(세비야)",
+    "카사블랑카",
+    "탕헤르",
+    "말라가",
+    "바르셀로나"
+   ],
+   "src": "rci-sail"
+  }
+ ],
+ "facts": [
+  {
+   "label": "폭",
+   "text": "43m",
+   "src": "msc-ship"
+  },
+  {
+   "label": "잠긴 깊이",
+   "text": "약 9m(8.75m)",
+   "src": "msc-ship"
+  },
+  {
+   "label": "무게",
+   "text": "엔진·연료·물이 배 아래쪽에",
+   "src": "rc-float"
+  },
+  {
+   "label": "뱃멀미",
+   "text": "배 한가운데·낮은 층 방이 덜 흔들림",
+   "src": "rc-cabin"
+  },
+  {
+   "label": "출발",
+   "text": "출발 알림: 마리너 오브 더 시즈 2027-05-11 바르셀로나 출발 7박",
+   "src": "rci-sail"
+  }
+ ],
+ "sail_ref": {
+  "ship": "마리너 오브 더 시즈",
+  "port": "바르셀로나",
+  "date": "2027-05-11",
+  "nights": 7
+ },
+ "alert_kind": "처음",
+ "interest": "처음 타는 분",
+ "_auto": {},
+ "_from": {
+  "data_file": "data/story-01-04-why-ship-stays-upright.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/why-ship-stays-upright",
+  "posted_at": "2027-01-01T10:50:47.392Z"
+ }
+}
