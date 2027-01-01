@@ -42,32 +42,30 @@
 "princess: 매일 수집 결과가 없거나 3일 넘게 안 바뀜 — 지난 목록 유지"
 ],
 "first_seen_since": "2026-12-19",
-"generated_at": "2026-12-31T19:57:21.495Z",
+"generated_at": "2027-01-01T02:40:21.929Z",
 "kind": "catalog",
 "korea_departures": 169,
 "notes": [
-"cel: 사이트맵 1003, 이번에 연 것 74, 읽은 일정 74, 오류 0",
-"cel: 여러 날 머무는 항구가 있는 일정 55, 못 읽은 날짜 항목 0",
-"rci: 사이트맵 1769, 이번에 연 것 188, 읽은 일정 187, 오류 0",
-"rci: 여러 날 머무는 항구가 있는 일정 76, 못 읽은 날짜 항목 0",
-"팬스타: 달력 동작 번호를 새로 찾음",
-"팬스타: 원나잇 24, 면세 8, 오사카 왕복 105 (뺀 것: 마감 0, 점검 0, 돌아오는 배 없음 1)",
-"참좋은여행: 상품 33, 오늘 요청 37, 오늘 받은 출발 6, 저장된 출발 589",
+"cel: 사이트맵 1003, 이번에 연 것 0, 읽은 일정 0, 오류 0",
+"cel: 여러 날 머무는 항구가 있는 일정 0, 못 읽은 날짜 항목 0",
+"rci: 사이트맵 1769, 이번에 연 것 0, 읽은 일정 0, 오류 0",
+"rci: 여러 날 머무는 항구가 있는 일정 0, 못 읽은 날짜 항목 0",
+"참좋은여행: 상품 33, 오늘 요청 7, 오늘 받은 출발 0, 저장된 출발 589",
 "하나투어: 출발일 있는 카드 4",
 "교원투어: 상품 1, 출발 3",
-"온라인투어: 상품 92, 오늘 출발일 요청 3, 받은 출발 3, 저장된 출발 654",
-"트립닷컴: 쪽 97, 항로 964, 출발일 가격 4216",
+"온라인투어: 상품 92, 오늘 출발일 요청 0, 받은 출발 0, 저장된 출발 654",
+"트립닷컴: 오늘 이미 받음(출발일 가격 4472)",
 "롯데관광: 행사 35",
 "트립닷컴 판매가: 출발일 가격 4472, 선사 일정에 붙은 것 470, 새 한국·아시아 일정 1169",
 "팬스타: 공식 달력에 없는 날이라 뺀 여행사 상품 1개 (2027-05-04)",
 "여행사 판매가: 상품 출발 1276, 선사 일정에 붙은 것 577, 여행사 단독 일정 6",
 "배 이름을 못 찾은 여행사 단독 상품 2개: [부산출도착] 부산/후쿠오카/상하이 크루즈 6일 #아도라 / [부산출도착] 부산/하코다테/아오모리 크루즈 6일 #아도라",
 "배 이름 맞춤 1169편: Diamond Princess → 다이아몬드 프린세스(56), Sapphire Princess → 사파이어 프린세스(39), Coral Princess → 코럴 프린세스(3), Grand Princess → 그랜드 프린세스(3), Msc Bellissima → MSC 벨리시마(41), Le Soléal → 르 솔레알(14), Silver Muse → 실버 뮤즈(36), Celebrity Millennium → 셀러브리티 밀레니엄(1), Navigator of the Seas → 네비게이터 오브 더 시즈(22), Spectrum of the Seas → 스펙트럼 오브 더 시즈(8), Quantum of the Seas → 퀀텀 오브 더 시즈(14), Voyager of the Seas → 보이저 오브 더 시즈(1), Disney Adventure → 디즈니 어드벤처(104), Norwegian Jade → 노르웨이지안 제이드(26), Genting Dream → 겐팅 드림(233), Adora Magic City → 아도라 매직 시티(88), Mediterranea → 아도라 메디테라니아(44), Seabourn Encore → 시본 앙코르(36), Star Navigator → 스타 내비게이터(82), Star Voyager → 스타 보이저(43), Adora Flora City → 아도라 플로라 시티(72), Century Legend → 센추리 레전드(10), Silver Dawn → 실버 던(1), Mitsui Ocean Sakura → 미쓰이 오션 사쿠라(61), MITSUI OCEAN FUJI  → 미쓰이 오션 후지(7), Silver Moon → 실버 문(21), Azamara Quest → 아자마라 퀘스트(2), Silver Cloud → 실버 클라우드(2), Noordam → 누르담(27), EXPLORA III → 익스플로라 III(47), Volendam → 볼렌담(1), PAUL GAUGUIN → 폴 고갱(1), Westerdam → 웨스터담(2), Norwegian Spirit → 노르웨이지안 스피릿(1), MSC Orchestra → MSC 오케스트라(16), LE JACQUES CARTIER → 르 자크 카르티에(4)",
-"항구 표기 맞춤 1034곳",
+"항구 표기 맞춤 906곳",
 "같은 일정 합침 0개(판매처로 붙임)",
 "항구 아닌 글 뺀 일정 0편 · 크루즈투어 452편(배 박수를 아는 것 397)",
-"처음 본 일정(오늘) 3개",
-"트립닷컴 가격 기록: 일정 1639개, 새 줄 1587",
+"처음 본 일정(오늘) 2개",
+"트립닷컴 가격 기록: 일정 1639개, 새 줄 0",
 "한글 표에 없는 항구 35개(원문 그대로): Panama Canal Partial Transit New Locks, Limon, Kauai (Nawiliwili), Panama Canal Full Transit Historic Locks, Fuerte Amador, Puerto Chiapas, Panama Canal Full Transit New Locks, Klaipeda, Gdansk (Gdynia), Prince Rupert, British Columbia, Bornholm, Honningsvag (For North Cape), Wrangell, Grundarfjordur, Stornoway, New York City (Manhattan Or Brooklyn), Runavik, Saguenay, Quebec, Eastport, Sept Iles, Havre-Saint-Pierre, Iles De La Madeleine (Cap-Aux-Meules), Santa Barbara, Newport, Tilbury, Ceuta, Spanish Morocco, Manzanillo, Exmouth, Hanoi (Halong Bay)",
 "한국 출발인데 배 사진이 없는 배(항구 사진으로 대신, 자유 라이선스 사진 없음): 팬스타 미라클, 팬스타 크루즈 미라클, (배 이름 없음)",
 "사진: 오늘 찾아본 것 0(배 새로 0, 항구 새로 0), 사진 있는 일정 4016/4859",
@@ -21517,7 +21515,7 @@
 },
 {
 "arrive_date": "2027-01-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-01-26",
 "dest_countries": [
 "중국"
@@ -21597,7 +21595,7 @@
 {
 "amount": 369,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "ick",
@@ -24124,7 +24122,7 @@
 },
 {
 "arrive_date": "2027-02-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-01-30",
 "dest_countries": [
 "일본",
@@ -24208,7 +24206,7 @@
 {
 "amount": 539,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "ick",
@@ -28366,7 +28364,7 @@
 },
 {
 "arrive_date": "2027-02-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-02-04",
 "dest_countries": [
 "중국"
@@ -28443,7 +28441,7 @@
 {
 "amount": 419,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "ick",
@@ -32248,7 +32246,7 @@
 },
 {
 "arrive_date": "2027-02-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-02-08",
 "dest_countries": [
 "일본",
@@ -32332,7 +32330,7 @@
 {
 "amount": 539,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "ick",
@@ -35655,7 +35653,7 @@
 },
 {
 "arrive_date": "2027-02-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-02-13",
 "dest_countries": [
 "중국"
@@ -35735,7 +35733,7 @@
 {
 "amount": 369,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "ick",
@@ -38995,7 +38993,7 @@
 },
 {
 "arrive_date": "2027-02-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-02-17",
 "dest_countries": [
 "일본",
@@ -39079,7 +39077,7 @@
 {
 "amount": 539,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "ick",
@@ -42817,7 +42815,7 @@
 },
 {
 "arrive_date": "2027-02-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-02-22",
 "dest_countries": [
 "중국"
@@ -42897,7 +42895,7 @@
 {
 "amount": 369,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "ick",
@@ -44776,7 +44774,7 @@
 },
 {
 "arrive_date": "2027-03-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-02-26",
 "dest_countries": [
 "일본",
@@ -44860,7 +44858,7 @@
 {
 "amount": 539,
 "cabin": "최저가 선실(등급 미표기)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "ick",
@@ -75412,7 +75410,7 @@
 },
 {
 "arrive_date": "2027-04-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-01",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -75517,7 +75515,7 @@
 {
 "amount": 446,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -75545,7 +75543,7 @@
 },
 {
 "arrive_date": "2027-04-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-01",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -75652,7 +75650,7 @@
 {
 "amount": 371,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -77642,7 +77640,7 @@
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-03",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -77753,7 +77751,7 @@
 {
 "amount": 803,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -77781,7 +77779,7 @@
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-03",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -77883,7 +77881,7 @@
 {
 "amount": 510,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -77911,7 +77909,7 @@
 },
 {
 "arrive_date": "2027-04-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-03",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -78013,7 +78011,7 @@
 {
 "amount": 588,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -78041,7 +78039,7 @@
 },
 {
 "arrive_date": "2027-04-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-03",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -78133,7 +78131,7 @@
 {
 "amount": 870,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -79345,7 +79343,7 @@
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-04",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -79454,7 +79452,7 @@
 {
 "amount": 811,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -79482,7 +79480,7 @@
 },
 {
 "arrive_date": "2027-04-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-04",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -79518,7 +79516,7 @@
 "tip_included": false
 },
 {
-"amount": 2422,
+"amount": 2462,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -79591,7 +79589,7 @@
 {
 "amount": 492,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -79619,7 +79617,7 @@
 },
 {
 "arrive_date": "2027-04-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-04",
 "disembark_port": "시애틀",
 "embark_port": "탬파",
@@ -79723,7 +79721,7 @@
 {
 "amount": 1001,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -81174,7 +81172,7 @@
 },
 {
 "arrive_date": "2027-04-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-05",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -81274,7 +81272,7 @@
 {
 "amount": 395,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -85019,7 +85017,7 @@
 },
 {
 "arrive_date": "2027-04-15",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-10",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -85035,7 +85033,7 @@
 "tip_included": false
 },
 {
-"amount": 440,
+"amount": 435,
 "cabin": "오션뷰",
 "currency": "USD",
 "kind": "from",
@@ -85128,7 +85126,7 @@
 {
 "amount": 335,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -85156,7 +85154,7 @@
 },
 {
 "arrive_date": "2027-04-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-10",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -85265,7 +85263,7 @@
 {
 "amount": 567,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -85293,7 +85291,7 @@
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-10",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -85394,7 +85392,7 @@
 {
 "amount": 619,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -85422,7 +85420,7 @@
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-10",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -85524,7 +85522,7 @@
 {
 "amount": 656,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -85552,7 +85550,7 @@
 },
 {
 "arrive_date": "2027-04-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-10",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -85663,7 +85661,7 @@
 {
 "amount": 496,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -87033,7 +87031,7 @@
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-11",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -87133,7 +87131,7 @@
 {
 "amount": 624,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -87161,7 +87159,7 @@
 },
 {
 "arrive_date": "2027-04-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-11",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -87262,7 +87260,7 @@
 {
 "amount": 379,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -87290,7 +87288,137 @@
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
+"depart_date": "2027-04-11",
+"disembark_port": "포트커내버럴(올랜도)",
+"embark_port": "포트커내버럴(올랜도)",
+"fares": [
+{
+"amount": 390,
+"cabin": "인테리어(창 없는 방)",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 540,
+"cabin": "오션뷰",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 720,
+"cabin": "발코니",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 1452,
+"cabin": "스위트",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+}
+],
+"first_seen": "2026-12-19",
+"has_cruise_only": true,
+"has_package": false,
+"id": "carnival-cef-vs-2027-04-11",
+"incl": {
+"flight": false,
+"tax": false,
+"tip": false
+},
+"is_new": false,
+"korea_departure": false,
+"korea_ports": [],
+"line": "카니발 크루즈",
+"lowest": {
+"amount": 390,
+"cabin": "인테리어(창 없는 방)",
+"currency": "USD",
+"per": "1인",
+"tax_included": false
+},
+"nights": 6,
+"per_night": 65,
+"photo": {
+"article_url": "https://en.wikipedia.org/wiki/Carnival_Vista",
+"author": "Gordon Leggett",
+"kind": "ship",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/2017-03-29_CARNIVAL_VISTA_-_IMO_9692569%2C_in_Willemstad%2C_Cura%C3%A7ao.jpg",
+"page_url": "https://commons.wikimedia.org/wiki/File:2017-03-29_CARNIVAL_VISTA_-_IMO_9692569%2C_in_Willemstad%2C_Cura%C3%A7ao.jpg",
+"subject": "Carnival Vista",
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/2017-03-29_CARNIVAL_VISTA_-_IMO_9692569%2C_in_Willemstad%2C_Cura%C3%A7ao.jpg/1280px-2017-03-29_CARNIVAL_VISTA_-_IMO_9692569%2C_in_Willemstad%2C_Cura%C3%A7ao.jpg"
+},
+"ports": [
+"앰버 코브",
+"릴랙스어웨이(하프문 케이)",
+"셀러브레이션 키"
+],
+"price_history": [
+"data/price-history/carnival-cef-vs-2027-04-11.jsonl"
+],
+"region": "카리브",
+"round_trip": true,
+"route": [
+"포트커내버럴(올랜도)",
+"앰버 코브",
+"릴랙스어웨이(하프문 케이)",
+"셀러브레이션 키",
+"포트커내버럴(올랜도)"
+],
+"sea_days": 2,
+"seller_count": 1,
+"sellers": [
+{
+"amount": 390,
+"cabin": "인테리어(창 없는 방)",
+"checked_at": "2027-01-01",
+"currency": "USD",
+"flight_included": false,
+"id": "carnival",
+"kind": "cruise_only",
+"name": "카니발 크루즈",
+"per": "1인",
+"price_kind": "from",
+"seller_type": "cruise_line",
+"tax_included": false,
+"tip_included": false,
+"url": "https://www.carnival.com/itinerary/6-day-eastern-caribbean-cruise/pt-canaveral/vista/6-days/cef?itinportcode=PCV&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04112027&numGuests=2"
+}
+],
+"ship": "카니발 비스타",
+"ship_en": "Carnival Vista",
+"source": "carnival",
+"src_url": "https://www.carnival.com/itinerary/6-day-eastern-caribbean-cruise/pt-canaveral/vista/6-days/cef?itinportcode=PCV&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04112027&numGuests=2",
+"stop_count": 3,
+"tip_per_day": {
+"amount": 17,
+"basis": "일반 방 팁(권장) 1인 1일 17달러",
+"checked_at": "2026-12-28",
+"currency": "USD"
+}
+},
+{
+"arrive_date": "2027-04-17",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-11",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -87390,7 +87518,7 @@
 {
 "amount": 589,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -87418,7 +87546,7 @@
 },
 {
 "arrive_date": "2027-04-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-11",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -87520,7 +87648,7 @@
 {
 "amount": 424,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -89664,13 +89792,13 @@
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-12",
 "disembark_port": "탬파",
 "embark_port": "탬파",
 "fares": [
 {
-"amount": 321,
+"amount": 361,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -89724,14 +89852,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 321,
+"amount": 361,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 5,
-"per_night": 64.2,
+"per_night": 72.2,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Paradise",
 "author": "Crew Center",
@@ -89762,9 +89890,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 321,
+"amount": 361,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -89792,7 +89920,7 @@
 },
 {
 "arrive_date": "2027-04-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -89894,7 +90022,7 @@
 {
 "amount": 306,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -89921,264 +90049,8 @@
 }
 },
 {
-"arrive_date": "2027-04-16",
-"checked_at": "2026-12-31",
-"depart_date": "2027-04-12",
-"disembark_port": "마이애미",
-"embark_port": "마이애미",
-"fares": [
-{
-"amount": 274,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 322,
-"cabin": "오션뷰",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 537,
-"cabin": "발코니",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1052,
-"cabin": "스위트",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-}
-],
-"first_seen": "2026-12-29",
-"has_cruise_only": true,
-"has_package": false,
-"id": "carnival-bhr-cq-2027-04-12",
-"incl": {
-"flight": false,
-"tax": false,
-"tip": false
-},
-"is_new": true,
-"korea_departure": false,
-"korea_ports": [],
-"line": "카니발 크루즈",
-"lowest": {
-"amount": 274,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"per": "1인",
-"tax_included": false
-},
-"nights": 4,
-"per_night": 68.5,
-"photo": {
-"article_url": "https://en.wikipedia.org/wiki/Carnival_Conquest",
-"author": "Jack Adamenko",
-"kind": "ship",
-"license": "CC0",
-"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-"original_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Carnival_Conquest_%28ship%2C_2002%29_docked_in_Celebration_Key_%28February_2026%29.jpg",
-"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Conquest_(ship%2C_2002)_docked_in_Celebration_Key_(February_2026).jpg",
-"subject": "Carnival Conquest",
-"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Carnival_Conquest_%28ship%2C_2002%29_docked_in_Celebration_Key_%28February_2026%29.jpg/1280px-Carnival_Conquest_%28ship%2C_2002%29_docked_in_Celebration_Key_%28February_2026%29.jpg"
-},
-"ports": [
-"릴랙스어웨이(하프문 케이)",
-"셀러브레이션 키"
-],
-"price_history": [
-"data/price-history/carnival-bhr-cq-2027-04-12.jsonl"
-],
-"region": "카리브",
-"round_trip": true,
-"route": [
-"마이애미",
-"릴랙스어웨이(하프문 케이)",
-"셀러브레이션 키",
-"마이애미"
-],
-"sea_days": 1,
-"seller_count": 1,
-"sellers": [
-{
-"amount": 274,
-"cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
-"currency": "USD",
-"flight_included": false,
-"id": "carnival",
-"kind": "cruise_only",
-"name": "카니발 크루즈",
-"per": "1인",
-"price_kind": "from",
-"seller_type": "cruise_line",
-"tax_included": false,
-"tip_included": false,
-"url": "https://www.carnival.com/itinerary/4-day-the-bahamas-cruise/miami/conquest/4-days/bhr?itinportcode=MIA&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04122027&numGuests=2"
-}
-],
-"ship": "카니발 컨퀘스트",
-"ship_en": "Carnival Conquest",
-"source": "carnival",
-"src_url": "https://www.carnival.com/itinerary/4-day-the-bahamas-cruise/miami/conquest/4-days/bhr?itinportcode=MIA&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04122027&numGuests=2",
-"stop_count": 2,
-"tip_per_day": {
-"amount": 17,
-"basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-28",
-"currency": "USD"
-}
-},
-{
-"arrive_date": "2027-04-17",
-"checked_at": "2026-12-31",
-"depart_date": "2027-04-12",
-"disembark_port": "뉴올리언스",
-"embark_port": "뉴올리언스",
-"fares": [
-{
-"amount": 391,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 471,
-"cabin": "오션뷰",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 726,
-"cabin": "발코니",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1086,
-"cabin": "스위트",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-}
-],
-"first_seen": "2026-12-19",
-"has_cruise_only": true,
-"has_package": false,
-"id": "carnival-cwd-va-2027-04-12",
-"incl": {
-"flight": false,
-"tax": false,
-"tip": false
-},
-"is_new": false,
-"korea_departure": false,
-"korea_ports": [],
-"line": "카니발 크루즈",
-"lowest": {
-"amount": 391,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"per": "1인",
-"tax_included": false
-},
-"nights": 5,
-"per_night": 78.2,
-"photo": {
-"article_url": "https://en.wikipedia.org/wiki/Carnival_Valor",
-"author": "JK Liu",
-"kind": "ship",
-"license": "CC BY-SA 4.0",
-"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-"original_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Carnival_Valor_2025-10-01.jpg",
-"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Valor_2025-10-01.jpg",
-"subject": "Carnival Valor",
-"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Carnival_Valor_2025-10-01.jpg/1280px-Carnival_Valor_2025-10-01.jpg"
-},
-"ports": [
-"코수멜",
-"프로그레소(유카탄)"
-],
-"price_history": [
-"data/price-history/carnival-cwd-va-2027-04-12.jsonl"
-],
-"region": "카리브",
-"round_trip": true,
-"route": [
-"뉴올리언스",
-"코수멜",
-"프로그레소(유카탄)",
-"뉴올리언스"
-],
-"sea_days": 2,
-"seller_count": 1,
-"sellers": [
-{
-"amount": 391,
-"cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
-"currency": "USD",
-"flight_included": false,
-"id": "carnival",
-"kind": "cruise_only",
-"name": "카니발 크루즈",
-"per": "1인",
-"price_kind": "from",
-"seller_type": "cruise_line",
-"tax_included": false,
-"tip_included": false,
-"url": "https://www.carnival.com/itinerary/5-day-western-caribbean-cruise/new-orleans/valor/5-days/cwd?itinportcode=MSY&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04122027&numGuests=2"
-}
-],
-"ship": "카니발 밸러",
-"ship_en": "Carnival Valor",
-"source": "carnival",
-"src_url": "https://www.carnival.com/itinerary/5-day-western-caribbean-cruise/new-orleans/valor/5-days/cwd?itinportcode=MSY&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04122027&numGuests=2",
-"stop_count": 2,
-"tip_per_day": {
-"amount": 17,
-"basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-28",
-"currency": "USD"
-}
-},
-{
 "arrive_date": "2027-04-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-12",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -90284,7 +90156,7 @@
 {
 "amount": 852,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -92039,7 +91911,7 @@
 },
 {
 "arrive_date": "2027-04-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-15",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -92139,7 +92011,7 @@
 {
 "amount": 362,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -93641,7 +93513,7 @@
 },
 {
 "arrive_date": "2027-04-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-17",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -93743,7 +93615,7 @@
 {
 "amount": 306,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -93771,7 +93643,7 @@
 },
 {
 "arrive_date": "2027-04-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-17",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -93873,7 +93745,7 @@
 {
 "amount": 754,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -93900,8 +93772,136 @@
 }
 },
 {
+"arrive_date": "2027-04-22",
+"checked_at": "2027-01-01",
+"depart_date": "2027-04-17",
+"disembark_port": "뉴올리언스",
+"embark_port": "뉴올리언스",
+"fares": [
+{
+"amount": 391,
+"cabin": "인테리어(창 없는 방)",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 506,
+"cabin": "오션뷰",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 716,
+"cabin": "발코니",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 1326,
+"cabin": "스위트",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+}
+],
+"first_seen": "2027-01-01",
+"has_cruise_only": true,
+"has_package": false,
+"id": "carnival-cwd-va-2027-04-17",
+"incl": {
+"flight": false,
+"tax": false,
+"tip": false
+},
+"is_new": true,
+"korea_departure": false,
+"korea_ports": [],
+"line": "카니발 크루즈",
+"lowest": {
+"amount": 391,
+"cabin": "인테리어(창 없는 방)",
+"currency": "USD",
+"per": "1인",
+"tax_included": false
+},
+"nights": 5,
+"per_night": 78.2,
+"photo": {
+"article_url": "https://en.wikipedia.org/wiki/Carnival_Valor",
+"author": "JK Liu",
+"kind": "ship",
+"license": "CC BY-SA 4.0",
+"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+"original_url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Carnival_Valor_2025-10-01.jpg",
+"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Valor_2025-10-01.jpg",
+"subject": "Carnival Valor",
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/Carnival_Valor_2025-10-01.jpg/1280px-Carnival_Valor_2025-10-01.jpg"
+},
+"ports": [
+"코수멜",
+"프로그레소(유카탄)"
+],
+"price_history": [
+"data/price-history/carnival-cwd-va-2027-04-17.jsonl"
+],
+"region": "카리브",
+"round_trip": true,
+"route": [
+"뉴올리언스",
+"코수멜",
+"프로그레소(유카탄)",
+"뉴올리언스"
+],
+"sea_days": 2,
+"seller_count": 1,
+"sellers": [
+{
+"amount": 391,
+"cabin": "인테리어(창 없는 방)",
+"checked_at": "2027-01-01",
+"currency": "USD",
+"flight_included": false,
+"id": "carnival",
+"kind": "cruise_only",
+"name": "카니발 크루즈",
+"per": "1인",
+"price_kind": "from",
+"seller_type": "cruise_line",
+"tax_included": false,
+"tip_included": false,
+"url": "https://www.carnival.com/itinerary/5-day-western-caribbean-cruise/new-orleans/valor/5-days/cwd?itinportcode=MSY&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04172027&numGuests=2"
+}
+],
+"ship": "카니발 밸러",
+"ship_en": "Carnival Valor",
+"source": "carnival",
+"src_url": "https://www.carnival.com/itinerary/5-day-western-caribbean-cruise/new-orleans/valor/5-days/cwd?itinportcode=MSY&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04172027&numGuests=2",
+"stop_count": 2,
+"tip_per_day": {
+"amount": 17,
+"basis": "일반 방 팁(권장) 1인 1일 17달러",
+"checked_at": "2026-12-28",
+"currency": "USD"
+}
+},
+{
 "arrive_date": "2027-04-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-17",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -93993,7 +93993,7 @@
 {
 "amount": 637,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -94598,8 +94598,138 @@
 "tip_per_day": null
 },
 {
+"arrive_date": "2027-04-25",
+"checked_at": "2027-01-01",
+"depart_date": "2027-04-18",
+"disembark_port": "뉴올리언스",
+"embark_port": "뉴올리언스",
+"fares": [
+{
+"amount": 473,
+"cabin": "인테리어(창 없는 방)",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 593,
+"cabin": "오션뷰",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 993,
+"cabin": "발코니",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 1713,
+"cabin": "스위트",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+}
+],
+"first_seen": "2027-01-01",
+"has_cruise_only": true,
+"has_package": false,
+"id": "carnival-cwd-li-2027-04-18",
+"incl": {
+"flight": false,
+"tax": false,
+"tip": false
+},
+"is_new": true,
+"korea_departure": false,
+"korea_ports": [],
+"line": "카니발 크루즈",
+"lowest": {
+"amount": 473,
+"cabin": "인테리어(창 없는 방)",
+"currency": "USD",
+"per": "1인",
+"tax_included": false
+},
+"nights": 7,
+"per_night": 67.57,
+"photo": {
+"article_url": "https://en.wikipedia.org/wiki/Carnival_Liberty",
+"author": "Jack Adamenko",
+"kind": "ship",
+"license": "CC BY 4.0",
+"license_url": "https://creativecommons.org/licenses/by/4.0",
+"original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Carnival_Liberty_Comes_Back_in_Grand_Cayman_%28May_2025%29.jpg",
+"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Liberty_Comes_Back_in_Grand_Cayman_(May_2025).jpg",
+"subject": "Carnival Liberty",
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Carnival_Liberty_Comes_Back_in_Grand_Cayman_%28May_2025%29.jpg/1280px-Carnival_Liberty_Comes_Back_in_Grand_Cayman_%28May_2025%29.jpg"
+},
+"ports": [
+"이슬라 트로피칼레",
+"벨리즈",
+"코수멜"
+],
+"price_history": [
+"data/price-history/carnival-cwd-li-2027-04-18.jsonl"
+],
+"region": "카리브",
+"round_trip": true,
+"route": [
+"뉴올리언스",
+"이슬라 트로피칼레",
+"벨리즈",
+"코수멜",
+"뉴올리언스"
+],
+"sea_days": 3,
+"seller_count": 1,
+"sellers": [
+{
+"amount": 473,
+"cabin": "인테리어(창 없는 방)",
+"checked_at": "2027-01-01",
+"currency": "USD",
+"flight_included": false,
+"id": "carnival",
+"kind": "cruise_only",
+"name": "카니발 크루즈",
+"per": "1인",
+"price_kind": "from",
+"seller_type": "cruise_line",
+"tax_included": false,
+"tip_included": false,
+"url": "https://www.carnival.com/itinerary/7-day-western-caribbean-cruise/new-orleans/liberty/7-days/cwd?itinportcode=MSY&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04182027&numGuests=2"
+}
+],
+"ship": "카니발 리버티",
+"ship_en": "Carnival Liberty",
+"source": "carnival",
+"src_url": "https://www.carnival.com/itinerary/7-day-western-caribbean-cruise/new-orleans/liberty/7-days/cwd?itinportcode=MSY&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04182027&numGuests=2",
+"stop_count": 3,
+"tip_per_day": {
+"amount": 17,
+"basis": "일반 방 팁(권장) 1인 1일 17달러",
+"checked_at": "2026-12-28",
+"currency": "USD"
+}
+},
+{
 "arrive_date": "2027-04-24",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-18",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -94708,7 +94838,7 @@
 {
 "amount": 506,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -94736,7 +94866,7 @@
 },
 {
 "arrive_date": "2027-04-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-18",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -94835,7 +94965,7 @@
 {
 "amount": 388,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -96359,7 +96489,7 @@
 },
 {
 "arrive_date": "2027-04-24",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -96468,7 +96598,7 @@
 {
 "amount": 370,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -96496,7 +96626,7 @@
 },
 {
 "arrive_date": "2027-04-23",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -96596,7 +96726,7 @@
 {
 "amount": 316,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -97983,7 +98113,7 @@
 },
 {
 "arrive_date": "2027-04-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-20",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -98019,7 +98149,7 @@
 "tip_included": false
 },
 {
-"amount": 2923,
+"amount": 3283,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -98087,7 +98217,7 @@
 {
 "amount": 618,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -99434,7 +99564,7 @@
 },
 {
 "arrive_date": "2027-04-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-22",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -99532,7 +99662,7 @@
 {
 "amount": 457,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -101816,7 +101946,7 @@
 },
 {
 "arrive_date": "2027-05-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-24",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -101927,7 +102057,7 @@
 {
 "amount": 650,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -103305,7 +103435,7 @@
 },
 {
 "arrive_date": "2027-05-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-25",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -103414,7 +103544,7 @@
 {
 "amount": 756,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -103442,13 +103572,13 @@
 },
 {
 "arrive_date": "2027-05-01",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-25",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
 "fares": [
 {
-"amount": 624,
+"amount": 599,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -103458,7 +103588,7 @@
 "tip_included": false
 },
 {
-"amount": 764,
+"amount": 769,
 "cabin": "오션뷰",
 "currency": "USD",
 "kind": "from",
@@ -103502,14 +103632,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 624,
+"amount": 599,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 6,
-"per_night": 104,
+"per_night": 99.83,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Sunshine",
 "author": "David",
@@ -103528,10 +103658,10 @@
 ],
 "price_drop": {
 "currency": "USD",
-"from": 634,
-"from_date": "2026-12-25",
-"to": 624,
-"to_date": "2026-12-26"
+"from": 624,
+"from_date": "2026-12-31",
+"to": 599,
+"to_date": "2027-01-01"
 },
 "price_history": [
 "data/price-history/carnival-bhx-sh-2027-04-25.jsonl"
@@ -103549,9 +103679,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 624,
+"amount": 599,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -103578,268 +103708,8 @@
 }
 },
 {
-"arrive_date": "2027-05-01",
-"checked_at": "2026-12-31",
-"depart_date": "2027-04-25",
-"disembark_port": "포트커내버럴(올랜도)",
-"embark_port": "포트커내버럴(올랜도)",
-"fares": [
-{
-"amount": 391,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 526,
-"cabin": "오션뷰",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 671,
-"cabin": "발코니",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1813,
-"cabin": "스위트",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-}
-],
-"first_seen": "2026-12-31",
-"has_cruise_only": true,
-"has_package": false,
-"id": "carnival-cef-vs-2027-04-25",
-"incl": {
-"flight": false,
-"tax": false,
-"tip": false
-},
-"is_new": true,
-"korea_departure": false,
-"korea_ports": [],
-"line": "카니발 크루즈",
-"lowest": {
-"amount": 391,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"per": "1인",
-"tax_included": false
-},
-"nights": 6,
-"per_night": 65.17,
-"photo": {
-"article_url": "https://en.wikipedia.org/wiki/Carnival_Vista",
-"author": "Gordon Leggett",
-"kind": "ship",
-"license": "CC BY-SA 4.0",
-"license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-"original_url": "https://upload.wikimedia.org/wikipedia/commons/0/00/2017-03-29_CARNIVAL_VISTA_-_IMO_9692569%2C_in_Willemstad%2C_Cura%C3%A7ao.jpg",
-"page_url": "https://commons.wikimedia.org/wiki/File:2017-03-29_CARNIVAL_VISTA_-_IMO_9692569%2C_in_Willemstad%2C_Cura%C3%A7ao.jpg",
-"subject": "Carnival Vista",
-"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/2017-03-29_CARNIVAL_VISTA_-_IMO_9692569%2C_in_Willemstad%2C_Cura%C3%A7ao.jpg/1280px-2017-03-29_CARNIVAL_VISTA_-_IMO_9692569%2C_in_Willemstad%2C_Cura%C3%A7ao.jpg"
-},
-"ports": [
-"앰버 코브",
-"릴랙스어웨이(하프문 케이)",
-"셀러브레이션 키"
-],
-"price_history": [
-"data/price-history/carnival-cef-vs-2027-04-25.jsonl"
-],
-"region": "카리브",
-"round_trip": true,
-"route": [
-"포트커내버럴(올랜도)",
-"앰버 코브",
-"릴랙스어웨이(하프문 케이)",
-"셀러브레이션 키",
-"포트커내버럴(올랜도)"
-],
-"sea_days": 2,
-"seller_count": 1,
-"sellers": [
-{
-"amount": 391,
-"cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
-"currency": "USD",
-"flight_included": false,
-"id": "carnival",
-"kind": "cruise_only",
-"name": "카니발 크루즈",
-"per": "1인",
-"price_kind": "from",
-"seller_type": "cruise_line",
-"tax_included": false,
-"tip_included": false,
-"url": "https://www.carnival.com/itinerary/6-day-eastern-caribbean-cruise/pt-canaveral/vista/6-days/cef?itinportcode=PCV&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04252027&numGuests=2"
-}
-],
-"ship": "카니발 비스타",
-"ship_en": "Carnival Vista",
-"source": "carnival",
-"src_url": "https://www.carnival.com/itinerary/6-day-eastern-caribbean-cruise/pt-canaveral/vista/6-days/cef?itinportcode=PCV&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04252027&numGuests=2",
-"stop_count": 3,
-"tip_per_day": {
-"amount": 17,
-"basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-28",
-"currency": "USD"
-}
-},
-{
-"arrive_date": "2027-05-02",
-"checked_at": "2026-12-31",
-"depart_date": "2027-04-25",
-"disembark_port": "뉴올리언스",
-"embark_port": "뉴올리언스",
-"fares": [
-{
-"amount": 468,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 588,
-"cabin": "오션뷰",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 958,
-"cabin": "발코니",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 1753,
-"cabin": "스위트",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-}
-],
-"first_seen": "2026-12-19",
-"has_cruise_only": true,
-"has_package": false,
-"id": "carnival-cwd-li-2027-04-25",
-"incl": {
-"flight": false,
-"tax": false,
-"tip": false
-},
-"is_new": false,
-"korea_departure": false,
-"korea_ports": [],
-"line": "카니발 크루즈",
-"lowest": {
-"amount": 468,
-"cabin": "인테리어(창 없는 방)",
-"currency": "USD",
-"per": "1인",
-"tax_included": false
-},
-"nights": 7,
-"per_night": 66.86,
-"photo": {
-"article_url": "https://en.wikipedia.org/wiki/Carnival_Liberty",
-"author": "Jack Adamenko",
-"kind": "ship",
-"license": "CC BY 4.0",
-"license_url": "https://creativecommons.org/licenses/by/4.0",
-"original_url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Carnival_Liberty_Comes_Back_in_Grand_Cayman_%28May_2025%29.jpg",
-"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Liberty_Comes_Back_in_Grand_Cayman_(May_2025).jpg",
-"subject": "Carnival Liberty",
-"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Carnival_Liberty_Comes_Back_in_Grand_Cayman_%28May_2025%29.jpg/1280px-Carnival_Liberty_Comes_Back_in_Grand_Cayman_%28May_2025%29.jpg"
-},
-"ports": [
-"이슬라 트로피칼레",
-"벨리즈",
-"코수멜"
-],
-"price_history": [
-"data/price-history/carnival-cwd-li-2027-04-25.jsonl"
-],
-"region": "카리브",
-"round_trip": true,
-"route": [
-"뉴올리언스",
-"이슬라 트로피칼레",
-"벨리즈",
-"코수멜",
-"뉴올리언스"
-],
-"sea_days": 3,
-"seller_count": 1,
-"sellers": [
-{
-"amount": 468,
-"cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
-"currency": "USD",
-"flight_included": false,
-"id": "carnival",
-"kind": "cruise_only",
-"name": "카니발 크루즈",
-"per": "1인",
-"price_kind": "from",
-"seller_type": "cruise_line",
-"tax_included": false,
-"tip_included": false,
-"url": "https://www.carnival.com/itinerary/7-day-western-caribbean-cruise/new-orleans/liberty/7-days/cwd?itinportcode=MSY&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04252027&numGuests=2"
-}
-],
-"ship": "카니발 리버티",
-"ship_en": "Carnival Liberty",
-"source": "carnival",
-"src_url": "https://www.carnival.com/itinerary/7-day-western-caribbean-cruise/new-orleans/liberty/7-days/cwd?itinportcode=MSY&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=04252027&numGuests=2",
-"stop_count": 3,
-"tip_per_day": {
-"amount": 17,
-"basis": "일반 방 팁(권장) 1인 1일 17달러",
-"checked_at": "2026-12-28",
-"currency": "USD"
-}
-},
-{
 "arrive_date": "2027-04-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-25",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -103865,7 +103735,7 @@
 "tip_included": false
 },
 {
-"amount": 635,
+"amount": 640,
 "cabin": "발코니",
 "currency": "USD",
 "kind": "from",
@@ -103946,7 +103816,7 @@
 {
 "amount": 330,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -103974,7 +103844,7 @@
 },
 {
 "arrive_date": "2027-05-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-25",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -104076,7 +103946,7 @@
 {
 "amount": 515,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -105736,7 +105606,7 @@
 },
 {
 "arrive_date": "2027-05-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-26",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -105837,7 +105707,7 @@
 {
 "amount": 856,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -107258,7 +107128,7 @@
 },
 {
 "arrive_date": "2027-05-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-27",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -107369,7 +107239,7 @@
 {
 "amount": 564,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -107824,7 +107694,7 @@
 },
 {
 "arrive_date": "2027-05-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-28",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -107924,7 +107794,7 @@
 {
 "amount": 756,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -108247,7 +108117,7 @@
 },
 {
 "arrive_date": "2027-05-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-04-29",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -108358,7 +108228,7 @@
 {
 "amount": 564,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -110136,7 +110006,7 @@
 },
 {
 "arrive_date": "2027-05-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-01",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -110164,16 +110034,6 @@
 {
 "amount": 1228,
 "cabin": "발코니",
-"currency": "USD",
-"kind": "from",
-"occupancy": "2인 1실",
-"per": "1인",
-"tax_included": false,
-"tip_included": false
-},
-{
-"amount": 2093,
-"cabin": "스위트",
 "currency": "USD",
 "kind": "from",
 "occupancy": "2인 1실",
@@ -110236,7 +110096,7 @@
 {
 "amount": 808,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -110264,7 +110124,7 @@
 },
 {
 "arrive_date": "2027-05-09",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-01",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -110368,7 +110228,7 @@
 {
 "amount": 808,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -110396,7 +110256,7 @@
 },
 {
 "arrive_date": "2027-05-09",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-01",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -110498,7 +110358,7 @@
 {
 "amount": 578,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -110526,7 +110386,7 @@
 },
 {
 "arrive_date": "2027-05-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-01",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -110625,7 +110485,7 @@
 {
 "amount": 701,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -111940,7 +111800,7 @@
 },
 {
 "arrive_date": "2027-05-09",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-02",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -112042,7 +111902,7 @@
 {
 "amount": 520,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -112070,7 +111930,7 @@
 },
 {
 "arrive_date": "2027-05-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-02",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -112172,7 +112032,7 @@
 {
 "amount": 515,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -112200,7 +112060,7 @@
 },
 {
 "arrive_date": "2027-05-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-02",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -112302,7 +112162,7 @@
 {
 "amount": 341,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -113537,7 +113397,7 @@
 },
 {
 "arrive_date": "2027-05-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-03",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -113648,7 +113508,7 @@
 {
 "amount": 953,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -115211,7 +115071,7 @@
 },
 {
 "arrive_date": "2027-05-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-06",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -115316,7 +115176,7 @@
 {
 "amount": 837,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -115344,7 +115204,7 @@
 },
 {
 "arrive_date": "2027-05-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-06",
 "disembark_port": "리스본",
 "embark_port": "갤버스턴",
@@ -115436,7 +115296,7 @@
 {
 "amount": 981,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -118443,7 +118303,7 @@
 },
 {
 "arrive_date": "2027-05-15",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-08",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -118542,7 +118402,7 @@
 {
 "amount": 766,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -118570,7 +118430,7 @@
 },
 {
 "arrive_date": "2027-05-16",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-08",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -118679,7 +118539,7 @@
 {
 "amount": 668,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -118707,7 +118567,7 @@
 },
 {
 "arrive_date": "2027-05-15",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-08",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -118809,7 +118669,7 @@
 {
 "amount": 676,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -119946,7 +119806,7 @@
 },
 {
 "arrive_date": "2027-05-16",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-09",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -120057,7 +119917,7 @@
 {
 "amount": 500,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -121902,7 +121762,7 @@
 },
 {
 "arrive_date": "2027-05-15",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-10",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -122009,7 +121869,7 @@
 {
 "amount": 639,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -122037,7 +121897,7 @@
 },
 {
 "arrive_date": "2027-05-14",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-10",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -122144,7 +122004,7 @@
 {
 "amount": 269,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -122172,7 +122032,7 @@
 },
 {
 "arrive_date": "2027-05-14",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-10",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -122270,7 +122130,7 @@
 {
 "amount": 391,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -127297,13 +127157,13 @@
 },
 {
 "arrive_date": "2027-05-23",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-15",
 "disembark_port": "모빌",
 "embark_port": "모빌",
 "fares": [
 {
-"amount": 558,
+"amount": 523,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -127357,14 +127217,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 558,
+"amount": 523,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 8,
-"per_night": 69.75,
+"per_night": 65.38,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Valor",
 "author": "JK Liu",
@@ -127381,6 +127241,13 @@
 "셀러브레이션 키",
 "나소"
 ],
+"price_drop": {
+"currency": "USD",
+"from": 558,
+"from_date": "2026-12-31",
+"to": 523,
+"to_date": "2027-01-01"
+},
 "price_history": [
 "data/price-history/carnival-bav-va-2027-05-15.jsonl"
 ],
@@ -127397,9 +127264,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 558,
+"amount": 523,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -127427,7 +127294,7 @@
 },
 {
 "arrive_date": "2027-05-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-15",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -127536,7 +127403,7 @@
 {
 "amount": 540,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -127564,7 +127431,7 @@
 },
 {
 "arrive_date": "2027-05-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-15",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -127665,7 +127532,7 @@
 {
 "amount": 693,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -127693,7 +127560,7 @@
 },
 {
 "arrive_date": "2027-05-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-15",
 "disembark_port": "도버(런던)",
 "embark_port": "노퍽",
@@ -127806,7 +127673,7 @@
 {
 "amount": 1017,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -129027,7 +128894,7 @@
 },
 {
 "arrive_date": "2027-05-21",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-16",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -129136,7 +129003,7 @@
 {
 "amount": 407,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -129164,7 +129031,7 @@
 },
 {
 "arrive_date": "2027-05-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-16",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -129266,7 +129133,7 @@
 {
 "amount": 481,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -129294,7 +129161,7 @@
 },
 {
 "arrive_date": "2027-05-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-16",
 "disembark_port": "뉴욕",
 "embark_port": "마이애미",
@@ -129395,7 +129262,7 @@
 {
 "amount": 628,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -129423,7 +129290,7 @@
 },
 {
 "arrive_date": "2027-05-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-16",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -129528,7 +129395,7 @@
 {
 "amount": 456,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -129556,7 +129423,7 @@
 },
 {
 "arrive_date": "2027-05-23",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-16",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -129665,7 +129532,7 @@
 {
 "amount": 539,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -130673,7 +130540,7 @@
 },
 {
 "arrive_date": "2027-05-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-17",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -130777,7 +130644,7 @@
 {
 "amount": 935,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -132624,7 +132491,7 @@
 },
 {
 "arrive_date": "2027-05-23",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -132660,7 +132527,7 @@
 "tip_included": false
 },
 {
-"amount": 2038,
+"amount": 2048,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -132721,7 +132588,7 @@
 {
 "amount": 1038,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -132749,7 +132616,7 @@
 },
 {
 "arrive_date": "2027-05-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-19",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -132851,7 +132718,7 @@
 {
 "amount": 906,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -133721,7 +133588,7 @@
 },
 {
 "arrive_date": "2027-05-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-20",
 "disembark_port": "도버(런던)",
 "embark_port": "리스본",
@@ -133838,7 +133705,7 @@
 {
 "amount": 921,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -136097,7 +135964,7 @@
 },
 {
 "arrive_date": "2027-05-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-22",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -136196,7 +136063,7 @@
 {
 "amount": 526,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -137158,7 +137025,7 @@
 },
 {
 "arrive_date": "2027-05-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-23",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -137267,7 +137134,7 @@
 {
 "amount": 692,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -137967,7 +137834,7 @@
 },
 {
 "arrive_date": "2027-05-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-24",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -138076,7 +137943,7 @@
 {
 "amount": 587,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -139908,7 +139775,7 @@
 },
 {
 "arrive_date": "2027-06-01",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-27",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -140005,7 +139872,7 @@
 {
 "amount": 587,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -143335,7 +143202,7 @@
 },
 {
 "arrive_date": "2027-06-07",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-29",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -143443,7 +143310,7 @@
 {
 "amount": 1149,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -145281,7 +145148,7 @@
 },
 {
 "arrive_date": "2027-06-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-30",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -145383,7 +145250,7 @@
 {
 "amount": 904,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -145411,7 +145278,7 @@
 },
 {
 "arrive_date": "2027-06-09",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-30",
 "disembark_port": "바르셀로나",
 "embark_port": "도버(런던)",
@@ -145526,7 +145393,7 @@
 {
 "amount": 688,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -146370,13 +146237,13 @@
 },
 {
 "arrive_date": "2027-06-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-31",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
 "fares": [
 {
-"amount": 317,
+"amount": 277,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -146430,14 +146297,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 317,
+"amount": 277,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 4,
-"per_night": 79.25,
+"per_night": 69.25,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Conquest",
 "author": "Jack Adamenko",
@@ -146453,6 +146320,13 @@
 "셀러브레이션 키",
 "나소"
 ],
+"price_drop": {
+"currency": "USD",
+"from": 317,
+"from_date": "2026-12-31",
+"to": 277,
+"to_date": "2027-01-01"
+},
 "price_history": [
 "data/price-history/carnival-bhz-cq-2027-05-31.jsonl"
 ],
@@ -146468,9 +146342,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 317,
+"amount": 277,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -146498,7 +146372,7 @@
 },
 {
 "arrive_date": "2027-06-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-05-31",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -146598,7 +146472,7 @@
 {
 "amount": 459,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -151694,7 +151568,7 @@
 },
 {
 "arrive_date": "2027-06-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-06",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -151786,7 +151660,7 @@
 {
 "amount": 1071,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -152814,7 +152688,7 @@
 },
 {
 "arrive_date": "2027-06-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-07",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -152916,7 +152790,7 @@
 {
 "amount": 528,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -152944,7 +152818,7 @@
 },
 {
 "arrive_date": "2027-06-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-07",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -153061,7 +152935,7 @@
 {
 "amount": 1131,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -154455,7 +154329,7 @@
 },
 {
 "arrive_date": "2027-06-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-09",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -154563,7 +154437,7 @@
 {
 "amount": 896,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -157216,7 +157090,7 @@
 },
 {
 "arrive_date": "2027-06-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-12",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -157318,7 +157192,7 @@
 {
 "amount": 673,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -157346,7 +157220,7 @@
 },
 {
 "arrive_date": "2027-06-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -157362,7 +157236,7 @@
 "tip_included": false
 },
 {
-"amount": 655,
+"amount": 665,
 "cabin": "오션뷰",
 "currency": "USD",
 "kind": "from",
@@ -157372,7 +157246,7 @@
 "tip_included": false
 },
 {
-"amount": 895,
+"amount": 905,
 "cabin": "발코니",
 "currency": "USD",
 "kind": "from",
@@ -157455,7 +157329,7 @@
 {
 "amount": 525,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -157483,7 +157357,7 @@
 },
 {
 "arrive_date": "2027-06-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -157585,7 +157459,7 @@
 {
 "amount": 880,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -161123,7 +160997,7 @@
 },
 {
 "arrive_date": "2027-06-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-17",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -161210,7 +161084,7 @@
 {
 "amount": 637,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -164332,7 +164206,7 @@
 },
 {
 "arrive_date": "2027-06-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-19",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -164447,7 +164321,7 @@
 {
 "amount": 1006,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -164475,13 +164349,13 @@
 },
 {
 "arrive_date": "2027-06-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-19",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
 "fares": [
 {
-"amount": 696,
+"amount": 686,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -164535,14 +164409,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 696,
+"amount": 686,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 8,
-"per_night": 87,
+"per_night": 85.75,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Sunshine",
 "author": "David",
@@ -164563,10 +164437,10 @@
 ],
 "price_drop": {
 "currency": "USD",
-"from": 721,
-"from_date": "2026-12-28",
-"to": 696,
-"to_date": "2026-12-29"
+"from": 696,
+"from_date": "2026-12-31",
+"to": 686,
+"to_date": "2027-01-01"
 },
 "price_history": [
 "data/price-history/carnival-me0-sh-2027-06-19.jsonl"
@@ -164586,9 +164460,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 696,
+"amount": 686,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -170415,7 +170289,7 @@
 },
 {
 "arrive_date": "2027-07-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-26",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -170524,7 +170398,7 @@
 {
 "amount": 1018,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -171293,7 +171167,7 @@
 },
 {
 "arrive_date": "2027-07-07",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-27",
 "disembark_port": "치비타베키아(로마)",
 "embark_port": "바르셀로나",
@@ -171401,7 +171275,7 @@
 {
 "amount": 1138,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -172393,7 +172267,7 @@
 },
 {
 "arrive_date": "2027-07-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-28",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -172493,7 +172367,7 @@
 {
 "amount": 462,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -172521,7 +172395,7 @@
 },
 {
 "arrive_date": "2027-07-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-28",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -172631,7 +172505,7 @@
 {
 "amount": 1209,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -173573,7 +173447,7 @@
 },
 {
 "arrive_date": "2027-07-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-06-30",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -173655,7 +173529,7 @@
 {
 "amount": 921,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -178343,7 +178217,7 @@
 },
 {
 "arrive_date": "2027-07-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-05",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -178445,7 +178319,7 @@
 {
 "amount": 530,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -179766,13 +179640,13 @@
 },
 {
 "arrive_date": "2027-07-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-07",
 "disembark_port": "바르셀로나",
 "embark_port": "치비타베키아(로마)",
 "fares": [
 {
-"amount": 1170,
+"amount": 1180,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -179792,7 +179666,7 @@
 "tip_included": false
 },
 {
-"amount": 2660,
+"amount": 2060,
 "cabin": "발코니",
 "currency": "USD",
 "kind": "from",
@@ -179816,14 +179690,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 1170,
+"amount": 1180,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 10,
-"per_night": 117,
+"per_night": 118,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Sunshine",
 "author": "David",
@@ -179843,13 +179717,6 @@
 "미코노스",
 "발레타(몰타)"
 ],
-"price_drop": {
-"currency": "USD",
-"from": 1180,
-"from_date": "2026-12-28",
-"to": 1170,
-"to_date": "2026-12-29"
-},
 "price_history": [
 "data/price-history/carnival-meo-sh-2027-07-07.jsonl"
 ],
@@ -179869,9 +179736,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 1170,
+"amount": 1180,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -180328,7 +180195,7 @@
 },
 {
 "arrive_date": "2027-07-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-08",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -180408,7 +180275,7 @@
 {
 "amount": 923,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -182739,7 +182606,7 @@
 },
 {
 "arrive_date": "2027-07-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-10",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -182847,7 +182714,7 @@
 {
 "amount": 1259,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -189776,7 +189643,7 @@
 },
 {
 "arrive_date": "2027-07-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-19",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -189884,7 +189751,7 @@
 {
 "amount": 975,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -191014,7 +190881,7 @@
 },
 {
 "arrive_date": "2027-07-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-21",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -191086,7 +190953,7 @@
 {
 "amount": 911,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -193721,7 +193588,7 @@
 },
 {
 "arrive_date": "2027-07-31",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-24",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -193823,7 +193690,7 @@
 {
 "amount": 972,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -195888,7 +195755,7 @@
 },
 {
 "arrive_date": "2027-07-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-26",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -195988,7 +195855,7 @@
 {
 "amount": 532,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -197546,7 +197413,7 @@
 },
 {
 "arrive_date": "2027-08-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-07-29",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -197633,7 +197500,7 @@
 {
 "amount": 687,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -201348,7 +201215,7 @@
 },
 {
 "arrive_date": "2027-08-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-01",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -201450,7 +201317,7 @@
 {
 "amount": 862,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -201478,7 +201345,7 @@
 },
 {
 "arrive_date": "2027-08-07",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-01",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -201587,7 +201454,7 @@
 {
 "amount": 750,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -203363,7 +203230,7 @@
 },
 {
 "arrive_date": "2027-08-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-03",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -203445,7 +203312,7 @@
 {
 "amount": 921,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -203868,7 +203735,7 @@
 },
 {
 "arrive_date": "2027-08-14",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-04",
 "disembark_port": "바르셀로나",
 "embark_port": "치비타베키아(로마)",
@@ -203976,7 +203843,7 @@
 {
 "amount": 1040,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -208113,7 +207980,7 @@
 },
 {
 "arrive_date": "2027-08-15",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-07",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -208207,7 +208074,7 @@
 {
 "amount": 1294,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -211640,7 +211507,7 @@
 },
 {
 "arrive_date": "2027-08-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-11",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -211729,7 +211596,7 @@
 {
 "amount": 861,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -214511,7 +214378,7 @@
 },
 {
 "arrive_date": "2027-08-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-14",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -214617,7 +214484,7 @@
 {
 "amount": 919,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -215653,7 +215520,7 @@
 },
 {
 "arrive_date": "2027-08-21",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-15",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -215753,7 +215620,7 @@
 {
 "amount": 399,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -219540,7 +219407,7 @@
 },
 {
 "arrive_date": "2027-08-24",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-19",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -219637,7 +219504,7 @@
 {
 "amount": 677,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -219665,7 +219532,7 @@
 },
 {
 "arrive_date": "2027-08-23",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-19",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -219763,7 +219630,7 @@
 {
 "amount": 506,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -223828,7 +223695,7 @@
 },
 {
 "arrive_date": "2027-08-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-21",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -223928,7 +223795,7 @@
 {
 "amount": 1150,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -224714,7 +224581,7 @@
 },
 {
 "arrive_date": "2027-09-01",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-22",
 "disembark_port": "치비타베키아(로마)",
 "embark_port": "바르셀로나",
@@ -224822,7 +224689,7 @@
 {
 "amount": 790,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -227571,7 +227438,7 @@
 },
 {
 "arrive_date": "2027-08-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-26",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -227676,7 +227543,7 @@
 {
 "amount": 396,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -230959,7 +230826,7 @@
 },
 {
 "arrive_date": "2027-09-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-28",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -231061,7 +230928,7 @@
 {
 "amount": 669,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -231089,7 +230956,7 @@
 },
 {
 "arrive_date": "2027-09-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-28",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -231200,7 +231067,7 @@
 {
 "amount": 492,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -232106,7 +231973,7 @@
 },
 {
 "arrive_date": "2027-09-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-29",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -232210,7 +232077,7 @@
 {
 "amount": 490,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -232238,7 +232105,7 @@
 },
 {
 "arrive_date": "2027-09-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-29",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -232340,7 +232207,7 @@
 {
 "amount": 518,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -233279,13 +233146,13 @@
 },
 {
 "arrive_date": "2027-09-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-30",
 "disembark_port": "탬파",
 "embark_port": "탬파",
 "fares": [
 {
-"amount": 353,
+"amount": 338,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -233339,14 +233206,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 353,
+"amount": 338,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 6,
-"per_night": 58.83,
+"per_night": 56.33,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Paradise",
 "author": "Crew Center",
@@ -233363,6 +233230,13 @@
 "나소",
 "릴랙스어웨이(하프문 케이)"
 ],
+"price_drop": {
+"currency": "USD",
+"from": 353,
+"from_date": "2026-12-31",
+"to": 338,
+"to_date": "2027-01-01"
+},
 "price_history": [
 "data/price-history/carnival-bao-pa-2027-08-30.jsonl"
 ],
@@ -233379,9 +233253,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 353,
+"amount": 338,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -233409,7 +233283,7 @@
 },
 {
 "arrive_date": "2027-09-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-30",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -233509,7 +233383,7 @@
 {
 "amount": 365,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -233537,7 +233411,7 @@
 },
 {
 "arrive_date": "2027-09-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-08-30",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -233647,7 +233521,7 @@
 {
 "amount": 1174,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -235183,7 +235057,7 @@
 },
 {
 "arrive_date": "2027-09-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-01",
 "disembark_port": "바르셀로나",
 "embark_port": "치비타베키아(로마)",
@@ -235298,7 +235172,7 @@
 {
 "amount": 770,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -238617,7 +238491,7 @@
 },
 {
 "arrive_date": "2027-09-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-04",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -238719,7 +238593,7 @@
 {
 "amount": 409,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -238747,7 +238621,7 @@
 },
 {
 "arrive_date": "2027-09-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-04",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -238856,7 +238730,7 @@
 {
 "amount": 746,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -238884,7 +238758,7 @@
 },
 {
 "arrive_date": "2027-09-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-04",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -238978,7 +238852,7 @@
 {
 "amount": 969,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -240431,7 +240305,7 @@
 },
 {
 "arrive_date": "2027-09-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-05",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -240530,7 +240404,7 @@
 {
 "amount": 380,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -241768,7 +241642,135 @@
 },
 {
 "arrive_date": "2027-09-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
+"depart_date": "2027-09-06",
+"disembark_port": "마이애미",
+"embark_port": "마이애미",
+"fares": [
+{
+"amount": 274,
+"cabin": "인테리어(창 없는 방)",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 342,
+"cabin": "오션뷰",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 482,
+"cabin": "발코니",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 824,
+"cabin": "스위트",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+}
+],
+"first_seen": "2026-12-19",
+"has_cruise_only": true,
+"has_package": false,
+"id": "carnival-bhr-cq-2027-09-06",
+"incl": {
+"flight": false,
+"tax": false,
+"tip": false
+},
+"is_new": false,
+"korea_departure": false,
+"korea_ports": [],
+"line": "카니발 크루즈",
+"lowest": {
+"amount": 274,
+"cabin": "인테리어(창 없는 방)",
+"currency": "USD",
+"per": "1인",
+"tax_included": false
+},
+"nights": 4,
+"per_night": 68.5,
+"photo": {
+"article_url": "https://en.wikipedia.org/wiki/Carnival_Conquest",
+"author": "Jack Adamenko",
+"kind": "ship",
+"license": "CC0",
+"license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+"original_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Carnival_Conquest_%28ship%2C_2002%29_docked_in_Celebration_Key_%28February_2026%29.jpg",
+"page_url": "https://commons.wikimedia.org/wiki/File:Carnival_Conquest_(ship%2C_2002)_docked_in_Celebration_Key_(February_2026).jpg",
+"subject": "Carnival Conquest",
+"url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Carnival_Conquest_%28ship%2C_2002%29_docked_in_Celebration_Key_%28February_2026%29.jpg/1280px-Carnival_Conquest_%28ship%2C_2002%29_docked_in_Celebration_Key_%28February_2026%29.jpg"
+},
+"ports": [
+"릴랙스어웨이(하프문 케이)",
+"셀러브레이션 키"
+],
+"price_history": [
+"data/price-history/carnival-bhr-cq-2027-09-06.jsonl"
+],
+"region": "카리브",
+"round_trip": true,
+"route": [
+"마이애미",
+"릴랙스어웨이(하프문 케이)",
+"셀러브레이션 키",
+"마이애미"
+],
+"sea_days": 1,
+"seller_count": 1,
+"sellers": [
+{
+"amount": 274,
+"cabin": "인테리어(창 없는 방)",
+"checked_at": "2027-01-01",
+"currency": "USD",
+"flight_included": false,
+"id": "carnival",
+"kind": "cruise_only",
+"name": "카니발 크루즈",
+"per": "1인",
+"price_kind": "from",
+"seller_type": "cruise_line",
+"tax_included": false,
+"tip_included": false,
+"url": "https://www.carnival.com/itinerary/4-day-the-bahamas-cruise/miami/conquest/4-days/bhr?itinportcode=MIA&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=09062027&numGuests=2"
+}
+],
+"ship": "카니발 컨퀘스트",
+"ship_en": "Carnival Conquest",
+"source": "carnival",
+"src_url": "https://www.carnival.com/itinerary/4-day-the-bahamas-cruise/miami/conquest/4-days/bhr?itinportcode=MIA&military=N&senior=N&pastGuest=N&evsel=&hideSailingEvents=true&locality=1&currency=USD&sailDate=09062027&numGuests=2",
+"stop_count": 2,
+"tip_per_day": {
+"amount": 17,
+"basis": "일반 방 팁(권장) 1인 1일 17달러",
+"checked_at": "2026-12-28",
+"currency": "USD"
+}
+},
+{
+"arrive_date": "2027-09-10",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-06",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -241868,7 +241870,7 @@
 {
 "amount": 279,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -241896,7 +241898,7 @@
 },
 {
 "arrive_date": "2027-09-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-06",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -242009,7 +242011,7 @@
 {
 "amount": 1156,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -242712,7 +242714,7 @@
 },
 {
 "arrive_date": "2027-09-14",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-07",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -242823,7 +242825,7 @@
 {
 "amount": 805,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -244493,7 +244495,7 @@
 },
 {
 "arrive_date": "2027-09-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-09",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -244593,7 +244595,7 @@
 {
 "amount": 379,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -246794,7 +246796,7 @@
 },
 {
 "arrive_date": "2027-09-16",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-11",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -246886,7 +246888,7 @@
 {
 "amount": 398,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -246914,7 +246916,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-11",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -247025,7 +247027,7 @@
 {
 "amount": 492,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -247053,7 +247055,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-11",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -247155,7 +247157,7 @@
 {
 "amount": 696,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -247183,7 +247185,7 @@
 },
 {
 "arrive_date": "2027-09-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-11",
 "disembark_port": "도버(런던)",
 "embark_port": "도버(런던)",
@@ -247296,7 +247298,7 @@
 {
 "amount": 1014,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -247324,7 +247326,7 @@
 },
 {
 "arrive_date": "2027-09-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-11",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -247430,7 +247432,7 @@
 {
 "amount": 756,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -248776,7 +248778,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-12",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -248876,7 +248878,7 @@
 {
 "amount": 369,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -248904,7 +248906,7 @@
 },
 {
 "arrive_date": "2027-09-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -249013,7 +249015,7 @@
 {
 "amount": 477,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -249041,7 +249043,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-12",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -249140,7 +249142,7 @@
 {
 "amount": 622,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -249168,7 +249170,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -249267,7 +249269,7 @@
 {
 "amount": 430,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -250306,7 +250308,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-13",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -250408,7 +250410,7 @@
 {
 "amount": 285,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -250436,7 +250438,7 @@
 },
 {
 "arrive_date": "2027-09-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-13",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -250516,7 +250518,7 @@
 {
 "amount": 555,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -250544,7 +250546,7 @@
 },
 {
 "arrive_date": "2027-09-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-13",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -250646,7 +250648,7 @@
 {
 "amount": 432,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -252926,7 +252928,7 @@
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-16",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -253029,7 +253031,7 @@
 {
 "amount": 1030,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -253957,7 +253959,7 @@
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-17",
 "disembark_port": "샌프란시스코",
 "embark_port": "샌프란시스코",
@@ -253993,7 +253995,7 @@
 "tip_included": false
 },
 {
-"amount": 5489,
+"amount": 6049,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -254070,7 +254072,7 @@
 {
 "amount": 1612,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -254887,7 +254889,7 @@
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-18",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -254996,7 +254998,7 @@
 {
 "amount": 399,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -255024,7 +255026,7 @@
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-18",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -255106,7 +255108,7 @@
 {
 "amount": 728,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -255134,7 +255136,7 @@
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-18",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -255162,6 +255164,16 @@
 {
 "amount": 1443,
 "cabin": "발코니",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 2968,
+"cabin": "스위트",
 "currency": "USD",
 "kind": "from",
 "occupancy": "2인 1실",
@@ -255233,7 +255245,7 @@
 {
 "amount": 713,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -255261,7 +255273,7 @@
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-18",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -255363,7 +255375,7 @@
 {
 "amount": 572,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -255391,7 +255403,7 @@
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-18",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -255500,7 +255512,7 @@
 {
 "amount": 520,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -256635,7 +256647,7 @@
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-19",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -256744,7 +256756,7 @@
 {
 "amount": 946,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -256772,7 +256784,7 @@
 },
 {
 "arrive_date": "2027-09-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-19",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -256883,7 +256895,7 @@
 {
 "amount": 455,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -256911,7 +256923,7 @@
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-19",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -256947,7 +256959,7 @@
 "tip_included": false
 },
 {
-"amount": 1164,
+"amount": 1170,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -257020,7 +257032,7 @@
 {
 "amount": 380,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -257048,7 +257060,7 @@
 },
 {
 "arrive_date": "2027-09-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-19",
 "disembark_port": "치비타베키아(로마)",
 "embark_port": "도버(런던)",
@@ -257163,7 +257175,7 @@
 {
 "amount": 890,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -257191,7 +257203,7 @@
 },
 {
 "arrive_date": "2027-09-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-19",
 "disembark_port": "치비타베키아(로마)",
 "embark_port": "바르셀로나",
@@ -257306,7 +257318,7 @@
 {
 "amount": 751,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -257334,7 +257346,7 @@
 },
 {
 "arrive_date": "2027-09-23",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-19",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -257432,7 +257444,7 @@
 {
 "amount": 282,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -258559,7 +258571,7 @@
 },
 {
 "arrive_date": "2027-09-25",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-20",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -258651,7 +258663,7 @@
 {
 "amount": 398,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -258679,7 +258691,7 @@
 },
 {
 "arrive_date": "2027-09-24",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-20",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -258777,7 +258789,7 @@
 {
 "amount": 318,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -259395,7 +259407,7 @@
 },
 {
 "arrive_date": "2027-10-07",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-21",
 "disembark_port": "시애틀",
 "embark_port": "시애틀",
@@ -259508,7 +259520,7 @@
 {
 "amount": 1528,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -261780,7 +261792,7 @@
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-25",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -261889,7 +261901,7 @@
 {
 "amount": 510,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -261917,7 +261929,7 @@
 },
 {
 "arrive_date": "2027-10-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-25",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -262021,7 +262033,7 @@
 {
 "amount": 475,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -262049,7 +262061,7 @@
 },
 {
 "arrive_date": "2027-10-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-25",
 "disembark_port": "갤버스턴",
 "embark_port": "시애틀",
@@ -262158,7 +262170,7 @@
 {
 "amount": 885,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -264382,7 +264394,7 @@
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-26",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -264489,7 +264501,7 @@
 {
 "amount": 546,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -264517,7 +264529,7 @@
 },
 {
 "arrive_date": "2027-10-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-26",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -264626,7 +264638,7 @@
 {
 "amount": 561,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -264654,7 +264666,7 @@
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-26",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -264746,7 +264758,7 @@
 {
 "amount": 622,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -264774,7 +264786,7 @@
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-26",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -264884,7 +264896,7 @@
 {
 "amount": 1172,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -264912,7 +264924,7 @@
 },
 {
 "arrive_date": "2027-10-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-26",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -265014,7 +265026,7 @@
 {
 "amount": 546,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -266328,7 +266340,7 @@
 },
 {
 "arrive_date": "2027-10-01",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-27",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -266435,7 +266447,7 @@
 {
 "amount": 248,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -266463,7 +266475,7 @@
 },
 {
 "arrive_date": "2027-10-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-27",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -266563,7 +266575,7 @@
 {
 "amount": 386,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -268060,7 +268072,7 @@
 },
 {
 "arrive_date": "2027-10-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-28",
 "disembark_port": "치비타베키아(로마)",
 "embark_port": "치비타베키아(로마)",
@@ -268165,7 +268177,7 @@
 {
 "amount": 1280,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -269059,7 +269071,7 @@
 },
 {
 "arrive_date": "2027-10-09",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-29",
 "disembark_port": "바르셀로나",
 "embark_port": "치비타베키아(로마)",
@@ -269164,7 +269176,7 @@
 {
 "amount": 883,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -269529,7 +269541,7 @@
 },
 {
 "arrive_date": "2027-10-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-30",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -269619,7 +269631,7 @@
 {
 "amount": 386,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -269647,7 +269659,7 @@
 },
 {
 "arrive_date": "2027-10-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-09-30",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -269735,7 +269747,7 @@
 {
 "amount": 482,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -271133,7 +271145,7 @@
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-02",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -271235,7 +271247,7 @@
 {
 "amount": 822,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -271263,7 +271275,7 @@
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-02",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -271355,7 +271367,7 @@
 {
 "amount": 1028,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -271383,7 +271395,7 @@
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-02",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -271482,7 +271494,7 @@
 {
 "amount": 581,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -271510,7 +271522,7 @@
 },
 {
 "arrive_date": "2027-10-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-02",
 "disembark_port": "도쿄",
 "embark_port": "샌프란시스코",
@@ -271614,7 +271626,7 @@
 {
 "amount": 1591,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -272102,7 +272114,7 @@
 },
 {
 "arrive_date": "2027-10-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-03",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -272211,7 +272223,7 @@
 {
 "amount": 481,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -273113,7 +273125,7 @@
 },
 {
 "arrive_date": "2027-10-09",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-04",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -273203,7 +273215,7 @@
 {
 "amount": 580,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -276080,7 +276092,7 @@
 },
 {
 "arrive_date": "2027-10-16",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-08",
 "disembark_port": "치비타베키아(로마)",
 "embark_port": "치비타베키아(로마)",
@@ -276186,7 +276198,7 @@
 {
 "amount": 1002,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -276686,7 +276698,7 @@
 },
 {
 "arrive_date": "2027-10-16",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-09",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -276768,7 +276780,7 @@
 {
 "amount": 738,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -276796,7 +276808,7 @@
 },
 {
 "arrive_date": "2027-10-16",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-09",
 "disembark_port": "바르셀로나",
 "embark_port": "바르셀로나",
@@ -276900,7 +276912,7 @@
 {
 "amount": 813,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -279538,7 +279550,7 @@
 },
 {
 "arrive_date": "2027-10-21",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-11",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -279642,7 +279654,7 @@
 {
 "amount": 846,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -282112,7 +282124,7 @@
 },
 {
 "arrive_date": "2027-10-24",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-16",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -282206,7 +282218,7 @@
 {
 "amount": 955,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -282234,7 +282246,7 @@
 },
 {
 "arrive_date": "2027-10-24",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-16",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -282326,7 +282338,7 @@
 {
 "amount": 581,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -282354,7 +282366,7 @@
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-16",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -282466,7 +282478,7 @@
 {
 "amount": 1409,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -282494,7 +282506,7 @@
 },
 {
 "arrive_date": "2027-10-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-16",
 "disembark_port": "마이애미",
 "embark_port": "바르셀로나",
@@ -282588,7 +282600,7 @@
 {
 "amount": 657,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -282616,7 +282628,7 @@
 },
 {
 "arrive_date": "2027-10-23",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-16",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -282718,7 +282730,7 @@
 {
 "amount": 584,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -284529,7 +284541,7 @@
 },
 {
 "arrive_date": "2027-10-23",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-18",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -284621,7 +284633,7 @@
 {
 "amount": 399,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -287574,7 +287586,7 @@
 },
 {
 "arrive_date": "2027-10-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-23",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -287666,7 +287678,7 @@
 {
 "amount": 399,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -287694,7 +287706,7 @@
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-23",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -287805,7 +287817,7 @@
 {
 "amount": 502,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -289059,7 +289071,7 @@
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-24",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -289166,7 +289178,7 @@
 {
 "amount": 567,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -289194,7 +289206,7 @@
 },
 {
 "arrive_date": "2027-10-31",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-24",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -289305,7 +289317,7 @@
 {
 "amount": 544,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -289333,7 +289345,7 @@
 },
 {
 "arrive_date": "2027-11-07",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-24",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -289439,7 +289451,7 @@
 {
 "amount": 1406,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -290596,7 +290608,7 @@
 },
 {
 "arrive_date": "2027-10-31",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-25",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -290698,7 +290710,7 @@
 {
 "amount": 360,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -290726,7 +290738,7 @@
 },
 {
 "arrive_date": "2027-10-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-25",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -290828,7 +290840,7 @@
 {
 "amount": 287,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -290856,7 +290868,7 @@
 },
 {
 "arrive_date": "2027-10-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-25",
 "disembark_port": "뉴욕",
 "embark_port": "뉴욕",
@@ -290944,7 +290956,7 @@
 {
 "amount": 447,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -290972,7 +290984,7 @@
 },
 {
 "arrive_date": "2027-11-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-25",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -291076,7 +291088,7 @@
 {
 "amount": 986,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -291781,7 +291793,7 @@
 },
 {
 "arrive_date": "2027-11-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-26",
 "disembark_port": "치비타베키아(로마)",
 "embark_port": "치비타베키아(로마)",
@@ -291889,7 +291901,7 @@
 {
 "amount": 922,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -293272,7 +293284,7 @@
 },
 {
 "arrive_date": "2027-11-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-28",
 "disembark_port": "브리즈번",
 "embark_port": "홍콩",
@@ -293298,7 +293310,7 @@
 "tip_included": false
 },
 {
-"amount": 3708,
+"amount": 4308,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -293366,7 +293378,7 @@
 {
 "amount": 1396,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -295211,7 +295223,7 @@
 },
 {
 "arrive_date": "2027-11-07",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-30",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -295313,7 +295325,7 @@
 {
 "amount": 812,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -295341,7 +295353,7 @@
 },
 {
 "arrive_date": "2027-11-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-30",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -295441,7 +295453,7 @@
 {
 "amount": 345,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -295469,7 +295481,7 @@
 },
 {
 "arrive_date": "2027-11-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-30",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -295571,7 +295583,7 @@
 {
 "amount": 560,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -295599,7 +295611,7 @@
 },
 {
 "arrive_date": "2027-11-07",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-30",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -295708,7 +295720,7 @@
 {
 "amount": 589,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -297088,7 +297100,7 @@
 },
 {
 "arrive_date": "2027-11-14",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-10-31",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -297196,7 +297208,7 @@
 {
 "amount": 1555,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -298193,7 +298205,7 @@
 },
 {
 "arrive_date": "2027-11-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-01",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -298301,7 +298313,7 @@
 {
 "amount": 725,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -298329,7 +298341,7 @@
 },
 {
 "arrive_date": "2027-11-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-01",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -298429,7 +298441,7 @@
 {
 "amount": 323,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -299097,7 +299109,7 @@
 },
 {
 "arrive_date": "2027-11-14",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-02",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "뉴욕",
@@ -299183,7 +299195,7 @@
 {
 "amount": 787,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -299491,7 +299503,7 @@
 },
 {
 "arrive_date": "2027-11-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-04",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -299589,7 +299601,7 @@
 {
 "amount": 512,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -300209,7 +300221,7 @@
 },
 {
 "arrive_date": "2027-11-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-05",
 "disembark_port": "볼티모어",
 "embark_port": "치비타베키아(로마)",
@@ -300237,6 +300249,16 @@
 {
 "amount": 1338,
 "cabin": "발코니",
+"currency": "USD",
+"kind": "from",
+"occupancy": "2인 1실",
+"per": "1인",
+"tax_included": false,
+"tip_included": false
+},
+{
+"amount": 3813,
+"cabin": "스위트",
 "currency": "USD",
 "kind": "from",
 "occupancy": "2인 1실",
@@ -300303,7 +300325,7 @@
 {
 "amount": 843,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -302980,13 +303002,13 @@
 },
 {
 "arrive_date": "2027-11-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-07",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
 "fares": [
 {
-"amount": 503,
+"amount": 498,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -303040,14 +303062,14 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 503,
+"amount": 498,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 6,
-"per_night": 83.83,
+"per_night": 83,
 "photo": {
 "article_url": "https://en.wikipedia.org/wiki/Carnival_Freedom",
 "author": "Larry D. Moore",
@@ -303065,10 +303087,10 @@
 ],
 "price_drop": {
 "currency": "USD",
-"from": 513,
-"from_date": "2026-12-16",
-"to": 503,
-"to_date": "2026-12-19"
+"from": 503,
+"from_date": "2026-12-31",
+"to": 498,
+"to_date": "2027-01-01"
 },
 "price_history": [
 "data/price-history/carnival-bhm-fd-2027-11-07.jsonl"
@@ -303085,9 +303107,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 503,
+"amount": 498,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -303115,7 +303137,7 @@
 },
 {
 "arrive_date": "2027-11-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-07",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -303224,7 +303246,7 @@
 {
 "amount": 442,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -304584,7 +304606,7 @@
 },
 {
 "arrive_date": "2027-11-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-08",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -304686,7 +304708,7 @@
 {
 "amount": 287,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -304714,7 +304736,7 @@
 },
 {
 "arrive_date": "2027-11-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-08",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -304814,7 +304836,7 @@
 {
 "amount": 279,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -304842,7 +304864,7 @@
 },
 {
 "arrive_date": "2027-11-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-08",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -304942,7 +304964,7 @@
 {
 "amount": 323,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -304970,7 +304992,7 @@
 },
 {
 "arrive_date": "2027-11-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-08",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -305076,7 +305098,7 @@
 {
 "amount": 892,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -308046,7 +308068,7 @@
 },
 {
 "arrive_date": "2027-11-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-13",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -308148,7 +308170,7 @@
 {
 "amount": 548,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -308176,7 +308198,7 @@
 },
 {
 "arrive_date": "2027-11-21",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-13",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -308270,7 +308292,7 @@
 {
 "amount": 960,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -308298,7 +308320,7 @@
 },
 {
 "arrive_date": "2027-11-21",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-13",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -308407,7 +308429,7 @@
 {
 "amount": 585,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -308435,7 +308457,7 @@
 },
 {
 "arrive_date": "2027-11-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-13",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -308544,7 +308566,7 @@
 {
 "amount": 526,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -309839,7 +309861,7 @@
 },
 {
 "arrive_date": "2027-11-21",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-14",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -309950,7 +309972,7 @@
 {
 "amount": 564,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -309978,13 +310000,13 @@
 },
 {
 "arrive_date": "2027-11-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-14",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
 "fares": [
 {
-"amount": 449,
+"amount": 479,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "kind": "from",
@@ -310028,26 +310050,19 @@
 "korea_ports": [],
 "line": "카니발 크루즈",
 "lowest": {
-"amount": 449,
+"amount": 479,
 "cabin": "인테리어(창 없는 방)",
 "currency": "USD",
 "per": "1인",
 "tax_included": false
 },
 "nights": 5,
-"per_night": 89.8,
+"per_night": 95.8,
 "photo": null,
 "ports": [
 "앰버 코브",
 "그랜드터크"
 ],
-"price_drop": {
-"currency": "USD",
-"from": 479,
-"from_date": "2026-12-29",
-"to": 449,
-"to_date": "2026-12-30"
-},
 "price_history": [
 "data/price-history/carnival-ecd-fn-2027-11-14.jsonl"
 ],
@@ -310063,9 +310078,9 @@
 "seller_count": 1,
 "sellers": [
 {
-"amount": 449,
+"amount": 479,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -310093,7 +310108,7 @@
 },
 {
 "arrive_date": "2027-11-20",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-14",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -310193,7 +310208,7 @@
 {
 "amount": 496,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -311550,7 +311565,7 @@
 },
 {
 "arrive_date": "2027-11-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-15",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -311650,7 +311665,7 @@
 {
 "amount": 289,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -311678,7 +311693,7 @@
 },
 {
 "arrive_date": "2027-11-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-15",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -311776,7 +311791,7 @@
 {
 "amount": 269,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -312957,7 +312972,7 @@
 },
 {
 "arrive_date": "2027-11-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-17",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -313057,7 +313072,7 @@
 {
 "amount": 421,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -313463,7 +313478,7 @@
 },
 {
 "arrive_date": "2027-11-22",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-18",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -313563,7 +313578,7 @@
 {
 "amount": 264,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -314301,7 +314316,7 @@
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -314395,7 +314410,7 @@
 {
 "amount": 778,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -315046,7 +315061,7 @@
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-20",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -315148,7 +315163,7 @@
 {
 "amount": 907,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -315176,7 +315191,7 @@
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-20",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -315278,7 +315293,7 @@
 {
 "amount": 953,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -315306,7 +315321,7 @@
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-20",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -315408,7 +315423,7 @@
 {
 "amount": 794,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -315436,7 +315451,7 @@
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-20",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -315540,7 +315555,7 @@
 {
 "amount": 913,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -316468,7 +316483,7 @@
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-21",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -316575,7 +316590,7 @@
 {
 "amount": 653,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -316603,7 +316618,7 @@
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-21",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -316705,7 +316720,7 @@
 {
 "amount": 584,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -316733,7 +316748,7 @@
 },
 {
 "arrive_date": "2027-11-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-21",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -316835,7 +316850,7 @@
 {
 "amount": 683,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -318495,7 +318510,7 @@
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-22",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -318597,7 +318612,7 @@
 {
 "amount": 648,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -318625,7 +318640,7 @@
 },
 {
 "arrive_date": "2027-11-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-22",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -318727,7 +318742,7 @@
 {
 "amount": 557,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -318755,7 +318770,7 @@
 },
 {
 "arrive_date": "2027-12-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-22",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -318859,7 +318874,7 @@
 {
 "amount": 964,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -321648,7 +321663,7 @@
 },
 {
 "arrive_date": "2027-12-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-27",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -321757,7 +321772,7 @@
 {
 "amount": 440,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -321785,7 +321800,7 @@
 },
 {
 "arrive_date": "2027-12-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-27",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -321894,7 +321909,7 @@
 {
 "amount": 600,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -321922,7 +321937,7 @@
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-27",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -322028,7 +322043,7 @@
 {
 "amount": 1426,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -322056,7 +322071,7 @@
 },
 {
 "arrive_date": "2027-12-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-27",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -322156,7 +322171,7 @@
 {
 "amount": 421,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -323725,7 +323740,7 @@
 },
 {
 "arrive_date": "2027-12-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-28",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -323825,7 +323840,7 @@
 {
 "amount": 246,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -323853,7 +323868,7 @@
 },
 {
 "arrive_date": "2027-12-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-28",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -323970,7 +323985,7 @@
 {
 "amount": 1069,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -323998,7 +324013,7 @@
 },
 {
 "arrive_date": "2027-12-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-28",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -324104,7 +324119,7 @@
 {
 "amount": 1529,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -324132,7 +324147,7 @@
 },
 {
 "arrive_date": "2027-12-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-28",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -324234,7 +324249,7 @@
 {
 "amount": 1135,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -324262,7 +324277,7 @@
 },
 {
 "arrive_date": "2027-12-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-28",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -324364,7 +324379,7 @@
 {
 "amount": 634,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -324392,7 +324407,7 @@
 },
 {
 "arrive_date": "2027-12-05",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-28",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -324501,7 +324516,7 @@
 {
 "amount": 512,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -325946,7 +325961,7 @@
 },
 {
 "arrive_date": "2027-12-10",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-29",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -326054,7 +326069,7 @@
 {
 "amount": 701,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -326082,7 +326097,7 @@
 },
 {
 "arrive_date": "2027-12-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-29",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -326182,7 +326197,7 @@
 {
 "amount": 318,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -326210,7 +326225,7 @@
 },
 {
 "arrive_date": "2027-12-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-11-29",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -326310,7 +326325,7 @@
 {
 "amount": 410,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -327805,7 +327820,7 @@
 },
 {
 "arrive_date": "2027-12-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-02",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -327905,7 +327920,7 @@
 {
 "amount": 369,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -327933,7 +327948,7 @@
 },
 {
 "arrive_date": "2027-12-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-02",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -328031,7 +328046,7 @@
 {
 "amount": 453,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -329214,7 +329229,7 @@
 },
 {
 "arrive_date": "2027-12-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-04",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -329316,7 +329331,7 @@
 {
 "amount": 945,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -330546,7 +330561,7 @@
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-05",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -330653,7 +330668,7 @@
 {
 "amount": 488,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -330681,7 +330696,7 @@
 },
 {
 "arrive_date": "2027-12-12",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-05",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -330792,7 +330807,7 @@
 {
 "amount": 522,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -330820,7 +330835,7 @@
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-05",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -330927,7 +330942,7 @@
 {
 "amount": 405,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -332534,7 +332549,7 @@
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-06",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -332634,7 +332649,7 @@
 {
 "amount": 346,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -332662,7 +332677,7 @@
 },
 {
 "arrive_date": "2027-12-16",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-06",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -332766,7 +332781,7 @@
 {
 "amount": 828,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -332794,7 +332809,7 @@
 },
 {
 "arrive_date": "2027-12-11",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-06",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -332894,7 +332909,7 @@
 {
 "amount": 426,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -334455,7 +334470,7 @@
 },
 {
 "arrive_date": "2027-12-13",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-09",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -334553,7 +334568,7 @@
 {
 "amount": 471,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -334879,7 +334894,7 @@
 },
 {
 "arrive_date": "2027-12-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-10",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -334983,7 +334998,7 @@
 {
 "amount": 993,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -335982,7 +335997,7 @@
 },
 {
 "arrive_date": "2027-12-16",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-11",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -336082,7 +336097,7 @@
 {
 "amount": 366,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -336110,7 +336125,7 @@
 },
 {
 "arrive_date": "2027-12-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-11",
 "disembark_port": "노퍽",
 "embark_port": "노퍽",
@@ -336212,7 +336227,7 @@
 {
 "amount": 586,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -336240,7 +336255,7 @@
 },
 {
 "arrive_date": "2027-12-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-11",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -336351,7 +336366,7 @@
 {
 "amount": 613,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -337035,7 +337050,7 @@
 },
 {
 "arrive_date": "2027-12-19",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-12",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -337144,7 +337159,7 @@
 {
 "amount": 554,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -337172,7 +337187,7 @@
 },
 {
 "arrive_date": "2027-12-17",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-12",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -337262,7 +337277,7 @@
 {
 "amount": 431,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -337290,7 +337305,7 @@
 },
 {
 "arrive_date": "2027-12-18",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-12",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -337390,7 +337405,7 @@
 {
 "amount": 566,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -341387,7 +341402,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-17",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -341471,7 +341486,7 @@
 {
 "amount": 987,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -341763,7 +341778,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-18",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -341865,7 +341880,7 @@
 {
 "amount": 965,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -341893,7 +341908,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-18",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -341995,7 +342010,7 @@
 {
 "amount": 1148,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -343211,7 +343226,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-19",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -343313,7 +343328,7 @@
 {
 "amount": 1160,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -343341,7 +343356,7 @@
 },
 {
 "arrive_date": "2027-12-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-19",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -343433,7 +343448,7 @@
 {
 "amount": 1563,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -343461,7 +343476,7 @@
 },
 {
 "arrive_date": "2027-12-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-19",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -343560,7 +343575,7 @@
 {
 "amount": 1010,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -343588,7 +343603,7 @@
 },
 {
 "arrive_date": "2027-12-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-19",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -343699,7 +343714,7 @@
 {
 "amount": 948,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -343727,7 +343742,7 @@
 },
 {
 "arrive_date": "2027-12-27",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-19",
 "disembark_port": "모빌",
 "embark_port": "모빌",
@@ -343829,7 +343844,7 @@
 {
 "amount": 713,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -346394,7 +346409,7 @@
 },
 {
 "arrive_date": "2027-12-24",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-20",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -346492,7 +346507,7 @@
 {
 "amount": 606,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -346520,7 +346535,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-20",
 "disembark_port": "잭슨빌",
 "embark_port": "잭슨빌",
@@ -346622,7 +346637,7 @@
 {
 "amount": 908,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -346650,7 +346665,7 @@
 },
 {
 "arrive_date": "2027-12-26",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-20",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -346752,7 +346767,7 @@
 {
 "amount": 709,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -346780,7 +346795,7 @@
 },
 {
 "arrive_date": "2027-12-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-20",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -346884,7 +346899,7 @@
 {
 "amount": 1432,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -348587,7 +348602,7 @@
 },
 {
 "arrive_date": "2027-12-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-23",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -348623,7 +348638,7 @@
 "tip_included": false
 },
 {
-"amount": 2252,
+"amount": 2322,
 "cabin": "스위트",
 "currency": "USD",
 "kind": "from",
@@ -348679,7 +348694,7 @@
 {
 "amount": 897,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -348707,7 +348722,7 @@
 },
 {
 "arrive_date": "2027-12-28",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-23",
 "disembark_port": "롱비치(LA)",
 "embark_port": "롱비치(LA)",
@@ -348807,7 +348822,7 @@
 {
 "amount": 777,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -349807,7 +349822,7 @@
 },
 {
 "arrive_date": "2027-12-29",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-24",
 "disembark_port": "갤버스턴",
 "embark_port": "갤버스턴",
@@ -349907,7 +349922,7 @@
 {
 "amount": 852,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -351775,7 +351790,7 @@
 },
 {
 "arrive_date": "2027-12-30",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-26",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -351865,7 +351880,7 @@
 {
 "amount": 749,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -351893,7 +351908,7 @@
 },
 {
 "arrive_date": "2027-12-31",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-26",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -351995,7 +352010,7 @@
 {
 "amount": 882,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -352023,7 +352038,7 @@
 },
 {
 "arrive_date": "2028-01-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-26",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -352125,7 +352140,7 @@
 {
 "amount": 1135,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -352153,7 +352168,7 @@
 },
 {
 "arrive_date": "2028-01-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-26",
 "disembark_port": "뉴올리언스",
 "embark_port": "뉴올리언스",
@@ -352255,7 +352270,7 @@
 {
 "amount": 1070,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -352283,7 +352298,7 @@
 },
 {
 "arrive_date": "2028-01-02",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-26",
 "disembark_port": "탬파",
 "embark_port": "탬파",
@@ -352387,7 +352402,7 @@
 {
 "amount": 1142,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -354017,7 +354032,7 @@
 },
 {
 "arrive_date": "2028-01-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-27",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -354109,7 +354124,7 @@
 {
 "amount": 1453,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -355075,7 +355090,7 @@
 },
 {
 "arrive_date": "2028-01-06",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-29",
 "disembark_port": "볼티모어",
 "embark_port": "볼티모어",
@@ -355177,7 +355192,7 @@
 {
 "amount": 1239,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -355634,7 +355649,7 @@
 },
 {
 "arrive_date": "2028-01-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-30",
 "disembark_port": "마이애미",
 "embark_port": "마이애미",
@@ -355734,7 +355749,7 @@
 {
 "amount": 540,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -355762,7 +355777,7 @@
 },
 {
 "arrive_date": "2028-01-03",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-30",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -355862,7 +355877,7 @@
 {
 "amount": 631,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -355890,7 +355905,7 @@
 },
 {
 "arrive_date": "2028-01-04",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-30",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -355982,7 +355997,7 @@
 {
 "amount": 875,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
@@ -356836,7 +356851,7 @@
 },
 {
 "arrive_date": "2028-01-08",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "depart_date": "2027-12-31",
 "disembark_port": "포트커내버럴(올랜도)",
 "embark_port": "포트커내버럴(올랜도)",
@@ -356940,7 +356955,7 @@
 {
 "amount": 1238,
 "cabin": "인테리어(창 없는 방)",
-"checked_at": "2026-12-31",
+"checked_at": "2027-01-01",
 "currency": "USD",
 "flight_included": false,
 "id": "carnival",
