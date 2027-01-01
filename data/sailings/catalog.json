@@ -39,17 +39,18 @@
 },
 "count": 4859,
 "fails": [
-"princess: 매일 수집 결과가 없거나 3일 넘게 안 바뀜 — 지난 목록 유지"
+"princess: 매일 수집 결과가 없거나 3일 넘게 안 바뀜 — 지난 목록 유지",
+"온라인투어 메뉴 11582: The operation was aborted due to timeout"
 ],
 "first_seen_since": "2026-12-19",
-"generated_at": "2027-01-01T02:40:21.929Z",
+"generated_at": "2027-01-01T06:43:24.496Z",
 "kind": "catalog",
 "korea_departures": 169,
 "notes": [
-"cel: 사이트맵 1003, 이번에 연 것 0, 읽은 일정 0, 오류 0",
-"cel: 여러 날 머무는 항구가 있는 일정 0, 못 읽은 날짜 항목 0",
 "rci: 사이트맵 1769, 이번에 연 것 0, 읽은 일정 0, 오류 0",
 "rci: 여러 날 머무는 항구가 있는 일정 0, 못 읽은 날짜 항목 0",
+"cel: 사이트맵 1003, 이번에 연 것 0, 읽은 일정 0, 오류 0",
+"cel: 여러 날 머무는 항구가 있는 일정 0, 못 읽은 날짜 항목 0",
 "참좋은여행: 상품 33, 오늘 요청 7, 오늘 받은 출발 0, 저장된 출발 589",
 "하나투어: 출발일 있는 카드 4",
 "교원투어: 상품 1, 출발 3",
@@ -64,7 +65,7 @@
 "항구 표기 맞춤 906곳",
 "같은 일정 합침 0개(판매처로 붙임)",
 "항구 아닌 글 뺀 일정 0편 · 크루즈투어 452편(배 박수를 아는 것 397)",
-"처음 본 일정(오늘) 2개",
+"처음 본 일정(오늘) 0개",
 "트립닷컴 가격 기록: 일정 1639개, 새 줄 0",
 "한글 표에 없는 항구 35개(원문 그대로): Panama Canal Partial Transit New Locks, Limon, Kauai (Nawiliwili), Panama Canal Full Transit Historic Locks, Fuerte Amador, Puerto Chiapas, Panama Canal Full Transit New Locks, Klaipeda, Gdansk (Gdynia), Prince Rupert, British Columbia, Bornholm, Honningsvag (For North Cape), Wrangell, Grundarfjordur, Stornoway, New York City (Manhattan Or Brooklyn), Runavik, Saguenay, Quebec, Eastport, Sept Iles, Havre-Saint-Pierre, Iles De La Madeleine (Cap-Aux-Meules), Santa Barbara, Newport, Tilbury, Ceuta, Spanish Morocco, Manzanillo, Exmouth, Hanoi (Halong Bay)",
 "한국 출발인데 배 사진이 없는 배(항구 사진으로 대신, 자유 라이선스 사진 없음): 팬스타 미라클, 팬스타 크루즈 미라클, (배 이름 없음)",
