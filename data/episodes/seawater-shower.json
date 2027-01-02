@@ -1,0 +1,91 @@
+{
+ "id": "story-seawater-shower",
+ "kind": "guide",
+ "format": "story",
+ "slug": "seawater-shower",
+ "title": "바닷물로 샤워하는 배",
+ "summary": "MSC 크루즈 배들은 쓰는 물의 80% 넘게 바닷물로 만듦(막으로 거르기·끓이기)",
+ "status": "확인됨",
+ "checked_at": "2026-12-22",
+ "scope_note": "MSC 공식 안내 기준",
+ "sources": [
+  {
+   "id": "msc-planet",
+   "name": "MSC Cruises 공식 — 지속가능성(Planet)",
+   "short": "MSC 공식",
+   "url": "https://www.msccruises.com/int/sustainability/planet",
+   "official_kind": "cruise_line",
+   "checked_at": "2026-12-22",
+   "quote": "more than 80% of freshwater used on board is produced from seawater (reverse osmosis, evaporation)"
+  },
+  {
+   "id": "ick-sail",
+   "name": "MSC 공식 파트너 ICK — MSC 벨리시마 2027-02-26",
+   "short": "MSC 공식 파트너(ICK)",
+   "url": "https://cruisebooking.co.kr/bbs/board.php?bo_table=p1&wr_id=79",
+   "official_kind": "cruise_line_kr_agent",
+   "checked_at": "2026-12-22",
+   "partner_basis": {
+    "url": "https://www.msccruises.com/int/korea/contact-us",
+    "partner": "ICK — International Cruise Korea",
+    "operator_evidence": "사이트 하단 \"COPYRIGHT ⓒICK, ALL RIGHTS RESERVED.\"",
+    "checked_at": "2026-12-02"
+   },
+   "quote": "MSC 벨리시마 2027-02-26 부산 출발 5박"
+  }
+ ],
+ "sailings": [
+  {
+   "line": "MSC",
+   "ship": "MSC 벨리시마",
+   "depart_date": "2027-02-26",
+   "nights": 5,
+   "arrive_date": "2027-03-03",
+   "embark_port": "부산",
+   "disembark_port": "부산",
+   "route": [
+    "부산",
+    "사세보",
+    "상하이",
+    "제주",
+    "부산"
+   ],
+   "src": "ick-sail"
+  }
+ ],
+ "facts": [
+  {
+   "label": "비율",
+   "text": "배에서 쓰는 민물의 80% 넘게 바닷물로 만듦",
+   "src": "msc-planet"
+  },
+  {
+   "label": "방법 1",
+   "text": "촘촘한 막으로 소금을 거름(역삼투)",
+   "src": "msc-planet"
+  },
+  {
+   "label": "방법 2",
+   "text": "끓여서 올라온 김을 모음(증발)",
+   "src": "msc-planet"
+  },
+  {
+   "label": "출발",
+   "text": "MSC 벨리시마 2027-02-26 부산 출발 5박",
+   "src": "ick-sail"
+  }
+ ],
+ "sail_ref": {
+  "ship": "MSC 벨리시마",
+  "port": "부산",
+  "date": "2027-02-26"
+ },
+ "alert_kind": "처음",
+ "interest": "처음 타는 분",
+ "_auto": {},
+ "_from": {
+  "data_file": "data/story-01-05-seawater-shower.json",
+  "page_url": "https://cruise-allimi.vercel.app/v/seawater-shower",
+  "posted_at": "2027-01-02T10:47:30.204Z"
+ }
+}
